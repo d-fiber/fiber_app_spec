@@ -1,0 +1,51 @@
+---
+title: Adding a widget or a field
+description: How the description changes, and how fiber_app follows it.
+---
+
+# Adding a widget or a field
+
+The description is the source. fiber_app, Fiber Forge and the Fiber CLI follow it: a new widget, facet, field or
+standard value is written in `lib/spec/fiber_spec.json` first, then fiber_app is written from it.
+
+## Adding a field
+
+1. Add the field to its facet, value or widget in `lib/spec/fiber_spec.json`, with its type, and its bounds and unit
+   when it holds a number.
+2. Run `dart run tool/embed.dart`, which writes the description into the package, and `dart test`, which checks it
+   against the schema and lists what does not hold together.
+3. Add the field to fiber_app, release fiber_app, and set `fiberApp` to that version.
+4. Release fiber_spec. Forge shows the field in its editors, and the CLI checks it against the version of fiber_app
+   an app uses.
+
+## Adding a widget
+
+1. Add the widget to `widgets`, with its style, its slots, its parameters and, for a widget whose variants come from
+   a part of the theme, the part and its getters.
+2. Add the style, the facets and the values it needs when they are new, and the standard of each variant to the part
+   of the theme, field by field.
+3. Follow the steps of a field from step 2.
+
+## Adding a setting of the app
+
+1. Add the field to its section of `app`, with what applies it, its native targets, its availability and fallback on
+   each platform, and the constraints of an image when it takes one. Add a target to `app.targets` when it is new.
+2. Follow the steps of a field from step 2; the Fiber CLI and Fiber Forge write the targets, fiber_services or
+   fiber_app apply the rest.
+
+## The check against fiber_app
+
+`tool/fiber_app_check.dart` reads a checkout of fiber_app, without running it, and lists every difference with the
+description: a facet, a field, a type, a default, a variant or a value of an enum that one has and the other has not.
+The CI clones fiber_app at the tag of the version `fiberApp` names and runs it, so that the two never drift:
+
+```sh
+dart run tool/fiber_app_check.dart --fiber-app ../fiber_app
+```
+
+It only compares what fiber_app says. The docs, the bounds, the units, the families, the standard values, the tokens,
+the rendering, the availability, the former names, the editors, the content and states of the widgets, and the
+settings of the app are the description's own.
+
+`--write --flutter <flutter sdk>` writes the description from fiber_app instead, keeping what fiber_app does not say.
+It started the description once; the description is now written by hand, and fiber_app follows it.

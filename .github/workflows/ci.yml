@@ -190,10 +190,30 @@ jobs:
             --recursive
             ./
 
+  fiber-app:
+    name: Match fiber_app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
+        with:
+          sdk: stable
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.pub-cache
+          key: pub-stable-${{ hashFiles('pubspec.yaml', 'example/pubspec.yaml') }}
+      - run: dart pub get
+      - name: Clone the described fiber_app
+        run: |
+          version="$(jq -r .fiberApp lib/spec/fiber_spec.json)"
+          git clone --depth 1 --branch "fiber_app-v$version" https://github.com/d-fiber/fiber_app.git "$RUNNER_TEMP/fiber_app"
+      - run: dart run tool/fiber_app_check.dart --fiber-app "$RUNNER_TEMP/fiber_app"
+
   ci-passed:
     name: CI passed
     if: always()
-    needs: [analyze, test, downgrade, coverage, score, docs, publish-dry-run, release-check, pull-request-title, commits, audit]
+    needs: [analyze, test, downgrade, coverage, fiber-app, score, docs, publish-dry-run, release-check, pull-request-title, commits, audit]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

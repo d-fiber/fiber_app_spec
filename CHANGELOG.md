@@ -5,6 +5,9 @@
 * Adds `FacetSpec`, `FieldSpec`, `TypeSpec`, `ValueSpec`, `VariantSpec`, `EnumSpec`, `StyleSpec`, `PartSpec`,
   `WidgetSpec`, `SlotSpec`, `WidgetVariantsSpec`, `VariantAxisSpec`, `ThemePartSpec`, `ThemeGroupSpec` and `StatesSpec`
   to read each part of it.
+* Adds the 42 facets of fiber_app 2.0.0, its widgets, every value and enum their fields take, and the 15 parts of a
+  theme with their getters and the values a new app starts with on each family.
+* Adds `Spec.tokenClassOf`, which finds the class that holds a token of the theme.
 * Adds `ComponentSpec` and `NodeSpec`, a component built from the widgets and the tree of nodes it draws.
 * Adds `StandardValue`, the typed value a field starts with or a node sets, from a number to a color per mode, a token,
   a gradient, a translated text, a binding to a provider, an instance of a component, an image, a localized text or a
