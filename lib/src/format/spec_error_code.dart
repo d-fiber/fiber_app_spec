@@ -47,9 +47,6 @@ enum SpecErrorCode {
   /// A value has the wrong JSON type, such as a number where a text is expected.
   wrongType,
 
-  /// A text names no known value, such as an unknown family or unit.
-  unknownName,
-
   /// A type is not written as Dart writes a type, such as `States<Fill>?`.
   invalidType,
 

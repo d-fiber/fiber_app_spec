@@ -30,6 +30,7 @@
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_spec/src/fields/field_spec.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
+import 'package:fiber_spec/src/values/value_editor.dart';
 import 'package:fiber_spec/src/values/value_kind.dart';
 import 'package:fiber_spec/src/values/variant_spec.dart';
 import 'package:meta/meta.dart';
@@ -66,6 +67,16 @@ final class ValueSpec with Parity {
   /// The variants of a [ValueKind.sealed] value.
   final List<VariantSpec> variants;
 
+  /// The editor that changes a value of an `external` type, or null when the description opens its fields.
+  final ValueEditor? editor;
+
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// The value [name] of [kind].
   const ValueSpec({
     required this.name,
@@ -75,18 +86,26 @@ final class ValueSpec with Parity {
     this.file = '',
     this.fields = const <FieldSpec>[],
     this.variants = const <VariantSpec>[],
+    this.renamedFrom = const <String>[],
+    this.deprecated,
+    this.editor,
   });
 
   /// Reads a value from the JSON of a description.
   @internal
   factory ValueSpec.read(JsonReader json) => ValueSpec(
     name: json.string('name'),
-    kind: json.optionalEnum('kind', ValueKind.values) ?? (throw json.missing('kind')),
+    kind: json.has('kind')
+        ? json.optionalEnum('kind', ValueKind.values) ?? ValueKind.external
+        : throw json.missing('kind'),
     typeParameters: json.strings('typeParameters'),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
     fields: json.objects('fields', FieldSpec.read),
     variants: json.objects('variants', VariantSpec.read),
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
+    editor: json.optionalEnum('editor', ValueEditor.values),
   );
 
   /// The field named [name], or null when the value has none.
@@ -109,6 +128,9 @@ final class ValueSpec with Parity {
     if (file.isNotEmpty) 'file': file,
     if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
     if (variants.isNotEmpty) 'variants': <Map<String, Object?>>[for (final variant in variants) variant.toJson()],
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
+    if (editor case final value?) 'editor': value.name,
   };
 
   @override
@@ -119,5 +141,8 @@ final class ValueSpec with Parity {
     ..value('doc', doc)
     ..value('file', file)
     ..value('fields', fields)
-    ..value('variants', variants);
+    ..value('variants', variants)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated)
+    ..value('editor', editor);
 }

@@ -55,17 +55,36 @@ final class EnumSpec with Parity {
   /// The values, in the order of the enum.
   final List<EnumValueSpec> values;
 
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// The enum [name] with [values].
-  const EnumSpec({required this.name, required this.origin, required this.values, this.doc = '', this.file = ''});
+  const EnumSpec({
+    required this.name,
+    required this.origin,
+    required this.values,
+    this.doc = '',
+    this.file = '',
+    this.renamedFrom = const <String>[],
+    this.deprecated,
+  });
 
   /// Reads an enum from the JSON of a description.
   @internal
   factory EnumSpec.read(JsonReader json) => EnumSpec(
     name: json.string('name'),
-    origin: json.optionalEnum('origin', EnumOrigin.values) ?? (throw json.missing('origin')),
+    origin: json.has('origin')
+        ? json.optionalEnum('origin', EnumOrigin.values) ?? EnumOrigin.external
+        : throw json.missing('origin'),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
     values: json.objects('values', EnumValueSpec.read),
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
   );
 
   /// The names of the values, in the order of the enum.
@@ -78,6 +97,8 @@ final class EnumSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
     'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -86,5 +107,7 @@ final class EnumSpec with Parity {
     ..value('origin', origin)
     ..value('doc', doc)
     ..value('file', file)
-    ..value('values', values);
+    ..value('values', values)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated);
 }
