@@ -58,6 +58,9 @@ enum ValueEditor {
   /// A duration, or a token of the durations of the theme.
   duration,
 
+  /// A file copied into the project as it is, such as the `.icon` of Icon Composer.
+  file,
+
   /// The weight of the letters, from 100 to 900.
   fontWeight,
 
@@ -69,6 +72,9 @@ enum ValueEditor {
 
   /// A language and its region.
   locale,
+
+  /// A text in each language of the app, or the key of a string.
+  localizedText,
 
   /// A move across and down.
   offset,

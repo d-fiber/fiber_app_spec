@@ -24,10 +24,8 @@
     "themeParts": { "type": "array", "items": { "$ref": "#/$defs/themePart" } },
     "values": { "type": "array", "items": { "$ref": "#/$defs/value" } },
     "enums": { "type": "array", "items": { "$ref": "#/$defs/enum" } },
-    "app": {
-      "description": "Reserved for the shell of an app: its window, launch screen, icons and system bars. Its keys come in a minor version.",
-      "type": "object"
-    }
+    "platforms": { "type": "array", "items": { "$ref": "#/$defs/platform" } },
+    "app": { "$ref": "#/$defs/app" }
   },
   "$defs": {
     "identifier": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },
@@ -42,6 +40,80 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "enum": ["mobile", "desktop", "web"] }
+    },
+    "platformName": { "enum": ["ios", "android", "macos", "windows", "linux", "chromium", "firefox", "safari"] },
+    "availability": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/platformName" },
+      "additionalProperties": { "enum": ["full", "fallback", "none"] }
+    },
+    "perPlatformText": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/platformName" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "platform": {
+      "type": "object",
+      "required": ["name", "minVersion"],
+      "properties": {
+        "name": { "$ref": "#/$defs/platformName" },
+        "family": { "enum": ["mobile", "desktop", "web"] },
+        "minVersion": { "type": "string", "minLength": 1 },
+        "doc": { "$ref": "#/$defs/doc" }
+      }
+    },
+    "imageConstraints": {
+      "type": "object",
+      "properties": {
+        "minPixels": { "type": "integer", "minimum": 1 },
+        "sizes": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+        "isOpaque": { "type": "boolean" },
+        "formats": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "aspectRatio": { "type": "number", "exclusiveMinimum": 0 },
+        "safeArea": {
+          "type": "object",
+          "properties": {
+            "shape": { "enum": ["circle", "square", "squircle"] },
+            "fraction": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "nativeTarget": {
+      "type": "object",
+      "required": ["id", "platform", "file", "kind"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9_]+)+$" },
+        "platform": { "$ref": "#/$defs/platformName" },
+        "file": { "type": "string", "minLength": 1 },
+        "path": { "type": "string" },
+        "kind": {
+          "enum": ["plistKey", "xmlAttribute", "xmlElement", "jsonKey", "cppLiteral", "code", "assetSet", "file", "htmlElement", "other"]
+        },
+        "doc": { "$ref": "#/$defs/doc" }
+      }
+    },
+    "appSection": {
+      "type": "object",
+      "required": ["name", "families", "fields"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "families": { "$ref": "#/$defs/families" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
+      }
+    },
+    "app": {
+      "type": "object",
+      "required": ["sections", "targets"],
+      "properties": {
+        "sections": { "type": "array", "items": { "$ref": "#/$defs/appSection" } },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/nativeTarget" } },
+        "values": { "type": "array", "items": { "$ref": "#/$defs/value" } },
+        "enums": { "type": "array", "items": { "$ref": "#/$defs/enum" } }
+      }
     },
     "unit": {
       "enum": [
@@ -269,6 +341,101 @@
             }
           }
         },
+        {
+          "type": "object",
+          "required": ["colorRef"],
+          "properties": {
+            "colorRef": {
+              "type": "object",
+              "properties": {
+                "token": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*){1,2}$" },
+                "color": { "$ref": "#/$defs/colors" }
+              },
+              "oneOf": [{ "required": ["token"] }, { "required": ["color"] }]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["image"],
+          "properties": {
+            "image": {
+              "type": "object",
+              "required": ["asset"],
+              "properties": {
+                "asset": { "$ref": "#/$defs/path" },
+                "dark": { "$ref": "#/$defs/path" },
+                "tinted": { "$ref": "#/$defs/path" }
+              }
+            }
+          }
+        },
+        { "type": "object", "required": ["vector"], "properties": { "vector": { "$ref": "#/$defs/path" } } },
+        {
+          "type": "object",
+          "required": ["localized"],
+          "properties": {
+            "localized": {
+              "type": "object",
+              "properties": {
+                "key": { "$ref": "#/$defs/path" },
+                "texts": { "type": "object", "additionalProperties": { "type": "string" } }
+              },
+              "oneOf": [{ "required": ["key"] }, { "required": ["texts"] }]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["perPlatform"],
+          "properties": {
+            "perPlatform": {
+              "type": "object",
+              "required": ["type", "values"],
+              "properties": {
+                "type": { "$ref": "#/$defs/identifier" },
+                "values": {
+                  "type": "object",
+                  "propertyNames": { "$ref": "#/$defs/platformName" },
+                  "additionalProperties": { "$ref": "#/$defs/standard" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["size"],
+          "properties": {
+            "size": {
+              "type": "object",
+              "required": ["width", "height"],
+              "properties": { "width": { "type": "number" }, "height": { "type": "number" } }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["point"],
+          "properties": {
+            "point": { "type": "object", "properties": { "x": { "type": "number" }, "y": { "type": "number" } } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["enumSet"],
+          "properties": {
+            "enumSet": {
+              "type": "object",
+              "required": ["type", "values"],
+              "properties": {
+                "type": { "$ref": "#/$defs/identifier" },
+                "values": { "$ref": "#/$defs/names", "uniqueItems": true }
+              }
+            }
+          }
+        },
+        { "type": "object", "required": ["file"], "properties": { "file": { "type": "string", "minLength": 1 } } },
         { "type": "object", "required": ["code"], "properties": { "code": { "type": "string", "minLength": 1 } } }
       ]
     },
@@ -306,6 +473,13 @@
           "additionalProperties": { "$ref": "#/$defs/standard" }
         },
         "rendering": { "$ref": "#/$defs/rendering" },
+        "availability": { "$ref": "#/$defs/availability" },
+        "fallback": { "$ref": "#/$defs/perPlatformText" },
+        "minOs": { "$ref": "#/$defs/perPlatformText" },
+        "appliedBy": { "type": "array", "uniqueItems": true, "items": { "enum": ["cli", "services", "app"] } },
+        "targets": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "scope": { "enum": ["app", "window", "screen"] },
+        "image": { "$ref": "#/$defs/imageConstraints" },
         "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
@@ -498,10 +672,12 @@
             "curve",
             "cursor",
             "duration",
+            "file",
             "fontWeight",
             "gradient",
             "insets",
             "locale",
+            "localizedText",
             "offset",
             "radius",
             "rect",
@@ -554,6 +730,8 @@
             "properties": {
               "name": { "$ref": "#/$defs/identifier" },
               "doc": { "$ref": "#/$defs/doc" },
+              "availability": { "$ref": "#/$defs/availability" },
+              "fallback": { "$ref": "#/$defs/perPlatformText" },
               "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
               "deprecated": { "$ref": "#/$defs/deprecated" }
             }

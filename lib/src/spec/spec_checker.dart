@@ -27,12 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_spec/src/app/app_spec.dart';
 import 'package:fiber_spec/src/documents/component_spec.dart';
 import 'package:fiber_spec/src/documents/node_spec.dart';
 import 'package:fiber_spec/src/facets/facet_spec.dart';
+import 'package:fiber_spec/src/fields/availability.dart';
 import 'package:fiber_spec/src/fields/field_spec.dart';
 import 'package:fiber_spec/src/fields/spec_default.dart';
 import 'package:fiber_spec/src/platform_family.dart';
+import 'package:fiber_spec/src/platforms/host_platform.dart';
 import 'package:fiber_spec/src/spec/spec_problem.dart';
 import 'package:fiber_spec/src/spec/spec_problem_code.dart';
 import 'package:fiber_spec/src/standards/standard_value.dart';
@@ -77,6 +80,7 @@ final class SpecChecker {
   final List<EnumSpec> _enums;
   final List<ComponentSpec> _components;
   final List<String> _states;
+  final AppSpec _app;
   final List<SpecProblem> _problems = <SpecProblem>[];
   final Set<String> _knownTypes = <String>{};
 
@@ -90,6 +94,7 @@ final class SpecChecker {
     required this._enums,
     this._components = const <ComponentSpec>[],
     this._states = const <String>[],
+    this._app = const AppSpec(),
   });
 
   /// Every problem of the content, in the order of the description.
@@ -129,11 +134,15 @@ final class SpecChecker {
     }
     for (final value in _enums) {
       _unique('enums[${value.name}].values', value.valueNames);
+      for (final item in value.values) {
+        _availability('enums[${value.name}].values[${item.name}]', item.availability, item.fallback);
+      }
     }
     _checkStyles();
     _checkWidgets();
     _checkThemeParts();
     _checkComponents();
+    _checkApp();
     return List<SpecProblem>.unmodifiable(_problems);
   }
 
@@ -172,6 +181,26 @@ final class SpecChecker {
       for (final state in widget.states) {
         if (!_states.contains(state))
           _add(SpecProblemCode.unknownState, '$path.states', 'names an unknown state, "$state".');
+      }
+    }
+  }
+
+  void _checkApp() {
+    _unique('app.sections', _app.sections.map((section) => section.name));
+    _unique('app.targets', _app.targets.map((target) => target.id));
+    for (final section in _app.sections) {
+      _fields('app.sections[${section.name}]', section.fields, owner: section.families);
+    }
+  }
+
+  void _availability(String path, Map<HostPlatform, Availability> availability, Map<HostPlatform, String> fallback) {
+    for (final MapEntry(key: platform, value: kind) in availability.entries) {
+      if (kind != Availability.full && !fallback.containsKey(platform)) {
+        _add(
+          SpecProblemCode.missingFallback,
+          '$path.fallback',
+          'does not say what happens on ${platform.name}, where it is ${kind.name}.',
+        );
       }
     }
   }
@@ -336,6 +365,12 @@ final class SpecChecker {
           );
         }
       }
+      _availability(fieldPath, field.availability, field.fallback);
+      for (final target in field.targets) {
+        if (_app.targetNamed(target) == null) {
+          _add(SpecProblemCode.unknownTarget, '$fieldPath.targets', 'names an unknown native target, "$target".');
+        }
+      }
     }
   }
 
@@ -416,6 +451,14 @@ final class SpecChecker {
         for (final candidate in _enums) {
           if (candidate.name == type && candidate.values.isNotEmpty && !candidate.valueNames.contains(value)) {
             _add(SpecProblemCode.unknownMember, path, 'names "$value", which is not a value of $type.');
+          }
+        }
+      case EnumSetStandard(:final type, :final values):
+        for (final candidate in _enums) {
+          for (final value in values) {
+            if (candidate.name == type && candidate.values.isNotEmpty && !candidate.valueNames.contains(value)) {
+              _add(SpecProblemCode.unknownMember, path, 'names "$value", which is not a value of $type.');
+            }
           }
         }
       case InstanceStandard(:final component) when !_components.any((known) => known.name == component):

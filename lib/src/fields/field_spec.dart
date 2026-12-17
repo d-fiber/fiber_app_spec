@@ -28,11 +28,17 @@
 // in legal action.
 
 import 'package:fiber_parity/fiber_parity.dart';
+import 'package:fiber_spec/src/fields/applier.dart';
+import 'package:fiber_spec/src/fields/availability.dart';
+import 'package:fiber_spec/src/fields/field_scope.dart';
 import 'package:fiber_spec/src/fields/field_unit.dart';
+import 'package:fiber_spec/src/fields/image_constraints_spec.dart';
 import 'package:fiber_spec/src/fields/rendering_spec.dart';
 import 'package:fiber_spec/src/fields/spec_default.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:fiber_spec/src/platform_family.dart';
+import 'package:fiber_spec/src/platforms/host_platform.dart';
+import 'package:fiber_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_spec/src/standards/standard_value.dart';
 import 'package:fiber_spec/src/types/type_spec.dart';
 import 'package:meta/meta.dart';
@@ -92,6 +98,27 @@ final class FieldSpec with Parity {
   /// How fiber_app draws the field, or null when it draws it.
   final RenderingSpec? rendering;
 
+  /// How the field works on each platform, for those where it does not fully; a platform left out works fully.
+  final Map<HostPlatform, Availability> availability;
+
+  /// What happens instead on each platform whose availability is a fallback or none.
+  final Map<HostPlatform, String> fallback;
+
+  /// The oldest version of each platform the field works on, such as `31` for Android; below it, the fallback.
+  final Map<HostPlatform, String> minOs;
+
+  /// What applies the field, empty for a field of a facet, which fiber_app draws.
+  final List<Applier> appliedBy;
+
+  /// The native targets the field is written to, by the id of each in `AppSpec.targets`.
+  final List<String> targets;
+
+  /// Where the field holds, or null for a field of a widget, which holds where the widget is.
+  final FieldScope? scope;
+
+  /// What an image the field takes must be, or null when it takes none.
+  final ImageConstraintsSpec? image;
+
   /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
   /// an older name can be read.
   final List<String> renamedFrom;
@@ -117,6 +144,13 @@ final class FieldSpec with Parity {
     this.deprecated,
     this.tokens = const <String>[],
     this.rendering,
+    this.availability = const <HostPlatform, Availability>{},
+    this.fallback = const <HostPlatform, String>{},
+    this.minOs = const <HostPlatform, String>{},
+    this.appliedBy = const <Applier>[],
+    this.targets = const <String>[],
+    this.scope,
+    this.image,
   });
 
   /// Reads a field from the JSON of a description.
@@ -141,6 +175,20 @@ final class FieldSpec with Parity {
       tokens: json.strings('tokens'),
       rendering: switch (json.optionalObject('rendering')) {
         final JsonReader rendering => RenderingSpec.read(rendering),
+        null => null,
+      },
+      availability: readPlatformMap(
+        json,
+        'availability',
+        (map, key) => map.optionalEnum(key, Availability.values) ?? Availability.none,
+      ),
+      fallback: readPlatformMap(json, 'fallback', (map, key) => map.string(key)),
+      minOs: readPlatformMap(json, 'minOs', (map, key) => map.string(key)),
+      appliedBy: json.optionalEnums('appliedBy', Applier.values) ?? const <Applier>[],
+      targets: json.strings('targets'),
+      scope: json.optionalEnum('scope', FieldScope.values),
+      image: switch (json.optionalObject('image')) {
+        final JsonReader image => ImageConstraintsSpec.read(image),
         null => null,
       },
     );
@@ -177,6 +225,13 @@ final class FieldSpec with Parity {
     if (deprecated case final value?) 'deprecated': value,
     if (tokens.isNotEmpty) 'tokens': tokens,
     if (rendering case final value?) 'rendering': value.toJson(),
+    if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
+    if (fallback.isNotEmpty) 'fallback': platformMapJson(fallback, (value) => value),
+    if (minOs.isNotEmpty) 'minOs': platformMapJson(minOs, (value) => value),
+    if (appliedBy.isNotEmpty) 'appliedBy': <String>[for (final applier in appliedBy) applier.name],
+    if (targets.isNotEmpty) 'targets': targets,
+    if (scope case final value?) 'scope': value.name,
+    if (image case final value?) 'image': value.toJson(),
   };
 
   static Map<PlatformFamily, StandardValue> _readStandards(JsonReader json) {
@@ -218,7 +273,14 @@ final class FieldSpec with Parity {
     ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated)
     ..value('tokens', tokens)
-    ..value('rendering', rendering);
+    ..value('rendering', rendering)
+    ..value('availability', availability)
+    ..value('fallback', fallback)
+    ..value('minOs', minOs)
+    ..value('appliedBy', appliedBy)
+    ..value('targets', targets)
+    ..value('scope', scope)
+    ..value('image', image);
 }
 
 /// The field named [name] among [fields], or null when there is none.

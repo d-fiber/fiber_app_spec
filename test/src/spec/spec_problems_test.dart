@@ -395,5 +395,68 @@ void main() {
         'unknownWidget components[C].tree[root].slots[child][2]',
       ]);
     });
+
+    test('finds a fallback left unsaid, an unknown target and an unknown value of an enum set', () {
+      // Arrange
+      final spec = Spec(
+        fiberApp: '2.0.0',
+        states: _states,
+        enums: const <EnumSpec>[
+          EnumSpec(
+            name: 'Orientation',
+            origin: EnumOrigin.fiber,
+            values: <EnumValueSpec>[
+              EnumValueSpec(name: 'portrait'),
+              EnumValueSpec(
+                name: 'landscape',
+                availability: <HostPlatform, Availability>{HostPlatform.ios: Availability.none},
+              ),
+            ],
+          ),
+        ],
+        app: AppSpec(
+          sections: <AppSectionSpec>[
+            AppSectionSpec(
+              name: 'orientation',
+              families: const <PlatformFamily>[PlatformFamily.mobile],
+              fields: <FieldSpec>[
+                FieldSpec(
+                  name: 'phone',
+                  type: TypeSpec.parse('List<Orientation>'),
+                  availability: const <HostPlatform, Availability>{
+                    HostPlatform.android: Availability.fallback,
+                    HostPlatform.ios: Availability.full,
+                  },
+                  targets: const <String>['ios.infoPlist.orientations', 'android.manifest.orientation'],
+                  standard: const EnumSetStandard(type: 'Orientation', values: <String>['portrait', 'upsideDown']),
+                ),
+              ],
+            ),
+            const AppSectionSpec(name: 'orientation', families: <PlatformFamily>[PlatformFamily.mobile]),
+          ],
+          targets: const <NativeTargetSpec>[
+            NativeTargetSpec(
+              id: 'ios.infoPlist.orientations',
+              platform: HostPlatform.ios,
+              file: 'ios/Runner/Info.plist',
+              path: 'UISupportedInterfaceOrientations',
+              kind: NativeTargetKind.plistKey,
+            ),
+          ],
+        ),
+      );
+
+      // Act
+      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+
+      // Assert
+      expect(problems, <String>[
+        'missingFallback enums[Orientation].values[landscape].fallback',
+        'duplicateName app.sections',
+        'unknownMember app.sections[orientation].fields[phone].standard',
+        'missingFallback app.sections[orientation].fields[phone].fallback',
+        'unknownTarget app.sections[orientation].fields[phone].targets',
+      ]);
+    });
   });
 }

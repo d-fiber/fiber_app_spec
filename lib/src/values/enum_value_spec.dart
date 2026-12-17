@@ -28,7 +28,10 @@
 // in legal action.
 
 import 'package:fiber_parity/fiber_parity.dart';
+import 'package:fiber_spec/src/fields/availability.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
+import 'package:fiber_spec/src/platforms/host_platform.dart';
+import 'package:fiber_spec/src/platforms/platform_maps.dart';
 import 'package:meta/meta.dart';
 
 /// One value of an enum, such as `dashed` of `StrokeStyle`.
@@ -39,6 +42,12 @@ final class EnumValueSpec with Parity {
   /// What the value means, in a sentence.
   final String doc;
 
+  /// How the value works on each platform, for those where it does not fully, such as `mica` on Windows only.
+  final Map<HostPlatform, Availability> availability;
+
+  /// What happens instead on each platform whose availability is a fallback or none.
+  final Map<HostPlatform, String> fallback;
+
   /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
   /// an older name can be read.
   final List<String> renamedFrom;
@@ -47,7 +56,14 @@ final class EnumValueSpec with Parity {
   final String? deprecated;
 
   /// The value [name].
-  const EnumValueSpec({required this.name, this.doc = '', this.renamedFrom = const <String>[], this.deprecated});
+  const EnumValueSpec({
+    required this.name,
+    this.doc = '',
+    this.renamedFrom = const <String>[],
+    this.deprecated,
+    this.availability = const <HostPlatform, Availability>{},
+    this.fallback = const <HostPlatform, String>{},
+  });
 
   /// Reads a value from the JSON of a description.
   @internal
@@ -56,6 +72,12 @@ final class EnumValueSpec with Parity {
     doc: json.optionalString('doc') ?? '',
     renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
+    availability: readPlatformMap(
+      json,
+      'availability',
+      (map, key) => map.optionalEnum(key, Availability.values) ?? Availability.none,
+    ),
+    fallback: readPlatformMap(json, 'fallback', (map, key) => map.string(key)),
   );
 
   /// The value as the JSON of a description writes it.
@@ -64,6 +86,8 @@ final class EnumValueSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
+    if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
+    if (fallback.isNotEmpty) 'fallback': platformMapJson(fallback, (value) => value),
   };
 
   @override
@@ -71,5 +95,7 @@ final class EnumValueSpec with Parity {
     ..value('name', name)
     ..value('doc', doc)
     ..value('renamedFrom', renamedFrom)
-    ..value('deprecated', deprecated);
+    ..value('deprecated', deprecated)
+    ..value('availability', availability)
+    ..value('fallback', fallback);
 }

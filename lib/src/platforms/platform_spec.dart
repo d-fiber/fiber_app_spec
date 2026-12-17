@@ -1,0 +1,79 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'package:fiber_parity/fiber_parity.dart';
+import 'package:fiber_spec/src/format/json_reader.dart';
+import 'package:fiber_spec/src/platforms/host_platform.dart';
+import 'package:meta/meta.dart';
+
+/// A platform as a Fiber app targets it: the oldest version it runs on, below which a setting with a higher
+/// `minOs` takes its fallback.
+///
+/// ```dart
+/// Spec.current.platformNamed(HostPlatform.android)?.minVersion; // '24'
+/// ```
+final class PlatformSpec with Parity {
+  /// The platform.
+  final HostPlatform platform;
+
+  /// The oldest version an app runs on, such as `15.0` for iOS or `24` for the API level of Android.
+  final String minVersion;
+
+  /// What the version means and where it comes from, in a sentence.
+  final String doc;
+
+  /// The [platform] from [minVersion].
+  const PlatformSpec({required this.platform, required this.minVersion, this.doc = ''});
+
+  /// Reads a platform from the JSON of a description, or null for a platform this version does not know.
+  @internal
+  static PlatformSpec? read(JsonReader json) {
+    final platform = JsonReader.enumNamed(json.string('name'), HostPlatform.values);
+    if (platform == null) return null;
+    return PlatformSpec(
+      platform: platform,
+      minVersion: json.string('minVersion'),
+      doc: json.optionalString('doc') ?? '',
+    );
+  }
+
+  /// The platform as the JSON of a description writes it.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'name': platform.name,
+    'family': platform.family.name,
+    'minVersion': minVersion,
+    if (doc.isNotEmpty) 'doc': doc,
+  };
+
+  @override
+  void props(ParityProps props) => props
+    ..value('platform', platform)
+    ..value('minVersion', minVersion)
+    ..value('doc', doc);
+}

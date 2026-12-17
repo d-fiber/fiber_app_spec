@@ -177,6 +177,51 @@ void main() {
         <String, Object?>{
           'shape': <String, Object?>{'sides': 6},
         },
+        <String, Object?>{
+          'colorRef': <String, Object?>{'token': 'colors.background.primary'},
+        },
+        <String, Object?>{
+          'colorRef': <String, Object?>{
+            'color': <String, Object?>{'light': '0xFFFFFFFF', 'dark': '0xFF000000'},
+          },
+        },
+        <String, Object?>{
+          'image': <String, Object?>{'asset': 'images.icon', 'dark': 'images.iconDark', 'tinted': 'images.iconTinted'},
+        },
+        <String, Object?>{
+          'image': <String, Object?>{'asset': 'images.icon'},
+        },
+        <String, Object?>{'vector': 'images.logo'},
+        <String, Object?>{
+          'localized': <String, Object?>{'key': 'app.cameraReason'},
+        },
+        <String, Object?>{
+          'localized': <String, Object?>{
+            'texts': <String, Object?>{'en': 'Scan', 'fr': 'Scanner'},
+          },
+        },
+        <String, Object?>{
+          'perPlatform': <String, Object?>{
+            'type': 'ThemeFont',
+            'values': <String, Object?>{
+              'ios': <String, Object?>{'code': 'Font.sf'},
+              'android': <String, Object?>{'code': 'Font.roboto'},
+            },
+          },
+        },
+        <String, Object?>{
+          'size': <String, Object?>{'width': 1280, 'height': 800},
+        },
+        <String, Object?>{
+          'point': <String, Object?>{'x': 0, 'y': 28},
+        },
+        <String, Object?>{
+          'enumSet': <String, Object?>{
+            'type': 'Orientation',
+            'values': <Object?>['portrait', 'landscape'],
+          },
+        },
+        <String, Object?>{'file': 'assets/app/AppIcon.icon'},
       ];
 
       // Act
@@ -257,6 +302,12 @@ void main() {
         <String, Object?>{
           'responsive': <String, Object?>{'medium': 1},
         },
+        <String, Object?>{
+          'size': <String, Object?>{'width': 1},
+        },
+        <String, Object?>{
+          'size': <String, Object?>{'height': 1},
+        },
       ];
 
       // Act
@@ -279,6 +330,8 @@ void main() {
         SpecErrorCode.wrongType,
         SpecErrorCode.wrongType,
         SpecErrorCode.notAList,
+        SpecErrorCode.missingKey,
+        SpecErrorCode.missingKey,
         SpecErrorCode.missingKey,
       ]);
     });
@@ -518,6 +571,66 @@ void main() {
       expect(value, const UnknownStandard(<String, Object?>{'shape': 'star'}));
       expect(value.isConstant, isFalse);
       expect(write, throwsUnsupportedError);
+    });
+
+    test('writes the values of the settings of an app as Dart', () {
+      // Arrange
+      final values = <StandardValue>[
+        const ColorRefStandard.token('colors.shadow.primary'),
+        const ColorRefStandard.color(ColorStandard(light: 0xFFFFFFFF, dark: 0xFF000000)),
+        const ImageStandard('images.icon', dark: 'images.iconDark'),
+        const VectorStandard('images.logo'),
+        const LocalizedStandard.key('app.name'),
+        const LocalizedStandard.texts(<String, String>{'en': "It's", 'fr': r'a \ b'}),
+        const PerPlatformStandard(
+          type: 'ThemeFont',
+          values: <HostPlatform, StandardValue>{
+            HostPlatform.android: CodeStandard('Font.roboto'),
+            HostPlatform.ios: CodeStandard('Font.sf'),
+          },
+        ),
+        const PerPlatformStandard(
+          type: 'Insets',
+          values: <HostPlatform, StandardValue>{HostPlatform.macos: NumberStandard(8)},
+        ),
+        const SizeStandard(width: 1280, height: 800),
+        const PointStandard(x: 0, y: 28.5),
+        const EnumSetStandard(type: 'Orientation', values: <String>['portrait', 'landscape']),
+        const FileStandard('assets/app/AppIcon.icon'),
+      ];
+
+      // Act
+      final sources = <String>[for (final value in values) value.dartSource(tokens: _tokens)];
+
+      // Assert
+      expect(sources, <String>[
+        'const ShadowColors().primary',
+        'const ThemeColor(light: Color(0xFFFFFFFF), dark: Color(0xFF000000)).color',
+        'Assets.images.icon',
+        'Assets.images.logo',
+        'Strings.of(context).app.name',
+        r"const <String, String>{'en': 'It\'s', 'fr': 'a \\ b'}",
+        'ThemeFont(android: Font.roboto, ios: Font.sf)',
+        'const Insets(macos: 8)',
+        'const Size(1280, 800)',
+        'const Offset(0, 28.5)',
+        'const <Orientation>[Orientation.portrait, Orientation.landscape]',
+        "'assets/app/AppIcon.icon'",
+      ]);
+      expect((values.first as ColorRefStandard).tokenPath, 'colors.shadow.primary');
+      expect((values[1] as ColorRefStandard).tokenPath, isNull);
+      expect(values.first.tokens, <String>['colors.shadow.primary']);
+      expect(
+        const PerPlatformStandard(
+          type: 'Gap',
+          values: <HostPlatform, StandardValue>{HostPlatform.ios: TokenStandard('spacing.small')},
+        ).tokens,
+        <String>['spacing.small'],
+      );
+      expect(
+        <bool>[for (final value in values) value.isConstant],
+        <bool>[false, false, false, false, false, true, false, true, true, true, true, true],
+      );
     });
 
     test('refuses a token no part holds', () {
