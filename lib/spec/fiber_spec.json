@@ -1,6 +1,56 @@
 {
   "formatVersion": 1,
   "fiberApp": "2.0.0",
+  "platforms": [
+    {
+      "name": "ios",
+      "family": "mobile",
+      "minVersion": "15.0",
+      "doc": "The deployment target of a Flutter app."
+    },
+    {
+      "name": "android",
+      "family": "mobile",
+      "minVersion": "24",
+      "doc": "The minimum API level of a Flutter app; it targets API 36."
+    },
+    {
+      "name": "macos",
+      "family": "desktop",
+      "minVersion": "12.0",
+      "doc": "The deployment target of a Flutter app."
+    },
+    {
+      "name": "windows",
+      "family": "desktop",
+      "minVersion": "10",
+      "doc": "Windows 10 and later."
+    },
+    {
+      "name": "linux",
+      "family": "desktop",
+      "minVersion": "GTK 3",
+      "doc": "A desktop with GTK 3, on X11 or Wayland."
+    },
+    {
+      "name": "chromium",
+      "family": "web",
+      "minVersion": "latest two",
+      "doc": "The last two versions, as Flutter supports them."
+    },
+    {
+      "name": "firefox",
+      "family": "web",
+      "minVersion": "latest two",
+      "doc": "The last two versions, as Flutter supports them."
+    },
+    {
+      "name": "safari",
+      "family": "web",
+      "minVersion": "latest two",
+      "doc": "The last two versions, as Flutter supports them."
+    }
+  ],
   "states": {
     "inLayer": [
       "disabled",
@@ -61,42 +111,60 @@
           "type": "double?",
           "doc": "The exact width.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "height",
           "type": "double?",
           "doc": "The exact height.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "minWidth",
           "type": "double?",
           "doc": "The narrowest the widget gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "maxWidth",
           "type": "double?",
           "doc": "The widest the widget gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "minHeight",
           "type": "double?",
           "doc": "The lowest the widget gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "maxHeight",
           "type": "double?",
           "doc": "The highest the widget gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "isExpanded",
@@ -161,7 +229,12 @@
         {
           "name": "alignSelf",
           "type": "CrossAxisAlignment?",
-          "doc": "Where the widget sits across its row or column, against the choice of its parent."
+          "doc": "Where the widget sits across its row or column, against the choice of its parent.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "intrinsicWidth",
@@ -171,7 +244,11 @@
         {
           "name": "hitInsets",
           "type": "EdgeInsetsGeometry?",
-          "doc": "How far the area that answers a touch reaches past the widget, without moving anything; a small icon gets the target a finger needs."
+          "doc": "How far the area that answers a touch reaches past the widget, without moving anything; a small icon gets the target a finger needs.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "hitShape",
@@ -181,7 +258,12 @@
         {
           "name": "isBaselineAligned",
           "type": "bool?",
-          "doc": "Whether the widget lines up with its neighbors on the baseline of its text."
+          "doc": "Whether the widget lines up with its neighbors on the baseline of its text.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "baseline",
@@ -194,6 +276,9 @@
           "type": "bool?",
           "doc": "Whether the values grow with the size of the text the user picked, as the text does."
         }
+      ],
+      "renamedFrom": [
+        "FiberSizingFacet"
       ]
     },
     {
@@ -211,19 +296,35 @@
         {
           "name": "padding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space between the edge of the widget and its content."
+          "doc": "The space between the edge of the widget and its content.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "margin",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space around the widget."
+          "doc": "The space around the widget.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "gap",
           "type": "double?",
           "doc": "The space between two pieces of the content.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "alignment",
@@ -233,22 +334,42 @@
         {
           "name": "mainAlignment",
           "type": "MainAxisAlignment?",
-          "doc": "How the pieces of the content spread along the direction."
+          "doc": "How the pieces of the content spread along the direction.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "crossAlignment",
           "type": "CrossAxisAlignment?",
-          "doc": "How the pieces of the content line up across the direction."
+          "doc": "How the pieces of the content line up across the direction.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "direction",
           "type": "Responsive<Axis>?",
-          "doc": "Whether the pieces of the content follow each other across or down, which may change with the room, such as a row that becomes a column on a phone."
+          "doc": "Whether the pieces of the content follow each other across or down, which may change with the room, such as a row that becomes a column on a phone.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "isReversed",
           "type": "bool?",
-          "doc": "Whether the pieces of the content come in the other order."
+          "doc": "Whether the pieces of the content come in the other order.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "safeAreaEdges",
@@ -258,24 +379,47 @@
         {
           "name": "isWrapped",
           "type": "bool?",
-          "doc": "Whether the pieces of the content wrap onto a new line when they do not fit, as tags do."
+          "doc": "Whether the pieces of the content wrap onto a new line when they do not fit, as tags do.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "runGap",
           "type": "double?",
           "doc": "The space between two lines of wrapped pieces.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "runAlignment",
           "type": "WrapAlignment?",
-          "doc": "How the lines of wrapped pieces spread across the direction."
+          "doc": "How the lines of wrapped pieces spread across the direction.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "textBaseline",
           "type": "TextBaseline?",
-          "doc": "The baseline the pieces line up on, when they line up on their text."
+          "doc": "The baseline the pieces line up on, when they line up on their text.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "insetKinds",
@@ -290,7 +434,11 @@
         {
           "name": "safeAreaMinimum",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The least space kept on each edge, even with no inset there."
+          "doc": "The least space kept on each edge, even with no inset there.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "isBottomPaddingKept",
@@ -300,13 +448,21 @@
         {
           "name": "zIndex",
           "type": "int?",
-          "doc": "The order the widget is drawn in among siblings that overlap, the highest on top."
+          "doc": "The order the widget is drawn in among siblings that overlap, the highest on top.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; a frame will lay out several.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/73"
+          }
         },
         {
           "name": "isScaledWithText",
           "type": "bool?",
           "doc": "Whether the values grow with the size of the text the user picked, as the text does."
         }
+      ],
+      "renamedFrom": [
+        "FiberSpacingFacet"
       ]
     },
     {
@@ -326,104 +482,214 @@
           "type": "double?",
           "doc": "The space between the leading slot and the label, in place of the gap.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "trailingGap",
           "type": "double?",
           "doc": "The space between the label and the trailing slot, in place of the gap.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "leadingSize",
           "type": "double?",
           "doc": "The side of the square kept for the leading slot.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "trailingSize",
           "type": "double?",
           "doc": "The side of the square kept for the trailing slot.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "slotAlignment",
           "type": "CrossAxisAlignment?",
-          "doc": "How the slots line up with the label."
+          "doc": "How the slots line up with the label.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "isLabelExpanded",
           "type": "bool?",
-          "doc": "Whether the label takes all the room left between the slots."
+          "doc": "Whether the label takes all the room left between the slots.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "labelAlignment",
           "type": "AlignmentGeometry?",
-          "doc": "Where the label sits in its room."
+          "doc": "Where the label sits in its room.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "isTrailingPinned",
           "type": "bool?",
-          "doc": "Whether the trailing slot sits at the far end when the widget is wider than its content."
+          "doc": "Whether the trailing slot sits at the far end when the widget is wider than its content.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "textDirection",
           "type": "ReadingDirection?",
-          "doc": "The reading direction of the content."
+          "doc": "The reading direction of the content.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "isLeadingHiddenWhileLoading",
           "type": "bool?",
-          "doc": "Whether the leading slot hides while the action of the widget runs."
+          "doc": "Whether the leading slot hides while the action of the widget runs.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "isTrailingHiddenWhileLoading",
           "type": "bool?",
-          "doc": "Whether the trailing slot hides while the action of the widget runs."
+          "doc": "Whether the trailing slot hides while the action of the widget runs.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "slotPlacement",
           "type": "SlotPlacement?",
-          "doc": "Where the leading slot sits next to the label, such as above it on a tab."
+          "doc": "Where the leading slot sits next to the label, such as above it on a tab.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "labelVisibility",
           "type": "Responsive<States<LabelVisibility>>?",
-          "doc": "Whether the label shows, per state and per width, such as on a tab only while it is selected."
+          "doc": "Whether the label shows, per state and per width, such as on a tab only while it is selected.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "layoutPriority",
           "type": "LayoutPriority?",
-          "doc": "What gives way first when room is short: the label or the slots."
+          "doc": "What gives way first when room is short: the label or the slots.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "isIconOnlyWhenTight",
           "type": "bool?",
-          "doc": "Whether the widget drops its label and shows its icon alone when the label does not fit."
+          "doc": "Whether the widget drops its label and shows its icon alone when the label does not fit.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "loaderPlacement",
           "type": "LoaderPlacement?",
-          "doc": "Where the loader shows while the action of the widget runs."
+          "doc": "Where the loader shows while the action of the widget runs.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "isWidthKeptWhileLoading",
           "type": "bool?",
-          "doc": "Whether the widget keeps its width while its loader takes the place of its label."
+          "doc": "Whether the widget keeps its width while its loader takes the place of its label.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "leadingVisibility",
           "type": "SlotVisibility?",
-          "doc": "When the leading slot shows."
+          "doc": "When the leading slot shows.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         },
         {
           "name": "trailingVisibility",
           "type": "SlotVisibility?",
-          "doc": "When the trailing slot shows, such as a clear button only while there is text."
+          "doc": "When the trailing slot shows, such as a clear button only while there is text.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface holds one child; the composed widgets will read it.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberLayoutFacet"
       ]
     },
     {
@@ -443,6 +709,9 @@
           "type": "States<Shape>?",
           "doc": "The outline, per state."
         }
+      ],
+      "renamedFrom": [
+        "FiberShapeFacet"
       ]
     },
     {
@@ -480,8 +749,16 @@
         {
           "name": "isFixedToViewport",
           "type": "bool?",
-          "doc": "Whether the background stays still while the widget scrolls, so that it runs on from one card to the next."
+          "doc": "Whether the background stays still while the widget scrolls, so that it runs on from one card to the next.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "The image scrolls with the surface.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/67"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberBackgroundFacet"
       ]
     },
     {
@@ -520,8 +797,16 @@
         {
           "name": "image",
           "type": "BorderImage?",
-          "doc": "An image or a gradient cut into a border, in place of the sides."
+          "doc": "An image or a gradient cut into a border, in place of the sides.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The sides are drawn without the image.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/63"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberBorderFacet"
       ]
     },
     {
@@ -539,7 +824,11 @@
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the ring."
+          "doc": "The color of the ring.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "fill",
@@ -551,7 +840,11 @@
           "type": "double?",
           "doc": "The width of the ring.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "offset",
@@ -582,14 +875,22 @@
         {
           "name": "innerColor",
           "type": "Color?",
-          "doc": "The color of a second ring inside the first, so that the ring shows on any background."
+          "doc": "The color of a second ring inside the first, so that the ring shows on any background.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "innerWidth",
           "type": "double?",
           "doc": "The width of the inner ring.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "blurRadius",
@@ -603,6 +904,9 @@
           "type": "FocusRingTrigger?",
           "doc": "Whether the focus of the widget or of a widget inside it draws the ring."
         }
+      ],
+      "renamedFrom": [
+        "FiberFocusRingFacet"
       ]
     },
     {
@@ -627,6 +931,9 @@
           "type": "bool?",
           "doc": "Whether the shadows show only outside the widget, so that they do not darken a see-through widget."
         }
+      ],
+      "renamedFrom": [
+        "FiberShadowFacet"
       ]
     },
     {
@@ -647,7 +954,10 @@
           "doc": "The opacity of the whole widget, per state, from 0, invisible, to 1, opaque.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         },
         {
           "name": "transform",
@@ -692,13 +1002,26 @@
         {
           "name": "contentShadow",
           "type": "States<ShadowLayers>?",
-          "doc": "The shadows of the shape of the content, rather than of the box, such as under a cut-out picture."
+          "doc": "The shadows of the shape of the content, rather than of the box, such as under a cut-out picture.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No shadow of the content is drawn.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/62"
+          }
         },
         {
           "name": "isBackfaceHidden",
           "type": "bool?",
-          "doc": "Whether the widget hides once turned to show its back, as a card that flips."
+          "doc": "Whether the widget hides once turned to show its back, as a card that flips.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface turned away is drawn either way.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/66"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberEffectsFacet"
       ]
     },
     {
@@ -725,7 +1048,10 @@
           "type": "double?",
           "doc": "The smallest width of an item: as many columns as fit, in place of their number.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "columnTracks",
@@ -742,14 +1068,20 @@
           "type": "double?",
           "doc": "The space between two rows.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "columnGap",
           "type": "double?",
           "doc": "The space between two columns.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "areas",
@@ -787,6 +1119,9 @@
           "type": "String?",
           "doc": "The named area a child of a grid fills."
         }
+      ],
+      "renamedFrom": [
+        "FiberGridFacet"
       ]
     },
     {
@@ -811,7 +1146,10 @@
           "type": "double?",
           "doc": "The height of each row, as high as its content when null.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "isHeaderSticky",
@@ -826,7 +1164,11 @@
         {
           "name": "cellPadding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space inside each cell."
+          "doc": "The space inside each cell.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "horizontalInnerBorder",
@@ -848,6 +1190,9 @@
           "type": "bool?",
           "doc": "Whether the borders of neighboring cells merge into one line."
         }
+      ],
+      "renamedFrom": [
+        "FiberTableFacet"
       ]
     },
     {
@@ -878,7 +1223,10 @@
         {
           "name": "radius",
           "type": "BorderRadiusGeometry?",
-          "doc": "The corners of each bar and block."
+          "doc": "The corners of each bar and block.",
+          "tokens": [
+            "radii"
+          ]
         },
         {
           "name": "fill",
@@ -895,6 +1243,9 @@
           "type": "bool?",
           "doc": "Whether the last bar of a paragraph is shorter, as a real last line is."
         }
+      ],
+      "renamedFrom": [
+        "FiberPlaceholderFacet"
       ]
     },
     {
@@ -912,19 +1263,30 @@
         {
           "name": "color",
           "type": "States<Color>?",
-          "doc": "The color of the text and the icons, per state."
+          "doc": "The color of the text and the icons, per state.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "iconColor",
           "type": "States<Color>?",
-          "doc": "The color of the icons, per state, the color when null."
+          "doc": "The color of the icons, per state, the color when null.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "iconSize",
           "type": "States<double>?",
           "doc": "The size of the icons, per state.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes.icon"
+          ]
         },
         {
           "name": "opacity",
@@ -932,7 +1294,10 @@
           "doc": "The opacity of the content, per state.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         },
         {
           "name": "iconFill",
@@ -962,7 +1327,10 @@
           "type": "States<double>?",
           "doc": "The size the icons are drawn for, per state.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes.icon"
+          ]
         },
         {
           "name": "iconShadows",
@@ -977,17 +1345,29 @@
         {
           "name": "loaderColor",
           "type": "States<Color>?",
-          "doc": "The color of the loader, per state, the color when null."
+          "doc": "The color of the loader, per state, the color when null.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "secondaryColor",
           "type": "States<Color>?",
-          "doc": "The color of the content one level down, such as a subtitle, per state."
+          "doc": "The color of the content one level down, such as a subtitle, per state.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "tertiaryColor",
           "type": "States<Color>?",
-          "doc": "The color of the content two levels down, such as a hint, per state."
+          "doc": "The color of the content two levels down, such as a hint, per state.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "blendMode",
@@ -997,18 +1377,31 @@
         {
           "name": "iconRenderingMode",
           "type": "IconRenderingMode?",
-          "doc": "How the icons are colored."
+          "doc": "How the icons are colored.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "Every mode draws as monochrome: the icons give no layers.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/51"
+          }
         },
         {
           "name": "iconPalette",
           "type": "List<Color>?",
-          "doc": "The colors of the layers of an icon in palette mode."
+          "doc": "The colors of the layers of an icon in palette mode.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "An icon in palette mode takes the first color of the palette.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/51"
+          }
         },
         {
           "name": "isIconMirroredInRtl",
           "type": "bool?",
           "doc": "Whether the icons turn around in a language read from right to left, as arrows do."
         }
+      ],
+      "renamedFrom": [
+        "FiberForegroundFacet"
       ]
     },
     {
@@ -1026,7 +1419,10 @@
         {
           "name": "style",
           "type": "States<TextStyle>?",
-          "doc": "The style of the text, per state; its color gives way to the foreground."
+          "doc": "The style of the text, per state; its color gives way to the foreground.",
+          "tokens": [
+            "fonts"
+          ]
         },
         {
           "name": "textAlign",
@@ -1087,7 +1483,12 @@
         {
           "name": "textWrap",
           "type": "TextWrap?",
-          "doc": "How the lines break."
+          "doc": "How the lines break.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "A balanced text wraps as usual.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/50"
+          }
         },
         {
           "name": "hyphens",
@@ -1143,12 +1544,20 @@
           "type": "double?",
           "doc": "The space between two paragraphs.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "trim",
           "type": "TextTrim?",
-          "doc": "Which empty space above and below the text is cut."
+          "doc": "Which empty space above and below the text is cut.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "The trim cuts the space the line height adds, not the space above the capitals.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/54"
+          }
         },
         {
           "name": "isSelectable",
@@ -1158,7 +1567,11 @@
         {
           "name": "selectionColor",
           "type": "Color?",
-          "doc": "The color of the selected text."
+          "doc": "The color of the selected text.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "whiteSpace",
@@ -1180,6 +1593,9 @@
           "type": "List<ScriptTextStyle>?",
           "doc": "The styles laid over the style for some writing systems."
         }
+      ],
+      "renamedFrom": [
+        "FiberTypographyFacet"
       ]
     },
     {
@@ -1199,6 +1615,9 @@
           "type": "List<FeedbackEffect>?",
           "doc": "The effects, drawn together."
         }
+      ],
+      "renamedFrom": [
+        "FiberFeedbackFacet"
       ]
     },
     {
@@ -1215,23 +1634,56 @@
         {
           "name": "rules",
           "type": "List<HapticRule>?",
-          "doc": "How the device vibrates at each moment."
+          "doc": "How the device vibrates at each moment.",
+          "families": [
+            "mobile"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "Flutter plays five kinds of haptics; the others play the closest kind.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/68"
+          }
         },
         {
           "name": "sound",
           "type": "SoundRef?",
-          "doc": "The sound played with the vibration, such as the click of the system."
+          "doc": "The sound played with the vibration, such as the click of the system.",
+          "families": [
+            "mobile"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "A sound of the app plays nothing; the system sounds play.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
+          }
         },
         {
           "name": "minInterval",
           "type": "Duration?",
-          "doc": "The least time between two vibrations, so that a fast scroll does not buzz."
+          "doc": "The least time between two vibrations, so that a fast scroll does not buzz.",
+          "families": [
+            "mobile"
+          ],
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "pattern",
           "type": "HapticPattern?",
-          "doc": "A pattern of vibrations played in place of the kind, such as the signature of a brand."
+          "doc": "A pattern of vibrations played in place of the kind, such as the signature of a brand.",
+          "families": [
+            "mobile"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "Flutter plays five kinds of haptics; the others play the closest kind.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/68"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberHapticsFacet"
       ]
     },
     {
@@ -1289,7 +1741,10 @@
         {
           "name": "stagger",
           "type": "Duration?",
-          "doc": "The time between the appearing of two children, so that a list comes in one row after the other."
+          "doc": "The time between the appearing of two children, so that a list comes in one row after the other.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "appearFrom",
@@ -1316,6 +1771,9 @@
           "type": "MotionSpec?",
           "doc": "How a mark draws itself, such as a check mark."
         }
+      ],
+      "renamedFrom": [
+        "FiberMotionFacet"
       ]
     },
     {
@@ -1349,6 +1807,9 @@
           "type": "bool?",
           "doc": "Whether a right click opens the menu of the widget."
         }
+      ],
+      "renamedFrom": [
+        "FiberPointerFacet"
       ]
     },
     {
@@ -1435,8 +1896,15 @@
         {
           "name": "focusScrollPadding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space kept around the widget when the screen scrolls to show its focus, so that a sticky header does not hide it."
+          "doc": "The space kept around the widget when the screen scrolls to show its focus, so that a sticky header does not hide it.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberKeyboardFacet"
       ]
     },
     {
@@ -1464,22 +1932,34 @@
         {
           "name": "loadingDelay",
           "type": "Duration?",
-          "doc": "How long the action runs before the loader shows, so that a quick action shows none."
+          "doc": "How long the action runs before the loader shows, so that a quick action shows none.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "minLoadingDuration",
           "type": "Duration?",
-          "doc": "How long the loader shows at least, so that it does not flash."
+          "doc": "How long the loader shows at least, so that it does not flash.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "longPressDuration",
           "type": "Duration?",
-          "doc": "How long a press lasts before it is a long press."
+          "doc": "How long a press lasts before it is a long press.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "doubleTapTimeout",
           "type": "Duration?",
-          "doc": "How soon the second tap of a double tap must come."
+          "doc": "How soon the second tap of a double tap must come.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "isDoubleTapWaited",
@@ -1504,7 +1984,10 @@
         {
           "name": "pressDelay",
           "type": "Duration?",
-          "doc": "How long a press waits before it shows, so that a scroll that starts on the widget shows nothing."
+          "doc": "How long a press waits before it shows, so that a scroll that starts on the widget shows nothing.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "repeatWhileHeld",
@@ -1524,7 +2007,10 @@
         {
           "name": "minTapInterval",
           "type": "Duration?",
-          "doc": "The least time between two runs of the action, so that a double tap does not send a form twice."
+          "doc": "The least time between two runs of the action, so that a double tap does not send a form twice.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "allowedPointerKinds",
@@ -1548,6 +2034,9 @@
           "type": "AllowedInteraction?",
           "doc": "How a slider may be moved."
         }
+      ],
+      "renamedFrom": [
+        "FiberActivationFacet"
       ]
     },
     {
@@ -1642,7 +2131,12 @@
         {
           "name": "liveRegionPoliteness",
           "type": "LiveRegionPoliteness?",
-          "doc": "How soon a change of the widget is read."
+          "doc": "How soon a change of the widget is read.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "A live region is announced at the default politeness.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/65"
+          }
         },
         {
           "name": "labelLocale",
@@ -1677,8 +2171,16 @@
         {
           "name": "isLargeContentViewerShown",
           "type": "bool?",
-          "doc": "Whether a long press shows the widget large when the text is at a large size of accessibility."
+          "doc": "Whether a long press shows the widget large when the text is at a large size of accessibility.",
+          "rendering": {
+            "status": "planned",
+            "reason": "Flutter does not expose the large content viewer.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/65"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberAccessibilityFacet"
       ]
     },
     {
@@ -1709,8 +2211,16 @@
         {
           "name": "isSilentModeRespected",
           "type": "bool?",
-          "doc": "Whether the sounds stay quiet while the device is set to silent."
+          "doc": "Whether the sounds stay quiet while the device is set to silent.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The sounds play even when the device is muted.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberSoundFacet"
       ]
     },
     {
@@ -1728,7 +2238,12 @@
         {
           "name": "effect",
           "type": "SymbolEffect?",
-          "doc": "The animation the icons play."
+          "doc": "The animation the icons play.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "The variable color pulses the icon: an icon font gives no layers.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/52"
+          }
         },
         {
           "name": "effectTrigger",
@@ -1747,6 +2262,9 @@
           "type": "SymbolVariant?",
           "doc": "The form of the icons, such as filled."
         }
+      ],
+      "renamedFrom": [
+        "FiberSymbolFacet"
       ]
     },
     {
@@ -1769,7 +2287,10 @@
         {
           "name": "interval",
           "type": "Duration?",
-          "doc": "The time between two plays of the motion."
+          "doc": "The time between two plays of the motion.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "repeatCount",
@@ -1781,13 +2302,19 @@
         {
           "name": "stopAfter",
           "type": "Duration?",
-          "doc": "How long the motion goes on before it stops."
+          "doc": "How long the motion goes on before it stops.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "isEssential",
           "type": "bool?",
           "doc": "Whether the motion stays when the system asks for less."
         }
+      ],
+      "renamedFrom": [
+        "FiberAttentionFacet"
       ]
     },
     {
@@ -1807,6 +2334,9 @@
           "type": "List<StateEventRule>?",
           "doc": "What the widget plays on each event."
         }
+      ],
+      "renamedFrom": [
+        "FiberStateEventFacet"
       ]
     },
     {
@@ -1851,6 +2381,9 @@
           "type": "Clip?",
           "doc": "How the widget cuts its content while it flies."
         }
+      ],
+      "renamedFrom": [
+        "FiberSharedTransitionFacet"
       ]
     },
     {
@@ -1883,12 +2416,20 @@
         {
           "name": "overscrollColor",
           "type": "Color?",
-          "doc": "The color of the glow past the end."
+          "doc": "The color of the glow past the end.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "contentPadding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space around the content, inside the scrolling area."
+          "doc": "The space around the content, inside the scrolling area.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "keyboardDismiss",
@@ -1936,7 +2477,11 @@
         {
           "name": "snapPadding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space kept at the edges when the content settles, such as under a header."
+          "doc": "The space kept at the edges when the content settles, such as under a header.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "isChainingPrevented",
@@ -1968,6 +2513,9 @@
           "type": "DecelerationRate?",
           "doc": "How fast a fling slows down."
         }
+      ],
+      "renamedFrom": [
+        "FiberScrollFacet"
       ]
     },
     {
@@ -2013,6 +2561,9 @@
           "type": "bool?",
           "doc": "Whether the widget hides while the content scrolls down, and comes back as it scrolls up."
         }
+      ],
+      "renamedFrom": [
+        "FiberScrollEffectFacet"
       ]
     },
     {
@@ -2035,12 +2586,20 @@
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the indicator."
+          "doc": "The color of the indicator.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "backgroundColor",
           "type": "Color?",
-          "doc": "The color behind the indicator."
+          "doc": "The color behind the indicator.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "displacement",
@@ -2067,13 +2626,20 @@
           "type": "double?",
           "doc": "The width of the line of the indicator.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "triggerMode",
           "type": "RefreshTriggerMode?",
           "doc": "Where the pull may start."
         }
+      ],
+      "renamedFrom": [
+        "FiberRefreshFacet"
       ]
     },
     {
@@ -2101,7 +2667,11 @@
         {
           "name": "margin",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space the overlay keeps from the edges of the screen."
+          "doc": "The space the overlay keeps from the edges of the screen.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "isSafeAreaKept",
@@ -2118,14 +2688,20 @@
           "type": "double?",
           "doc": "The widest the overlay gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "maxHeight",
           "type": "double?",
           "doc": "The highest the overlay gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "transition",
@@ -2140,7 +2716,10 @@
         {
           "name": "autoDismissAfter",
           "type": "Duration?",
-          "doc": "How long the overlay stays before it closes by itself, as a toast."
+          "doc": "How long the overlay stays before it closes by itself, as a toast.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "isFocusTrapped",
@@ -2205,7 +2784,10 @@
           "type": "double?",
           "doc": "The space between two toasts.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "stackMode",
@@ -2252,6 +2834,9 @@
           "type": "bool?",
           "doc": "Whether the overlay keeps clear of the hinge of a foldable."
         }
+      ],
+      "renamedFrom": [
+        "FiberOverlayFacet"
       ]
     },
     {
@@ -2271,6 +2856,9 @@
           "type": "Anchor?",
           "doc": "How the widget is placed."
         }
+      ],
+      "renamedFrom": [
+        "FiberAnchorFacet"
       ]
     },
     {
@@ -2300,14 +2888,21 @@
           "type": "double?",
           "doc": "The space between the thumb and the edge of the track.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "strokeWidth",
           "type": "double?",
           "doc": "The width of the line of a progress or a loader.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "strokeCap",
@@ -2322,14 +2917,22 @@
         {
           "name": "markColor",
           "type": "States<Color>?",
-          "doc": "The color of the mark, per state."
+          "doc": "The color of the mark, per state.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "markStrokeWidth",
           "type": "double?",
           "doc": "The width of the line of the mark.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "trackFill",
@@ -2349,7 +2952,10 @@
         {
           "name": "period",
           "type": "Duration?",
-          "doc": "How long one turn of a loader with no known end lasts."
+          "doc": "How long one turn of a loader with no known end lasts.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "minSegment",
@@ -2368,7 +2974,10 @@
           "type": "double?",
           "doc": "The size of a loader.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "markPath",
@@ -2380,7 +2989,10 @@
           "type": "double?",
           "doc": "The space between the done part and the rest of the track.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "stopIndicator",
@@ -2444,8 +3056,15 @@
         {
           "name": "overlappingStrokeColor",
           "type": "Color?",
-          "doc": "The color of the line around a thumb that overlaps the other."
+          "doc": "The color of the line around a thumb that overlaps the other.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberIndicatorFacet"
       ]
     },
     {
@@ -2475,7 +3094,10 @@
           "type": "double?",
           "doc": "The space between two dots.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "dotShape",
@@ -2499,6 +3121,9 @@
           "min": 1,
           "unit": "count"
         }
+      ],
+      "renamedFrom": [
+        "FiberPageIndicatorFacet"
       ]
     },
     {
@@ -2516,26 +3141,40 @@
         {
           "name": "cursorColor",
           "type": "States<Color>?",
-          "doc": "The color of the cursor, per state."
+          "doc": "The color of the cursor, per state.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "cursorWidth",
           "type": "double?",
           "doc": "The width of the cursor.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "cursorHeight",
           "type": "double?",
           "doc": "The height of the cursor.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "cursorRadius",
           "type": "Radius?",
-          "doc": "The corners of the cursor."
+          "doc": "The corners of the cursor.",
+          "tokens": [
+            "radii"
+          ]
         },
         {
           "name": "isCursorBlinking",
@@ -2550,12 +3189,20 @@
         {
           "name": "selectionColor",
           "type": "Color?",
-          "doc": "The color of the selected text."
+          "doc": "The color of the selected text.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "selectionHandleColor",
           "type": "Color?",
-          "doc": "The color of the handles of the selection."
+          "doc": "The color of the handles of the selection.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "isMagnifierEnabled",
@@ -2575,7 +3222,11 @@
         {
           "name": "scrollPadding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space kept around the field when the screen scrolls to show it."
+          "doc": "The space kept around the field when the screen scrolls to show it.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "labelBehavior",
@@ -2627,7 +3278,10 @@
         {
           "name": "misspelledStyle",
           "type": "TextStyle?",
-          "doc": "The style of a word spelled wrong."
+          "doc": "The style of a word spelled wrong.",
+          "tokens": [
+            "fonts"
+          ]
         },
         {
           "name": "cursorOffset",
@@ -2637,7 +3291,12 @@
         {
           "name": "cursorShape",
           "type": "CursorShape?",
-          "doc": "The shape of the cursor."
+          "doc": "The shape of the cursor.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "The block cursor is a bar as wide as a letter.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/56"
+          }
         },
         {
           "name": "hintFade",
@@ -2662,8 +3321,16 @@
         {
           "name": "isLastCharacterShown",
           "type": "bool?",
-          "doc": "Whether the last letter typed in a password shows a moment."
+          "doc": "Whether the last letter typed in a password shows a moment.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "The last letter shows on Android only.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/58"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberInputFacet"
       ]
     },
     {
@@ -2745,6 +3412,9 @@
           "min": 0,
           "unit": "count"
         }
+      ],
+      "renamedFrom": [
+        "FiberImageFacet"
       ]
     },
     {
@@ -2762,14 +3432,22 @@
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the line."
+          "doc": "The color of the line.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "thickness",
           "type": "double?",
           "doc": "The width of the line.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "indent",
@@ -2839,6 +3517,9 @@
           "type": "bool?",
           "doc": "Whether the line is one physical pixel wide, on any screen."
         }
+      ],
+      "renamedFrom": [
+        "FiberSeparatorFacet"
       ]
     },
     {
@@ -2907,7 +3588,10 @@
         {
           "name": "startDelay",
           "type": "Duration?",
-          "doc": "How long the widget is held before it can be dragged, so that a list still scrolls."
+          "doc": "How long the widget is held before it can be dragged, so that a list still scrolls.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "lift",
@@ -2920,7 +3604,10 @@
           "doc": "The opacity of the place the widget left.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         },
         {
           "name": "autoScroll",
@@ -2937,6 +3624,9 @@
           "type": "bool?",
           "doc": "Whether a drag from the edge of the screen is left to the back gesture of the system."
         }
+      ],
+      "renamedFrom": [
+        "FiberDragFacet"
       ]
     },
     {
@@ -2991,6 +3681,9 @@
           "type": "bool?",
           "doc": "Whether the row closes when another one opens."
         }
+      ],
+      "renamedFrom": [
+        "FiberSwipeActionsFacet"
       ]
     },
     {
@@ -3032,6 +3725,9 @@
           "type": "bool?",
           "doc": "Whether the menu shows next to the preview."
         }
+      ],
+      "renamedFrom": [
+        "FiberPreviewFacet"
       ]
     },
     {
@@ -3067,6 +3763,9 @@
           "type": "HeaderTapArea?",
           "doc": "What part of the header opens the section."
         }
+      ],
+      "renamedFrom": [
+        "FiberCollapseFacet"
       ]
     },
     {
@@ -3082,29 +3781,58 @@
         {
           "name": "material",
           "type": "WindowMaterial?",
-          "doc": "What the background of the window is made of."
+          "doc": "What the background of the window is made of.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "Mica and acrylic are Windows only and vibrancy macOS only; Linux keeps a plain background. Nothing talks to the window yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/57"
+          }
         },
         {
           "name": "titleBarStyle",
           "type": "TitleBarStyle?",
-          "doc": "How the title bar looks."
+          "doc": "How the title bar looks.",
+          "rendering": {
+            "status": "planned",
+            "reason": "Nothing talks to the window yet: it keeps the title bar of the system.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/57"
+          }
         },
         {
           "name": "isFullSizeContent",
           "type": "bool?",
-          "doc": "Whether the content runs under the title bar."
+          "doc": "Whether the content runs under the title bar.",
+          "rendering": {
+            "status": "planned",
+            "reason": "Nothing talks to the window yet: the content stays below the title bar.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/57"
+          }
         },
         {
           "name": "cornerPreference",
           "type": "WindowCorner?",
-          "doc": "The corners of the window."
+          "doc": "The corners of the window.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "Windows 11 only; the other systems keep their own corners. Nothing talks to the window yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/57"
+          }
         },
         {
           "name": "trafficLightsOffset",
           "type": "Offset?",
-          "doc": "Where the buttons of the window sit, on macOS."
+          "doc": "Where the buttons of the window sit, on macOS.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "macOS only; Windows and Linux place their own buttons. Nothing talks to the window yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/57"
+          }
         }
-      ]
+      ],
+      "renamedFrom": [
+        "FiberWindowFacet"
+      ],
+      "deprecated": "The window is a setting of the app: set it in the window section of app. fiber_app removes this facet in its next major version."
     },
     {
       "name": "systemBars",
@@ -3124,7 +3852,11 @@
         {
           "name": "navigationBarColor",
           "type": "Color?",
-          "doc": "The color of the navigation bar of Android."
+          "doc": "The color of the navigation bar of Android.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "navigationBarIconBrightness",
@@ -3141,7 +3873,11 @@
           "type": "bool?",
           "doc": "Whether the content runs under the bars."
         }
-      ]
+      ],
+      "renamedFrom": [
+        "FiberSystemBarsFacet"
+      ],
+      "deprecated": "The system bars of the whole app are settings of the app, in the systemBars section of app; what a screen changes moves to the document of its view. fiber_app removes this facet in its next major version."
     }
   ],
   "styles": [
@@ -3168,12 +3904,16 @@
         "keyboard",
         "activation",
         "accessibility"
+      ],
+      "renamedFrom": [
+        "FiberSurfaceStyle"
       ]
     }
   ],
   "widgets": [
     {
       "name": "Surface",
+      "kind": "raw",
       "rawWidget": "Surface",
       "style": "SurfaceStyle",
       "families": [
@@ -3186,9 +3926,15 @@
       "slots": [
         {
           "name": "child",
-          "type": "Widget",
           "doc": "The content, drawn over the background and under the border, unless the border goes under it.",
           "isRequired": true
+        }
+      ],
+      "content": [
+        {
+          "name": "tooltip",
+          "type": "String?",
+          "doc": "A text shown next to the surface while the mouse rests on it, on a computer and in a browser only, in the tooltip style of the pointer facet; a screen reader reads it on every device."
         }
       ],
       "parameters": [
@@ -3289,16 +4035,30 @@
           "name": "focusNode",
           "type": "FocusNode?",
           "doc": "The focus of the surface, one of its own when null."
-        },
-        {
-          "name": "tooltip",
-          "type": "String?",
-          "doc": "A text shown next to the surface while the mouse rests on it, on a computer and in a browser only, in the tooltip style of the pointer facet; a screen reader reads it on every device."
         }
+      ],
+      "states": [
+        "disabled",
+        "loading",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "focusWithin",
+        "selected",
+        "error",
+        "indeterminate",
+        "open",
+        "dragged",
+        "scrolledUnder"
+      ],
+      "renamedFrom": [
+        "FiberSurface"
       ]
     },
     {
       "name": "Pressable",
+      "kind": "themed",
       "rawWidget": "RawPressable",
       "style": "SurfaceStyle",
       "families": [
@@ -3311,7 +4071,6 @@
       "slots": [
         {
           "name": "child",
-          "type": "Widget",
           "doc": "The content of the surface.",
           "isRequired": true
         }
@@ -3354,6 +4113,14 @@
           "default": true
         }
       ],
+      "states": [
+        "disabled",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "focusWithin"
+      ],
       "variants": {
         "themePart": "surfaces",
         "unnamed": "pressable",
@@ -3364,6 +4131,7 @@
     },
     {
       "name": "Bounceable",
+      "kind": "themed",
       "rawWidget": "RawBounceable",
       "style": "SurfaceStyle",
       "families": [
@@ -3376,7 +4144,6 @@
       "slots": [
         {
           "name": "child",
-          "type": "Widget",
           "doc": "The widget that shrinks and springs back.",
           "isRequired": true
         }
@@ -3413,6 +4180,14 @@
           "doc": "Whether the widget answers; a disabled one is drawn as its style says once disabled.",
           "default": true
         }
+      ],
+      "states": [
+        "disabled",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "focusWithin"
       ],
       "variants": {
         "themePart": "surfaces",
@@ -3486,6 +4261,9 @@
                 }
               }
             }
+          ],
+          "renamedFrom": [
+            "FiberActionColors"
           ]
         },
         {
@@ -3517,6 +4295,9 @@
                 }
               }
             }
+          ],
+          "renamedFrom": [
+            "FiberBackgroundColors"
           ]
         },
         {
@@ -3568,6 +4349,9 @@
                 }
               }
             }
+          ],
+          "renamedFrom": [
+            "FiberTextColors"
           ]
         },
         {
@@ -3740,6 +4524,9 @@
             }
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberColors"
       ]
     },
     {
@@ -4319,6 +5106,9 @@
             }
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberFonts"
       ]
     },
     {
@@ -4366,6 +5156,9 @@
             "brand": 0.12
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberInteraction"
       ]
     },
     {
@@ -4437,6 +5230,9 @@
           "min": 0,
           "standard": 64
         }
+      ],
+      "renamedFrom": [
+        "FiberSpacing"
       ]
     },
     {
@@ -4478,6 +5274,9 @@
           "min": 0,
           "standard": 999
         }
+      ],
+      "renamedFrom": [
+        "FiberRadii"
       ]
     },
     {
@@ -4517,6 +5316,9 @@
             "web": 2
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberBorders"
       ]
     },
     {
@@ -4650,6 +5452,9 @@
             }
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberShadows"
       ]
     },
     {
@@ -4696,6 +5501,9 @@
           "max": 1,
           "standard": 0.5
         }
+      ],
+      "renamedFrom": [
+        "FiberOpacities"
       ]
     },
     {
@@ -4749,6 +5557,9 @@
                 "web": 24
               }
             }
+          ],
+          "renamedFrom": [
+            "FiberIconSizes"
           ]
         },
         {
@@ -4829,6 +5640,9 @@
             }
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberSizes"
       ]
     },
     {
@@ -4901,6 +5715,9 @@
             "milliseconds": 1500
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberDurations"
       ]
     },
     {
@@ -5037,6 +5854,9 @@
             }
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberEasings"
       ]
     },
     {
@@ -5071,6 +5891,9 @@
             }
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberLayout"
       ]
     },
     {
@@ -5102,6 +5925,9 @@
             }
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberTransitions"
       ]
     },
     {
@@ -5213,6 +6039,9 @@
             }
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberSprings"
       ]
     },
     {
@@ -5368,6 +6197,9 @@
             }
           }
         }
+      ],
+      "renamedFrom": [
+        "FiberSurfaces"
       ]
     }
   ],
@@ -5398,8 +6230,14 @@
               "type": "double?",
               "doc": "The radius of the corners of the body.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "radii"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberArrowShape"
           ]
         },
         {
@@ -5410,8 +6248,14 @@
               "name": "cut",
               "type": "BorderRadiusGeometry",
               "doc": "How far each cut reaches along the two sides of its corner.",
-              "isRequired": true
+              "isRequired": true,
+              "tokens": [
+                "radii"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberBeveledShape"
           ]
         },
         {
@@ -5439,6 +6283,9 @@
               "max": 1,
               "unit": "fraction"
             }
+          ],
+          "renamedFrom": [
+            "FiberBlobShape"
           ]
         },
         {
@@ -5453,6 +6300,9 @@
               "max": 1,
               "unit": "fraction"
             }
+          ],
+          "renamedFrom": [
+            "FiberCircleShape"
           ]
         },
         {
@@ -5487,6 +6337,9 @@
               "type": "AlignmentGeometry?",
               "doc": "Where the second shape sits, in the center when null."
             }
+          ],
+          "renamedFrom": [
+            "FiberCombinedShape"
           ]
         },
         {
@@ -5499,8 +6352,14 @@
               "doc": "The smallest radius of a corner, kept when the parent is too tight.",
               "isRequired": true,
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "radii"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberConcentricShape"
           ]
         },
         {
@@ -5511,7 +6370,10 @@
               "name": "radius",
               "type": "BorderRadiusGeometry",
               "doc": "The radius of each corner.",
-              "isRequired": true
+              "isRequired": true,
+              "tokens": [
+                "radii"
+              ]
             },
             {
               "name": "smoothing",
@@ -5521,6 +6383,9 @@
               "max": 1,
               "unit": "fraction"
             }
+          ],
+          "renamedFrom": [
+            "FiberContinuousShape"
           ]
         },
         {
@@ -5547,6 +6412,9 @@
               "type": "Corner?",
               "doc": "The corner at the bottom, on the side the reading ends at."
             }
+          ],
+          "renamedFrom": [
+            "FiberCornersShape"
           ]
         },
         {
@@ -5557,8 +6425,14 @@
               "name": "cut",
               "type": "BorderRadiusGeometry",
               "doc": "The radius of the arc of each corner.",
-              "isRequired": true
+              "isRequired": true,
+              "tokens": [
+                "radii"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberCutShape"
           ]
         },
         {
@@ -5575,15 +6449,24 @@
               "type": "double?",
               "doc": "The radius of the two corners away from the flare.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "radii"
+              ]
             },
             {
               "name": "flareRadius",
               "type": "double?",
               "doc": "The radius of the two concave flares.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "radii"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberFlaredShape"
           ]
         },
         {
@@ -5597,6 +6480,9 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberMaterialShape"
           ]
         },
         {
@@ -5630,14 +6516,23 @@
               "type": "double?",
               "doc": "The space between the guest and the edge of the notch, in logical pixels.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "spacing"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberNotchedShape"
           ]
         },
         {
           "name": "OvalShape",
           "doc": "An oval that touches every side of the widget.",
-          "fields": []
+          "fields": [],
+          "renamedFrom": [
+            "FiberOvalShape"
+          ]
         },
         {
           "name": "PathShape",
@@ -5649,12 +6544,18 @@
               "doc": "The outline.",
               "isRequired": true
             }
+          ],
+          "renamedFrom": [
+            "FiberPathShape"
           ]
         },
         {
           "name": "PillShape",
           "doc": "A pill, also called a stadium: the short sides fully round, whatever the size.",
-          "fields": []
+          "fields": [],
+          "renamedFrom": [
+            "FiberPillShape"
+          ]
         },
         {
           "name": "PolygonShape",
@@ -5706,12 +6607,18 @@
               "max": 1,
               "unit": "fraction"
             }
+          ],
+          "renamedFrom": [
+            "FiberPolygonShape"
           ]
         },
         {
           "name": "RectangleShape",
           "doc": "A rectangle with square corners.",
-          "fields": []
+          "fields": [],
+          "renamedFrom": [
+            "FiberRectangleShape"
+          ]
         },
         {
           "name": "RoundedShape",
@@ -5721,8 +6628,14 @@
               "name": "radius",
               "type": "BorderRadiusGeometry",
               "doc": "The radius of each corner; `BorderRadiusDirectional` follows the reading direction.",
-              "isRequired": true
+              "isRequired": true,
+              "tokens": [
+                "radii"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberRoundedShape"
           ]
         },
         {
@@ -5791,6 +6704,9 @@
               "max": 1,
               "unit": "fraction"
             }
+          ],
+          "renamedFrom": [
+            "FiberStarShape"
           ]
         },
         {
@@ -5808,8 +6724,14 @@
               "type": "Rect?",
               "doc": "The area the outline is drawn in, stretched to fill the widget; the bounds of the outline when null."
             }
+          ],
+          "renamedFrom": [
+            "FiberSvgPathShape"
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberShape"
       ]
     },
     {
@@ -5858,6 +6780,9 @@
           "type": "List<ContextVariant<T>>?",
           "doc": "Values for a context, read before the width; the first whose condition the widget meets wins."
         }
+      ],
+      "renamedFrom": [
+        "FiberResponsive"
       ]
     },
     {
@@ -6065,6 +6990,9 @@
           "type": "List<ContextVariant<States<T>>>?",
           "doc": "Values that take the place of these ones in a context, such as the first row of a list or a wide window; the first whose condition the widget meets wins."
         }
+      ],
+      "renamedFrom": [
+        "FiberStates"
       ]
     },
     {
@@ -6077,7 +7005,10 @@
           "name": "NoFill",
           "constructor": "none",
           "doc": "A fill that paints nothing.",
-          "fields": []
+          "fields": [],
+          "renamedFrom": [
+            "FiberNoFill"
+          ]
         },
         {
           "name": "ColorFill",
@@ -6089,8 +7020,15 @@
               "type": "Color",
               "doc": "The color.",
               "isRequired": true,
-              "isPositional": true
+              "isPositional": true,
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberColorFill"
           ]
         },
         {
@@ -6118,6 +7056,9 @@
               "max": 1,
               "unit": "fraction"
             }
+          ],
+          "renamedFrom": [
+            "FiberGradientFill"
           ]
         },
         {
@@ -6132,6 +7073,9 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberImageFill"
           ]
         },
         {
@@ -6146,6 +7090,9 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberLayeredFill"
           ]
         },
         {
@@ -6160,7 +7107,15 @@
               "isRequired": true,
               "isPositional": true
             }
-          ]
+          ],
+          "renamedFrom": [
+            "FiberMeshFill"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "Drawn as triangles whose colors blend from point to point.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/59"
+          }
         },
         {
           "name": "NoiseFill",
@@ -6173,7 +7128,10 @@
               "doc": "How strong the grain is, from 0, none, to 1, full.",
               "min": 0,
               "max": 1,
-              "unit": "fraction"
+              "unit": "fraction",
+              "tokens": [
+                "opacities"
+              ]
             },
             {
               "name": "scale",
@@ -6197,7 +7155,15 @@
               "type": "Fill?",
               "doc": "The fill under the grain, nothing when null."
             }
-          ]
+          ],
+          "renamedFrom": [
+            "FiberNoiseFill"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "Shows its base without the grain.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/75"
+          }
         },
         {
           "name": "PatternFill",
@@ -6214,26 +7180,41 @@
               "name": "color",
               "type": "Color",
               "doc": "The color of the motif.",
-              "isRequired": true
+              "isRequired": true,
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "background",
               "type": "Color?",
-              "doc": "The color between the motifs, see-through when null."
+              "doc": "The color between the motifs, see-through when null.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "spacing",
               "type": "double?",
               "doc": "The distance from one motif to the next, in logical pixels.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "spacing"
+              ]
             },
             {
               "name": "thickness",
               "type": "double?",
               "doc": "The width of a line or the size of a dot, in logical pixels.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "borders",
+                "sizes"
+              ]
             },
             {
               "name": "angleTurns",
@@ -6241,6 +7222,9 @@
               "doc": "The turn of the motif, in turns clockwise: 0.125 slants it by 45°.",
               "unit": "turns"
             }
+          ],
+          "renamedFrom": [
+            "FiberPatternFill"
           ]
         },
         {
@@ -6261,7 +7245,15 @@
               "doc": "The fill shown where the shader does not run.",
               "isRequired": true
             }
-          ]
+          ],
+          "renamedFrom": [
+            "FiberShaderFill"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "Shows its fallback fill.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/60"
+          }
         },
         {
           "name": "BlendedFill",
@@ -6286,10 +7278,19 @@
               "doc": "The opacity of the fill, from 0 to 1; opaque when null.",
               "min": 0,
               "max": 1,
-              "unit": "fraction"
+              "unit": "fraction",
+              "tokens": [
+                "opacities"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberBlendedFill"
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberFill"
       ]
     },
     {
@@ -6318,6 +7319,9 @@
           "type": "StrokeSide?",
           "doc": "The side the reading ends at: the right in English."
         }
+      ],
+      "renamedFrom": [
+        "FiberBorderSides"
       ]
     },
     {
@@ -6352,6 +7356,9 @@
           "type": "BorderImageRepeat?",
           "doc": "How the edges fill the sides, stretched when null."
         }
+      ],
+      "renamedFrom": [
+        "FiberBorderImage"
       ]
     },
     {
@@ -6368,12 +7375,18 @@
             {
               "name": "duration",
               "type": "Duration?",
-              "doc": "How long the change takes."
+              "doc": "How long the change takes.",
+              "tokens": [
+                "durations"
+              ]
             },
             {
               "name": "reverseDuration",
               "type": "Duration?",
-              "doc": "How long the change back takes, [duration] when null."
+              "doc": "How long the change back takes, [duration] when null.",
+              "tokens": [
+                "durations"
+              ]
             },
             {
               "name": "curve",
@@ -6388,8 +7401,14 @@
             {
               "name": "delay",
               "type": "Duration?",
-              "doc": "How long the change waits before it starts."
+              "doc": "How long the change waits before it starts.",
+              "tokens": [
+                "durations"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberTimingMotion"
           ]
         },
         {
@@ -6400,7 +7419,10 @@
             {
               "name": "duration",
               "type": "Duration?",
-              "doc": "About how long the spring takes to settle, half a second when null."
+              "doc": "About how long the spring takes to settle, half a second when null.",
+              "tokens": [
+                "durations"
+              ]
             },
             {
               "name": "bounce",
@@ -6412,8 +7434,14 @@
             {
               "name": "delay",
               "type": "Duration?",
-              "doc": "How long the spring waits before it starts."
+              "doc": "How long the spring waits before it starts.",
+              "tokens": [
+                "durations"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberSpringMotion"
           ]
         },
         {
@@ -6430,13 +7458,22 @@
             {
               "name": "duration",
               "type": "Duration?",
-              "doc": "How long the whole change takes."
+              "doc": "How long the whole change takes.",
+              "tokens": [
+                "durations"
+              ]
             },
             {
               "name": "delay",
               "type": "Duration?",
-              "doc": "How long the change waits before it starts."
+              "doc": "How long the change waits before it starts.",
+              "tokens": [
+                "durations"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberKeyframesMotion"
           ]
         },
         {
@@ -6462,6 +7499,9 @@
               "type": "bool?",
               "doc": "Whether every other time plays backward, so that it goes to and fro."
             }
+          ],
+          "renamedFrom": [
+            "FiberRepeatMotion"
           ]
         },
         {
@@ -6476,8 +7516,14 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberThemedMotion"
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberMotionSpec"
       ]
     },
     {
@@ -6501,8 +7547,15 @@
         {
           "name": "elevationColor",
           "type": "Color?",
-          "doc": "The color of the shadows of [elevation], black when null."
+          "doc": "The color of the shadows of [elevation], black when null.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberShadowLayers"
       ]
     },
     {
@@ -6589,8 +7642,16 @@
         {
           "name": "isBackfaceVisible",
           "type": "bool?",
-          "doc": "Whether the back of the widget shows once it turns away, true when null."
+          "doc": "Whether the back of the widget shows once it turns away, true when null.",
+          "rendering": {
+            "status": "planned",
+            "reason": "A surface turned away is drawn either way.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/66"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberTransform"
       ]
     },
     {
@@ -6625,6 +7686,9 @@
               "type": "TileMode?",
               "doc": "How the edges are filled, the edges stretched when null."
             }
+          ],
+          "renamedFrom": [
+            "FiberBlurFilter"
           ]
         },
         {
@@ -6648,6 +7712,9 @@
               "min": 0,
               "unit": "logicalPixels"
             }
+          ],
+          "renamedFrom": [
+            "FiberDilateFilter"
           ]
         },
         {
@@ -6671,6 +7738,9 @@
               "min": 0,
               "unit": "logicalPixels"
             }
+          ],
+          "renamedFrom": [
+            "FiberErodeFilter"
           ]
         },
         {
@@ -6689,6 +7759,9 @@
               "type": "FilterQuality?",
               "doc": "How finely the result is sampled, low when null."
             }
+          ],
+          "renamedFrom": [
+            "FiberMatrixFilter"
           ]
         },
         {
@@ -6708,6 +7781,9 @@
               "doc": "The filter applied first.",
               "isRequired": true
             }
+          ],
+          "renamedFrom": [
+            "FiberComposedFilter"
           ]
         },
         {
@@ -6722,6 +7798,9 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberColorAdjustFilter"
           ]
         },
         {
@@ -6742,7 +7821,15 @@
               "doc": "The filter used where the shader does not run.",
               "isRequired": true
             }
-          ]
+          ],
+          "renamedFrom": [
+            "FiberShaderFilter"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "Shows its fallback filter.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/60"
+          }
         },
         {
           "name": "DropShadowFilter",
@@ -6753,7 +7840,11 @@
               "name": "color",
               "type": "Color",
               "doc": "The color of the shadow.",
-              "isRequired": true
+              "isRequired": true,
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "offset",
@@ -6767,8 +7858,19 @@
               "min": 0,
               "unit": "sigma"
             }
-          ]
+          ],
+          "renamedFrom": [
+            "FiberDropShadowFilter"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "The content is left as it is, with no shadow.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/76"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberImageFilter"
       ]
     },
     {
@@ -6834,8 +7936,14 @@
           "doc": "The opacity as a factor, from 0, invisible, to 1, as it is.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberColorAdjust"
       ]
     },
     {
@@ -6884,7 +7992,10 @@
           "doc": "How strong the grain on the glass is, from 0, none, to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         },
         {
           "name": "blendMode",
@@ -6902,7 +8013,12 @@
           "doc": "How much the glass bends what lies behind near its edges, from 0 to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "The glass blurs, tints and saturates what lies behind it, without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/61"
+          }
         },
         {
           "name": "edgeHighlight",
@@ -6910,13 +8026,23 @@
           "doc": "How bright the light caught by the edge of the glass is, from 0 to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "The glass blurs, tints and saturates what lies behind it, without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/61"
+          }
         },
         {
           "name": "edgeHighlightAngleTurns",
           "type": "double?",
           "doc": "Where the light comes from, in turns clockwise from the top.",
-          "unit": "turns"
+          "unit": "turns",
+          "rendering": {
+            "status": "planned",
+            "reason": "The glass blurs, tints and saturates what lies behind it, without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/61"
+          }
         },
         {
           "name": "dispersion",
@@ -6924,19 +8050,34 @@
           "doc": "How much the colors split at the edges of the glass, as through a prism, from 0 to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "The glass blurs, tints and saturates what lies behind it, without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/61"
+          }
         },
         {
           "name": "depth",
           "type": "double?",
           "doc": "How thick the glass looks, in logical pixels.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "rendering": {
+            "status": "planned",
+            "reason": "The glass blurs, tints and saturates what lies behind it, without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/61"
+          }
         },
         {
           "name": "isInteractive",
           "type": "bool?",
-          "doc": "Whether the glass swells and shines under a press."
+          "doc": "Whether the glass swells and shines under a press.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The glass blurs, tints and saturates what lies behind it, without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/61"
+          }
         },
         {
           "name": "groupId",
@@ -6955,6 +8096,9 @@
           "type": "Fill?",
           "doc": "The opaque fill shown in place of the glass when the system asks for less transparency."
         }
+      ],
+      "renamedFrom": [
+        "FiberBackdrop"
       ]
     },
     {
@@ -6966,17 +8110,28 @@
         {
           "name": "baseColor",
           "type": "Color?",
-          "doc": "The color of the placeholder."
+          "doc": "The color of the placeholder.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "highlightColor",
           "type": "Color?",
-          "doc": "The color of the light that sweeps over it, or that it pulses to."
+          "doc": "The color of the light that sweeps over it, or that it pulses to.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "period",
           "type": "Duration?",
-          "doc": "How long one sweep or one pulse takes."
+          "doc": "How long one sweep or one pulse takes.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "direction",
@@ -6993,6 +8148,9 @@
           "type": "ShimmerMode?",
           "doc": "Whether the light sweeps or the placeholder pulses, a sweep when null."
         }
+      ],
+      "renamedFrom": [
+        "FiberShimmer"
       ]
     },
     {
@@ -7017,6 +8175,9 @@
           "type": "MaskComposite?",
           "doc": "How the mask joins the masks below it, added when null."
         }
+      ],
+      "renamedFrom": [
+        "FiberMask"
       ]
     },
     {
@@ -7050,6 +8211,9 @@
           "doc": "The share of the room left a min-max track takes at most.",
           "min": 0
         }
+      ],
+      "renamedFrom": [
+        "FiberGridTrack"
       ]
     },
     {
@@ -7070,6 +8234,9 @@
           "doc": "The width in logical pixels, the flex or the fraction, as the kind reads it.",
           "min": 0
         }
+      ],
+      "renamedFrom": [
+        "FiberTableColumnWidth"
       ]
     },
     {
@@ -7088,7 +8255,11 @@
           "type": "double?",
           "doc": "The width of the line, in logical pixels.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "style",
@@ -7140,6 +8311,9 @@
           "type": "Wave?",
           "doc": "The wave of a wavy line."
         }
+      ],
+      "renamedFrom": [
+        "FiberBorderSide"
       ]
     },
     {
@@ -7153,7 +8327,10 @@
           "type": "double?",
           "doc": "The smallest size the text shrinks to; it cuts below it.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "step",
@@ -7162,6 +8339,9 @@
           "min": 0,
           "unit": "logicalPixels"
         }
+      ],
+      "renamedFrom": [
+        "FiberTextAutoSize"
       ]
     },
     {
@@ -7173,15 +8353,26 @@
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the outline."
+          "doc": "The color of the outline.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "width",
           "type": "double?",
           "doc": "The width of the outline.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberTextStroke"
       ]
     },
     {
@@ -7200,8 +8391,14 @@
           "name": "style",
           "type": "TextStyle",
           "doc": "The style laid over the base style for that writing system.",
-          "isRequired": true
+          "isRequired": true,
+          "tokens": [
+            "fonts"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberScriptTextStyle"
       ]
     },
     {
@@ -7217,7 +8414,11 @@
             {
               "name": "color",
               "type": "Color?",
-              "doc": "The color laid over the widget."
+              "doc": "The color laid over the widget.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "motion",
@@ -7227,8 +8428,14 @@
             {
               "name": "minDuration",
               "type": "Duration?",
-              "doc": "How long the color shows at least, so that a short tap shows it."
+              "doc": "How long the color shows at least, so that a short tap shows it.",
+              "tokens": [
+                "durations"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberHighlightFeedback"
           ]
         },
         {
@@ -7241,13 +8448,19 @@
               "doc": "The opacity of the widget while it is held, from 0 to 1.",
               "min": 0,
               "max": 1,
-              "unit": "fraction"
+              "unit": "fraction",
+              "tokens": [
+                "opacities"
+              ]
             },
             {
               "name": "motion",
               "type": "MotionSpec?",
               "doc": "How the widget fades and comes back."
             }
+          ],
+          "renamedFrom": [
+            "FiberOpacityFeedback"
           ]
         },
         {
@@ -7257,8 +8470,15 @@
             {
               "name": "color",
               "type": "StateValues<Color>?",
-              "doc": "The color of the layer, per state."
+              "doc": "The color of the layer, per state.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberOverlayFeedback"
           ]
         },
         {
@@ -7268,15 +8488,25 @@
             {
               "name": "color",
               "type": "Color?",
-              "doc": "The color of the light."
+              "doc": "The color of the light.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "radius",
               "type": "double?",
               "doc": "How far the light reaches.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "radii"
+              ]
             }
+          ],
+          "renamedFrom": [
+            "FiberPointerGlowFeedback"
           ]
         },
         {
@@ -7286,19 +8516,30 @@
             {
               "name": "color",
               "type": "Color?",
-              "doc": "The color of the ripple."
+              "doc": "The color of the ripple.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "highlightColor",
               "type": "Color?",
-              "doc": "The color laid over the widget while it is held."
+              "doc": "The color laid over the widget while it is held.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "radius",
               "type": "double?",
               "doc": "How far the ripple grows, to the far edge when null.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "radii"
+              ]
             },
             {
               "name": "isBounded",
@@ -7320,6 +8561,9 @@
               "type": "MotionSpec?",
               "doc": "How the ripple fades."
             }
+          ],
+          "renamedFrom": [
+            "FiberRippleFeedback"
           ]
         },
         {
@@ -7338,6 +8582,9 @@
               "type": "MotionSpec?",
               "doc": "How the widget shrinks and springs back."
             }
+          ],
+          "renamedFrom": [
+            "FiberScaleFeedback"
           ]
         },
         {
@@ -7347,14 +8594,26 @@
             {
               "name": "color",
               "type": "Color?",
-              "doc": "The color of the ripple."
+              "doc": "The color of the ripple.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "motion",
               "type": "MotionSpec?",
               "doc": "How the ripple grows."
             }
-          ]
+          ],
+          "renamedFrom": [
+            "FiberSparkleFeedback"
+          ],
+          "rendering": {
+            "status": "fallback",
+            "reason": "Drawn as a plain ripple of the same color.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/53"
+          }
         },
         {
           "name": "SquishFeedback",
@@ -7373,6 +8632,9 @@
               "type": "MotionSpec?",
               "doc": "How the widget stretches and comes back."
             }
+          ],
+          "renamedFrom": [
+            "FiberSquishFeedback"
           ]
         },
         {
@@ -7390,8 +8652,14 @@
               "type": "MotionSpec?",
               "doc": "How the widget tilts and comes back."
             }
+          ],
+          "renamedFrom": [
+            "FiberTiltFeedback"
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberFeedbackEffect"
       ]
     },
     {
@@ -7420,6 +8688,9 @@
           "max": 1,
           "unit": "fraction"
         }
+      ],
+      "renamedFrom": [
+        "FiberHapticRule"
       ]
     },
     {
@@ -7440,6 +8711,9 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberSystemSoundRef"
           ]
         },
         {
@@ -7454,8 +8728,14 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberAssetSoundRef"
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberSoundRef"
       ]
     },
     {
@@ -7470,6 +8750,9 @@
           "doc": "The beats, in the order of their time.",
           "isRequired": true
         }
+      ],
+      "renamedFrom": [
+        "FiberHapticPattern"
       ]
     },
     {
@@ -7484,7 +8767,10 @@
           "doc": "The opacity, from 0, invisible, to 1, as it is.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         },
         {
           "name": "scale",
@@ -7511,6 +8797,9 @@
           "doc": "The turn, in turns clockwise.",
           "unit": "turns"
         }
+      ],
+      "renamedFrom": [
+        "FiberTransitionValues"
       ]
     },
     {
@@ -7522,17 +8811,26 @@
         {
           "name": "waitDuration",
           "type": "Duration?",
-          "doc": "How long the mouse rests before the tooltip shows."
+          "doc": "How long the mouse rests before the tooltip shows.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "showDuration",
           "type": "Duration?",
-          "doc": "How long the tooltip stays after the mouse leaves."
+          "doc": "How long the tooltip stays after the mouse leaves.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "exitDuration",
           "type": "Duration?",
-          "doc": "How long the tooltip takes to go."
+          "doc": "How long the tooltip takes to go.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "trigger",
@@ -7542,7 +8840,12 @@
         {
           "name": "anchor",
           "type": "Anchor?",
-          "doc": "Where the tooltip is placed next to the widget."
+          "doc": "Where the tooltip is placed next to the widget.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The tooltip shows its box, its text, its delays and its trigger without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/64"
+          }
         },
         {
           "name": "offset",
@@ -7564,7 +8867,10 @@
         {
           "name": "textStyle",
           "type": "TextStyle?",
-          "doc": "The style of the text of the tooltip."
+          "doc": "The style of the text of the tooltip.",
+          "tokens": [
+            "fonts"
+          ]
         },
         {
           "name": "textAlign",
@@ -7574,12 +8880,20 @@
         {
           "name": "padding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space inside the tooltip."
+          "doc": "The space inside the tooltip.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "margin",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space the tooltip keeps from the edges of the screen."
+          "doc": "The space the tooltip keeps from the edges of the screen.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "shape",
@@ -7601,14 +8915,20 @@
           "type": "double?",
           "doc": "The widest the tooltip gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "minHeight",
           "type": "double?",
           "doc": "The lowest the tooltip gets.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "isDismissedOnTap",
@@ -7623,22 +8943,42 @@
         {
           "name": "arrow",
           "type": "Arrow?",
-          "doc": "The arrow that points from the tooltip to the widget."
+          "doc": "The arrow that points from the tooltip to the widget.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The tooltip shows its box, its text, its delays and its trigger without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/64"
+          }
         },
         {
           "name": "isShownOnFocus",
           "type": "bool?",
-          "doc": "Whether the tooltip shows too while the widget shows its focus."
+          "doc": "Whether the tooltip shows too while the widget shows its focus.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The tooltip shows its box, its text, its delays and its trigger without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/64"
+          }
         },
         {
           "name": "isHoverable",
           "type": "bool?",
-          "doc": "Whether the mouse can move onto the tooltip without hiding it."
+          "doc": "Whether the mouse can move onto the tooltip without hiding it.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The tooltip shows its box, its text, its delays and its trigger without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/64"
+          }
         },
         {
           "name": "isEscapeDismissing",
           "type": "bool?",
-          "doc": "Whether the Escape key hides the tooltip."
+          "doc": "Whether the Escape key hides the tooltip.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The tooltip shows its box, its text, its delays and its trigger without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/64"
+          }
         },
         {
           "name": "maxLines",
@@ -7650,28 +8990,53 @@
         {
           "name": "warmup",
           "type": "Duration?",
-          "doc": "How long after a tooltip hides the next one shows with no wait, as the mouse runs along a toolbar."
+          "doc": "How long after a tooltip hides the next one shows with no wait, as the mouse runs along a toolbar.",
+          "tokens": [
+            "durations"
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "The tooltip shows its box, its text, its delays and its trigger without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/64"
+          }
         },
         {
           "name": "isPointerFollowing",
           "type": "bool?",
-          "doc": "Whether the tooltip follows the mouse, as on a chart."
+          "doc": "Whether the tooltip follows the mouse, as on a chart.",
+          "rendering": {
+            "status": "planned",
+            "reason": "The tooltip shows its box, its text, its delays and its trigger without this.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/64"
+          }
         },
         {
           "name": "titleStyle",
           "type": "TextStyle?",
-          "doc": "The style of the title of a rich tooltip."
+          "doc": "The style of the title of a rich tooltip.",
+          "tokens": [
+            "fonts"
+          ]
         },
         {
           "name": "bodyStyle",
           "type": "TextStyle?",
-          "doc": "The style of the text under the title of a rich tooltip."
+          "doc": "The style of the text under the title of a rich tooltip.",
+          "tokens": [
+            "fonts"
+          ]
         },
         {
           "name": "actionStyle",
           "type": "TextStyle?",
-          "doc": "The style of the action of a rich tooltip, such as a link."
+          "doc": "The style of the action of a rich tooltip, such as a link.",
+          "tokens": [
+            "fonts"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberTooltipStyle"
       ]
     },
     {
@@ -7683,13 +9048,22 @@
         {
           "name": "delay",
           "type": "Duration?",
-          "doc": "How long the widget is held before the action repeats."
+          "doc": "How long the widget is held before the action repeats.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "interval",
           "type": "Duration?",
-          "doc": "The time between two runs of the action."
+          "doc": "The time between two runs of the action.",
+          "tokens": [
+            "durations"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberRepeatWhileHeld"
       ]
     },
     {
@@ -7708,8 +9082,16 @@
           "name": "sound",
           "type": "SoundRef",
           "doc": "The sound.",
-          "isRequired": true
+          "isRequired": true,
+          "rendering": {
+            "status": "fallback",
+            "reason": "A sound of the app plays nothing; the system sounds play.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberSoundRule"
       ]
     },
     {
@@ -7732,13 +9114,26 @@
         {
           "name": "haptic",
           "type": "HapticKind?",
-          "doc": "How the device vibrates."
+          "doc": "How the device vibrates.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "Flutter plays five kinds of haptics; the others play the closest kind.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/68"
+          }
         },
         {
           "name": "sound",
           "type": "SoundRef?",
-          "doc": "The sound the widget plays."
+          "doc": "The sound the widget plays.",
+          "rendering": {
+            "status": "fallback",
+            "reason": "A sound of the app plays nothing; the system sounds play.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberStateEventRule"
       ]
     },
     {
@@ -7752,34 +9147,57 @@
           "type": "double?",
           "doc": "The width of the scrollbar.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "hoverThickness",
           "type": "double?",
           "doc": "The width of the scrollbar under the mouse.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "radius",
           "type": "Radius?",
-          "doc": "The corners of the thumb."
+          "doc": "The corners of the thumb.",
+          "tokens": [
+            "radii"
+          ]
         },
         {
           "name": "thumbColor",
           "type": "StateValues<Color>?",
-          "doc": "The color of the thumb, per state."
+          "doc": "The color of the thumb, per state.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "trackColor",
           "type": "Color?",
-          "doc": "The color of the track."
+          "doc": "The color of the track.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "trackBorderColor",
           "type": "Color?",
-          "doc": "The color of the line along the track."
+          "doc": "The color of the line along the track.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "visibility",
@@ -7803,14 +9221,20 @@
           "type": "double?",
           "doc": "The space at each end of the scrollbar.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "crossAxisMargin",
           "type": "double?",
           "doc": "The space between the scrollbar and the edge.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "spacing"
+          ]
         },
         {
           "name": "shape",
@@ -7825,7 +9249,11 @@
         {
           "name": "padding",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space kept around the scrollbar, such as under the status bar."
+          "doc": "The space kept around the scrollbar, such as under the status bar.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "isTrackShown",
@@ -7835,13 +9263,19 @@
         {
           "name": "timeToFade",
           "type": "Duration?",
-          "doc": "How long the scrollbar stays after the content stops."
+          "doc": "How long the scrollbar stays after the content stops.",
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "fadeMotion",
           "type": "MotionSpec?",
           "doc": "How the scrollbar fades."
         }
+      ],
+      "renamedFrom": [
+        "FiberScrollbarStyle"
       ]
     },
     {
@@ -7855,7 +9289,10 @@
           "type": "double?",
           "doc": "How deep the fade is.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "isStartFaded",
@@ -7872,6 +9309,9 @@
           "type": "EdgeFadeStyle?",
           "doc": "Whether the fade is soft or hard."
         }
+      ],
+      "renamedFrom": [
+        "FiberEdgeFade"
       ]
     },
     {
@@ -7895,6 +9335,9 @@
           "type": "TransitionValues?",
           "doc": "The look at the bottom of the viewport."
         }
+      ],
+      "renamedFrom": [
+        "FiberScrollPhases"
       ]
     },
     {
@@ -7920,6 +9363,9 @@
           "type": "bool?",
           "doc": "Whether a tap on the veil closes the overlay."
         }
+      ],
+      "renamedFrom": [
+        "FiberBarrier"
       ]
     },
     {
@@ -7956,7 +9402,11 @@
         {
           "name": "screenMargin",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space the follower keeps from the edges of the screen."
+          "doc": "The space the follower keeps from the edges of the screen.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "isWidthMatched",
@@ -7978,13 +9428,19 @@
           "type": "bool?",
           "doc": "Whether the follower hides when its target scrolls out of sight."
         }
+      ],
+      "renamedFrom": [
+        "FiberAnchor"
       ]
     },
     {
       "name": "ShapePath",
       "kind": "extended",
       "doc": "An outline the app draws itself, for a shape no other `Shape` gives, such as a ticket with a notch on each side.",
-      "file": "src/values/shape/shape_path.dart"
+      "file": "src/values/shape/shape_path.dart",
+      "renamedFrom": [
+        "FiberShapePath"
+      ]
     },
     {
       "name": "StopIndicator",
@@ -7995,15 +9451,25 @@
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the dot."
+          "doc": "The color of the dot.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "radius",
           "type": "double?",
           "doc": "The radius of the dot.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "radii"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberStopIndicator"
       ]
     },
     {
@@ -8028,6 +9494,9 @@
           "min": 0,
           "unit": "logicalPixels"
         }
+      ],
+      "renamedFrom": [
+        "FiberWave"
       ]
     },
     {
@@ -8041,7 +9510,10 @@
           "type": "double?",
           "doc": "The size of each mark.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "shape",
@@ -8051,13 +9523,24 @@
         {
           "name": "activeColor",
           "type": "Color?",
-          "doc": "The color of the marks on the active part of the track."
+          "doc": "The color of the marks on the active part of the track.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "inactiveColor",
           "type": "Color?",
-          "doc": "The color of the marks on the rest of the track."
+          "doc": "The color of the marks on the rest of the track.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberTickMarks"
       ]
     },
     {
@@ -8079,13 +9562,19 @@
         {
           "name": "textStyle",
           "type": "TextStyle?",
-          "doc": "The style of the value."
+          "doc": "The style of the value.",
+          "tokens": [
+            "fonts"
+          ]
         },
         {
           "name": "visibility",
           "type": "ValueIndicatorVisibility?",
           "doc": "When the bubble shows."
         }
+      ],
+      "renamedFrom": [
+        "FiberValueIndicator"
       ]
     },
     {
@@ -8109,6 +9598,9 @@
           "doc": "The fill.",
           "isRequired": true
         }
+      ],
+      "renamedFrom": [
+        "FiberThresholdFill"
       ]
     },
     {
@@ -8126,7 +9618,7 @@
           "name": "zoom",
           "type": "double?",
           "doc": "How much the text grows in the magnifier.",
-          "min": 0,
+          "min": 1,
           "unit": "factor"
         },
         {
@@ -8149,6 +9641,9 @@
           "type": "Offset?",
           "doc": "How far the magnifier sits from the finger."
         }
+      ],
+      "renamedFrom": [
+        "FiberMagnifierStyle"
       ]
     },
     {
@@ -8166,6 +9661,9 @@
               "type": "MotionSpec?",
               "doc": "How the preview fades into the image."
             }
+          ],
+          "renamedFrom": [
+            "FiberBlurredPlaceholder"
           ]
         },
         {
@@ -8177,6 +9675,9 @@
               "type": "Fill?",
               "doc": "What the room is painted with."
             }
+          ],
+          "renamedFrom": [
+            "FiberFillPlaceholder"
           ]
         },
         {
@@ -8186,20 +9687,30 @@
             {
               "name": "color",
               "type": "Color?",
-              "doc": "The color of the icon."
+              "doc": "The color of the icon.",
+              "tokens": [
+                "colors",
+                "interaction"
+              ]
             },
             {
               "name": "size",
               "type": "double?",
               "doc": "The size of the icon.",
               "min": 0,
-              "unit": "logicalPixels"
+              "unit": "logicalPixels",
+              "tokens": [
+                "sizes"
+              ]
             },
             {
               "name": "fill",
               "type": "Fill?",
               "doc": "What the room is painted with under the icon."
             }
+          ],
+          "renamedFrom": [
+            "FiberIconPlaceholder"
           ]
         },
         {
@@ -8209,19 +9720,28 @@
             {
               "name": "textStyle",
               "type": "TextStyle?",
-              "doc": "The style of the initials."
+              "doc": "The style of the initials.",
+              "tokens": [
+                "fonts"
+              ]
             },
             {
               "name": "fill",
               "type": "Fill?",
               "doc": "What the room is painted with under the initials."
             }
+          ],
+          "renamedFrom": [
+            "FiberInitialsPlaceholder"
           ]
         },
         {
           "name": "NoPlaceholder",
           "doc": "Nothing: the room of the image stays empty.",
-          "fields": []
+          "fields": [],
+          "renamedFrom": [
+            "FiberNoPlaceholder"
+          ]
         },
         {
           "name": "ShimmerPlaceholder",
@@ -8232,8 +9752,14 @@
               "type": "Shimmer?",
               "doc": "The shimmer."
             }
+          ],
+          "renamedFrom": [
+            "FiberShimmerPlaceholder"
           ]
         }
+      ],
+      "renamedFrom": [
+        "FiberImagePlaceholder"
       ]
     },
     {
@@ -8257,6 +9783,9 @@
           "max": 1,
           "unit": "fraction"
         }
+      ],
+      "renamedFrom": [
+        "FiberDragThreshold"
       ]
     },
     {
@@ -8283,8 +9812,14 @@
           "doc": "The opacity of the lifted widget.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberDragLift"
       ]
     },
     {
@@ -8298,7 +9833,10 @@
           "type": "double?",
           "doc": "How close to the edge the drag starts the scroll.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "speed",
@@ -8307,6 +9845,9 @@
           "min": 0,
           "unit": "logicalPixelsPerSecond"
         }
+      ],
+      "renamedFrom": [
+        "FiberAutoScroll"
       ]
     },
     {
@@ -8333,13 +9874,20 @@
         {
           "name": "margin",
           "type": "EdgeInsetsGeometry?",
-          "doc": "The space around the handle."
+          "doc": "The space around the handle.",
+          "tokens": [
+            "spacing",
+            "layout"
+          ]
         },
         {
           "name": "isTapCyclingDetents",
           "type": "bool?",
           "doc": "Whether a tap on the handle moves the sheet to its next height."
         }
+      ],
+      "renamedFrom": [
+        "FiberDragHandle"
       ]
     },
     {
@@ -8362,12 +9910,18 @@
         {
           "name": "curve",
           "type": "Curve",
-          "doc": "How the progress given to [builder] speeds up and slows down."
+          "doc": "How the progress given to [builder] speeds up and slows down.",
+          "tokens": [
+            "easings"
+          ]
         },
         {
           "name": "duration",
           "type": "Duration",
-          "doc": "The time the screen in the old mode takes to leave. [Duration.zero] switches at once."
+          "doc": "The time the screen in the old mode takes to leave. [Duration.zero] switches at once.",
+          "tokens": [
+            "durations"
+          ]
         }
       ]
     },
@@ -8382,21 +9936,31 @@
           "type": "double?",
           "doc": "The width of the base of the arrow, in logical pixels.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders",
+            "sizes"
+          ]
         },
         {
           "name": "height",
           "type": "double?",
           "doc": "How far the arrow reaches out, in logical pixels.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes"
+          ]
         },
         {
           "name": "radius",
           "type": "double?",
           "doc": "How round the tip of the arrow is, in logical pixels.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "radii"
+          ]
         },
         {
           "name": "position",
@@ -8406,6 +9970,9 @@
           "max": 1,
           "unit": "fraction"
         }
+      ],
+      "renamedFrom": [
+        "FiberArrow"
       ]
     },
     {
@@ -8425,7 +9992,10 @@
           "type": "double?",
           "doc": "How far the corner reaches along each side, in logical pixels.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "radii"
+          ]
         },
         {
           "name": "smoothing",
@@ -8435,6 +10005,9 @@
           "max": 1,
           "unit": "fraction"
         }
+      ],
+      "renamedFrom": [
+        "FiberCorner"
       ]
     },
     {
@@ -8458,6 +10031,9 @@
           "doc": "The value in that context.",
           "isRequired": true
         }
+      ],
+      "renamedFrom": [
+        "FiberContextVariant"
       ]
     },
     {
@@ -8590,6 +10166,9 @@
           "type": "T?",
           "doc": "The value while the list of the widget is being edited."
         }
+      ],
+      "renamedFrom": [
+        "FiberStateValues"
       ]
     },
     {
@@ -8613,6 +10192,9 @@
           "doc": "The values of the widget in [state], for each state that follows the user.",
           "isRequired": true
         }
+      ],
+      "renamedFrom": [
+        "FiberCustomLayer"
       ]
     },
     {
@@ -8648,7 +10230,10 @@
           "doc": "The opacity of the image, from 0, invisible, to 1, opaque.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "tokens": [
+            "opacities"
+          ]
         },
         {
           "name": "colorFilter",
@@ -8687,6 +10272,9 @@
           "type": "bool?",
           "doc": "Whether the colors of the image are inverted."
         }
+      ],
+      "renamedFrom": [
+        "FiberImagePaint"
       ]
     },
     {
@@ -8723,6 +10311,9 @@
           "doc": "The color of each point, in the order of [points].",
           "isRequired": true
         }
+      ],
+      "renamedFrom": [
+        "FiberMeshGradient"
       ]
     },
     {
@@ -8747,6 +10338,9 @@
           "type": "bool?",
           "doc": "Whether the shader is given the time and drawn again at every frame."
         }
+      ],
+      "renamedFrom": [
+        "FiberShaderRef"
       ]
     },
     {
@@ -8790,6 +10384,9 @@
               "doc": "The value of the second control point.",
               "isRequired": true
             }
+          ],
+          "renamedFrom": [
+            "FiberCubicCurve"
           ]
         },
         {
@@ -8804,6 +10401,9 @@
               "isRequired": true,
               "isPositional": true
             }
+          ],
+          "renamedFrom": [
+            "FiberPiecewiseCurve"
           ]
         },
         {
@@ -8825,13 +10425,22 @@
               "type": "StepJump?",
               "doc": "Where the jumps fall, at the end of each step when null."
             }
+          ],
+          "renamedFrom": [
+            "FiberStepsCurve"
           ]
         },
         {
           "name": "LinearEasing",
           "doc": "The same speed from start to end.",
-          "fields": []
+          "fields": [],
+          "renamedFrom": [
+            "FiberLinearCurve"
+          ]
         }
+      ],
+      "renamedFrom": [
+        "FiberCurve"
       ]
     },
     {
@@ -8857,6 +10466,9 @@
           "type": "Easing?",
           "doc": "How the step moves, straight when null."
         }
+      ],
+      "renamedFrom": [
+        "FiberKeyframe"
       ]
     },
     {
@@ -8868,7 +10480,11 @@
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the shadow."
+          "doc": "The color of the shadow.",
+          "tokens": [
+            "colors",
+            "interaction"
+          ]
         },
         {
           "name": "fill",
@@ -8885,13 +10501,19 @@
           "type": "double?",
           "doc": "How soft the edge of the shadow is, in logical pixels.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "radii"
+          ]
         },
         {
           "name": "spreadRadius",
           "type": "double?",
           "doc": "How far the shadow grows past the shape before it blurs, in logical pixels.",
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "tokens": [
+            "radii"
+          ]
         },
         {
           "name": "blurStyle",
@@ -8918,6 +10540,9 @@
           "type": "LongShadow?",
           "doc": "A long flat shadow that runs from the shape, in place of the offset."
         }
+      ],
+      "renamedFrom": [
+        "FiberShadowLayer"
       ]
     },
     {
@@ -8950,6 +10575,9 @@
           "type": "bool?",
           "doc": "Whether the move across follows the reading direction."
         }
+      ],
+      "renamedFrom": [
+        "FiberOffset"
       ]
     },
     {
@@ -8962,7 +10590,10 @@
           "name": "time",
           "type": "Duration",
           "doc": "When the beat plays, from the start of the pattern.",
-          "isRequired": true
+          "isRequired": true,
+          "tokens": [
+            "durations"
+          ]
         },
         {
           "name": "kind",
@@ -8986,6 +10617,9 @@
           "max": 1,
           "unit": "fraction"
         }
+      ],
+      "renamedFrom": [
+        "FiberHapticEvent"
       ]
     },
     {
@@ -9054,6 +10688,9 @@
           "type": "List<Density>?",
           "doc": "The densities, one of which the nearest `StyleScope` must give."
         }
+      ],
+      "renamedFrom": [
+        "FiberContextCondition"
       ]
     },
     {
@@ -9069,6 +10706,9 @@
           "isRequired": true,
           "isPositional": true
         }
+      ],
+      "renamedFrom": [
+        "FiberCustomState"
       ]
     },
     {
@@ -9092,123 +10732,155 @@
           "min": 0,
           "unit": "logicalPixels"
         }
+      ],
+      "renamedFrom": [
+        "FiberLongShadow"
       ]
     },
     {
       "name": "AlignmentGeometry",
-      "kind": "external"
+      "kind": "external",
+      "editor": "alignment"
     },
     {
       "name": "BorderRadiusGeometry",
-      "kind": "external"
+      "kind": "external",
+      "editor": "borderRadius"
     },
     {
       "name": "BoxShadow",
-      "kind": "external"
+      "kind": "external",
+      "editor": "shadow"
     },
     {
       "name": "Color",
-      "kind": "external"
+      "kind": "external",
+      "editor": "color"
     },
     {
       "name": "ColorFilter",
-      "kind": "external"
+      "kind": "external",
+      "editor": "colorFilter"
     },
     {
       "name": "Curve",
-      "kind": "external"
+      "kind": "external",
+      "editor": "curve"
     },
     {
       "name": "Duration",
-      "kind": "external"
+      "kind": "external",
+      "editor": "duration"
     },
     {
       "name": "EdgeInsets",
-      "kind": "external"
+      "kind": "external",
+      "editor": "insets"
     },
     {
       "name": "EdgeInsetsGeometry",
-      "kind": "external"
+      "kind": "external",
+      "editor": "insets"
     },
     {
       "name": "FocusNode",
-      "kind": "external"
+      "kind": "external",
+      "editor": "runtime"
     },
     {
       "name": "FontWeight",
-      "kind": "external"
+      "kind": "external",
+      "editor": "fontWeight"
     },
     {
       "name": "Gradient",
-      "kind": "external"
+      "kind": "external",
+      "editor": "gradient"
     },
     {
       "name": "ImageProvider",
-      "kind": "external"
+      "kind": "external",
+      "editor": "asset"
     },
     {
       "name": "Locale",
-      "kind": "external"
+      "kind": "external",
+      "editor": "locale"
     },
     {
       "name": "MouseCursor",
-      "kind": "external"
+      "kind": "external",
+      "editor": "cursor"
     },
     {
       "name": "Offset",
-      "kind": "external"
+      "kind": "external",
+      "editor": "offset"
     },
     {
       "name": "Radius",
-      "kind": "external"
+      "kind": "external",
+      "editor": "radius"
     },
     {
       "name": "Rect",
-      "kind": "external"
+      "kind": "external",
+      "editor": "rect"
     },
     {
       "name": "Shadow",
-      "kind": "external"
+      "kind": "external",
+      "editor": "shadow"
     },
     {
       "name": "ShortcutActivator",
-      "kind": "external"
+      "kind": "external",
+      "editor": "shortcut"
     },
     {
       "name": "Size",
-      "kind": "external"
+      "kind": "external",
+      "editor": "size"
     },
     {
       "name": "StrutStyle",
-      "kind": "external"
+      "kind": "external",
+      "editor": "strut"
     },
     {
       "name": "TextAlignVertical",
-      "kind": "external"
+      "kind": "external",
+      "editor": "verticalAlignment"
     },
     {
       "name": "TextHeightBehavior",
-      "kind": "external"
+      "kind": "external",
+      "editor": "textHeightBehavior"
     },
     {
       "name": "TextStyle",
-      "kind": "external"
+      "kind": "external",
+      "editor": "textStyle"
     },
     {
       "name": "ThemeChangeBuilder",
-      "kind": "external"
+      "kind": "external",
+      "editor": "runtime"
     },
     {
       "name": "ValueChanged",
-      "kind": "external"
+      "kind": "external",
+      "editor": "callback"
     },
     {
       "name": "VoidCallback",
-      "kind": "external"
+      "kind": "external",
+      "editor": "callback"
     },
     {
       "name": "Widget",
-      "kind": "external"
+      "kind": "external",
+      "editor": "slot"
     }
   ],
   "enums": [
@@ -9230,6 +10902,9 @@
           "name": "fill",
           "doc": "All the room its parent offers along the axis."
         }
+      ],
+      "renamedFrom": [
+        "FiberSizeMode"
       ]
     },
     {
@@ -9250,6 +10925,9 @@
           "name": "fitContent",
           "doc": "As wide as the content wants, but no wider than the room offered."
         }
+      ],
+      "renamedFrom": [
+        "FiberIntrinsicSize"
       ]
     },
     {
@@ -9274,6 +10952,9 @@
           "name": "end",
           "doc": "The edge the reading ends at."
         }
+      ],
+      "renamedFrom": [
+        "FiberEdge"
       ]
     },
     {
@@ -9306,6 +10987,9 @@
           "name": "systemGestures",
           "doc": "The edges where a swipe belongs to the system, such as the back gesture."
         }
+      ],
+      "renamedFrom": [
+        "FiberInsetKind"
       ]
     },
     {
@@ -9326,6 +11010,9 @@
           "name": "ignore",
           "doc": "The widget runs under the insets, its content too."
         }
+      ],
+      "renamedFrom": [
+        "FiberSafeAreaMode"
       ]
     },
     {
@@ -9346,6 +11033,9 @@
           "name": "rtl",
           "doc": "Right to left, whatever the language."
         }
+      ],
+      "renamedFrom": [
+        "FiberTextDirection"
       ]
     },
     {
@@ -9370,6 +11060,9 @@
           "name": "bottom",
           "doc": "Below the label."
         }
+      ],
+      "renamedFrom": [
+        "FiberSlotPlacement"
       ]
     },
     {
@@ -9390,6 +11083,9 @@
           "name": "whenRoomy",
           "doc": "The label shows when it fits whole, and hides otherwise."
         }
+      ],
+      "renamedFrom": [
+        "FiberLabelVisibility"
       ]
     },
     {
@@ -9406,6 +11102,9 @@
           "name": "slots",
           "doc": "The slots keep their room, and the label cuts first."
         }
+      ],
+      "renamedFrom": [
+        "FiberLayoutPriority"
       ]
     },
     {
@@ -9430,6 +11129,9 @@
           "name": "overlay",
           "doc": "The loader shows over the content, which fades."
         }
+      ],
+      "renamedFrom": [
+        "FiberLoaderPlacement"
       ]
     },
     {
@@ -9454,6 +11156,9 @@
           "name": "whenEmpty",
           "doc": "The slot shows while the widget holds no value."
         }
+      ],
+      "renamedFrom": [
+        "FiberSlotVisibility"
       ]
     },
     {
@@ -9474,6 +11179,9 @@
           "name": "contentBox",
           "doc": "Within the padding, under the content only."
         }
+      ],
+      "renamedFrom": [
+        "FiberPaintArea"
       ]
     },
     {
@@ -9522,6 +11230,9 @@
           "name": "none",
           "doc": "No line at all, while the side keeps its width in the layout."
         }
+      ],
+      "renamedFrom": [
+        "FiberStrokeStyle"
       ]
     },
     {
@@ -9538,6 +11249,9 @@
           "name": "within",
           "doc": "A widget inside this one shows its focus."
         }
+      ],
+      "renamedFrom": [
+        "FiberFocusRingTrigger"
       ]
     },
     {
@@ -9562,6 +11276,9 @@
           "name": "multicolor",
           "doc": "The colors drawn in the icon itself."
         }
+      ],
+      "renamedFrom": [
+        "FiberIconRenderingMode"
       ]
     },
     {
@@ -9586,6 +11303,9 @@
           "name": "title",
           "doc": "Each word starting with a capital."
         }
+      ],
+      "renamedFrom": [
+        "FiberTextCase"
       ]
     },
     {
@@ -9602,6 +11322,9 @@
           "name": "balance",
           "doc": "The lines are of about the same length, as a title looks best."
         }
+      ],
+      "renamedFrom": [
+        "FiberTextWrap"
       ]
     },
     {
@@ -9618,6 +11341,9 @@
           "name": "manual",
           "doc": "Words break where the text has a soft hyphen."
         }
+      ],
+      "renamedFrom": [
+        "FiberHyphens"
       ]
     },
     {
@@ -9638,6 +11364,9 @@
           "name": "anywhere",
           "doc": "Between any two letters, only when the word would not fit on a line of its own."
         }
+      ],
+      "renamedFrom": [
+        "FiberWordBreak"
       ]
     },
     {
@@ -9662,6 +11391,9 @@
           "name": "both",
           "doc": "Both are cut."
         }
+      ],
+      "renamedFrom": [
+        "FiberTextTrim"
       ]
     },
     {
@@ -9678,6 +11410,9 @@
           "name": "preserve",
           "doc": "Every space and line break shows as written."
         }
+      ],
+      "renamedFrom": [
+        "FiberWhiteSpace"
       ]
     },
     {
@@ -9738,6 +11473,9 @@
           "name": "none",
           "doc": "The new content shows at once."
         }
+      ],
+      "renamedFrom": [
+        "FiberContentSwap"
       ]
     },
     {
@@ -9754,6 +11492,9 @@
           "name": "fade",
           "doc": "A change of look fades softly, and nothing moves, grows or shrinks."
         }
+      ],
+      "renamedFrom": [
+        "FiberReducedMotion"
       ]
     },
     {
@@ -9782,6 +11523,9 @@
           "name": "gameButtonA",
           "doc": "The A button of a game controller."
         }
+      ],
+      "renamedFrom": [
+        "FiberActivationKey"
       ]
     },
     {
@@ -9802,6 +11546,9 @@
           "name": "widgetOrder",
           "doc": "The order the widgets are built in."
         }
+      ],
+      "renamedFrom": [
+        "FiberTraversalPolicy"
       ]
     },
     {
@@ -9822,6 +11569,9 @@
           "name": "dropUntilDone",
           "doc": "Taps are ignored until the action ends, with no loading state shown."
         }
+      ],
+      "renamedFrom": [
+        "FiberAsyncPolicy"
       ]
     },
     {
@@ -9842,6 +11592,9 @@
           "name": "absorb",
           "doc": "The widget stops touches, and neither it nor what lies under it answers them."
         }
+      ],
+      "renamedFrom": [
+        "FiberPointerPassThrough"
       ]
     },
     {
@@ -9858,6 +11611,9 @@
           "name": "down",
           "doc": "As the finger goes down."
         }
+      ],
+      "renamedFrom": [
+        "FiberTriggerPhase"
       ]
     },
     {
@@ -9882,6 +11638,9 @@
           "name": "trackpad",
           "doc": "The trackpad of a laptop or a tablet."
         }
+      ],
+      "renamedFrom": [
+        "FiberPointerKind"
       ]
     },
     {
@@ -9906,6 +11665,9 @@
           "name": "tapAndSlide",
           "doc": "A tap on the track and a drag anywhere both move the thumb."
         }
+      ],
+      "renamedFrom": [
+        "FiberAllowedInteraction"
       ]
     },
     {
@@ -10186,6 +11948,9 @@
           "name": "presentation",
           "doc": "A widget that only decorates: its role is dropped and its content alone is read."
         }
+      ],
+      "renamedFrom": [
+        "FiberSemanticRole"
       ]
     },
     {
@@ -10202,6 +11967,9 @@
           "name": "assertive",
           "doc": "At once, cutting what it is reading, such as an error."
         }
+      ],
+      "renamedFrom": [
+        "FiberLiveRegionPoliteness"
       ]
     },
     {
@@ -10258,6 +12026,9 @@
           "name": "drawOff",
           "doc": "The icon is erased stroke after stroke."
         }
+      ],
+      "renamedFrom": [
+        "FiberSymbolEffect"
       ]
     },
     {
@@ -10286,6 +12057,9 @@
           "name": "onPress",
           "doc": "When the widget is pressed."
         }
+      ],
+      "renamedFrom": [
+        "FiberSymbolTrigger"
       ]
     },
     {
@@ -10310,6 +12084,9 @@
           "name": "slash",
           "doc": "The icon crossed out."
         }
+      ],
+      "renamedFrom": [
+        "FiberSymbolVariant"
       ]
     },
     {
@@ -10350,6 +12127,9 @@
           "name": "rotatingBorder",
           "doc": "A light runs around the border."
         }
+      ],
+      "renamedFrom": [
+        "FiberAttentionKind"
       ]
     },
     {
@@ -10378,6 +12158,9 @@
           "name": "paged",
           "doc": "The content stops on whole pages."
         }
+      ],
+      "renamedFrom": [
+        "FiberScrollPhysics"
       ]
     },
     {
@@ -10406,6 +12189,9 @@
           "name": "none",
           "doc": "Nothing."
         }
+      ],
+      "renamedFrom": [
+        "FiberOverscroll"
       ]
     },
     {
@@ -10422,6 +12208,9 @@
           "name": "onDrag",
           "doc": "A drag of the content hides the keyboard."
         }
+      ],
+      "renamedFrom": [
+        "FiberKeyboardDismiss"
       ]
     },
     {
@@ -10442,6 +12231,9 @@
           "name": "page",
           "doc": "On a page, the size of the viewport."
         }
+      ],
+      "renamedFrom": [
+        "FiberScrollSnap"
       ]
     },
     {
@@ -10462,6 +12254,9 @@
           "name": "end",
           "doc": "The end of the item at the end of the viewport."
         }
+      ],
+      "renamedFrom": [
+        "FiberSnapAlign"
       ]
     },
     {
@@ -10478,6 +12273,9 @@
           "name": "fast",
           "doc": "Quickly, as a picker or a carousel."
         }
+      ],
+      "renamedFrom": [
+        "FiberDecelerationRate"
       ]
     },
     {
@@ -10502,6 +12300,9 @@
           "name": "snap",
           "doc": "It comes back or goes away whole, never half shown."
         }
+      ],
+      "renamedFrom": [
+        "FiberPinning"
       ]
     },
     {
@@ -10522,6 +12323,9 @@
           "name": "custom",
           "doc": "The indicator the widget is given."
         }
+      ],
+      "renamedFrom": [
+        "FiberRefreshKind"
       ]
     },
     {
@@ -10538,6 +12342,9 @@
           "name": "anywhere",
           "doc": "From anywhere, once the content reaches its top."
         }
+      ],
+      "renamedFrom": [
+        "FiberRefreshTriggerMode"
       ]
     },
     {
@@ -10590,6 +12397,9 @@
           "name": "none",
           "doc": "It shows and goes at once."
         }
+      ],
+      "renamedFrom": [
+        "FiberOverlayTransition"
       ]
     },
     {
@@ -10614,6 +12424,9 @@
           "name": "blur",
           "doc": "The page blurs."
         }
+      ],
+      "renamedFrom": [
+        "FiberBackgroundEffect"
       ]
     },
     {
@@ -10638,6 +12451,9 @@
           "name": "fullScreen",
           "doc": "The whole screen."
         }
+      ],
+      "renamedFrom": [
+        "FiberOverlayPresentation"
       ]
     },
     {
@@ -10654,6 +12470,9 @@
           "name": "expanded",
           "doc": "One above the other, each whole."
         }
+      ],
+      "renamedFrom": [
+        "FiberToastStack"
       ]
     },
     {
@@ -10678,6 +12497,9 @@
           "name": "down",
           "doc": "Down."
         }
+      ],
+      "renamedFrom": [
+        "FiberDragDirection"
       ]
     },
     {
@@ -10710,6 +12532,9 @@
           "name": "none",
           "doc": "No mark: the fill alone shows the value."
         }
+      ],
+      "renamedFrom": [
+        "FiberMark"
       ]
     },
     {
@@ -10750,6 +12575,9 @@
           "name": "ticks",
           "doc": "Ticks around a circle that light up in turn, as on Apple systems."
         }
+      ],
+      "renamedFrom": [
+        "FiberLoaderKind"
       ]
     },
     {
@@ -10770,6 +12598,9 @@
           "name": "fixed",
           "doc": "The width of the thumb size."
         }
+      ],
+      "renamedFrom": [
+        "FiberThumbExtent"
       ]
     },
     {
@@ -10794,6 +12625,9 @@
           "name": "slide",
           "doc": "The dot slides to the next one."
         }
+      ],
+      "renamedFrom": [
+        "FiberPageIndicatorEffect"
       ]
     },
     {
@@ -10814,6 +12648,9 @@
           "name": "dark",
           "doc": "Dark, on iOS."
         }
+      ],
+      "renamedFrom": [
+        "FiberKeyboardAppearance"
       ]
     },
     {
@@ -10834,6 +12671,9 @@
           "name": "never",
           "doc": "In the field, and hidden once it is typed in."
         }
+      ],
+      "renamedFrom": [
+        "FiberLabelBehavior"
       ]
     },
     {
@@ -10854,6 +12694,9 @@
           "name": "underscore",
           "doc": "A line under the letter, as in a field of one digit."
         }
+      ],
+      "renamedFrom": [
+        "FiberCursorShape"
       ]
     },
     {
@@ -10874,6 +12717,9 @@
           "name": "none",
           "doc": "No toolbar."
         }
+      ],
+      "renamedFrom": [
+        "FiberSelectionToolbar"
       ]
     },
     {
@@ -10890,6 +12736,9 @@
           "name": "alignedToLabel",
           "doc": "Under the label of the row, past its leading icon."
         }
+      ],
+      "renamedFrom": [
+        "FiberSeparatorIndent"
       ]
     },
     {
@@ -10914,6 +12763,9 @@
           "name": "stretch",
           "doc": "The actions stretch to fill the room the row leaves."
         }
+      ],
+      "renamedFrom": [
+        "FiberSwipeReveal"
       ]
     },
     {
@@ -10934,6 +12786,9 @@
           "name": "none",
           "doc": "No chevron."
         }
+      ],
+      "renamedFrom": [
+        "FiberChevronPosition"
       ]
     },
     {
@@ -10950,6 +12805,9 @@
           "name": "chevronOnly",
           "doc": "The chevron alone."
         }
+      ],
+      "renamedFrom": [
+        "FiberHeaderTapArea"
       ]
     },
     {
@@ -10964,20 +12822,55 @@
         },
         {
           "name": "mica",
-          "doc": "The tinted background of Windows 11, taken from the desktop."
+          "doc": "The tinted background of Windows 11, taken from the desktop.",
+          "availability": {
+            "macos": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "macos": "A plain background.",
+            "linux": "A plain background."
+          }
         },
         {
           "name": "acrylic",
-          "doc": "The frosted glass of Windows."
+          "doc": "The frosted glass of Windows.",
+          "availability": {
+            "macos": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "macos": "A plain background.",
+            "linux": "A plain background."
+          }
         },
         {
           "name": "sidebar",
-          "doc": "The frosted sidebar of macOS."
+          "doc": "The frosted sidebar of macOS.",
+          "availability": {
+            "windows": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "windows": "A plain background.",
+            "linux": "A plain background."
+          }
         },
         {
           "name": "vibrancy",
-          "doc": "The frosted glass of macOS."
+          "doc": "The frosted glass of macOS.",
+          "availability": {
+            "windows": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "windows": "A plain background.",
+            "linux": "A plain background."
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberWindowMaterial"
       ]
     },
     {
@@ -11000,8 +12893,19 @@
         },
         {
           "name": "unified",
-          "doc": "The title bar and the toolbar as one, as on macOS."
+          "doc": "The title bar and the toolbar as one, as on macOS.",
+          "availability": {
+            "windows": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "windows": "A transparent title bar over the content.",
+            "linux": "A transparent title bar over the content."
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberTitleBarStyle"
       ]
     },
     {
@@ -11016,16 +12920,43 @@
         },
         {
           "name": "round",
-          "doc": "Round corners."
+          "doc": "Round corners.",
+          "availability": {
+            "macos": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "macos": "The corners of macOS.",
+            "linux": "The corners the window manager draws."
+          }
         },
         {
           "name": "roundSmall",
-          "doc": "Slightly round corners."
+          "doc": "Slightly round corners.",
+          "availability": {
+            "macos": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "macos": "The corners of macOS.",
+            "linux": "The corners the window manager draws."
+          }
         },
         {
           "name": "square",
-          "doc": "Square corners."
+          "doc": "Square corners.",
+          "availability": {
+            "macos": "fallback",
+            "linux": "fallback"
+          },
+          "fallback": {
+            "macos": "The corners of macOS.",
+            "linux": "The corners the window manager draws."
+          }
         }
+      ],
+      "renamedFrom": [
+        "FiberWindowCorner"
       ]
     },
     {
@@ -11050,6 +12981,9 @@
           "name": "xor",
           "doc": "Both shapes, except where they overlap."
         }
+      ],
+      "renamedFrom": [
+        "FiberShapeOperation"
       ]
     },
     {
@@ -11198,6 +13132,9 @@
           "name": "heart",
           "doc": "A heart."
         }
+      ],
+      "renamedFrom": [
+        "FiberMaterialShapePreset"
       ]
     },
     {
@@ -11214,6 +13151,9 @@
           "name": "container",
           "doc": "The width the parent gives the widget, so that a card in a narrow column acts as on a phone."
         }
+      ],
+      "renamedFrom": [
+        "FiberSizeBasis"
       ]
     },
     {
@@ -11242,6 +13182,9 @@
           "name": "oklchLonger",
           "doc": "As [oklch], with the hue turning the long way round, through every color in between."
         }
+      ],
+      "renamedFrom": [
+        "FiberGradientSpace"
       ]
     },
     {
@@ -11274,6 +13217,9 @@
           "name": "crossHatch",
           "doc": "Thin slanted lines crossed by others the other way."
         }
+      ],
+      "renamedFrom": [
+        "FiberPatternKind"
       ]
     },
     {
@@ -11298,6 +13244,9 @@
           "name": "space",
           "doc": "Each edge repeats a whole number of times, with the room left spread between them."
         }
+      ],
+      "renamedFrom": [
+        "FiberBorderImageRepeat"
       ]
     },
     {
@@ -11330,6 +13279,9 @@
           "name": "slowEffects",
           "doc": "A slow spring for a large change of color or opacity."
         }
+      ],
+      "renamedFrom": [
+        "FiberSpringToken"
       ]
     },
     {
@@ -11346,6 +13298,9 @@
           "name": "pulse",
           "doc": "The whole placeholder fades softly in and out."
         }
+      ],
+      "renamedFrom": [
+        "FiberShimmerMode"
       ]
     },
     {
@@ -11362,6 +13317,9 @@
           "name": "luminance",
           "doc": "The lightness of the mask: white shows, black hides."
         }
+      ],
+      "renamedFrom": [
+        "FiberMaskMode"
       ]
     },
     {
@@ -11386,6 +13344,9 @@
           "name": "exclude",
           "doc": "What one shows and not the other."
         }
+      ],
+      "renamedFrom": [
+        "FiberMaskComposite"
       ]
     },
     {
@@ -11410,6 +13371,9 @@
           "name": "minMax",
           "doc": "Between a smallest size in logical pixels and a share of the room left."
         }
+      ],
+      "renamedFrom": [
+        "FiberGridTrackKind"
       ]
     },
     {
@@ -11434,6 +13398,9 @@
           "name": "intrinsic",
           "doc": "As wide as its widest cell."
         }
+      ],
+      "renamedFrom": [
+        "FiberTableColumnKind"
       ]
     },
     {
@@ -11454,6 +13421,9 @@
           "name": "outside",
           "doc": "Outside the shape, so that the content keeps all its room."
         }
+      ],
+      "renamedFrom": [
+        "FiberStrokeAlign"
       ]
     },
     {
@@ -11530,6 +13500,9 @@
           "name": "actionFailed",
           "doc": "The action of the widget failing."
         }
+      ],
+      "renamedFrom": [
+        "FiberHapticTrigger"
       ]
     },
     {
@@ -11658,6 +13631,9 @@
           "name": "pathComplete",
           "doc": "A path drawn to its end, as Apple systems play it. Until Fiber plays it, the pattern of success."
         }
+      ],
+      "renamedFrom": [
+        "FiberHapticKind"
       ]
     },
     {
@@ -11678,6 +13654,9 @@
           "name": "alert",
           "doc": "The sound of an alert."
         }
+      ],
+      "renamedFrom": [
+        "FiberSystemSound"
       ]
     },
     {
@@ -11698,6 +13677,9 @@
           "name": "tap",
           "doc": "A tap on the widget."
         }
+      ],
+      "renamedFrom": [
+        "FiberTooltipTrigger"
       ]
     },
     {
@@ -11746,6 +13728,9 @@
           "name": "dismiss",
           "doc": "The widget dismissed, such as a sheet dragged away."
         }
+      ],
+      "renamedFrom": [
+        "FiberSoundTrigger"
       ]
     },
     {
@@ -11786,6 +13771,9 @@
           "name": "disappearing",
           "doc": "The widget is leaving the screen."
         }
+      ],
+      "renamedFrom": [
+        "FiberStateEvent"
       ]
     },
     {
@@ -11810,6 +13798,9 @@
           "name": "checkmark",
           "doc": "A check mark draws itself over the widget, then goes."
         }
+      ],
+      "renamedFrom": [
+        "FiberStateEventEffect"
       ]
     },
     {
@@ -11834,6 +13825,9 @@
           "name": "whileScrolling",
           "doc": "While the content scrolls, and a moment after."
         }
+      ],
+      "renamedFrom": [
+        "FiberScrollbarVisibility"
       ]
     },
     {
@@ -11850,6 +13844,9 @@
           "name": "hard",
           "doc": "A short fade, close to a cut."
         }
+      ],
+      "renamedFrom": [
+        "FiberEdgeFadeStyle"
       ]
     },
     {
@@ -11906,6 +13903,9 @@
           "name": "endBottom",
           "doc": "On the end side, lined up with the bottom edge."
         }
+      ],
+      "renamedFrom": [
+        "FiberPlacement"
       ]
     },
     {
@@ -11926,6 +13926,9 @@
           "name": "always",
           "doc": "All the time."
         }
+      ],
+      "renamedFrom": [
+        "FiberValueIndicatorVisibility"
       ]
     },
     {
@@ -11962,6 +13965,9 @@
           "name": "superellipse",
           "doc": "A superellipse, rounder or squarer than a circle as the smoothing of the corner sets."
         }
+      ],
+      "renamedFrom": [
+        "FiberCornerKind"
       ]
     },
     {
@@ -11986,6 +13992,9 @@
           "name": "both",
           "doc": "A jump at the start and another at the end."
         }
+      ],
+      "renamedFrom": [
+        "FiberStepJump"
       ]
     },
     {
@@ -12018,6 +14027,9 @@
           "name": "odd",
           "doc": "The first, the third and so on, counting from one."
         }
+      ],
+      "renamedFrom": [
+        "FiberPositionMatch"
       ]
     },
     {
@@ -12046,6 +14058,9 @@
           "name": "extraLarge",
           "doc": "From 1600 on, such as a wide desktop screen."
         }
+      ],
+      "renamedFrom": [
+        "FiberSizeClass"
       ]
     },
     {
@@ -12074,6 +14089,9 @@
           "name": "extraLarge",
           "doc": "The largest controls, such as the action of a welcome screen."
         }
+      ],
+      "renamedFrom": [
+        "FiberControlSize"
       ]
     },
     {
@@ -12094,6 +14112,9 @@
           "name": "comfortable",
           "doc": "Controls further apart, easier to reach."
         }
+      ],
+      "renamedFrom": [
+        "FiberDensity"
       ]
     },
     {
@@ -12720,5 +14741,1131 @@
         }
       ]
     }
-  ]
+  ],
+  "app": {
+    "sections": [
+      {
+        "name": "icon",
+        "families": [
+          "mobile",
+          "desktop",
+          "web"
+        ],
+        "doc": "The icon of the app on the home screen, the dock, the taskbar and the tab.",
+        "fields": [
+          {
+            "name": "image",
+            "type": "ImageRef",
+            "doc": "The icon, square, from which every size and shape is drawn.",
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.assets.appIcon",
+              "macos.assets.appIcon",
+              "android.mipmap.legacyIcon",
+              "windows.runner.appIcon",
+              "linux.packaging.icons",
+              "web.icons",
+              "web.index.favicon",
+              "web.index.appleTouchIcon"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 1024,
+              "isOpaque": true,
+              "formats": [
+                "png",
+                "svg"
+              ],
+              "aspectRatio": 1
+            }
+          },
+          {
+            "name": "dark",
+            "type": "ImageRef?",
+            "doc": "The icon iOS shows in dark mode, on a transparent background; derived from the icon when null.",
+            "families": [
+              "mobile"
+            ],
+            "availability": {
+              "android": "none"
+            },
+            "fallback": {
+              "android": "Android shows the same icon in dark mode."
+            },
+            "minOs": {
+              "ios": "18.0"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.assets.appIcon"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 1024,
+              "formats": [
+                "png"
+              ],
+              "aspectRatio": 1
+            }
+          },
+          {
+            "name": "tinted",
+            "type": "ImageRef?",
+            "doc": "The icon iOS tints, in shades of grey; derived from the icon when null.",
+            "families": [
+              "mobile"
+            ],
+            "availability": {
+              "android": "fallback"
+            },
+            "fallback": {
+              "android": "Android tints the monochrome layer of the adaptive icon."
+            },
+            "minOs": {
+              "ios": "18.0"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.assets.appIcon"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 1024,
+              "formats": [
+                "png"
+              ],
+              "aspectRatio": 1
+            }
+          },
+          {
+            "name": "adaptiveForeground",
+            "type": "ImageRef?",
+            "doc": "The foreground of the adaptive icon of Android; derived from the icon with a margin when null.",
+            "families": [
+              "mobile"
+            ],
+            "availability": {
+              "ios": "none"
+            },
+            "fallback": {
+              "ios": "iOS shows the icon."
+            },
+            "minOs": {
+              "android": "26"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "android.mipmap.adaptiveIcon"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 432,
+              "formats": [
+                "svg",
+                "png"
+              ],
+              "aspectRatio": 1,
+              "safeArea": {
+                "shape": "circle",
+                "fraction": 0.6111
+              }
+            }
+          },
+          {
+            "name": "adaptiveBackground",
+            "type": "ColorRef",
+            "doc": "The background of the adaptive icon of Android.",
+            "families": [
+              "mobile"
+            ],
+            "standard": {
+              "colorRef": {
+                "token": "colors.background.primary"
+              }
+            },
+            "availability": {
+              "ios": "none"
+            },
+            "fallback": {
+              "ios": "iOS shows the icon."
+            },
+            "minOs": {
+              "android": "26"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "android.mipmap.adaptiveIcon",
+              "android.values.iconBackground"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "monochrome",
+            "type": "ImageRef?",
+            "doc": "The layer Android tints with the colors of the wallpaper; derived from the alpha of the foreground when null.",
+            "families": [
+              "mobile"
+            ],
+            "availability": {
+              "ios": "fallback"
+            },
+            "fallback": {
+              "ios": "iOS tints the tinted icon."
+            },
+            "minOs": {
+              "android": "33"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "android.mipmap.adaptiveIcon"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 432,
+              "formats": [
+                "svg",
+                "png"
+              ],
+              "aspectRatio": 1,
+              "safeArea": {
+                "shape": "circle",
+                "fraction": 0.6111
+              }
+            }
+          },
+          {
+            "name": "appleLayered",
+            "type": "FileRef?",
+            "doc": "The layered icon made in Icon Composer, for the Liquid Glass of iOS and macOS 26.",
+            "families": [
+              "mobile",
+              "desktop"
+            ],
+            "availability": {
+              "android": "none",
+              "windows": "none",
+              "linux": "none"
+            },
+            "fallback": {
+              "android": "Android shows the adaptive icon.",
+              "windows": "Windows shows the icon.",
+              "linux": "Linux shows the icon."
+            },
+            "minOs": {
+              "ios": "26.0",
+              "macos": "26.0"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.iconComposer",
+              "macos.iconComposer"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "favicon",
+            "type": "ImageRef?",
+            "doc": "The icon of the tab; derived from the icon when null.",
+            "families": [
+              "web"
+            ],
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "web.index.favicon"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 32,
+              "sizes": [
+                32
+              ],
+              "formats": [
+                "png",
+                "svg"
+              ],
+              "aspectRatio": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "launch",
+        "families": [
+          "mobile",
+          "web"
+        ],
+        "doc": "What people see between the tap on the icon and the first screen.",
+        "fields": [
+          {
+            "name": "background",
+            "type": "ColorRef",
+            "doc": "The color of the launch screen, in light and dark mode.",
+            "standard": {
+              "colorRef": {
+                "token": "colors.background.primary"
+              }
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.infoPlist.launchScreen",
+              "ios.assets.launchBackground",
+              "android.theme.windowSplashScreenBackground",
+              "web.index.loader",
+              "web.manifest.backgroundColor"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "image",
+            "type": "ImageRef?",
+            "doc": "The logo in the middle, with its dark form; Android shows it as the icon of its splash screen.",
+            "availability": {
+              "android": "fallback",
+              "safari": "fallback"
+            },
+            "fallback": {
+              "android": "Shown as the icon of the splash screen, in a circle that masks its outer third.",
+              "safari": "An app added to the home screen shows the color alone."
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.assets.launchImage",
+              "android.theme.windowSplashScreenAnimatedIcon",
+              "web.index.loader"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 1152,
+              "formats": [
+                "svg",
+                "png"
+              ],
+              "safeArea": {
+                "shape": "circle",
+                "fraction": 0.6667
+              }
+            }
+          },
+          {
+            "name": "imageSize",
+            "type": "double",
+            "doc": "The size of the logo on iOS and the web.",
+            "min": 0,
+            "unit": "logicalPixels",
+            "families": [
+              "mobile",
+              "web"
+            ],
+            "standard": 120,
+            "availability": {
+              "android": "none"
+            },
+            "fallback": {
+              "android": "Android draws the icon at 240 dp, visible in a circle of 160 dp."
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.assets.launchImage",
+              "web.index.loader"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "iconBackground",
+            "type": "ColorRef?",
+            "doc": "The circle behind the icon of the splash screen of Android.",
+            "families": [
+              "mobile"
+            ],
+            "availability": {
+              "ios": "none"
+            },
+            "fallback": {
+              "ios": "iOS shows the logo on the background."
+            },
+            "minOs": {
+              "android": "31"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "android.theme.windowSplashScreenIconBackgroundColor"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "brandImage",
+            "type": "ImageRef?",
+            "doc": "The image at the bottom of the splash screen of Android, which Google advises against.",
+            "families": [
+              "mobile"
+            ],
+            "availability": {
+              "ios": "none"
+            },
+            "fallback": {
+              "ios": "iOS shows no brand image."
+            },
+            "minOs": {
+              "android": "31"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "android.theme.windowSplashScreenBrandingImage"
+            ],
+            "scope": "app",
+            "image": {
+              "formats": [
+                "svg",
+                "png"
+              ],
+              "aspectRatio": 2.5
+            }
+          },
+          {
+            "name": "isHeldUntilReady",
+            "type": "bool",
+            "doc": "Whether the launch screen stays until the app has started and its first screen is ready.",
+            "standard": true,
+            "appliedBy": [
+              "app"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "maxHold",
+            "type": "Duration",
+            "doc": "The longest the launch screen waits for the app.",
+            "standard": {
+              "milliseconds": 2000
+            },
+            "tokens": [
+              "durations"
+            ],
+            "appliedBy": [
+              "app"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "handoff",
+            "type": "LaunchHandoff",
+            "doc": "How the launch screen gives way to the first screen.",
+            "standard": {
+              "enum": "LaunchHandoff.fade"
+            },
+            "appliedBy": [
+              "app"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "webIndicator",
+            "type": "LaunchIndicator",
+            "doc": "What shows while the web app loads.",
+            "families": [
+              "web"
+            ],
+            "standard": {
+              "enum": "LaunchIndicator.spinner"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "web.index.loader"
+            ],
+            "scope": "app"
+          }
+        ]
+      },
+      {
+        "name": "orientation",
+        "families": [
+          "mobile"
+        ],
+        "doc": "The orientations a phone may take; a tablet takes every orientation, as its system requires.",
+        "fields": [
+          {
+            "name": "phone",
+            "type": "List<AppOrientation>",
+            "doc": "The orientations of a phone, from the first frame on.",
+            "standard": {
+              "enumSet": {
+                "type": "AppOrientation",
+                "values": [
+                  "portraitUp"
+                ]
+              }
+            },
+            "appliedBy": [
+              "cli",
+              "app"
+            ],
+            "targets": [
+              "ios.infoPlist.orientations",
+              "android.manifest.screenOrientation"
+            ],
+            "scope": "app"
+          }
+        ]
+      },
+      {
+        "name": "web",
+        "families": [
+          "web"
+        ],
+        "doc": "The page of the app in a browser and as an installed app.",
+        "fields": [
+          {
+            "name": "themeColor",
+            "type": "ColorRef",
+            "doc": "The color of the address bar and of the title bar of an installed app.",
+            "standard": {
+              "colorRef": {
+                "token": "colors.background.primary"
+              }
+            },
+            "availability": {
+              "firefox": "fallback"
+            },
+            "fallback": {
+              "firefox": "Firefox shows it on Android only."
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "web.index.themeColor",
+              "web.manifest.themeColor"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "display",
+            "type": "WebDisplay",
+            "doc": "How an installed app opens.",
+            "standard": {
+              "enum": "WebDisplay.standalone"
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "web.manifest.display"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "urlStrategy",
+            "type": "UrlStrategy",
+            "doc": "How a route shows in the address bar; path needs a server that sends every route to the app.",
+            "standard": {
+              "enum": "UrlStrategy.path"
+            },
+            "appliedBy": [
+              "app"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "description",
+            "type": "LocalizedString?",
+            "doc": "The description of the page, shown by search engines.",
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "web.index.description",
+              "web.manifest.description"
+            ],
+            "scope": "app"
+          },
+          {
+            "name": "shareImage",
+            "type": "ImageRef?",
+            "doc": "The image of a link shared in a message.",
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "web.index.openGraph"
+            ],
+            "scope": "app",
+            "image": {
+              "minPixels": 630,
+              "sizes": [
+                1200
+              ],
+              "formats": [
+                "png",
+                "jpg"
+              ],
+              "aspectRatio": 1.9048
+            }
+          }
+        ]
+      },
+      {
+        "name": "permissions",
+        "families": [
+          "mobile",
+          "desktop"
+        ],
+        "doc": "Why the app asks for each permission, in words people read and translated.",
+        "fields": [
+          {
+            "name": "reasons",
+            "type": "List<PermissionReason>",
+            "doc": "The permissions the app asks for, each with its reason.",
+            "availability": {
+              "android": "fallback",
+              "windows": "none",
+              "linux": "none"
+            },
+            "fallback": {
+              "android": "Android shows no reason: the app explains it on a screen before it asks.",
+              "windows": "Windows asks nothing for a desktop app.",
+              "linux": "Linux asks nothing for a desktop app."
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "ios.infoPlist.usageDescriptions",
+              "ios.strings.usageDescriptions",
+              "macos.infoPlist.usageDescriptions",
+              "macos.entitlements",
+              "android.manifest.usesPermission"
+            ],
+            "scope": "app"
+          }
+        ]
+      },
+      {
+        "name": "window",
+        "families": [
+          "desktop"
+        ],
+        "doc": "The window of a desktop app: its size, place, title bar, buttons and material. Its settings come in a minor version.",
+        "fields": [],
+        "renamedFrom": [
+          "WindowFacet"
+        ]
+      },
+      {
+        "name": "systemBars",
+        "families": [
+          "mobile"
+        ],
+        "doc": "The status bar and the navigation bar of a phone for the whole app. Its settings come in a minor version.",
+        "fields": [],
+        "renamedFrom": [
+          "SystemBarsFacet"
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "id": "ios.assets.appIcon",
+        "platform": "ios",
+        "file": "ios/Runner/Assets.xcassets/AppIcon.appiconset",
+        "kind": "assetSet",
+        "doc": "The icon, with its dark and tinted appearances."
+      },
+      {
+        "id": "ios.iconComposer",
+        "platform": "ios",
+        "file": "ios/Runner/AppIcon.icon",
+        "kind": "file",
+        "doc": "The layered icon of Icon Composer, for iOS 26 and later."
+      },
+      {
+        "id": "macos.assets.appIcon",
+        "platform": "macos",
+        "file": "macos/Runner/Assets.xcassets/AppIcon.appiconset",
+        "kind": "assetSet",
+        "doc": "The icon at 16 to 1024 pixels."
+      },
+      {
+        "id": "macos.iconComposer",
+        "platform": "macos",
+        "file": "macos/Runner/AppIcon.icon",
+        "kind": "file",
+        "doc": "The layered icon of Icon Composer, for macOS 26 and later."
+      },
+      {
+        "id": "android.mipmap.legacyIcon",
+        "platform": "android",
+        "file": "android/app/src/main/res/mipmap-{density}/ic_launcher.png",
+        "kind": "file",
+        "doc": "The icon of Android 7, at each density."
+      },
+      {
+        "id": "android.mipmap.adaptiveIcon",
+        "platform": "android",
+        "file": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+        "kind": "file",
+        "doc": "The adaptive icon: its foreground, background and monochrome layers."
+      },
+      {
+        "id": "android.values.iconBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/colors.xml",
+        "path": "resources/color[@name='ic_launcher_background']",
+        "kind": "xmlElement",
+        "doc": "The background of the adaptive icon."
+      },
+      {
+        "id": "windows.runner.appIcon",
+        "platform": "windows",
+        "file": "windows/runner/resources/app_icon.ico",
+        "kind": "file",
+        "doc": "The icon at 16 to 256 pixels."
+      },
+      {
+        "id": "linux.packaging.icons",
+        "platform": "linux",
+        "file": "linux/packaging/icons/hicolor",
+        "kind": "file",
+        "doc": "The icons of the hicolor theme, at 16 to 512 pixels and as SVG."
+      },
+      {
+        "id": "web.icons",
+        "platform": "chromium",
+        "file": "web/icons",
+        "kind": "file",
+        "doc": "The icons of the manifest, maskable ones included."
+      },
+      {
+        "id": "web.index.favicon",
+        "platform": "chromium",
+        "file": "web/index.html",
+        "path": "head/link[@rel='icon']",
+        "kind": "htmlElement",
+        "doc": "The favicon."
+      },
+      {
+        "id": "web.index.appleTouchIcon",
+        "platform": "safari",
+        "file": "web/index.html",
+        "path": "head/link[@rel='apple-touch-icon']",
+        "kind": "htmlElement",
+        "doc": "The icon of a page added to the home screen, 180 pixels and opaque."
+      },
+      {
+        "id": "ios.infoPlist.launchScreen",
+        "platform": "ios",
+        "file": "ios/Runner/Info.plist",
+        "path": "UILaunchScreen",
+        "kind": "plistKey",
+        "doc": "The launch screen, its color and its image."
+      },
+      {
+        "id": "ios.assets.launchBackground",
+        "platform": "ios",
+        "file": "ios/Runner/Assets.xcassets/LaunchBackground.colorset",
+        "kind": "assetSet",
+        "doc": "The color of the launch screen, in light and dark mode."
+      },
+      {
+        "id": "ios.assets.launchImage",
+        "platform": "ios",
+        "file": "ios/Runner/Assets.xcassets/LaunchImage.imageset",
+        "kind": "assetSet",
+        "doc": "The image of the launch screen, in light and dark mode."
+      },
+      {
+        "id": "android.theme.windowSplashScreenBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/styles.xml",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBackground']",
+        "kind": "xmlElement",
+        "doc": "The color of the splash screen."
+      },
+      {
+        "id": "android.theme.windowSplashScreenAnimatedIcon",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/styles.xml",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenAnimatedIcon']",
+        "kind": "xmlElement",
+        "doc": "The icon of the splash screen."
+      },
+      {
+        "id": "android.theme.windowSplashScreenIconBackgroundColor",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/styles.xml",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenIconBackgroundColor']",
+        "kind": "xmlElement",
+        "doc": "The circle behind the icon of the splash screen."
+      },
+      {
+        "id": "android.theme.windowSplashScreenBrandingImage",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/styles.xml",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBrandingImage']",
+        "kind": "xmlElement",
+        "doc": "The image at the bottom of the splash screen."
+      },
+      {
+        "id": "android.mainActivity.installSplashScreen",
+        "platform": "android",
+        "file": "android/app/src/main/kotlin/{package}/MainActivity.kt",
+        "path": "onCreate",
+        "kind": "code",
+        "doc": "Installs the splash screen of the compat library."
+      },
+      {
+        "id": "web.index.loader",
+        "platform": "chromium",
+        "file": "web/index.html",
+        "path": "body/div[@id='loading']",
+        "kind": "htmlElement",
+        "doc": "The loader shown before Flutter draws."
+      },
+      {
+        "id": "web.manifest.backgroundColor",
+        "platform": "chromium",
+        "file": "web/manifest.json",
+        "path": "background_color",
+        "kind": "jsonKey",
+        "doc": "The color behind the splash screen of an installed app."
+      },
+      {
+        "id": "web.manifest.themeColor",
+        "platform": "chromium",
+        "file": "web/manifest.json",
+        "path": "theme_color",
+        "kind": "jsonKey",
+        "doc": "The color of the title bar of an installed app."
+      },
+      {
+        "id": "web.index.themeColor",
+        "platform": "chromium",
+        "file": "web/index.html",
+        "path": "head/meta[@name='theme-color']",
+        "kind": "htmlElement",
+        "doc": "The color of the address bar, in light and dark mode."
+      },
+      {
+        "id": "web.manifest.display",
+        "platform": "chromium",
+        "file": "web/manifest.json",
+        "path": "display",
+        "kind": "jsonKey",
+        "doc": "How an installed app opens."
+      },
+      {
+        "id": "web.index.description",
+        "platform": "chromium",
+        "file": "web/index.html",
+        "path": "head/meta[@name='description']",
+        "kind": "htmlElement",
+        "doc": "The description of the page."
+      },
+      {
+        "id": "web.manifest.description",
+        "platform": "chromium",
+        "file": "web/manifest.json",
+        "path": "description",
+        "kind": "jsonKey",
+        "doc": "The description of an installed app."
+      },
+      {
+        "id": "web.index.openGraph",
+        "platform": "chromium",
+        "file": "web/index.html",
+        "path": "head/meta[@property='og:image']",
+        "kind": "htmlElement",
+        "doc": "The image of a link shared in a message."
+      },
+      {
+        "id": "ios.infoPlist.orientations",
+        "platform": "ios",
+        "file": "ios/Runner/Info.plist",
+        "path": "UISupportedInterfaceOrientations",
+        "kind": "plistKey",
+        "doc": "The orientations of an iPhone."
+      },
+      {
+        "id": "android.manifest.screenOrientation",
+        "platform": "android",
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "path": "manifest/application/activity/@android:screenOrientation",
+        "kind": "xmlAttribute",
+        "doc": "The orientation of a phone."
+      },
+      {
+        "id": "ios.infoPlist.usageDescriptions",
+        "platform": "ios",
+        "file": "ios/Runner/Info.plist",
+        "path": "NS{Kind}UsageDescription",
+        "kind": "plistKey",
+        "doc": "Why the app asks, one key per permission."
+      },
+      {
+        "id": "ios.strings.usageDescriptions",
+        "platform": "ios",
+        "file": "ios/Runner/{language}.lproj/InfoPlist.strings",
+        "kind": "file",
+        "doc": "The reasons in each language."
+      },
+      {
+        "id": "macos.infoPlist.usageDescriptions",
+        "platform": "macos",
+        "file": "macos/Runner/Info.plist",
+        "path": "NS{Kind}UsageDescription",
+        "kind": "plistKey",
+        "doc": "Why the app asks, one key per permission."
+      },
+      {
+        "id": "macos.entitlements",
+        "platform": "macos",
+        "file": "macos/Runner/Release.entitlements",
+        "path": "com.apple.security.{kind}",
+        "kind": "plistKey",
+        "doc": "The entitlement of the sandbox each permission needs."
+      },
+      {
+        "id": "android.manifest.usesPermission",
+        "platform": "android",
+        "file": "android/app/src/main/AndroidManifest.xml",
+        "path": "manifest/uses-permission[@android:name='android.permission.{KIND}']",
+        "kind": "xmlElement",
+        "doc": "The permission declared in the manifest."
+      }
+    ],
+    "values": [
+      {
+        "name": "ColorRef",
+        "kind": "external",
+        "doc": "A color of the theme, or a color per mode.",
+        "editor": "color"
+      },
+      {
+        "name": "ImageRef",
+        "kind": "external",
+        "doc": "An image of the app, with its dark and tinted forms.",
+        "editor": "asset"
+      },
+      {
+        "name": "FileRef",
+        "kind": "external",
+        "doc": "A file copied into the project as it is.",
+        "editor": "file"
+      },
+      {
+        "name": "LocalizedString",
+        "kind": "external",
+        "doc": "A text in each language of the app.",
+        "editor": "localizedText"
+      },
+      {
+        "name": "PermissionReason",
+        "kind": "data",
+        "doc": "A permission the app asks for and why.",
+        "fields": [
+          {
+            "name": "kind",
+            "type": "PermissionKind",
+            "doc": "The permission.",
+            "isRequired": true
+          },
+          {
+            "name": "reason",
+            "type": "LocalizedString",
+            "doc": "Why the app asks for it.",
+            "isRequired": true
+          }
+        ]
+      }
+    ],
+    "enums": [
+      {
+        "name": "AppOrientation",
+        "origin": "fiber",
+        "doc": "An orientation of a phone.",
+        "values": [
+          {
+            "name": "portraitUp",
+            "doc": "Upright."
+          },
+          {
+            "name": "portraitDown",
+            "doc": "Upside down.",
+            "availability": {
+              "ios": "none"
+            },
+            "fallback": {
+              "ios": "An iPhone without a home button never turns upside down."
+            }
+          },
+          {
+            "name": "landscapeLeft",
+            "doc": "On its side, the top to the left."
+          },
+          {
+            "name": "landscapeRight",
+            "doc": "On its side, the top to the right."
+          }
+        ]
+      },
+      {
+        "name": "LaunchHandoff",
+        "origin": "fiber",
+        "doc": "How the launch screen gives way to the first screen.",
+        "values": [
+          {
+            "name": "none",
+            "doc": "The first screen shows at once."
+          },
+          {
+            "name": "fade",
+            "doc": "The launch screen fades out."
+          },
+          {
+            "name": "logoMorph",
+            "doc": "The app draws the logo where it was, then moves it into the first screen."
+          }
+        ]
+      },
+      {
+        "name": "LaunchIndicator",
+        "origin": "fiber",
+        "doc": "What shows while a web app loads.",
+        "values": [
+          {
+            "name": "none",
+            "doc": "Nothing but the color and the logo."
+          },
+          {
+            "name": "spinner",
+            "doc": "A turning circle."
+          },
+          {
+            "name": "bar",
+            "doc": "A bar that fills."
+          }
+        ]
+      },
+      {
+        "name": "WebDisplay",
+        "origin": "fiber",
+        "doc": "How an installed web app opens.",
+        "values": [
+          {
+            "name": "fullscreen",
+            "doc": "The whole screen, without the bars of the system."
+          },
+          {
+            "name": "standalone",
+            "doc": "A window of its own, like an app."
+          },
+          {
+            "name": "minimalUi",
+            "doc": "A window with a few controls of the browser.",
+            "availability": {
+              "firefox": "fallback",
+              "safari": "fallback"
+            },
+            "fallback": {
+              "firefox": "Opens in the browser.",
+              "safari": "Opens standalone."
+            }
+          },
+          {
+            "name": "browser",
+            "doc": "A tab of the browser."
+          }
+        ]
+      },
+      {
+        "name": "UrlStrategy",
+        "origin": "fiber",
+        "doc": "How a route shows in the address bar.",
+        "values": [
+          {
+            "name": "hash",
+            "doc": "After a hash, such as /#/tasks; works on any server."
+          },
+          {
+            "name": "path",
+            "doc": "As a path, such as /tasks; the server sends every route to the app."
+          }
+        ]
+      },
+      {
+        "name": "PermissionKind",
+        "origin": "fiber",
+        "doc": "A permission the app asks for.",
+        "values": [
+          {
+            "name": "camera",
+            "doc": "The camera."
+          },
+          {
+            "name": "microphone",
+            "doc": "The microphone."
+          },
+          {
+            "name": "location",
+            "doc": "The location."
+          },
+          {
+            "name": "photos",
+            "doc": "The photos."
+          },
+          {
+            "name": "contacts",
+            "doc": "The contacts."
+          },
+          {
+            "name": "notifications",
+            "doc": "The notifications."
+          },
+          {
+            "name": "bluetooth",
+            "doc": "Bluetooth."
+          },
+          {
+            "name": "tracking",
+            "doc": "Tracking across the apps of other companies.",
+            "availability": {
+              "android": "none",
+              "macos": "none"
+            },
+            "fallback": {
+              "android": "Android has no such permission.",
+              "macos": "macOS has no such permission."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

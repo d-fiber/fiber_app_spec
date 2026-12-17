@@ -141,6 +141,8 @@ final class SpecBuilder {
       values: <ValueSpec>[for (final value in types.values) _curatedValue(value), ...externalValues],
       enums: <EnumSpec>[for (final value in types.enums) _curatedEnum(value), ...externalEnumSpecs],
       components: curated.components,
+      platforms: curated.platforms,
+      app: curated.app,
     );
   }
 
@@ -234,6 +236,8 @@ final class SpecBuilder {
           EnumValueSpec(
             name: item.name,
             doc: item.doc,
+            availability: _enumValueNamed(known, item.name)?.availability ?? const <HostPlatform, Availability>{},
+            fallback: _enumValueNamed(known, item.name)?.fallback ?? const <HostPlatform, String>{},
             renamedFrom: _enumValueNamed(known, item.name)?.renamedFrom ?? const <String>[],
             deprecated: _enumValueNamed(known, item.name)?.deprecated,
           ),
@@ -312,6 +316,13 @@ final class SpecBuilder {
     standards: known?.standards ?? const <PlatformFamily, StandardValue>{},
     tokens: known?.tokens ?? const <String>[],
     rendering: known?.rendering,
+    availability: known?.availability ?? const <HostPlatform, Availability>{},
+    fallback: known?.fallback ?? const <HostPlatform, String>{},
+    minOs: known?.minOs ?? const <HostPlatform, String>{},
+    appliedBy: known?.appliedBy ?? const <Applier>[],
+    targets: known?.targets ?? const <String>[],
+    scope: known?.scope,
+    image: known?.image,
     renamedFrom: known?.renamedFrom ?? const <String>[],
     deprecated: known?.deprecated,
   );

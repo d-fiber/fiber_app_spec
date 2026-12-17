@@ -26,6 +26,13 @@ standard value is written in `lib/spec/fiber_spec.json` first, then fiber_app is
    of the theme, field by field.
 3. Follow the steps of a field from step 2.
 
+## Adding a setting of the app
+
+1. Add the field to its section of `app`, with what applies it, its native targets, its availability and fallback on
+   each platform, and the constraints of an image when it takes one. Add a target to `app.targets` when it is new.
+2. Follow the steps of a field from step 2; the Fiber CLI and Fiber Forge write the targets, fiber_services or
+   fiber_app apply the rest.
+
 ## The check against fiber_app
 
 `tool/fiber_app_check.dart` reads a checkout of fiber_app, without running it, and lists every difference with the
@@ -36,8 +43,9 @@ The CI clones fiber_app at the tag of the version `fiberApp` names and runs it, 
 dart run tool/fiber_app_check.dart --fiber-app ../fiber_app
 ```
 
-It only compares what fiber_app says. The docs, the bounds, the units, the families and the standard values are the
-description's own.
+It only compares what fiber_app says. The docs, the bounds, the units, the families, the standard values, the tokens,
+the rendering, the availability, the former names, the editors, the content and states of the widgets, and the
+settings of the app are the description's own.
 
 `--write --flutter <flutter sdk>` writes the description from fiber_app instead, keeping what fiber_app does not say.
 It started the description once; the description is now written by hand, and fiber_app follows it.
