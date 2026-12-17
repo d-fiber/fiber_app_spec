@@ -90,7 +90,14 @@ final class FiberAppReader {
         final list = variable.initializer;
         if (variable.name.lexeme != 'layerOrder' || list is! ListLiteral) continue;
         for (final element in list.elements) {
-          if (element is PrefixedIdentifier) layerOrder.add(element.identifier.name);
+          switch (element) {
+            case PrefixedIdentifier(:final identifier):
+              layerOrder.add(identifier.name);
+            case SimpleIdentifier(:final name):
+              layerOrder.add(name);
+            default:
+              faults.add('StyleState.layerOrder holds "${element.toSource()}", not a state.');
+          }
         }
       }
     }

@@ -25,7 +25,9 @@
       "scrolled",
       "windowInactive",
       "keyboardVisible",
-      "editMode",
+      "editMode"
+    ],
+    "layers": [
       "error",
       "warning",
       "success",
@@ -39,8 +41,7 @@
       "open",
       "empty",
       "visited"
-    ],
-    "layers": []
+    ]
   },
   "facets": [
     {

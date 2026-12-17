@@ -66,7 +66,7 @@ enum StyleState {
   error,
   selected;
 
-  static const List<StyleState> layerOrder = <StyleState>[StyleState.error, StyleState.selected];
+  static const List<StyleState> layerOrder = <StyleState>[error, StyleState.selected];
 }
 ''');
   write('lib/src/border/has_border.dart', '''

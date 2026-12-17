@@ -29,7 +29,9 @@ const String specJson = r'''
       "scrolled",
       "windowInactive",
       "keyboardVisible",
-      "editMode",
+      "editMode"
+    ],
+    "layers": [
       "error",
       "warning",
       "success",
@@ -43,8 +45,7 @@ const String specJson = r'''
       "open",
       "empty",
       "visited"
-    ],
-    "layers": []
+    ]
   },
   "facets": [
     {
