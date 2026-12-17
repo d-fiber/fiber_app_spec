@@ -41,6 +41,8 @@ export 'package:fiber_spec/src/platform_family.dart';
 export 'package:fiber_spec/src/spec/spec.dart';
 export 'package:fiber_spec/src/spec/spec_problem.dart';
 export 'package:fiber_spec/src/spec/spec_problem_code.dart';
+export 'package:fiber_spec/src/standards/standard_value.dart';
+export 'package:fiber_spec/src/standards/token_resolver.dart';
 export 'package:fiber_spec/src/theme/theme_group_spec.dart';
 export 'package:fiber_spec/src/theme/theme_part_spec.dart';
 export 'package:fiber_spec/src/types/type_spec.dart';

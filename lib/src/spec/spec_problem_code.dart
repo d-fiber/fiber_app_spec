@@ -52,4 +52,10 @@ enum SpecProblemCode {
 
   /// A field is written for a family its facet, widget or part is not written for.
   familyOutsideOwner,
+
+  /// A standard value names a token the parts of the theme do not hold, such as `colors.action.unknown`.
+  unknownToken,
+
+  /// A standard value gives a field its type does not have, or names a value its enum does not have.
+  unknownMember,
 }

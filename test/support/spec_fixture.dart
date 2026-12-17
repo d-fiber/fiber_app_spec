@@ -126,7 +126,76 @@ Map<String, Object?> specFixture() => <String, Object?>{
       'families': <String>['mobile', 'desktop', 'web'],
       'entryType': 'SurfaceStyle',
       'fields': <Object?>[
-        <String, Object?>{'name': 'pressable', 'type': 'SurfaceStyle'},
+        <String, Object?>{
+          'name': 'pressable',
+          'type': 'SurfaceStyle',
+          'standard': <String, Object?>{
+            'object': <String, Object?>{
+              'type': 'SurfaceStyle',
+              'fields': <String, Object?>{
+                'border': <String, Object?>{
+                  'object': <String, Object?>{
+                    'type': 'BorderFacet',
+                    'fields': <String, Object?>{
+                      'sides': <String, Object?>{
+                        'object': <String, Object?>{
+                          'type': 'States',
+                          'fields': <String, Object?>{
+                            'normal': <String, Object?>{
+                              'object': <String, Object?>{
+                                'type': 'StrokeSides',
+                                'fields': <String, Object?>{
+                                  'top': <String, Object?>{
+                                    'object': <String, Object?>{
+                                      'type': 'StrokeSide',
+                                      'fields': <String, Object?>{
+                                        'width': <String, Object?>{'token': 'spacing.small'},
+                                        'style': <String, Object?>{'enum': 'StrokeStyle.dashed'},
+                                      },
+                                    },
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
+                      },
+                      'isPaintedOverContent': true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        <String, Object?>{
+          'name': 'filled',
+          'type': 'Fill',
+          'standard': <String, Object?>{
+            'object': <String, Object?>{
+              'type': 'Fill',
+              'constructor': 'color',
+              'positional': <Object?>[
+                <String, Object?>{'brand': 0.16},
+              ],
+            },
+          },
+        },
+        <String, Object?>{
+          'name': 'fills',
+          'type': 'List<Fill>',
+          'standard': <String, Object?>{
+            'list': <String, Object?>{
+              'type': 'Fill',
+              'items': <Object?>[
+                <String, Object?>{
+                  'object': <String, Object?>{'type': 'NoFill'},
+                },
+                <String, Object?>{'code': 'Fill.none'},
+              ],
+            },
+          },
+        },
       ],
     },
     <String, Object?>{
@@ -146,7 +215,22 @@ Map<String, Object?> specFixture() => <String, Object?>{
           'doc': 'The colors of the actions.',
           'entryType': 'Color',
           'fields': <Object?>[
-            <String, Object?>{'name': 'primary', 'type': 'Color', 'isRequired': true},
+            <String, Object?>{
+              'name': 'primary',
+              'type': 'Color',
+              'isRequired': true,
+              'standard': <String, Object?>{
+                'color': <String, Object?>{'light': '0xFFFA062B', 'dark': '0xFF0B0B0C'},
+              },
+            },
+            <String, Object?>{
+              'name': 'highlight',
+              'type': 'Color',
+              'standard': <String, Object?>{
+                'token': 'colors.action.primary',
+                'alpha': <String, Object?>{'token': 'spacing.small'},
+              },
+            },
           ],
         },
       ],
@@ -160,7 +244,67 @@ Map<String, Object?> specFixture() => <String, Object?>{
       'entryType': 'double',
       'unit': 'logicalPixels',
       'fields': <Object?>[
-        <String, Object?>{'name': 'small', 'type': 'double', 'min': 0, 'unit': 'logicalPixels'},
+        <String, Object?>{
+          'name': 'small',
+          'type': 'double',
+          'min': 0,
+          'unit': 'logicalPixels',
+          'standard': 12,
+          'standards': <String, Object?>{'desktop': 8},
+        },
+        <String, Object?>{
+          'name': 'isDense',
+          'type': 'bool',
+          'standards': <String, Object?>{'mobile': false, 'desktop': true, 'web': true},
+        },
+        <String, Object?>{
+          'name': 'quick',
+          'type': 'Duration',
+          'standard': <String, Object?>{'milliseconds': 150},
+        },
+        <String, Object?>{
+          'name': 'curve',
+          'type': 'Object',
+          'standard': <String, Object?>{
+            'cubic': <Object?>[0.2, 0, 0, 1],
+          },
+        },
+        <String, Object?>{
+          'name': 'body',
+          'type': 'Object',
+          'standard': <String, Object?>{
+            'font': <String, Object?>{'size': 16, 'weight': 400, 'lineHeight': 24, 'letterSpacing': -0.25},
+          },
+        },
+        <String, Object?>{
+          'name': 'card',
+          'type': 'Object',
+          'standard': <String, Object?>{
+            'shadows': <Object?>[
+              <String, Object?>{
+                'color': <String, Object?>{'token': 'colors.action.primary'},
+                'x': 1,
+                'y': 2,
+                'blur': 3,
+                'spread': 4,
+              },
+            ],
+          },
+        },
+        <String, Object?>{
+          'name': 'page',
+          'type': 'Object',
+          'standard': <String, Object?>{
+            'insets': <String, Object?>{'all': 16},
+          },
+        },
+        <String, Object?>{
+          'name': 'content',
+          'type': 'Object',
+          'standard': <String, Object?>{
+            'insets': <String, Object?>{'left': 1, 'top': 2, 'right': 3, 'bottom': 4},
+          },
+        },
       ],
       'groups': <Object?>[
         <String, Object?>{'name': 'icon', 'className': 'IconSpaces', 'unit': 'logicalPixels', 'fields': <Object?>[]},

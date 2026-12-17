@@ -41,16 +41,69 @@ A field of a facet, of a value, a parameter of a widget and a getter of a theme 
 | `default` | `true`, a number, a text, the name of a value of an enum, or `{"code": "Duration.zero"}` |
 | `min`, `max`, `unit` | the bounds of a number and what it counts |
 | `families` | the families it is written for, when they are fewer than those of its owner |
+| `standard`, `standards` | the value a new app starts with, on every family or on one family |
 
 Whether a field changes with the state is not written: `FieldSpec.isPerState` reads it from the type, true for
 `States`, `StateValues` and a `Responsive` of them. A field of a facet has no `default`: null means "not set", and
 Fiber or the system decide.
 
+## Standard values
+
+A getter of a theme part holds the value a new app starts with: `fiber create` writes it, and Fiber Forge shows it as
+the starting point of its editor. `standard` gives it for every family, and `standards` for one family where it
+differs:
+
+```json
+{ "name": "focus", "type": "double", "standard": 2, "standards": { "mobile": 3 } }
+```
+
+A standard is typed, so that an editor reads it without reading Dart, and `StandardValue.dartSource` writes it:
+
+| JSON | What it is | Dart |
+| --- | --- | --- |
+| `16`, `true` | a number, a flag | `16`, `true` |
+| `{"enum": "FontFamily.inter"}` | a value of an enum | `FontFamily.inter` |
+| `{"color": {"light": "0xFFFA062B", "dark": "0xFF0B0B0C"}}` | a color in light and dark mode | `const ThemeColor(...).color` |
+| `{"brand": 0.16}` | the brand color at an opacity | `brandAt(0.16)` |
+| `{"token": "interaction.pressed", "alpha": 0}` | a token of the theme, at an opacity when given | `const Interaction().pressed.withValues(alpha: 0)` |
+| `{"milliseconds": 300}` | a duration | `const Duration(milliseconds: 300)` |
+| `{"cubic": [0.2, 0, 0, 1]}` | an easing curve | `const Cubic(0.2, 0, 0, 1)` |
+| `{"font": {"size": 16, "weight": 400, "lineHeight": 24}}` | a style of text | `const ThemeFont.all(Font(...)).style` |
+| `{"shadows": [{"color": {"token": "colors.shadow.primary"}, "y": 2, "blur": 6}]}` | the shadows of an elevation | `<BoxShadow>[...]` |
+| `{"insets": {"all": 16}}` | space around the four sides | `const EdgeInsets.all(16)` |
+| `{"object": {"type": "...", "constructor": "...", "positional": [...], "fields": {...}}}` | an object built field by field | `Type.constructor(...)` |
+| `{"list": {"type": "FeedbackEffect", "items": [...]}}` | a list | `<FeedbackEffect>[...]` |
+| `{"code": "..."}` | Dart, for what nothing else says | as written |
+
+A style is an object whose fields are its facets, each an object whose fields hold values, or `States` and
+`StateValues` whose fields are the states. An editor changes any of them on its own:
+
+```json
+{
+  "object": {
+    "type": "SurfaceStyle",
+    "fields": {
+      "effects": {
+        "object": {
+          "type": "EffectsFacet",
+          "fields": {
+            "opacity": {
+              "object": { "type": "States", "fields": { "normal": 1, "disabled": { "token": "opacities.disabled" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 ## The rules a description keeps
 
 `Spec.problems` lists what does not hold together: a name written twice, a type nobody declares, a style that names
 an unknown facet, a widget whose style or theme part is unknown, a default that does not fit its type, bounds on a
-field that holds no number, and a field written for a family its owner is not written for. The description the
+field that holds no number, a field written for a family its owner is not written for, a standard that names a token no part holds, and a
+standard that gives a field its type does not have. The description the
 package ships has none, and its tests check it.
 
 A new value of an enum or a new variant of a sealed value is a major version of fiber_app, and of fiber_spec.

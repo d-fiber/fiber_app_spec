@@ -58,6 +58,9 @@ final class JsonReader {
   /// Whether this object has [key].
   bool has(String key) => _map.containsKey(key);
 
+  /// The keys of the object, in their order.
+  List<String> get keys => _map.keys.toList();
+
   /// The raw value of [key], or null when it is absent.
   Object? raw(String key) => _map[key];
 

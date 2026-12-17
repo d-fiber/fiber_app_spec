@@ -33,10 +33,14 @@ import 'package:fiber_spec/src/fields/spec_default.dart';
 import 'package:fiber_spec/src/platform_family.dart';
 import 'package:fiber_spec/src/spec/spec_problem.dart';
 import 'package:fiber_spec/src/spec/spec_problem_code.dart';
+import 'package:fiber_spec/src/standards/standard_value.dart';
 import 'package:fiber_spec/src/theme/theme_part_spec.dart';
+import 'package:fiber_spec/src/theme/token_class.dart';
 import 'package:fiber_spec/src/types/type_spec.dart';
 import 'package:fiber_spec/src/values/enum_spec.dart';
+import 'package:fiber_spec/src/values/value_kind.dart';
 import 'package:fiber_spec/src/values/value_spec.dart';
+import 'package:fiber_spec/src/values/variant_spec.dart';
 import 'package:fiber_spec/src/widgets/style_spec.dart';
 import 'package:fiber_spec/src/widgets/widget_spec.dart';
 import 'package:meta/meta.dart';
@@ -89,7 +93,11 @@ final class SpecChecker {
       ..addAll(_values.map((value) => value.name))
       ..addAll(_enums.map((value) => value.name))
       ..addAll(_styles.map((style) => style.name))
-      ..addAll(_facets.map((facet) => facet.className));
+      ..addAll(_facets.map((facet) => facet.className))
+      ..addAll(<String>[
+        for (final value in _values)
+          for (final VariantSpec(:name) in value.variants) name,
+      ]);
     _unique('facets', _facets.map((facet) => facet.name));
     _unique('types', <String>[for (final value in _values) value.name, for (final value in _enums) value.name]);
     _unique('styles', _styles.map((style) => style.name));
@@ -190,6 +198,10 @@ final class SpecChecker {
       _type('$fieldPath.type', field.type, typeParameters);
       _default(fieldPath, field);
       _bounds(fieldPath, field);
+      if (field.standard case final standard?) _standard('$fieldPath.standard', standard);
+      for (final MapEntry(key: family, value: standard) in field.standards.entries) {
+        _standard('$fieldPath.standards.${family.name}', standard);
+      }
       for (final family in field.families ?? const <PlatformFamily>[]) {
         if (!owner.contains(family)) {
           _add(
@@ -249,6 +261,78 @@ final class SpecChecker {
     if (_numberTypes.contains(type.name)) return true;
     return _wrapperTypes.contains(type.name) && type.arguments.length == 1 && _isNumber(type.arguments.single);
   }
+
+  void _standard(String path, StandardValue standard) {
+    for (final token in standard.tokens) {
+      if (tokenClassIn(_themeParts, token) == null) {
+        _add(SpecProblemCode.unknownToken, path, 'names an unknown token of the theme, "$token".');
+      }
+    }
+    for (final object in standard.objects) {
+      final names = _memberNames(object);
+      if (names == null) {
+        if (!_knownTypes.contains(object.type)) {
+          _add(SpecProblemCode.unknownType, path, 'builds an unknown type, "${object.type}".');
+        }
+        continue;
+      }
+      for (final name in object.fields.keys) {
+        if (!names.contains(name)) {
+          _add(SpecProblemCode.unknownMember, path, 'gives "$name", which ${object.type} does not have.');
+        }
+      }
+    }
+    _enumStandards(path, standard);
+  }
+
+  void _enumStandards(String path, StandardValue standard) {
+    final values = switch (standard) {
+      EnumStandard() => <StandardValue>[standard],
+      TokenStandard(:final alpha) => <StandardValue>[?alpha],
+      ObjectStandard(:final positional, :final fields) => <StandardValue>[...positional, ...fields.values],
+      ListStandard(:final items) => items,
+      _ => const <StandardValue>[],
+    };
+    for (final value in values) {
+      if (value is! EnumStandard) {
+        _enumStandards(path, value);
+        continue;
+      }
+      for (final candidate in _enums) {
+        if (candidate.name == value.type &&
+            candidate.values.isNotEmpty &&
+            !candidate.valueNames.contains(value.value)) {
+          _add(SpecProblemCode.unknownMember, path, 'names "${value.value}", which is not a value of ${value.type}.');
+        }
+      }
+    }
+  }
+
+  /// The names of the fields [object] may give, or null when the description does not list them.
+  List<String>? _memberNames(ObjectStandard object) {
+    for (final style in _styles) {
+      if (style.name == object.type) return style.facets;
+    }
+    for (final facet in _facets) {
+      if (facet.className == object.type) return _names(facet.fields);
+    }
+    for (final value in _values) {
+      if (value.name == object.type) {
+        if (value.kind == ValueKind.data) return _names(value.fields);
+        if (value.kind != ValueKind.sealed) return null;
+        for (final variant in value.variants) {
+          if (object.constructor != null && variant.constructor == object.constructor) return _names(variant.fields);
+        }
+        return null;
+      }
+      for (final variant in value.variants) {
+        if (variant.name == object.type) return _names(variant.fields);
+      }
+    }
+    return null;
+  }
+
+  static List<String> _names(List<FieldSpec> fields) => <String>[for (final field in fields) field.name];
 
   void _unique(String path, Iterable<String> names) {
     final seen = <String>{};

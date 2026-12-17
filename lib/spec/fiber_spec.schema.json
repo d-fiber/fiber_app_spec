@@ -51,6 +51,166 @@
         "fontWeight"
       ]
     },
+    "argb": { "type": "string", "pattern": "^0x[0-9A-F]{8}$" },
+    "shadow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color"],
+      "properties": {
+        "color": { "$ref": "#/$defs/standard" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "blur": { "type": "number" },
+        "spread": { "type": "number" }
+      }
+    },
+    "standard": {
+      "oneOf": [
+        { "type": "boolean" },
+        { "type": "number" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enum"],
+          "properties": { "enum": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*\\.[A-Za-z_$][A-Za-z0-9_$]*$" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["color"],
+          "properties": {
+            "color": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["light", "dark"],
+              "properties": { "light": { "$ref": "#/$defs/argb" }, "dark": { "$ref": "#/$defs/argb" } }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["brand"],
+          "properties": { "brand": { "type": "number", "minimum": 0, "maximum": 1 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["token"],
+          "properties": {
+            "token": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*){1,2}$" },
+            "alpha": { "$ref": "#/$defs/standard" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["milliseconds"],
+          "properties": { "milliseconds": { "type": "integer", "minimum": 0 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cubic"],
+          "properties": { "cubic": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["font"],
+          "properties": {
+            "font": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["size", "weight", "lineHeight"],
+              "properties": {
+                "size": { "type": "number" },
+                "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
+                "lineHeight": { "type": "number" },
+                "letterSpacing": { "type": "number" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shadows"],
+          "properties": { "shadows": { "type": "array", "items": { "$ref": "#/$defs/shadow" } } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["insets"],
+          "properties": {
+            "insets": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["all"],
+                  "properties": { "all": { "type": "number" } }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "left": { "type": "number" },
+                    "top": { "type": "number" },
+                    "right": { "type": "number" },
+                    "bottom": { "type": "number" }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["object"],
+          "properties": {
+            "object": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type"],
+              "properties": {
+                "type": { "$ref": "#/$defs/identifier" },
+                "constructor": { "$ref": "#/$defs/identifier" },
+                "positional": { "type": "array", "items": { "$ref": "#/$defs/standard" } },
+                "fields": {
+                  "type": "object",
+                  "propertyNames": { "$ref": "#/$defs/identifier" },
+                  "additionalProperties": { "$ref": "#/$defs/standard" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["list"],
+          "properties": {
+            "list": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "items"],
+              "properties": {
+                "type": { "$ref": "#/$defs/identifier" },
+                "items": { "type": "array", "items": { "$ref": "#/$defs/standard" } }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code"],
+          "properties": { "code": { "type": "string", "minLength": 1 } }
+        }
+      ]
+    },
     "field": {
       "type": "object",
       "additionalProperties": false,
@@ -77,7 +237,18 @@
         "min": { "type": "number" },
         "max": { "type": "number" },
         "unit": { "$ref": "#/$defs/unit" },
-        "families": { "$ref": "#/$defs/families" }
+        "families": { "$ref": "#/$defs/families" },
+        "standard": { "$ref": "#/$defs/standard" },
+        "standards": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "mobile": { "$ref": "#/$defs/standard" },
+            "desktop": { "$ref": "#/$defs/standard" },
+            "web": { "$ref": "#/$defs/standard" }
+          }
+        }
       }
     },
     "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },

@@ -39,7 +39,10 @@ import 'package:fiber_spec/src/format/spec_format_exception.dart';
 import 'package:fiber_spec/src/platform_family.dart';
 import 'package:fiber_spec/src/spec/spec_checker.dart';
 import 'package:fiber_spec/src/spec/spec_problem.dart';
+import 'package:fiber_spec/src/standards/standard_value.dart';
+import 'package:fiber_spec/src/standards/token_resolver.dart';
 import 'package:fiber_spec/src/theme/theme_part_spec.dart';
+import 'package:fiber_spec/src/theme/token_class.dart';
 import 'package:fiber_spec/src/values/enum_spec.dart';
 import 'package:fiber_spec/src/values/value_spec.dart';
 import 'package:fiber_spec/src/widgets/style_spec.dart';
@@ -171,6 +174,10 @@ final class Spec with Parity {
 
   /// The part of the theme held by the field [name] of `Theme`, such as `spacing`, or null when there is none.
   ThemePartSpec? themePartNamed(String name) => _findNamed(themeParts, name, (part) => part.name);
+
+  /// The class the app writes that holds the token of the theme at [path], such as `ShadowColors` for
+  /// `colors.shadow.primary`, or null when no part holds it; a [TokenResolver] for [StandardValue.dartSource].
+  String? tokenClassOf(String path) => tokenClassIn(themeParts, path);
 
   /// The value named [name], such as `StrokeSide`, or null when there is none.
   ValueSpec? valueNamed(String name) => _findNamed(values, name, (value) => value.name);
