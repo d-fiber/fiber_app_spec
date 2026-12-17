@@ -102,6 +102,19 @@ void main() {
       expect(result.errors, isEmpty);
     });
 
+    test('accepts the shell of an app, kept for a later version', () {
+      // Arrange
+      final json = jsonDecode(jsonEncode(specFixture()..['app'] = <String, Object?>{'window': <String, Object?>{}}));
+
+      // Act
+      final result = schema.validate(json);
+      final spec = Spec.fromJson(json as Map<String, Object?>);
+
+      // Assert
+      expect(result.errors, isEmpty);
+      expect(spec.widgets, isNotEmpty);
+    });
+
     test('refuses a description of another format', () {
       // Arrange
       final json = specFixture()..['formatVersion'] = 2;

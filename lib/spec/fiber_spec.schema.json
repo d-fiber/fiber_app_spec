@@ -23,7 +23,11 @@
     "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
     "themeParts": { "type": "array", "items": { "$ref": "#/$defs/themePart" } },
     "values": { "type": "array", "items": { "$ref": "#/$defs/value" } },
-    "enums": { "type": "array", "items": { "$ref": "#/$defs/enum" } }
+    "enums": { "type": "array", "items": { "$ref": "#/$defs/enum" } },
+    "app": {
+      "description": "Reserved for the shell of an app: its window, launch screen, icons and system bars. Its keys come in a minor version.",
+      "type": "object"
+    }
   },
   "$defs": {
     "identifier": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },

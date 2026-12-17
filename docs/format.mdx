@@ -19,6 +19,7 @@ The root of `lib/spec/fiber_spec.json` holds:
 | `themeParts` | every part of the theme: `name`, `className`, `baseClass`, `file`, `families`, `entryType`, `unit`, `fields` and `groups` |
 | `values` | every type a field takes that is not an enum: `data`, `sealed` with its `variants`, `extended` or `external` with its `editor` |
 | `enums` | every enum a field takes, of fiber_app or `external`, with its `values` |
+| `app` | reserved for the shell of an app: its window on desktop, its launch screen, its icons, its system bars and its web manifest; a minor version will fill it, and a reader of this version skips it |
 
 Every entry, from a facet to a value of an enum, may also carry:
 
