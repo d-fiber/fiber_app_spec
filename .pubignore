@@ -1,0 +1,8 @@
+.dart_tool/
+build/
+pubspec.lock
+.DS_Store
+coverage/
+.claude/
+docs/
+docs.json

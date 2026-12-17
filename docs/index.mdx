@@ -1,0 +1,18 @@
+---
+title: fiber_spec
+description: The single description of the Fiber widgets, facets and theme parts.
+---
+
+# fiber_spec
+
+fiber_spec describes, in one place, what a Fiber widget is made of: its facets, the fields of each facet, the values
+and enums those fields take, and the parts of a theme. fiber_app, Fiber Forge and the Fiber CLI all read it, so a
+parameter exists in all three or in none.
+
+```dart
+import 'package:fiber_spec/fiber_spec.dart';
+
+void main() {
+  print(PlatformFamily.values.map((family) => family.name));
+}
+```

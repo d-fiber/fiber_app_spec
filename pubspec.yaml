@@ -1,0 +1,19 @@
+name: fiber_spec
+description: >-
+  The single description of the Fiber widgets, facets and theme parts, read by fiber_app, Fiber Forge and the Fiber
+  CLI so that all three agree on every parameter.
+version: 1.0.0
+repository: https://github.com/d-fiber/fiber_spec
+topics:
+  - fiber
+  - design-system
+  - flutter
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+
+dependencies:
+  meta: ^1.19.0
+
+dev_dependencies:
+  test: ^1.34.0

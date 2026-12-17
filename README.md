@@ -1,0 +1,38 @@
+<h1 align="center">fiber_spec</h1>
+
+<p align="center">
+  <strong>The single description of the Fiber widgets, facets and theme parts.</strong>
+</p>
+
+<p align="center">
+  <a href="https://pub.dev/packages/fiber_spec"><img src="https://img.shields.io/pub/v/fiber_spec.svg" alt="pub version"></a>
+  <a href="https://github.com/d-fiber/fiber_spec/actions/workflows/ci.yml"><img src="https://github.com/d-fiber/fiber_spec/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/d-fiber/fiber_spec/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-proprietary-lightgrey.svg" alt="License"></a>
+</p>
+
+<p align="center">
+  <a href="https://docs.page/d-fiber/fiber_spec">Documentation</a> |
+  <a href="https://pub.dev/documentation/fiber_spec/latest/">API reference</a> |
+  <a href="https://github.com/d-fiber/fiber_spec/blob/main/CHANGELOG.md">Changelog</a>
+</p>
+
+fiber_app, Fiber Forge and the Fiber CLI read this package so that all three agree on every widget, every facet and
+every part of a theme. It is pure Dart and works on every platform, the browser included.
+
+## Usage
+
+```dart
+import 'package:fiber_spec/fiber_spec.dart';
+
+void main() {
+  for (final family in PlatformFamily.values) {
+    print(family.name);
+  }
+}
+```
+
+The [documentation](https://docs.page/d-fiber/fiber_spec) explains the format and how to add a widget or a field.
+
+## License
+
+Copyright (C) 2026 Fiber. All rights reserved. The terms are in [LICENSE](https://github.com/d-fiber/fiber_spec/blob/main/LICENSE).

@@ -1,0 +1,10 @@
+name: spec_example
+description: Lists what the Fiber spec describes.
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+
+dependencies:
+  fiber_spec:
+    path: ../
