@@ -31,6 +31,10 @@
 Map<String, Object?> specFixture() => <String, Object?>{
   'formatVersion': 1,
   'fiberApp': '2.0.0',
+  'platforms': <Object?>[
+    <String, Object?>{'name': 'ios', 'family': 'mobile', 'minVersion': '15.0', 'doc': 'The target of Flutter.'},
+    <String, Object?>{'name': 'android', 'family': 'mobile', 'minVersion': '24'},
+  ],
   'states': <String, Object?>{
     'inLayer': <String>['disabled', 'pressed'],
     'layers': <String>['error', 'selected'],
@@ -460,7 +464,11 @@ Map<String, Object?> specFixture() => <String, Object?>{
       'file': 'src/values/stroke/stroke_style.dart',
       'values': <Object?>[
         <String, Object?>{'name': 'solid', 'doc': 'One line.'},
-        <String, Object?>{'name': 'dashed'},
+        <String, Object?>{
+          'name': 'dashed',
+          'availability': <String, Object?>{'safari': 'fallback'},
+          'fallback': <String, Object?>{'safari': 'Drawn solid.'},
+        },
       ],
     },
     <String, Object?>{
@@ -471,4 +479,84 @@ Map<String, Object?> specFixture() => <String, Object?>{
       ],
     },
   ],
+  'app': <String, Object?>{
+    'sections': <Object?>[
+      <String, Object?>{
+        'name': 'launch',
+        'families': <String>['mobile', 'web'],
+        'doc': 'What people see between the tap on the icon and the first screen.',
+        'fields': <Object?>[
+          <String, Object?>{
+            'name': 'background',
+            'type': 'ColorRef',
+            'standard': <String, Object?>{
+              'colorRef': <String, Object?>{'token': 'colors.action.primary'},
+            },
+            'appliedBy': <String>['cli'],
+            'targets': <String>['ios.assets.launchBackground', 'android.theme.windowSplashScreenBackground'],
+            'scope': 'app',
+          },
+          <String, Object?>{
+            'name': 'icon',
+            'type': 'ImageRef?',
+            'families': <String>['mobile'],
+            'availability': <String, Object?>{'ios': 'fallback'},
+            'fallback': <String, Object?>{'ios': 'Shows the image of the launch screen.'},
+            'minOs': <String, Object?>{'android': '31'},
+            'appliedBy': <String>['cli'],
+            'image': <String, Object?>{
+              'minPixels': 1152,
+              'sizes': <int>[288],
+              'isOpaque': true,
+              'formats': <String>['svg', 'png'],
+              'aspectRatio': 1,
+              'safeArea': <String, Object?>{'shape': 'circle', 'fraction': 0.6667},
+            },
+          },
+          <String, Object?>{
+            'name': 'handoff',
+            'type': 'LaunchHandoff',
+            'standard': <String, Object?>{'enum': 'LaunchHandoff.fade'},
+            'appliedBy': <String>['app', 'services'],
+          },
+        ],
+      },
+      <String, Object?>{
+        'name': 'window',
+        'families': <String>['desktop'],
+        'fields': <Object?>[],
+        'renamedFrom': <String>['WindowFacet'],
+      },
+    ],
+    'targets': <Object?>[
+      <String, Object?>{
+        'id': 'ios.assets.launchBackground',
+        'platform': 'ios',
+        'file': 'ios/Runner/Assets.xcassets/LaunchBackground.colorset/Contents.json',
+        'kind': 'assetSet',
+        'doc': 'The color behind the launch image, in light and dark mode.',
+      },
+      <String, Object?>{
+        'id': 'android.theme.windowSplashScreenBackground',
+        'platform': 'android',
+        'file': 'android/app/src/main/res/values/styles.xml',
+        'path': "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBackground']",
+        'kind': 'xmlElement',
+      },
+    ],
+    'values': <Object?>[
+      <String, Object?>{'name': 'ColorRef', 'kind': 'external', 'editor': 'color'},
+      <String, Object?>{'name': 'ImageRef', 'kind': 'external', 'editor': 'asset'},
+    ],
+    'enums': <Object?>[
+      <String, Object?>{
+        'name': 'LaunchHandoff',
+        'origin': 'fiber',
+        'values': <Object?>[
+          <String, Object?>{'name': 'none'},
+          <String, Object?>{'name': 'fade'},
+        ],
+      },
+    ],
+  },
 };

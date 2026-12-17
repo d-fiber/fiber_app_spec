@@ -19,7 +19,8 @@ The root of `lib/spec/fiber_spec.json` holds:
 | `themeParts` | every part of the theme: `name`, `className`, `baseClass`, `file`, `families`, `entryType`, `unit`, `fields` and `groups` |
 | `values` | every type a field takes that is not an enum: `data`, `sealed` with its `variants`, `extended` or `external` with its `editor` |
 | `enums` | every enum a field takes, of fiber_app or `external`, with its `values` |
-| `app` | reserved for the shell of an app: its window on desktop, its launch screen, its icons, its system bars and its web manifest; a minor version will fill it, and a reader of this version skips it |
+| `platforms` | the systems an app targets, `ios`, `android`, `macos`, `windows`, `linux`, `chromium`, `firefox` and `safari`, each with its family and the oldest version it runs on |
+| `app` | the settings of the shell of an app, see [The settings of the app](#the-settings-of-the-app) |
 
 Every entry, from a facet to a value of an enum, may also carry:
 
@@ -65,6 +66,18 @@ A field of a facet, of a value, a parameter of a widget and a getter of a theme 
 | `standard`, `standards` | the value a new app starts with, on every family or on one family |
 | `tokens` | the parts and groups of the theme whose tokens it takes, such as `["spacing", "colors.action"]` |
 | `rendering` | how fiber_app draws it, when it does not draw it fully: `status` `fallback` or `planned`, the `reason` and the `issue` that tracks it |
+| `availability` | by platform, `full`, `fallback` or `none`, for the platforms where it does not fully work; a platform left out works fully |
+| `fallback` | by platform, what happens instead where it is `fallback` or `none`; `Spec.problems` requires it |
+| `minOs` | by platform, the oldest version it works on, such as `{"android": "31"}`; below it, the fallback |
+| `appliedBy` | what applies it: `cli`, the native files the Fiber CLI and Fiber Forge write; `services`, fiber_services while the app runs; `app`, fiber_app in Dart |
+| `targets` | the ids of the native targets it is written to |
+| `scope` | where it holds: `app`, `window` or `screen` |
+| `image` | what an image it takes must be: `minPixels`, the `sizes` it is written at, `isOpaque`, its `formats`, its `aspectRatio`, and the `safeArea` a mask keeps, a `circle`, `square` or `squircle` of a `fraction` of the side |
+
+A value of an enum carries `availability` and `fallback` too, such as a material of a window that only Windows has.
+The rule of the families holds: a setting is written for mobile only when iOS and Android both have it, for desktop
+when macOS, Windows and Linux all have it, and for the web when Chromium, Firefox and Safari all have it; otherwise
+its availability says where it falls back, and how.
 
 A variant of a sealed value carries a `rendering` too. An `external` value names the `editor` that changes it, one of
 a closed list: `alignment`, `asset`, `borderRadius`, `callback`, `color`, `colorFilter`, `curve`, `cursor`,
@@ -109,6 +122,15 @@ A standard is typed, so that an editor reads it without reading Dart, and `Stand
 | `{"action": {"method": "save", "isContextPassed": true}}` | a call of a method of the provider | `() => provider.save(context)` |
 | `{"instance": {"component": "TaskRow", "parameters": {...}, "facets": {...}}}` | an instance of a component | `TaskRow(...)` |
 | `{"responsive": {"compact": 16, "expanded": 24}}` | a value per class of width | `const Responsive(...)` |
+| `{"colorRef": {"token": "colors.background.primary"}}` or `{"colorRef": {"color": {...}}}` | a color of a setting, which a native file takes per mode | `const BackgroundColors().primary` |
+| `{"image": {"asset": "images.icon", "dark": "...", "tinted": "..."}}` | an image, with its dark and tinted forms | `Assets.images.icon` |
+| `{"vector": "images.logo"}` | a vector image, an SVG or a vector drawable | `Assets.images.logo` |
+| `{"localized": {"key": "app.name"}}` or `{"localized": {"texts": {"en": "...", "fr": "..."}}}` | a text a native file shows in each language | `Strings.of(context).app.name` |
+| `{"perPlatform": {"type": "ThemeFont", "values": {"android": ..., "ios": ...}}}` | a design choice per platform of a family | `ThemeFont(android: ..., ios: ...)` |
+| `{"size": {"width": 1280, "height": 800}}` | a size in logical pixels | `const Size(1280, 800)` |
+| `{"point": {"x": 0, "y": 28}}` | a point in logical pixels | `const Offset(0, 28)` |
+| `{"enumSet": {"type": "Orientation", "values": ["portrait"]}}` | several values of an enum | `const <Orientation>[...]` |
+| `{"file": "assets/app/AppIcon.icon"}` | a file copied as it is | `'assets/app/AppIcon.icon'` |
 | `{"object": {"type": "...", "constructor": "...", "positional": [...], "fields": {...}}}` | an object built field by field | `Type.constructor(...)` |
 | `{"list": {"type": "FeedbackEffect", "items": [...]}}` | a list | `<FeedbackEffect>[...]` |
 | `{"code": "..."}` | Dart, for what nothing else says | as written |
@@ -182,13 +204,43 @@ The values of a node are standards, so any of them may be bound to a parameter o
 provider of a view. A frame with several children and a child placed at a position are a widget and its facets, so
 they come as new widgets and facets, without a new key.
 
+## The settings of the app
+
+`app` describes the settings of the shell of an app, which are not widgets: its icon, its launch screen, its
+orientation, its page on the web and the texts of its permissions, and later its window, its menus and its tray. The
+values of a project live in its `.forge` file; the description lists the settings that exist.
+
+| Key | What it holds |
+| --- | --- |
+| `sections` | the panels of settings: `name`, `families`, `doc` and `fields`, written as the fields above; a section without fields is reserved for a later version |
+| `targets` | the native targets: `id`, `platform`, `file`, `path` in the file, and `kind`, one of `plistKey`, `xmlAttribute`, `xmlElement`, `jsonKey`, `cppLiteral`, `code`, `assetSet`, `file` and `htmlElement` |
+| `values`, `enums` | the types only the settings take, such as `ImageRef` |
+
+The id of a target is the contract between the Fiber CLI and Fiber Forge: a setting names its targets by id, and both
+write the same files from them. An id reads as the platform, the file, then the key, such as
+`android.theme.windowSplashScreenBackground`:
+
+```json
+{
+  "id": "android.theme.windowSplashScreenBackground",
+  "platform": "android",
+  "file": "android/app/src/main/res/values/styles.xml",
+  "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBackground']",
+  "kind": "xmlElement"
+}
+```
+
+The facets `window` and `systemBars` are deprecated: their settings move to the sections `window` and `systemBars`
+of `app`, whose `renamedFrom` names them.
+
 ## The rules a description keeps
 
 `Spec.problems` lists what does not hold together: a name written twice, a type nobody declares, a style that names
 an unknown facet, a widget whose style or theme part is unknown, a default that does not fit its type, bounds on a
 field that holds no number, a field written for a family its owner is not written for, a standard that names a
 token no part holds, a standard that gives a field its type does not have, a widget that takes an unknown state, a
-slot or a node that names an unknown widget, and a node that sets a parameter, a slot or a facet its widget does not
-have. The description the package ships has none, and its tests check it.
+slot or a node that names an unknown widget, a node that sets a parameter, a slot or a facet its widget does not
+have, a setting that falls back on a platform without saying how, and a setting that names an unknown native target.
+The description the package ships has none, and its tests check it.
 
 A new value of an enum or a new variant of a sealed value is a major version of fiber_app, and of fiber_spec.

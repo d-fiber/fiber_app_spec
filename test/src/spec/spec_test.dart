@@ -296,6 +296,55 @@ void main() {
       expect(spec.widgetNamed('Pressable')?.parameterNamed('duration')?.tokens, <String>['spacing', 'colors.action']);
     });
 
+    test('read the platforms and the settings of the app', () {
+      // Arrange
+      final launch = spec.app.sectionNamed('launch')!;
+
+      // Act
+      final icon = launch.fieldNamed('icon')!;
+      final background = launch.fieldNamed('background')!;
+
+      // Assert
+      expect(spec.platformNamed(HostPlatform.android)?.minVersion, '24');
+      expect(spec.platformNamed(HostPlatform.macos), isNull);
+      expect(HostPlatform.of(PlatformFamily.desktop), <HostPlatform>[
+        HostPlatform.macos,
+        HostPlatform.windows,
+        HostPlatform.linux,
+      ]);
+      expect(icon.availability, <HostPlatform, Availability>{HostPlatform.ios: Availability.fallback});
+      expect(icon.fallback[HostPlatform.ios], isNotEmpty);
+      expect(icon.minOs, <HostPlatform, String>{HostPlatform.android: '31'});
+      expect(icon.image?.safeAreaShape, SafeAreaShape.circle);
+      expect(icon.image?.sizes, <int>[288]);
+      expect(background.appliedBy, <Applier>[Applier.cli]);
+      expect(background.scope, FieldScope.app);
+      expect(spec.app.targetNamed(background.targets.first)?.kind, NativeTargetKind.assetSet);
+      expect(spec.app.targetNamed('missing'), isNull);
+      expect(spec.app.sectionNamed('window')?.isReserved, isTrue);
+      expect(spec.app.sectionNamed('window')?.renamedFrom, <String>['WindowFacet']);
+      expect(spec.app.sectionNamed('menus'), isNull);
+      expect(spec.enumNamed('StrokeStyle')?.values.last.availability[HostPlatform.safari], Availability.fallback);
+    });
+
+    test('skip a platform, a target kind and a status a newer description may add', () {
+      // Arrange
+      final json = specFixture();
+      (json['platforms']! as List<Object?>).add(<String, Object?>{'name': 'visionos', 'minVersion': '2'});
+      final targets = (json['app']! as Map<String, Object?>)['targets']! as List<Object?>;
+      targets
+        ..add(<String, Object?>{'id': 'visionos.x', 'platform': 'visionos', 'file': 'f', 'kind': 'file'})
+        ..add(<String, Object?>{'id': 'ios.y', 'platform': 'ios', 'file': 'f', 'kind': 'storyboard'});
+
+      // Act
+      final read = Spec.fromJson(json);
+
+      // Assert
+      expect(read.platforms, hasLength(2));
+      expect(read.app.targets.map((target) => target.id), isNot(contains('visionos.x')));
+      expect(read.app.targetNamed('ios.y')?.kind, NativeTargetKind.other);
+    });
+
     test('give the families of a field within its owner', () {
       // Arrange
       final pointer = spec.facetNamed('pointer')!;

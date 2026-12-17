@@ -33,6 +33,8 @@ import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:fiber_spec/src/format/spec_error_code.dart';
 import 'package:fiber_spec/src/format/spec_format_exception.dart';
+import 'package:fiber_spec/src/platforms/host_platform.dart';
+import 'package:fiber_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_spec/src/standards/token_resolver.dart';
 import 'package:meta/meta.dart';
 
@@ -90,6 +92,15 @@ sealed class StandardValue with Parity {
         'action': ActionStandard._read,
         'instance': InstanceStandard._read,
         'responsive': ResponsiveStandard._read,
+        'colorRef': ColorRefStandard._read,
+        'image': ImageStandard._read,
+        'vector': VectorStandard._read,
+        'localized': LocalizedStandard._read,
+        'perPlatform': PerPlatformStandard._read,
+        'size': SizeStandard._read,
+        'point': PointStandard._read,
+        'enumSet': EnumSetStandard._read,
+        'file': FileStandard._read,
         'object': ObjectStandard._read,
         'list': ListStandard._read,
         'code': CodeStandard._read,
@@ -1206,6 +1217,359 @@ final class ResponsiveStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props.value('values', values);
+}
+
+/// A color of a setting of the app, written `{"colorRef": {"token": "colors.background.primary"}}` to follow a token
+/// of the theme, or `{"colorRef": {"color": {"light": "0xFFFFFFFF", "dark": "0xFF000000"}}}` for its own color.
+///
+/// A native file takes the color of each mode from it, such as the background of the launch screen in light and in
+/// dark mode, so that it changes with the theme.
+final class ColorRefStandard extends StandardValue {
+  /// The path of the token it follows, or null when it has its own [ownColor].
+  final String? tokenPath;
+
+  /// Its own color, or null when it follows the token at [tokenPath].
+  final ColorStandard? ownColor;
+
+  /// The color of the token at [path].
+  const ColorRefStandard.token(String path) : tokenPath = path, ownColor = null;
+
+  /// Its own [color].
+  const ColorRefStandard.color(ColorStandard color) : tokenPath = null, ownColor = color;
+
+  factory ColorRefStandard._read(JsonReader json) {
+    final ref = json.object('colorRef');
+    if (ref.has('token')) return ColorRefStandard.token(ref.string('token'));
+    return ColorRefStandard.color(ColorStandard._modes(ref.object('color')));
+  }
+
+  /// The token or the color, as a value of its own.
+  StandardValue get color => ownColor ?? TokenStandard(tokenPath!);
+
+  @override
+  bool get isConstant => false;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+      color.dartSource(tokens: tokens, isInConstant: isInConstant);
+
+  @override
+  Object toJson() => <String, Object?>{
+    'colorRef': <String, Object?>{
+      if (tokenPath case final path?) 'token': path,
+      if (ownColor case final value?) 'color': value._toJson(),
+    },
+  };
+
+  @override
+  List<StandardValue> get children => <StandardValue>[color];
+
+  @override
+  void props(ParityProps props) => props
+    ..value('tokenPath', tokenPath)
+    ..value('ownColor', ownColor);
+}
+
+/// An image of the app, by the path of its asset, with the images an Apple system shows in dark mode and tinted,
+/// written `{"image": {"asset": "images.icon", "dark": "images.iconDark", "tinted": "images.iconTinted"}}`.
+final class ImageStandard extends StandardValue {
+  /// The path of the asset, such as `images.icon`.
+  final String asset;
+
+  /// The asset shown in dark mode, or null to show [asset].
+  final String? dark;
+
+  /// The asset an Apple system tints, in shades of grey, or null to derive it from [asset].
+  final String? tinted;
+
+  /// The image [asset].
+  const ImageStandard(this.asset, {this.dark, this.tinted});
+
+  factory ImageStandard._read(JsonReader json) {
+    final image = json.object('image');
+    return ImageStandard(
+      image.string('asset'),
+      dark: image.optionalString('dark'),
+      tinted: image.optionalString('tinted'),
+    );
+  }
+
+  @override
+  bool get isConstant => false;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => 'Assets.$asset';
+
+  @override
+  Object toJson() => <String, Object?>{
+    'image': <String, Object?>{
+      'asset': asset,
+      if (dark case final value?) 'dark': value,
+      if (tinted case final value?) 'tinted': value,
+    },
+  };
+
+  @override
+  void props(ParityProps props) => props
+    ..value('asset', asset)
+    ..value('dark', dark)
+    ..value('tinted', tinted);
+}
+
+/// A vector image of the app, an SVG that becomes a vector drawable on Android, written `{"vector": "images.logo"}`.
+final class VectorStandard extends StandardValue {
+  /// The path of the asset, such as `images.logo`.
+  final String asset;
+
+  /// The vector [asset].
+  const VectorStandard(this.asset);
+
+  factory VectorStandard._read(JsonReader json) => VectorStandard(json.string('vector'));
+
+  @override
+  bool get isConstant => false;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => 'Assets.$asset';
+
+  @override
+  Object toJson() => <String, Object?>{'vector': asset};
+
+  @override
+  void props(ParityProps props) => props.value('asset', asset);
+}
+
+/// A text a native file shows in the language of the user, such as the name of the app or the reason it asks for
+/// the camera, written `{"localized": {"key": "app.cameraReason"}}` to take it from the strings of the app, or
+/// `{"localized": {"texts": {"en": "Scan a code", "fr": "Scanner un code"}}}`.
+final class LocalizedStandard extends StandardValue {
+  /// The key of the text in the strings of the app, or null when [texts] give it.
+  final String? key;
+
+  /// The text in each language, by the code of the language, empty when [key] gives it.
+  final Map<String, String> texts;
+
+  /// The text of [key] in the strings of the app.
+  const LocalizedStandard.key(String this.key) : texts = const <String, String>{};
+
+  /// The text in each language of [texts].
+  const LocalizedStandard.texts(this.texts) : key = null;
+
+  factory LocalizedStandard._read(JsonReader json) {
+    final localized = json.object('localized');
+    final texts = localized.optionalObject('texts');
+    if (texts == null) return LocalizedStandard.key(localized.string('key'));
+    return LocalizedStandard.texts(<String, String>{
+      for (final language in texts.keys) language: texts.string(language),
+    });
+  }
+
+  @override
+  bool get isConstant => key == null;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+    if (key case final value?) return 'Strings.of(context).$value';
+    final entries = <String>[for (final MapEntry(:key, :value) in texts.entries) "'$key': ${_quote(value)}"];
+    return '${StandardValue._const(this, isInConstant: isInConstant)}<String, String>{${entries.join(', ')}}';
+  }
+
+  static String _quote(String text) => "'${text.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";
+
+  @override
+  Object toJson() => <String, Object?>{
+    'localized': key == null ? <String, Object?>{'texts': texts} : <String, Object?>{'key': key},
+  };
+
+  @override
+  void props(ParityProps props) => props
+    ..value('key', key)
+    ..value('texts', texts);
+}
+
+/// A design choice made per platform of a family, as `ThemeFont` gives a font for Android and one for iOS, written
+/// `{"perPlatform": {"type": "LaunchIcon", "values": {"android": ..., "ios": ...}}}`.
+///
+/// The app never holds a value per platform otherwise; this is kept for what each system draws its own way.
+final class PerPlatformStandard extends StandardValue {
+  /// The class that takes the values, such as `ThemeFont`.
+  final String type;
+
+  /// The value of each platform, by platform.
+  final Map<HostPlatform, StandardValue> values;
+
+  /// A [type] built from [values].
+  const PerPlatformStandard({required this.type, required this.values});
+
+  factory PerPlatformStandard._read(JsonReader json) {
+    final perPlatform = json.object('perPlatform');
+    return PerPlatformStandard(
+      type: perPlatform.string('type'),
+      values: readPlatformMap(
+        perPlatform,
+        'values',
+        (map, key) => StandardValue.read(map.raw(key), path: map.pathOf(key)),
+      ),
+    );
+  }
+
+  @override
+  bool get isConstant => values.values.every((value) => value.isConstant);
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+    final isInner = isInConstant || isConstant;
+    final arguments = <String>[
+      for (final MapEntry(:key, :value) in values.entries)
+        '${key.name}: ${value.dartSource(tokens: tokens, isInConstant: isInner)}',
+    ];
+    return '${StandardValue._const(this, isInConstant: isInConstant)}$type(${arguments.join(', ')})';
+  }
+
+  @override
+  Object toJson() => <String, Object?>{
+    'perPlatform': <String, Object?>{'type': type, 'values': platformMapJson(values, (value) => value.toJson())},
+  };
+
+  @override
+  List<StandardValue> get children => values.values.toList();
+
+  @override
+  void props(ParityProps props) => props
+    ..value('type', type)
+    ..value('values', values);
+}
+
+/// A width and a height in logical pixels, written `{"size": {"width": 1280, "height": 800}}`.
+final class SizeStandard extends StandardValue {
+  /// The width.
+  final num width;
+
+  /// The height.
+  final num height;
+
+  /// A size of [width] by [height].
+  const SizeStandard({required this.width, required this.height});
+
+  factory SizeStandard._read(JsonReader json) {
+    final size = json.object('size');
+    return SizeStandard(
+      width: size.optionalNumber('width') ?? (throw size.missing('width')),
+      height: size.optionalNumber('height') ?? (throw size.missing('height')),
+    );
+  }
+
+  @override
+  bool get isConstant => true;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+      '${StandardValue._const(this, isInConstant: isInConstant)}Size(${StandardValue._number(width)}, '
+      '${StandardValue._number(height)})';
+
+  @override
+  Object toJson() => <String, Object?>{
+    'size': <String, Object?>{'width': width, 'height': height},
+  };
+
+  @override
+  void props(ParityProps props) => props
+    ..value('width', width)
+    ..value('height', height);
+}
+
+/// A point in logical pixels, across then down, written `{"point": {"x": 0, "y": 28}}`.
+final class PointStandard extends StandardValue {
+  /// The distance across.
+  final num x;
+
+  /// The distance down.
+  final num y;
+
+  /// The point at [x] and [y].
+  const PointStandard({required this.x, required this.y});
+
+  factory PointStandard._read(JsonReader json) {
+    final point = json.object('point');
+    return PointStandard(x: point.optionalNumber('x') ?? 0, y: point.optionalNumber('y') ?? 0);
+  }
+
+  @override
+  bool get isConstant => true;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+      '${StandardValue._const(this, isInConstant: isInConstant)}Offset(${StandardValue._number(x)}, '
+      '${StandardValue._number(y)})';
+
+  @override
+  Object toJson() => <String, Object?>{
+    'point': <String, Object?>{'x': x, 'y': y},
+  };
+
+  @override
+  void props(ParityProps props) => props
+    ..value('x', x)
+    ..value('y', y);
+}
+
+/// Several values of one enum, such as the orientations an app allows, written
+/// `{"enumSet": {"type": "Orientation", "values": ["portrait", "landscape"]}}`.
+final class EnumSetStandard extends StandardValue {
+  /// The enum, such as `Orientation`.
+  final String type;
+
+  /// The values, without repeats, in their order.
+  final List<String> values;
+
+  /// The [values] of [type].
+  const EnumSetStandard({required this.type, required this.values});
+
+  factory EnumSetStandard._read(JsonReader json) {
+    final set = json.object('enumSet');
+    return EnumSetStandard(type: set.string('type'), values: set.strings('values'));
+  }
+
+  @override
+  bool get isConstant => true;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+      '${StandardValue._const(this, isInConstant: isInConstant)}<$type>[${values.map((value) => '$type.$value').join(', ')}]';
+
+  @override
+  Object toJson() => <String, Object?>{
+    'enumSet': <String, Object?>{'type': type, 'values': values},
+  };
+
+  @override
+  void props(ParityProps props) => props
+    ..value('type', type)
+    ..value('values', values);
+}
+
+/// A file copied into the project as it is, such as the `.icon` Icon Composer makes, written
+/// `{"file": "assets/app/AppIcon.icon"}`.
+final class FileStandard extends StandardValue {
+  /// The path of the file, from the root of the project.
+  final String path;
+
+  /// The file at [path].
+  const FileStandard(this.path);
+
+  factory FileStandard._read(JsonReader json) => FileStandard(json.string('file'));
+
+  @override
+  bool get isConstant => true;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => "'$path'";
+
+  @override
+  Object toJson() => <String, Object?>{'file': path};
+
+  @override
+  void props(ParityProps props) => props.value('path', path);
 }
 
 /// A value of a kind a newer version of the format added, kept as it was read so that it is written back unchanged.

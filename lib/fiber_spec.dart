@@ -30,18 +30,29 @@
 /// The single description of the Fiber widgets, their facets and the parts of a theme.
 library;
 
+export 'package:fiber_spec/src/app/app_section_spec.dart';
+export 'package:fiber_spec/src/app/app_spec.dart';
+export 'package:fiber_spec/src/app/native_target_kind.dart';
+export 'package:fiber_spec/src/app/native_target_spec.dart';
 export 'package:fiber_spec/src/documents/component_spec.dart';
 export 'package:fiber_spec/src/documents/node_spec.dart';
 export 'package:fiber_spec/src/facets/facet_spec.dart';
 export 'package:fiber_spec/src/facets/states_spec.dart';
+export 'package:fiber_spec/src/fields/applier.dart';
+export 'package:fiber_spec/src/fields/availability.dart';
+export 'package:fiber_spec/src/fields/field_scope.dart';
 export 'package:fiber_spec/src/fields/field_spec.dart' show FieldSpec;
 export 'package:fiber_spec/src/fields/field_unit.dart';
+export 'package:fiber_spec/src/fields/image_constraints_spec.dart';
 export 'package:fiber_spec/src/fields/render_status.dart';
 export 'package:fiber_spec/src/fields/rendering_spec.dart';
+export 'package:fiber_spec/src/fields/safe_area_shape.dart';
 export 'package:fiber_spec/src/fields/spec_default.dart';
 export 'package:fiber_spec/src/format/spec_error_code.dart';
 export 'package:fiber_spec/src/format/spec_format_exception.dart';
 export 'package:fiber_spec/src/platform_family.dart';
+export 'package:fiber_spec/src/platforms/host_platform.dart';
+export 'package:fiber_spec/src/platforms/platform_spec.dart';
 export 'package:fiber_spec/src/spec/spec.dart';
 export 'package:fiber_spec/src/spec/spec_problem.dart';
 export 'package:fiber_spec/src/spec/spec_problem_code.dart';
