@@ -31,13 +31,16 @@ import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_spec/src/fields/field_spec.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:fiber_spec/src/platform_family.dart';
+import 'package:fiber_spec/src/widgets/slot_spec.dart';
+import 'package:fiber_spec/src/widgets/widget_kind.dart';
 import 'package:fiber_spec/src/widgets/widget_variants_spec.dart';
 import 'package:meta/meta.dart';
 
-/// One widget: the widget of fiber_app that draws it, its style, its slots, its other parameters and, for a widget
-/// the app generates, where its variants come from.
+/// One widget: how the app gets it, its style, its slots, what it shows, how it behaves, the states it takes and its
+/// variants.
 ///
-/// Its facets and parts are those of its [style]:
+/// Its facets and parts are those of its [style]. An editor shows the [content] first, such as the label, then the
+/// [parameters], such as the callbacks, and lets the user try only the [states] the widget takes:
 ///
 /// ```dart
 /// final pressable = Spec.current.widgetNamed('Pressable')!;
@@ -48,11 +51,14 @@ final class WidgetSpec with Parity {
   /// The name of the widget the app uses, such as `Pressable`.
   final String name;
 
+  /// How the app gets the widget.
+  final WidgetKind kind;
+
   /// The widget of fiber_app that draws it, such as `RawPressable`; the same as [name] when the app uses it as it is.
   final String rawWidget;
 
-  /// The style the widget takes, the name of a style of the description.
-  final String style;
+  /// The style the widget takes, the name of a style of the description, or null when it takes none, such as a gap.
+  final String? style;
 
   /// What the widget is for, in a sentence.
   final String doc;
@@ -63,74 +69,115 @@ final class WidgetSpec with Parity {
   /// The families of devices the widget is written for.
   final List<PlatformFamily> families;
 
-  /// The parameters that take a widget, such as `child` or `leading`.
-  final List<FieldSpec> slots;
+  /// The places that take other widgets, such as `child` or `leading`.
+  final List<SlotSpec> slots;
+
+  /// The parameters that say what the widget shows, such as its label or its value.
+  final List<FieldSpec> content;
 
   /// The other parameters, such as the callbacks and the flags of state.
   final List<FieldSpec> parameters;
 
-  /// Where the variants of a generated widget come from, or null when the app uses [rawWidget] as it is.
+  /// The states the widget takes, by name, such as `pressed` or `disabled`; the others never show on it.
+  final List<String> states;
+
+  /// Where the variants of the widget come from, or null when it has none.
   final WidgetVariantsSpec? variants;
+
+  /// The names the entry had before, the latest last, such as `FiberSurface`, so that a document written with an
+  /// older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
 
   /// The widget [name].
   const WidgetSpec({
     required this.name,
     required this.rawWidget,
-    required this.style,
     required this.families,
+    this.kind = WidgetKind.raw,
+    this.style,
     this.doc = '',
     this.file = '',
-    this.slots = const <FieldSpec>[],
+    this.slots = const <SlotSpec>[],
+    this.content = const <FieldSpec>[],
     this.parameters = const <FieldSpec>[],
+    this.states = const <String>[],
     this.variants,
+    this.renamedFrom = const <String>[],
+    this.deprecated,
   });
 
-  /// Reads a widget from the JSON of a description.
+  /// Reads a widget from the JSON of a description; a kind this version does not know reads as raw.
   @internal
   factory WidgetSpec.read(JsonReader json) => WidgetSpec(
     name: json.string('name'),
+    kind: json.optionalEnum('kind', WidgetKind.values) ?? WidgetKind.raw,
     rawWidget: json.string('rawWidget'),
-    style: json.string('style'),
+    style: json.optionalString('style'),
     families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
-    slots: json.objects('slots', FieldSpec.read),
+    slots: json.objects('slots', SlotSpec.read),
+    content: json.objects('content', FieldSpec.read),
     parameters: json.objects('parameters', FieldSpec.read),
+    states: json.strings('states'),
     variants: switch (json.optionalObject('variants')) {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
       null => null,
     },
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
   );
 
   /// Whether the app gets the widget from the build, one constructor per variant.
-  bool get isGenerated => variants != null;
+  bool get isGenerated => kind == WidgetKind.themed;
 
-  /// The slot or parameter named [name], or null when the widget has none.
-  FieldSpec? parameterNamed(String name) => fieldIn(slots, name) ?? fieldIn(parameters, name);
+  /// The slot named [name], or null when the widget has none.
+  SlotSpec? slotNamed(String name) {
+    for (final slot in slots) {
+      if (slot.name == name) return slot;
+    }
+    return null;
+  }
+
+  /// The parameter of [content] or [parameters] named [name], or null when the widget has none.
+  FieldSpec? parameterNamed(String name) => fieldIn(content, name) ?? fieldIn(parameters, name);
 
   /// The widget as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
+    'kind': kind.name,
     'rawWidget': rawWidget,
-    'style': style,
+    if (style case final value?) 'style': value,
     'families': <String>[for (final family in families) family.name],
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
     if (slots.isNotEmpty) 'slots': <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
+    if (content.isNotEmpty) 'content': <Map<String, Object?>>[for (final field in content) field.toJson()],
     if (parameters.isNotEmpty)
       'parameters': <Map<String, Object?>>[for (final parameter in parameters) parameter.toJson()],
+    if (states.isNotEmpty) 'states': states,
     if (variants case final value?) 'variants': value.toJson(),
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
   void props(ParityProps props) => props
     ..value('name', name)
+    ..value('kind', kind)
     ..value('rawWidget', rawWidget)
     ..value('style', style)
     ..value('doc', doc)
     ..value('file', file)
     ..value('families', families)
     ..value('slots', slots)
+    ..value('content', content)
     ..value('parameters', parameters)
-    ..value('variants', variants);
+    ..value('states', states)
+    ..value('variants', variants)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated);
 }

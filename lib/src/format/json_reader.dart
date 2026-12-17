@@ -110,36 +110,29 @@ final class JsonReader {
   /// The object at [key], or null when it is absent.
   JsonReader? optionalObject(String key) => has(key) ? object(key) : null;
 
-  /// The value of [values] named by the text at [key], or null when the key is absent.
+  /// The value of the enum named at [key] among [values], or null when the key is missing or names a value this
+  /// version of the package does not know, which a newer description may add.
   T? optionalEnum<T extends Enum>(String key, List<T> values) {
     final name = optionalString(key);
-    if (name == null) return null;
-    return enumAt(name, values, path: pathOf(key));
+    return name == null ? null : enumNamed(name, values);
   }
 
-  /// The values of [values] named by the texts at [key], or null when the key is absent.
+  /// The values of the enum named at [key] among [values], skipping those this version of the package does not know,
+  /// or null when the key is missing.
   List<T>? optionalEnums<T extends Enum>(String key, List<T> values) {
     if (!has(key)) return null;
-    final names = strings(key);
-    return <T>[
-      for (var index = 0; index < names.length; index++) enumAt(names[index], values, path: '${pathOf(key)}[$index]'),
-    ];
+    return <T>[for (final name in strings(key)) ?enumNamed(name, values)];
   }
 
-  /// The error of a key that must be there.
   SpecFormatException missing(String key) =>
       SpecFormatException(code: SpecErrorCode.missingKey, path: pathOf(key), message: 'the key is required.');
 
-  /// The value of [values] named [name], found at [path].
-  static T enumAt<T extends Enum>(String name, List<T> values, {required String path}) {
+  /// The value named [name] among [values], or null when there is none.
+  static T? enumNamed<T extends Enum>(String name, List<T> values) {
     for (final value in values) {
       if (value.name == name) return value;
     }
-    throw SpecFormatException(
-      code: SpecErrorCode.unknownName,
-      path: path,
-      message: '"$name" is not one of ${values.map((value) => value.name).join(', ')}.',
-    );
+    return null;
   }
 
   List<Object?> _list(String key) {

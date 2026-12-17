@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_spec/src/documents/component_spec.dart';
+import 'package:fiber_spec/src/documents/node_spec.dart';
 import 'package:fiber_spec/src/facets/facet_spec.dart';
 import 'package:fiber_spec/src/fields/field_spec.dart';
 import 'package:fiber_spec/src/fields/spec_default.dart';
@@ -41,8 +43,10 @@ import 'package:fiber_spec/src/values/enum_spec.dart';
 import 'package:fiber_spec/src/values/value_kind.dart';
 import 'package:fiber_spec/src/values/value_spec.dart';
 import 'package:fiber_spec/src/values/variant_spec.dart';
+import 'package:fiber_spec/src/widgets/slot_spec.dart';
 import 'package:fiber_spec/src/widgets/style_spec.dart';
 import 'package:fiber_spec/src/widgets/widget_spec.dart';
+import 'package:fiber_spec/src/widgets/widget_variants_spec.dart';
 import 'package:meta/meta.dart';
 
 /// Finds what does not hold together in the content of a description.
@@ -71,6 +75,8 @@ final class SpecChecker {
   final List<ThemePartSpec> _themeParts;
   final List<ValueSpec> _values;
   final List<EnumSpec> _enums;
+  final List<ComponentSpec> _components;
+  final List<String> _states;
   final List<SpecProblem> _problems = <SpecProblem>[];
   final Set<String> _knownTypes = <String>{};
 
@@ -82,6 +88,8 @@ final class SpecChecker {
     required this._themeParts,
     required this._values,
     required this._enums,
+    this._components = const <ComponentSpec>[],
+    this._states = const <String>[],
   });
 
   /// Every problem of the content, in the order of the description.
@@ -125,6 +133,7 @@ final class SpecChecker {
     _checkStyles();
     _checkWidgets();
     _checkThemeParts();
+    _checkComponents();
     return List<SpecProblem>.unmodifiable(_problems);
   }
 
@@ -149,27 +158,139 @@ final class SpecChecker {
   }
 
   void _checkWidgets() {
-    final styleNames = _styles.map((style) => style.name).toSet();
-    final partNames = _themeParts.map((part) => part.name).toSet();
+    _unique('widgets', <String>[
+      for (final widget in _widgets) widget.name,
+      for (final value in _components) value.name,
+    ]);
     for (final widget in _widgets) {
       final path = 'widgets[${widget.name}]';
-      if (!styleNames.contains(widget.style)) {
-        _add(SpecProblemCode.unknownStyle, '$path.style', 'names an unknown style, "${widget.style}".');
+      if (widget.style case final style? when !_styles.any((known) => known.name == style)) {
+        _add(SpecProblemCode.unknownStyle, '$path.style', 'names an unknown style, "$style".');
       }
-      if (widget.variants case final variants? when !partNames.contains(variants.themePart)) {
+      _variants(path, widget.variants);
+      _parameters(path, widget.families, slots: widget.slots, content: widget.content, parameters: widget.parameters);
+      for (final state in widget.states) {
+        if (!_states.contains(state))
+          _add(SpecProblemCode.unknownState, '$path.states', 'names an unknown state, "$state".');
+      }
+    }
+  }
+
+  void _checkComponents() {
+    for (final component in _components) {
+      final path = 'components[${component.name}]';
+      _variants(path, component.variants);
+      _parameters(
+        path,
+        component.families,
+        slots: component.slots,
+        content: component.content,
+        parameters: component.parameters,
+      );
+      _node('$path.tree', component.tree);
+    }
+  }
+
+  void _variants(String path, WidgetVariantsSpec? variants) {
+    if (variants == null) return;
+    if (variants.themePart case final part? when !_themeParts.any((known) => known.name == part)) {
+      _add(SpecProblemCode.unknownThemePart, '$path.variants', 'names an unknown part of the theme, "$part".');
+    }
+    _unique('$path.variants.axes', variants.axes.map((axis) => axis.name));
+    for (final axis in variants.axes) {
+      _unique('$path.variants.axes[${axis.name}].values', axis.values);
+      if (axis.defaultValue case final value? when !axis.values.contains(value)) {
         _add(
-          SpecProblemCode.unknownThemePart,
-          '$path.variants',
-          'names an unknown part of the theme, "${variants.themePart}".',
+          SpecProblemCode.unknownMember,
+          '$path.variants.axes[${axis.name}]',
+          'takes "$value" by default, not one of its values.',
         );
       }
-      _unique('$path.parameters', <String>[
-        for (final field in widget.slots) field.name,
-        for (final field in widget.parameters) field.name,
-      ]);
-      _fields('$path.slots', widget.slots, owner: widget.families, isUniqueChecked: false);
-      _fields('$path.parameters', widget.parameters, owner: widget.families, isUniqueChecked: false);
     }
+  }
+
+  void _parameters(
+    String path,
+    List<PlatformFamily> families, {
+    required List<SlotSpec> slots,
+    required List<FieldSpec> content,
+    required List<FieldSpec> parameters,
+  }) {
+    _unique('$path.parameters', <String>[
+      for (final slot in slots) slot.name,
+      for (final field in content) field.name,
+      for (final field in parameters) field.name,
+    ]);
+    for (final slot in slots) {
+      for (final name in slot.accepts) {
+        if (!_isBuildable(name)) {
+          _add(SpecProblemCode.unknownWidget, '$path.slots[${slot.name}]', 'accepts an unknown widget, "$name".');
+        }
+      }
+    }
+    _fields('$path.content', content, owner: families, isUniqueChecked: false);
+    _fields('$path.parameters', parameters, owner: families, isUniqueChecked: false);
+  }
+
+  bool _isBuildable(String name) =>
+      _widgets.any((widget) => widget.name == name) || _components.any((component) => component.name == name);
+
+  void _node(String path, NodeSpec node) {
+    final nodePath = node.id.isEmpty ? path : '$path[${node.id}]';
+    final name = node.widget ?? node.component;
+    if ((node.widget == null) == (node.component == null)) {
+      _add(SpecProblemCode.unknownWidget, nodePath, 'builds a widget or a component, and only one.');
+    } else if (!_isBuildable(name!)) {
+      _add(SpecProblemCode.unknownWidget, nodePath, 'builds an unknown widget, "$name".');
+    } else {
+      final widget = _widgetNamed(name);
+      final component = _componentNamed(name);
+      final slots = widget?.slots ?? component!.slots;
+      final fields = <FieldSpec>[
+        ...?widget?.content,
+        ...?widget?.parameters,
+        ...?component?.content,
+        ...?component?.parameters,
+      ];
+      final facets = <String>[
+        for (final style in _styles)
+          if (style.name == widget?.style) ...style.facets,
+      ];
+      for (final key in node.slots.keys) {
+        if (!slots.any((slot) => slot.name == key))
+          _add(SpecProblemCode.unknownMember, nodePath, 'fills "$key", which $name does not have.');
+      }
+      for (final key in <String>[...node.content.keys, ...node.parameters.keys]) {
+        if (fieldIn(fields, key) == null)
+          _add(SpecProblemCode.unknownMember, nodePath, 'sets "$key", which $name does not have.');
+      }
+      for (final key in node.facets.keys) {
+        if (!facets.contains(key))
+          _add(SpecProblemCode.unknownFacet, nodePath, 'sets "$key", which $name does not take.');
+      }
+    }
+    for (final value in node.values) {
+      _standard(nodePath, value);
+    }
+    for (final MapEntry(:key, value: children) in node.slots.entries) {
+      for (var index = 0; index < children.length; index++) {
+        _node('$nodePath.slots[$key][$index]', children[index]);
+      }
+    }
+  }
+
+  WidgetSpec? _widgetNamed(String name) {
+    for (final widget in _widgets) {
+      if (widget.name == name) return widget;
+    }
+    return null;
+  }
+
+  ComponentSpec? _componentNamed(String name) {
+    for (final component in _components) {
+      if (component.name == name) return component;
+    }
+    return null;
   }
 
   void _checkThemeParts() {
@@ -198,6 +319,10 @@ final class SpecChecker {
       _type('$fieldPath.type', field.type, typeParameters);
       _default(fieldPath, field);
       _bounds(fieldPath, field);
+      for (final token in field.tokens) {
+        if (!_isTokenGroup(token))
+          _add(SpecProblemCode.unknownToken, '$fieldPath.tokens', 'names an unknown part or group, "$token".');
+      }
       if (field.standard case final standard?) _standard('$fieldPath.standard', standard);
       for (final MapEntry(key: family, value: standard) in field.standards.entries) {
         _standard('$fieldPath.standards.${family.name}', standard);
@@ -282,29 +407,24 @@ final class SpecChecker {
         }
       }
     }
-    _enumStandards(path, standard);
+    _members(path, standard);
   }
 
-  void _enumStandards(String path, StandardValue standard) {
-    final values = switch (standard) {
-      EnumStandard() => <StandardValue>[standard],
-      TokenStandard(:final alpha) => <StandardValue>[?alpha],
-      ObjectStandard(:final positional, :final fields) => <StandardValue>[...positional, ...fields.values],
-      ListStandard(:final items) => items,
-      _ => const <StandardValue>[],
-    };
-    for (final value in values) {
-      if (value is! EnumStandard) {
-        _enumStandards(path, value);
-        continue;
-      }
-      for (final candidate in _enums) {
-        if (candidate.name == value.type &&
-            candidate.values.isNotEmpty &&
-            !candidate.valueNames.contains(value.value)) {
-          _add(SpecProblemCode.unknownMember, path, 'names "${value.value}", which is not a value of ${value.type}.');
+  void _members(String path, StandardValue standard) {
+    switch (standard) {
+      case EnumStandard(:final type, :final value):
+        for (final candidate in _enums) {
+          if (candidate.name == type && candidate.values.isNotEmpty && !candidate.valueNames.contains(value)) {
+            _add(SpecProblemCode.unknownMember, path, 'names "$value", which is not a value of $type.');
+          }
         }
-      }
+      case InstanceStandard(:final component) when !_components.any((known) => known.name == component):
+        _add(SpecProblemCode.unknownWidget, path, 'builds an unknown component, "$component".');
+      default:
+        break;
+    }
+    for (final child in standard.children) {
+      _members(path, child);
     }
   }
 
@@ -330,6 +450,16 @@ final class SpecChecker {
       }
     }
     return null;
+  }
+
+  bool _isTokenGroup(String path) {
+    final names = path.split('.');
+    for (final part in _themeParts) {
+      if (part.name != names.first) continue;
+      if (names.length == 1) return true;
+      if (names.length == 2 && part.groupNamed(names[1]) != null) return true;
+    }
+    return false;
   }
 
   static List<String> _names(List<FieldSpec> fields) => <String>[for (final field in fields) field.name];

@@ -65,6 +65,13 @@ final class FacetSpec with Parity {
   /// The fields of the facet, in the order of its constructor.
   final List<FieldSpec> fields;
 
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// The facet [name].
   const FacetSpec({
     required this.name,
@@ -74,6 +81,8 @@ final class FacetSpec with Parity {
     required this.fields,
     this.doc = '',
     this.file = '',
+    this.renamedFrom = const <String>[],
+    this.deprecated,
   });
 
   /// Reads a facet from the JSON of a description.
@@ -86,6 +95,8 @@ final class FacetSpec with Parity {
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
     fields: json.objects('fields', FieldSpec.read),
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
   );
 
   /// Whether the facet is written for [family].
@@ -103,6 +114,8 @@ final class FacetSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -113,5 +126,7 @@ final class FacetSpec with Parity {
     ..value('families', families)
     ..value('doc', doc)
     ..value('file', file)
-    ..value('fields', fields);
+    ..value('fields', fields)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated);
 }

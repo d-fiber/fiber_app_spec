@@ -31,6 +31,7 @@ import 'dart:convert';
 
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_spec/src/data/spec_json.g.dart';
+import 'package:fiber_spec/src/documents/component_spec.dart';
 import 'package:fiber_spec/src/facets/facet_spec.dart';
 import 'package:fiber_spec/src/facets/states_spec.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
@@ -92,6 +93,9 @@ final class Spec with Parity {
   /// Every enum a field takes.
   final List<EnumSpec> enums;
 
+  /// Every component built from the widgets, with the tree of nodes it draws.
+  final List<ComponentSpec> components;
+
   /// A description of fiber_app [fiberApp].
   const Spec({
     required this.fiberApp,
@@ -99,6 +103,7 @@ final class Spec with Parity {
     this.facets = const <FacetSpec>[],
     this.styles = const <StyleSpec>[],
     this.widgets = const <WidgetSpec>[],
+    this.components = const <ComponentSpec>[],
     this.themeParts = const <ThemePartSpec>[],
     this.values = const <ValueSpec>[],
     this.enums = const <EnumSpec>[],
@@ -123,6 +128,7 @@ final class Spec with Parity {
       facets: reader.objects('facets', FacetSpec.read),
       styles: reader.objects('styles', StyleSpec.read),
       widgets: reader.objects('widgets', WidgetSpec.read),
+      components: reader.objects('components', ComponentSpec.read),
       themeParts: reader.objects('themeParts', ThemePartSpec.read),
       values: reader.objects('values', ValueSpec.read),
       enums: reader.objects('enums', EnumSpec.read),
@@ -148,9 +154,11 @@ final class Spec with Parity {
     facets: facets,
     styles: styles,
     widgets: widgets,
+    components: components,
     themeParts: themeParts,
     values: values,
     enums: enums,
+    states: <String>[...states.inLayer, ...states.layers],
   ).check();
 
   /// Whether an app whose lock file holds fiber_app [fiberAppVersion] has everything this description names.
@@ -172,6 +180,9 @@ final class Spec with Parity {
   /// The widget named [name], such as `Pressable`, or null when there is none.
   WidgetSpec? widgetNamed(String name) => _findNamed(widgets, name, (widget) => widget.name);
 
+  /// The component named [name], such as `TaskRow`, or null when there is none.
+  ComponentSpec? componentNamed(String name) => _findNamed(components, name, (component) => component.name);
+
   /// The part of the theme held by the field [name] of `Theme`, such as `spacing`, or null when there is none.
   ThemePartSpec? themePartNamed(String name) => _findNamed(themeParts, name, (part) => part.name);
 
@@ -187,7 +198,7 @@ final class Spec with Parity {
 
   /// The facets [widget] takes through its style, in the order of the style; empty when its style is unknown.
   List<FacetSpec> facetsOf(WidgetSpec widget) => <FacetSpec>[
-    for (final name in styleNamed(widget.style)?.facets ?? const <String>[]) ?facetNamed(name),
+    for (final name in styleNamed(widget.style ?? '')?.facets ?? const <String>[]) ?facetNamed(name),
   ];
 
   /// The facets [widget] takes that are written for [family], such as no `pointer` on mobile.
@@ -204,6 +215,8 @@ final class Spec with Parity {
     'facets': <Map<String, Object?>>[for (final facet in facets) facet.toJson()],
     'styles': <Map<String, Object?>>[for (final style in styles) style.toJson()],
     'widgets': <Map<String, Object?>>[for (final widget in widgets) widget.toJson()],
+    if (components.isNotEmpty)
+      'components': <Map<String, Object?>>[for (final component in components) component.toJson()],
     'themeParts': <Map<String, Object?>>[for (final part in themeParts) part.toJson()],
     'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
     'enums': <Map<String, Object?>>[for (final value in enums) value.toJson()],
@@ -219,6 +232,7 @@ final class Spec with Parity {
     ..value('facets', facets)
     ..value('styles', styles)
     ..value('widgets', widgets)
+    ..value('components', components)
     ..value('themeParts', themeParts)
     ..value('values', values)
     ..value('enums', enums);

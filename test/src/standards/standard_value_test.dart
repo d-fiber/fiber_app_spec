@@ -44,6 +44,20 @@ const String _shadows =
     'BoxShadow(color: const ThemeColor(light: Color(0xFF000000), dark: Color(0xFF000000)).color, '
     'offset: const Offset(1, 0), spreadRadius: 2)]';
 
+const String _contrasts =
+    'const ThemeColor(light: Color(0xFF007AFF), dark: Color(0xFF0A84FF), '
+    'mediumContrast: ThemeColor(light: Color(0xFF0060DF), dark: Color(0xFF2C91FF)), '
+    'highContrast: ThemeColor(light: Color(0xFF0040DD), dark: Color(0xFF409CFF)), '
+    'elevated: ThemeColor(light: Color(0xFFFF0000), dark: Color(0x00000000))).color';
+
+const String _displayP3 =
+    'const ThemeColor(light: Color.from(alpha: 1, red: 1, green: 0, blue: 0, colorSpace: ColorSpace.displayP3), '
+    'dark: Color.from(alpha: 0.5019607843137255, red: 0, green: 0, blue: 0, colorSpace: ColorSpace.displayP3)).color';
+
+const String _radial =
+    'RadialGradient(colors: <Color>[const ShadowColors().primary, brandAt(0.5)], stops: <double>[0, 1], '
+    'radius: 0.5)';
+
 SpecErrorCode? _errorOf(Object? json) {
   try {
     _read(json);
@@ -107,13 +121,71 @@ void main() {
           },
         },
         <String, Object?>{'code': 'Fill.none'},
+        <String, Object?>{
+          'color': <String, Object?>{
+            'light': '0xFF007AFF',
+            'dark': '0xFF0A84FF',
+            'mediumContrast': <String, Object?>{'light': '0xFF0060DF', 'dark': '0xFF2C91FF'},
+            'highContrast': <String, Object?>{'light': '0xFF0040DD', 'dark': '0xFF409CFF'},
+            'elevated': <String, Object?>{'light': '0xFF007AFF', 'dark': '0xFF0A84FF', 'space': 'displayP3'},
+            'isDynamicAccent': true,
+          },
+        },
+        <String, Object?>{
+          'insets': <String, Object?>{'start': 1, 'top': 2, 'end': 3, 'bottom': 4},
+        },
+        <String, Object?>{
+          'gradient': <String, Object?>{
+            'kind': 'linear',
+            'colors': <Object?>[
+              <String, Object?>{'token': 'colors.shadow.primary'},
+              <String, Object?>{'brand': 0.5},
+            ],
+            'stops': <Object?>[0, 1],
+            'fields': <String, Object?>{
+              'begin': <String, Object?>{'code': 'Alignment.topCenter'},
+            },
+          },
+        },
+        <String, Object?>{'asset': 'images.logo'},
+        <String, Object?>{'icon': 'add'},
+        <String, Object?>{'string': 'task.save'},
+        <String, Object?>{
+          'string': 'task.count',
+          'arguments': <String, Object?>{
+            'count': <String, Object?>{'bind': 'state.count'},
+          },
+        },
+        <String, Object?>{'bind': 'state.title'},
+        <String, Object?>{
+          'action': <String, Object?>{'method': 'save', 'isContextPassed': true, 'isValuePassed': true},
+        },
+        <String, Object?>{
+          'instance': <String, Object?>{
+            'component': 'TaskRow',
+            'parameters': <String, Object?>{
+              'title': <String, Object?>{'bind': 'task.title'},
+            },
+            'facets': <String, Object?>{
+              'spacing': <String, Object?>{'code': 'SpacingFacet.none'},
+            },
+          },
+        },
+        <String, Object?>{
+          'responsive': <String, Object?>{'compact': 16, 'expanded': 24},
+        },
+        <String, Object?>{
+          'shape': <String, Object?>{'sides': 6},
+        },
       ];
 
       // Act
       final written = <Object>[for (final json in jsons) _read(json).toJson()];
+      final readTwice = <bool>[for (final json in jsons) _read(json) == _read(json)];
 
       // Assert
       expect(written, jsons);
+      expect(readTwice, everyElement(isTrue));
     });
 
     test('reads insets given side by side with zero for a missing side', () {
@@ -147,7 +219,7 @@ void main() {
       final jsons = <Object?>[
         'text',
         null,
-        <String, Object?>{'unknown': 1},
+        <String, Object?>{},
         <String, Object?>{'enum': 'inter'},
         <String, Object?>{'enum': 'FontFamily.'},
         <String, Object?>{
@@ -169,6 +241,22 @@ void main() {
         <String, Object?>{
           'shadows': <Object?>[<String, Object?>{}],
         },
+        <String, Object?>{
+          'gradient': <String, Object?>{'kind': 'conic', 'colors': <Object?>[]},
+        },
+        <String, Object?>{
+          'gradient': <String, Object?>{
+            'kind': 'linear',
+            'colors': <Object?>[],
+            'stops': <Object?>['a'],
+          },
+        },
+        <String, Object?>{
+          'gradient': <String, Object?>{'kind': 'linear', 'colors': 1},
+        },
+        <String, Object?>{
+          'responsive': <String, Object?>{'medium': 1},
+        },
       ];
 
       // Act
@@ -187,6 +275,10 @@ void main() {
         SpecErrorCode.notAList,
         SpecErrorCode.notAList,
         SpecErrorCode.wrongType,
+        SpecErrorCode.missingKey,
+        SpecErrorCode.wrongType,
+        SpecErrorCode.wrongType,
+        SpecErrorCode.notAList,
         SpecErrorCode.missingKey,
       ]);
     });
@@ -214,6 +306,45 @@ void main() {
         const InsetsStandard.all(16),
         const InsetsStandard(left: 1, top: 2, right: 3, bottom: 4),
         const CodeStandard('Fill.none'),
+        const ColorStandard(
+          light: 0xFF007AFF,
+          dark: 0xFF0A84FF,
+          highContrast: ColorStandard(light: 0xFF0040DD, dark: 0xFF409CFF),
+          elevated: ColorStandard(light: 0xFFFF0000, dark: 0x00000000),
+          mediumContrast: ColorStandard(light: 0xFF0060DF, dark: 0xFF2C91FF),
+        ),
+        const ColorStandard(light: 0xFF007AFF, dark: 0xFF0A84FF, isDynamicAccent: true),
+        const ColorStandard(light: 0xFFFF0000, dark: 0x80000000, isDisplayP3: true),
+        const InsetsStandard.directional(start: 1, top: 2, end: 3, bottom: 4),
+        const InsetsStandard.directional(start: 8, top: 8, end: 8, bottom: 8),
+        const GradientStandard(
+          kind: 'radial',
+          colors: <StandardValue>[TokenStandard('colors.shadow.primary'), BrandStandard(0.5)],
+          stops: <num>[0, 1],
+          fields: <String, StandardValue>{'radius': NumberStandard(0.5)},
+        ),
+        const GradientStandard(
+          kind: 'sweep',
+          colors: <StandardValue>[CodeStandard('Color(0xFF000000)'), CodeStandard('Color(0xFFFFFFFF)')],
+        ),
+        const AssetStandard('images.logo'),
+        const IconStandard('add'),
+        const StringStandard('task.save'),
+        const StringStandard('task.count', arguments: <String, StandardValue>{'count': BindStandard('state.count')}),
+        const BindStandard('state.title'),
+        const ActionStandard('save'),
+        const ActionStandard('open', isContextPassed: true),
+        const ActionStandard('toggle', isValuePassed: true),
+        const InstanceStandard(
+          'TaskRow',
+          parameters: <String, StandardValue>{'title': BindStandard('task.title')},
+          facets: <String, StandardValue>{'spacing': CodeStandard('SpacingFacet.none')},
+        ),
+        const ResponsiveStandard(<String, StandardValue>{
+          'compact': NumberStandard(16),
+          'expanded': NumberStandard(24),
+        }),
+        const ResponsiveStandard(<String, StandardValue>{'compact': TokenStandard('interaction.pressed')}),
       ];
 
       // Act
@@ -236,6 +367,24 @@ void main() {
         'const EdgeInsets.all(16)',
         'const EdgeInsets.fromLTRB(1, 2, 3, 4)',
         'Fill.none',
+        _contrasts,
+        'const ThemeColor.dynamicAccent(light: Color(0xFF007AFF), dark: Color(0xFF0A84FF)).color',
+        _displayP3,
+        'const EdgeInsetsDirectional.fromSTEB(1, 2, 3, 4)',
+        'const EdgeInsets.all(8)',
+        _radial,
+        'SweepGradient(colors: <Color>[Color(0xFF000000), Color(0xFFFFFFFF)])',
+        'Assets.images.logo',
+        'FamilyIcons.add',
+        'Strings.of(context).task.save',
+        'Strings.of(context).task.count(count: state.count)',
+        'state.title',
+        '() => provider.save()',
+        '() => provider.open(context)',
+        '(value) => provider.toggle(value)',
+        'TaskRow(title: task.title, spacing: SpacingFacet.none)',
+        'const Responsive(compact: 16, expanded: 24)',
+        'Responsive(compact: const Interaction().pressed)',
       ]);
     });
 
@@ -324,6 +473,53 @@ void main() {
       expect(const NumberStandard(1).objects, isEmpty);
     });
 
+    test('lists the tokens and the objects inside the new kinds', () {
+      // Arrange
+      const value = ResponsiveStandard(<String, StandardValue>{
+        'compact': InstanceStandard(
+          'TaskRow',
+          parameters: <String, StandardValue>{
+            'title': StringStandard(
+              'task.title',
+              arguments: <String, StandardValue>{'n': TokenStandard('spacing.small')},
+            ),
+          },
+          facets: <String, StandardValue>{
+            'background': ObjectStandard(
+              type: 'BackgroundFacet',
+              fields: <String, StandardValue>{
+                'gradient': GradientStandard(
+                  kind: 'linear',
+                  colors: <StandardValue>[TokenStandard('colors.action.primary'), BrandStandard(1)],
+                ),
+              },
+            ),
+          },
+        ),
+      });
+
+      // Act
+      final tokens = value.tokens;
+      final objects = value.objects;
+
+      // Assert
+      expect(tokens, <String>['spacing.small', 'colors.action.primary']);
+      expect(objects.map((object) => object.type), <String>['BackgroundFacet']);
+    });
+
+    test('keeps a value of a kind a newer format adds, but cannot write it as Dart', () {
+      // Arrange
+      final value = _read(<String, Object?>{'shape': 'star'});
+
+      // Act
+      String write() => value.dartSource(tokens: _tokens);
+
+      // Assert
+      expect(value, const UnknownStandard(<String, Object?>{'shape': 'star'}));
+      expect(value.isConstant, isFalse);
+      expect(write, throwsUnsupportedError);
+    });
+
     test('refuses a token no part holds', () {
       // Arrange
       const token = TokenStandard('colors.unknown');
@@ -350,13 +546,38 @@ void main() {
         const FontStandard(size: 1, weight: 400, lineHeight: 1, letterSpacing: 0),
         const ShadowsStandard(<ShadowStandard>[]),
         const CodeStandard('x'),
+        const IconStandard('add'),
+        const AssetStandard('images.logo'),
+        const StringStandard('a'),
+        const BindStandard('a'),
+        const ActionStandard('a'),
+        const InstanceStandard('A'),
       ];
 
       // Act
       final constants = <bool>[for (final value in values) value.isConstant];
 
       // Assert
-      expect(constants, <bool>[true, true, true, true, true, true, false, false, false, false, false, false]);
+      expect(constants, <bool>[
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+      ]);
     });
   });
 }

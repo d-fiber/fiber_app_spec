@@ -91,9 +91,46 @@ void main() {
       expect(result.errors, isEmpty);
     });
 
-    test('refuses an unknown key', () {
+    test('accepts a key a newer description may add', () {
       // Arrange
-      final json = specFixture()..['comment'] = 'no';
+      final json = jsonDecode(jsonEncode(specFixture()..['comments'] = <String>['later']));
+
+      // Act
+      final result = schema.validate(json);
+
+      // Assert
+      expect(result.errors, isEmpty);
+    });
+
+    test('accepts the shell of an app, kept for a later version', () {
+      // Arrange
+      final json = jsonDecode(jsonEncode(specFixture()..['app'] = <String, Object?>{'window': <String, Object?>{}}));
+
+      // Act
+      final result = schema.validate(json);
+      final spec = Spec.fromJson(json as Map<String, Object?>);
+
+      // Assert
+      expect(result.errors, isEmpty);
+      expect(spec.widgets, isNotEmpty);
+    });
+
+    test('refuses a description of another format', () {
+      // Arrange
+      final json = specFixture()..['formatVersion'] = 2;
+
+      // Act
+      final result = schema.validate(json);
+
+      // Assert
+      expect(result.isValid, isFalse);
+    });
+
+    test('refuses a node that builds both a widget and a component', () {
+      // Arrange
+      final json = jsonDecode(jsonEncode(specFixture())) as Map<String, Object?>;
+      final component = (json['components']! as List<Object?>).first! as Map<String, Object?>;
+      (component['tree']! as Map<String, Object?>)['component'] = 'SaveButton';
 
       // Act
       final result = schema.validate(json);

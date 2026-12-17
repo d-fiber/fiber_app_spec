@@ -36,8 +36,9 @@ import 'flutter_enums.dart';
 import 'source_index.dart';
 
 /// Builds, from a checkout of fiber_app, the description of what it exposes, keeping from a [curated] description
-/// what fiber_app does not say: the bounds, the units, the families and the standards of the fields, the parts of the
-/// theme, and the parts of the styles.
+/// what fiber_app does not say: the bounds, units, families, standards, tokens and rendering of the fields, the
+/// former names, the editors of external values, the content, states, accepted widgets and axes of the widgets, the
+/// parts of the theme and of the styles, and the components.
 final class SpecBuilder {
   /// The widgets a description starts with when it has none.
   static const List<WidgetSpec> firstWidgets = <WidgetSpec>[
@@ -103,7 +104,9 @@ final class SpecBuilder {
       for (final facet in facets)
         for (final field in facet.fields) field.type,
       for (final widget in widgets)
-        for (final field in <FieldSpec>[...widget.slots, ...widget.parameters]) field.type,
+        for (final field in <FieldSpec>[...widget.content, ...widget.parameters]) field.type,
+      for (final widget in widgets)
+        if (widget.slots.isNotEmpty) TypeSpec.parse('Widget'),
       for (final part in curated.themeParts) ...<TypeSpec>[
         ?part.entryType,
         for (final field in part.fields) field.type,
@@ -136,7 +139,8 @@ final class SpecBuilder {
       widgets: widgets,
       themeParts: curated.themeParts,
       values: <ValueSpec>[for (final value in types.values) _curatedValue(value), ...externalValues],
-      enums: <EnumSpec>[...types.enums, ...externalEnumSpecs],
+      enums: <EnumSpec>[for (final value in types.enums) _curatedEnum(value), ...externalEnumSpecs],
+      components: curated.components,
     );
   }
 
@@ -150,6 +154,8 @@ final class SpecBuilder {
       doc: facet.doc,
       file: facet.file,
       fields: _curatedFields(facet.fields, known?.fields),
+      renamedFrom: known?.renamedFrom ?? const <String>[],
+      deprecated: known?.deprecated,
     );
   }
 
@@ -161,22 +167,87 @@ final class SpecBuilder {
       file: style.file,
       facets: style.facets,
       parts: known?.parts ?? const <PartSpec>[],
+      renamedFrom: known?.renamedFrom ?? const <String>[],
+      deprecated: known?.deprecated,
     );
   }
 
   WidgetSpec _curatedWidget(WidgetSpec widget) {
     final known = curated.widgetNamed(widget.name);
+    final contentNames = <String>[for (final field in known?.content ?? const <FieldSpec>[]) field.name];
+    final fields = _curatedFields(
+      <FieldSpec>[...widget.content, ...widget.parameters],
+      <FieldSpec>[...?known?.content, ...?known?.parameters],
+    );
     return WidgetSpec(
       name: widget.name,
+      kind: widget.kind == WidgetKind.raw && known != null ? known.kind : widget.kind,
       rawWidget: widget.rawWidget,
       style: widget.style,
       doc: widget.doc,
       file: widget.file,
       families: widget.families,
-      slots: _curatedFields(widget.slots, known?.slots),
-      parameters: _curatedFields(widget.parameters, known?.parameters),
-      variants: widget.variants,
+      slots: <SlotSpec>[
+        for (final slot in widget.slots)
+          SlotSpec(
+            name: slot.name,
+            doc: slot.doc,
+            isRequired: slot.isRequired,
+            isMultiple: slot.isMultiple,
+            accepts: known?.slotNamed(slot.name)?.accepts ?? const <String>[],
+            renamedFrom: known?.slotNamed(slot.name)?.renamedFrom ?? const <String>[],
+            deprecated: known?.slotNamed(slot.name)?.deprecated,
+          ),
+      ],
+      content: <FieldSpec>[
+        for (final field in fields)
+          if (contentNames.contains(field.name)) field,
+      ],
+      parameters: <FieldSpec>[
+        for (final field in fields)
+          if (!contentNames.contains(field.name)) field,
+      ],
+      states: known?.states ?? const <String>[],
+      variants: switch (widget.variants) {
+        final WidgetVariantsSpec variants => WidgetVariantsSpec(
+          themePart: variants.themePart,
+          unnamed: variants.unnamed,
+          excluded: variants.excluded,
+          axes: known?.variants?.axes ?? const <VariantAxisSpec>[],
+        ),
+        null => known?.variants?.themePart == null ? known?.variants : null,
+      },
+      renamedFrom: known?.renamedFrom ?? const <String>[],
+      deprecated: known?.deprecated,
     );
+  }
+
+  EnumSpec _curatedEnum(EnumSpec value) {
+    final known = curated.enumNamed(value.name);
+    return EnumSpec(
+      name: value.name,
+      origin: value.origin,
+      doc: value.doc,
+      file: value.file,
+      values: <EnumValueSpec>[
+        for (final item in value.values)
+          EnumValueSpec(
+            name: item.name,
+            doc: item.doc,
+            renamedFrom: _enumValueNamed(known, item.name)?.renamedFrom ?? const <String>[],
+            deprecated: _enumValueNamed(known, item.name)?.deprecated,
+          ),
+      ],
+      renamedFrom: known?.renamedFrom ?? const <String>[],
+      deprecated: known?.deprecated,
+    );
+  }
+
+  static EnumValueSpec? _enumValueNamed(EnumSpec? value, String name) {
+    for (final item in value?.values ?? const <EnumValueSpec>[]) {
+      if (item.name == name) return item;
+    }
+    return null;
   }
 
   ValueSpec _curatedValue(ValueSpec value) {
@@ -195,8 +266,14 @@ final class SpecBuilder {
             constructor: variant.constructor,
             doc: variant.doc,
             fields: _curatedFields(variant.fields, _variantNamed(known, variant.name)?.fields),
+            rendering: _variantNamed(known, variant.name)?.rendering,
+            renamedFrom: _variantNamed(known, variant.name)?.renamedFrom ?? const <String>[],
+            deprecated: _variantNamed(known, variant.name)?.deprecated,
           ),
       ],
+      editor: known?.editor,
+      renamedFrom: known?.renamedFrom ?? const <String>[],
+      deprecated: known?.deprecated,
     );
   }
 
@@ -218,7 +295,8 @@ final class SpecBuilder {
     return null;
   }
 
-  /// [field] as fiber_app gives it, with the bounds, the unit, the families and the standards of [known].
+  /// [field] as fiber_app gives it, with what [known] says on its own: the bounds, the unit, the families, the
+  /// standards, the tokens, the rendering and the former names.
   static FieldSpec curatedField(FieldSpec field, FieldSpec? known) => FieldSpec(
     name: field.name,
     type: field.type,
@@ -232,5 +310,9 @@ final class SpecBuilder {
     families: known?.families,
     standard: known?.standard,
     standards: known?.standards ?? const <PlatformFamily, StandardValue>{},
+    tokens: known?.tokens ?? const <String>[],
+    rendering: known?.rendering,
+    renamedFrom: known?.renamedFrom ?? const <String>[],
+    deprecated: known?.deprecated,
   );
 }

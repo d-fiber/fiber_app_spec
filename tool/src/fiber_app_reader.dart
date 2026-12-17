@@ -411,9 +411,9 @@ final class FiberAppReader {
         families: described.families,
         doc: doc,
         file: declaration.file,
-        slots: <FieldSpec>[
+        slots: <SlotSpec>[
           for (final field in fields)
-            if (_isWidget(field.type)) field,
+            if (_isWidget(field.type)) _slotOf(field),
         ],
         parameters: <FieldSpec>[
           for (final field in fields)
@@ -433,9 +433,10 @@ final class FiberAppReader {
       families: described.families,
       doc: doc,
       file: declaration.file,
-      slots: <FieldSpec>[
+      kind: WidgetKind.themed,
+      slots: <SlotSpec>[
         for (final field in generated.parameters)
-          if (_isWidget(field.type)) field,
+          if (_isWidget(field.type)) _slotOf(field),
       ],
       parameters: <FieldSpec>[
         for (final field in generated.parameters)
@@ -540,7 +541,16 @@ final class FiberAppReader {
         if (element is StringLiteral) ?element.stringValue,
   ];
 
-  static bool _isWidget(TypeSpec type) => type is NamedTypeSpec && type.name == 'Widget';
+  static bool _isWidget(TypeSpec type) =>
+      type is NamedTypeSpec &&
+      (type.name == 'Widget' || (type.name == 'List' && type.arguments.length == 1 && _isWidget(type.arguments.first)));
+
+  static SlotSpec _slotOf(FieldSpec field) => SlotSpec(
+    name: field.name,
+    doc: field.doc,
+    isRequired: field.isRequired && !field.type.isNullable,
+    isMultiple: (field.type as NamedTypeSpec).name == 'List',
+  );
 
   List<FieldSpec> _constructorFields(ClassDeclaration node, {required String className}) {
     ConstructorDeclaration? unnamed;

@@ -58,4 +58,10 @@ enum SpecProblemCode {
 
   /// A standard value gives a field its type does not have, or names a value its enum does not have.
   unknownMember,
+
+  /// A widget names a state the description does not declare.
+  unknownState,
+
+  /// A slot accepts, or a node builds, a widget or a component the description does not declare.
+  unknownWidget,
 }

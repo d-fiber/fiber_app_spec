@@ -39,19 +39,37 @@ final class EnumValueSpec with Parity {
   /// What the value means, in a sentence.
   final String doc;
 
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// The value [name].
-  const EnumValueSpec({required this.name, this.doc = ''});
+  const EnumValueSpec({required this.name, this.doc = '', this.renamedFrom = const <String>[], this.deprecated});
 
   /// Reads a value from the JSON of a description.
   @internal
-  factory EnumValueSpec.read(JsonReader json) =>
-      EnumValueSpec(name: json.string('name'), doc: json.optionalString('doc') ?? '');
+  factory EnumValueSpec.read(JsonReader json) => EnumValueSpec(
+    name: json.string('name'),
+    doc: json.optionalString('doc') ?? '',
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
+  );
 
   /// The value as the JSON of a description writes it.
-  Map<String, Object?> toJson() => <String, Object?>{'name': name, if (doc.isNotEmpty) 'doc': doc};
+  Map<String, Object?> toJson() => <String, Object?>{
+    'name': name,
+    if (doc.isNotEmpty) 'doc': doc,
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
+  };
 
   @override
   void props(ParityProps props) => props
     ..value('name', name)
-    ..value('doc', doc);
+    ..value('doc', doc)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated);
 }

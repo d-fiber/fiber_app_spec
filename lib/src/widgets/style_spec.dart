@@ -55,6 +55,13 @@ final class StyleSpec with Parity {
   /// The parts of a composed style, empty for a style of one piece.
   final List<PartSpec> parts;
 
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// The style [name] with [facets].
   const StyleSpec({
     required this.name,
@@ -62,6 +69,8 @@ final class StyleSpec with Parity {
     this.parts = const <PartSpec>[],
     this.doc = '',
     this.file = '',
+    this.renamedFrom = const <String>[],
+    this.deprecated,
   });
 
   /// Reads a style from the JSON of a description.
@@ -72,6 +81,8 @@ final class StyleSpec with Parity {
     file: json.optionalString('file') ?? '',
     facets: json.strings('facets'),
     parts: json.objects('parts', PartSpec.read),
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
   );
 
   /// Whether the style is made of parts.
@@ -84,6 +95,8 @@ final class StyleSpec with Parity {
     if (file.isNotEmpty) 'file': file,
     'facets': facets,
     if (parts.isNotEmpty) 'parts': <Map<String, Object?>>[for (final part in parts) part.toJson()],
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -92,5 +105,7 @@ final class StyleSpec with Parity {
     ..value('doc', doc)
     ..value('file', file)
     ..value('facets', facets)
-    ..value('parts', parts);
+    ..value('parts', parts)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated);
 }

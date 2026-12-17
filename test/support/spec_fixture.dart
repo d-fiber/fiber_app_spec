@@ -43,6 +43,7 @@ Map<String, Object?> specFixture() => <String, Object?>{
       'families': <String>['mobile', 'desktop', 'web'],
       'doc': 'The border of a widget.',
       'file': 'src/widgets/box/border/border_facet.dart',
+      'renamedFrom': <String>['FiberBorderFacet'],
       'fields': <Object?>[
         <String, Object?>{'name': 'sides', 'type': 'States<StrokeSides>?', 'doc': 'The sides.'},
         <String, Object?>{'name': 'isPaintedOverContent', 'type': 'bool?'},
@@ -62,6 +63,11 @@ Map<String, Object?> specFixture() => <String, Object?>{
           'max': 1,
           'unit': 'fraction',
           'families': <String>['web'],
+          'rendering': <String, Object?>{
+            'status': 'fallback',
+            'reason': 'Drawn without its blur.',
+            'issue': 'https://github.com/d-fiber/fiber_app/issues/50',
+          },
         },
       ],
     },
@@ -84,37 +90,118 @@ Map<String, Object?> specFixture() => <String, Object?>{
   'widgets': <Object?>[
     <String, Object?>{
       'name': 'Pressable',
+      'kind': 'themed',
       'rawWidget': 'RawPressable',
       'style': 'SurfaceStyle',
       'families': <String>['mobile', 'desktop', 'web'],
       'doc': 'A surface that answers a tap.',
       'file': 'src/widgets/interaction/raw_pressable.dart',
       'slots': <Object?>[
-        <String, Object?>{'name': 'child', 'type': 'Widget', 'isRequired': true},
+        <String, Object?>{
+          'name': 'child',
+          'doc': 'What the surface holds.',
+          'isRequired': true,
+          'accepts': <String>['Surface', 'SaveButton'],
+        },
+        <String, Object?>{'name': 'children', 'isMultiple': true},
+      ],
+      'content': <Object?>[
+        <String, Object?>{'name': 'label', 'type': 'String', 'isPositional': true, 'default': 'Go'},
       ],
       'parameters': <Object?>[
         <String, Object?>{'name': 'onTap', 'type': 'VoidCallback?'},
         <String, Object?>{'name': 'isEnabled', 'type': 'bool', 'default': true},
         <String, Object?>{'name': 'scale', 'type': 'double', 'default': 0.96, 'unit': 'factor'},
-        <String, Object?>{'name': 'label', 'type': 'String', 'isPositional': true, 'default': 'Go'},
         <String, Object?>{'name': 'style', 'type': 'StrokeStyle', 'default': 'solid'},
         <String, Object?>{
           'name': 'duration',
           'type': 'Duration',
           'default': <String, Object?>{'code': 'Duration(milliseconds: 120)'},
+          'tokens': <String>['spacing', 'colors.action'],
         },
       ],
+      'states': <String>['pressed', 'disabled'],
       'variants': <String, Object?>{
         'themePart': 'surfaces',
         'unnamed': 'pressable',
         'excluded': <String>['bounceable'],
+        'axes': <Object?>[
+          <String, Object?>{
+            'name': 'size',
+            'doc': 'How large it is.',
+            'values': <String>['small', 'medium'],
+            'default': 'medium',
+          },
+        ],
       },
+      'renamedFrom': <String>['FiberPressable'],
     },
     <String, Object?>{
       'name': 'Surface',
+      'kind': 'raw',
       'rawWidget': 'Surface',
       'style': 'SurfaceStyle',
       'families': <String>['mobile', 'desktop', 'web'],
+    },
+    <String, Object?>{
+      'name': 'Gap',
+      'kind': 'raw',
+      'rawWidget': 'Gap',
+      'families': <String>['mobile', 'desktop', 'web'],
+      'deprecated': 'Use the spacing of a frame.',
+    },
+  ],
+  'components': <Object?>[
+    <String, Object?>{
+      'name': 'SaveButton',
+      'families': <String>['mobile', 'desktop', 'web'],
+      'doc': 'The button that saves a task.',
+      'content': <Object?>[
+        <String, Object?>{'name': 'title', 'type': 'String'},
+      ],
+      'parameters': <Object?>[
+        <String, Object?>{'name': 'onSave', 'type': 'VoidCallback?'},
+      ],
+      'slots': <Object?>[
+        <String, Object?>{'name': 'icon'},
+      ],
+      'variants': <String, Object?>{
+        'axes': <Object?>[
+          <String, Object?>{
+            'name': 'tone',
+            'values': <String>['neutral', 'danger'],
+          },
+        ],
+      },
+      'tree': <String, Object?>{
+        'id': 'button',
+        'widget': 'Pressable',
+        'variant': 'card',
+        'axes': <String, Object?>{'size': 'small'},
+        'facets': <String, Object?>{
+          'border': <String, Object?>{
+            'object': <String, Object?>{
+              'type': 'BorderFacet',
+              'fields': <String, Object?>{'isPaintedOverContent': true},
+            },
+          },
+        },
+        'content': <String, Object?>{
+          'label': <String, Object?>{'string': 'task.save'},
+        },
+        'parameters': <String, Object?>{
+          'onTap': <String, Object?>{
+            'action': <String, Object?>{'method': 'save', 'isContextPassed': true},
+          },
+          'isEnabled': <String, Object?>{'bind': 'isEnabled'},
+        },
+        'slots': <String, Object?>{
+          'child': <Object?>[
+            <String, Object?>{'id': 'box', 'widget': 'Surface'},
+          ],
+        },
+      },
+      'renamedFrom': <String>['FiberSaveButton'],
     },
   ],
   'themeParts': <Object?>[
@@ -350,12 +437,20 @@ Map<String, Object?> specFixture() => <String, Object?>{
             <String, Object?>{'name': 'color', 'type': 'Color', 'isRequired': true, 'isPositional': true},
           ],
         },
-        <String, Object?>{'name': 'NoFill', 'fields': <Object?>[]},
+        <String, Object?>{
+          'name': 'NoFill',
+          'fields': <Object?>[],
+          'rendering': <String, Object?>{'status': 'planned'},
+          'renamedFrom': <String>['FiberNoFill'],
+        },
       ],
     },
     <String, Object?>{'name': 'ShapePath', 'kind': 'extended'},
-    for (final name in <String>['Color', 'MouseCursor', 'Widget', 'VoidCallback', 'Duration'])
-      <String, Object?>{'name': name, 'kind': 'external'},
+    <String, Object?>{'name': 'Color', 'kind': 'external', 'editor': 'color'},
+    <String, Object?>{'name': 'MouseCursor', 'kind': 'external', 'editor': 'cursor'},
+    <String, Object?>{'name': 'Widget', 'kind': 'external', 'editor': 'slot'},
+    <String, Object?>{'name': 'VoidCallback', 'kind': 'external', 'editor': 'callback'},
+    <String, Object?>{'name': 'Duration', 'kind': 'external', 'editor': 'duration'},
   ],
   'enums': <Object?>[
     <String, Object?>{

@@ -3,11 +3,18 @@
 * Adds `Spec`, the description of the Fiber widgets, facets, styles, values, enums and theme parts, read from JSON with
   `Spec.fromJson` and `Spec.parse`, and shipped as `Spec.current` on every platform, the browser included.
 * Adds `FacetSpec`, `FieldSpec`, `TypeSpec`, `ValueSpec`, `VariantSpec`, `EnumSpec`, `StyleSpec`, `PartSpec`,
-  `WidgetSpec`, `WidgetVariantsSpec`, `ThemePartSpec`, `ThemeGroupSpec` and `StatesSpec` to read each part of it.
-* Adds the 42 facets of fiber_app 2.0.0, the `Surface`, `Pressable` and `Bounceable` widgets, every value and enum
-  their fields take, and the 15 parts of a theme with their getters.
-* Adds `StandardValue` and its kinds, the values a new app starts with on each family, read by Fiber Forge and written
-  by the Fiber CLI with `StandardValue.dartSource`, and `Spec.tokenClassOf`, which finds the class of a token.
+  `WidgetSpec`, `SlotSpec`, `WidgetVariantsSpec`, `VariantAxisSpec`, `ThemePartSpec`, `ThemeGroupSpec` and
+  `StatesSpec` to read each part of it.
+* Adds the 42 facets of fiber_app 2.0.0, its widgets, every value and enum their fields take, and the 15 parts of a
+  theme with their getters and the values a new app starts with on each family.
+* Adds `Spec.tokenClassOf`, which finds the class that holds a token of the theme.
+* Adds `ComponentSpec` and `NodeSpec`, a component built from the widgets and the tree of nodes it draws.
+* Adds `StandardValue`, the typed value a field starts with or a node sets, from a number to a color per mode, a token,
+  a gradient, a translated text, a binding to a provider or an instance of a component, written as Dart by
+  `dartSource`.
+* Adds `renamedFrom` and `deprecated` to every entry, `tokens` and `rendering` to a field, and `editor` to an
+  external value.
+* Reads a key, a family, a unit or a kind of standard a newer description adds without failing.
 * Adds `Spec.problems`, which lists what does not hold together, such as a type nobody declares.
 * Adds `Spec.isCompatibleWith`, which tells whether an app on a given fiber_app has every field described.
 * Adds `SpecFormatException` and `SpecErrorCode`, which name the path of a fault in the JSON.

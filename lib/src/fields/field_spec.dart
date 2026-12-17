@@ -29,6 +29,7 @@
 
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_spec/src/fields/field_unit.dart';
+import 'package:fiber_spec/src/fields/rendering_spec.dart';
 import 'package:fiber_spec/src/fields/spec_default.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:fiber_spec/src/platform_family.dart';
@@ -84,6 +85,20 @@ final class FieldSpec with Parity {
   /// The value a new app starts with on a family, where it differs from [standard].
   final Map<PlatformFamily, StandardValue> standards;
 
+  /// The parts and groups of the theme whose tokens the field takes, such as `spacing` or `colors.action`, empty
+  /// when it takes none.
+  final List<String> tokens;
+
+  /// How fiber_app draws the field, or null when it draws it.
+  final RenderingSpec? rendering;
+
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// A field named [name] of [type].
   const FieldSpec({
     required this.name,
@@ -98,6 +113,10 @@ final class FieldSpec with Parity {
     this.families,
     this.standard,
     this.standards = const <PlatformFamily, StandardValue>{},
+    this.renamedFrom = const <String>[],
+    this.deprecated,
+    this.tokens = const <String>[],
+    this.rendering,
   });
 
   /// Reads a field from the JSON of a description.
@@ -117,6 +136,13 @@ final class FieldSpec with Parity {
       families: json.optionalEnums('families', PlatformFamily.values),
       standard: json.has('standard') ? StandardValue.read(json.raw('standard'), path: json.pathOf('standard')) : null,
       standards: _readStandards(json),
+      renamedFrom: json.strings('renamedFrom'),
+      deprecated: json.optionalString('deprecated'),
+      tokens: json.strings('tokens'),
+      rendering: switch (json.optionalObject('rendering')) {
+        final JsonReader rendering => RenderingSpec.read(rendering),
+        null => null,
+      },
     );
   }
 
@@ -147,6 +173,10 @@ final class FieldSpec with Parity {
         for (final family in PlatformFamily.values)
           if (standards[family] case final value?) family.name: value.toJson(),
       },
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
+    if (tokens.isNotEmpty) 'tokens': tokens,
+    if (rendering case final value?) 'rendering': value.toJson(),
   };
 
   static Map<PlatformFamily, StandardValue> _readStandards(JsonReader json) {
@@ -154,10 +184,8 @@ final class FieldSpec with Parity {
     if (standards == null) return const <PlatformFamily, StandardValue>{};
     return <PlatformFamily, StandardValue>{
       for (final key in standards.keys)
-        JsonReader.enumAt(key, PlatformFamily.values, path: standards.pathOf(key)): StandardValue.read(
-          standards.raw(key),
-          path: standards.pathOf(key),
-        ),
+        if (JsonReader.enumNamed(key, PlatformFamily.values) case final family?)
+          family: StandardValue.read(standards.raw(key), path: standards.pathOf(key)),
     };
   }
 
@@ -186,7 +214,11 @@ final class FieldSpec with Parity {
     ..value('unit', unit)
     ..value('families', families)
     ..value('standard', standard)
-    ..value('standards', standards);
+    ..value('standards', standards)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated)
+    ..value('tokens', tokens)
+    ..value('rendering', rendering);
 }
 
 /// The field named [name] among [fields], or null when there is none.

@@ -126,26 +126,20 @@ void main() {
       expect(standards, const <StandardValue>[NumberStandard(12), NumberStandard(8), NumberStandard(12)]);
     });
 
-    test('rejects a standard for an unknown family', () {
+    test('skips a standard for a family a newer description may add', () {
       // Arrange
       final json = specFixture();
       final spacing = (json['themeParts']! as List<Object?>)[2]! as Map<String, Object?>;
       ((spacing['fields']! as List<Object?>).first! as Map<String, Object?>)['standards'] = <String, Object?>{
         'watch': 1,
+        'web': 2,
       };
 
       // Act
-      Spec read() => Spec.fromJson(json);
+      final small = Spec.fromJson(json).themePartNamed('spacing')!.fieldNamed('small')!;
 
       // Assert
-      expect(
-        read,
-        throwsA(
-          isA<SpecFormatException>()
-              .having((error) => error.code, 'code', SpecErrorCode.unknownName)
-              .having((error) => error.path, 'path', r'$.themeParts[2].fields[0].standards.watch'),
-        ),
-      );
+      expect(small.standards, const <PlatformFamily, StandardValue>{PlatformFamily.web: NumberStandard(2)});
     });
   });
 

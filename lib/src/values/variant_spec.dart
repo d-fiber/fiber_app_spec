@@ -29,6 +29,7 @@
 
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_spec/src/fields/field_spec.dart';
+import 'package:fiber_spec/src/fields/rendering_spec.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:meta/meta.dart';
 
@@ -53,8 +54,26 @@ final class VariantSpec with Parity {
   /// The fields of the variant, in the order of its constructor.
   final List<FieldSpec> fields;
 
+  /// How fiber_app draws the variant, or null when it draws it.
+  final RenderingSpec? rendering;
+
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// The variant [name].
-  const VariantSpec({required this.name, required this.fields, this.constructor, this.doc = ''});
+  const VariantSpec({
+    required this.name,
+    required this.fields,
+    this.constructor,
+    this.doc = '',
+    this.renamedFrom = const <String>[],
+    this.deprecated,
+    this.rendering,
+  });
 
   /// Reads a variant from the JSON of a description.
   @internal
@@ -63,6 +82,12 @@ final class VariantSpec with Parity {
     constructor: json.optionalString('constructor'),
     doc: json.optionalString('doc') ?? '',
     fields: json.objects('fields', FieldSpec.read),
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
+    rendering: switch (json.optionalObject('rendering')) {
+      final JsonReader rendering => RenderingSpec.read(rendering),
+      null => null,
+    },
   );
 
   /// The field named [name], or null when the variant has none.
@@ -74,6 +99,9 @@ final class VariantSpec with Parity {
     if (constructor case final value?) 'constructor': value,
     if (doc.isNotEmpty) 'doc': doc,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
+    if (rendering case final value?) 'rendering': value.toJson(),
   };
 
   @override
@@ -81,5 +109,8 @@ final class VariantSpec with Parity {
     ..value('name', name)
     ..value('constructor', constructor)
     ..value('doc', doc)
-    ..value('fields', fields);
+    ..value('fields', fields)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated)
+    ..value('rendering', rendering);
 }

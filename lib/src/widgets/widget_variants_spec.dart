@@ -29,12 +29,14 @@
 
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_spec/src/format/json_reader.dart';
+import 'package:fiber_spec/src/widgets/variant_axis_spec.dart';
 import 'package:meta/meta.dart';
 
-/// Where the variants of a generated widget come from: one constructor for each getter of a part of the theme.
+/// Where the variants of a widget come from: the getters of a part of the theme, the axes they change along, or both.
 ///
-/// The getter named [unnamed] gives the constructor without a name, every other getter a named one, except those
-/// [excluded], which belong to another widget of the same part:
+/// With [themePart], each getter gives a constructor: the getter named [unnamed] the one without a name, every other
+/// a named one, except those [excluded], which belong to another widget of the same part. [axes] add parameters that
+/// pick a value along each axis:
 ///
 /// ```dart
 /// // Surfaces has the getters pressable, bounceable and card.
@@ -42,8 +44,8 @@ import 'package:meta/meta.dart';
 /// // Pressable(...) and Pressable.card(...).
 /// ```
 final class WidgetVariantsSpec with Parity {
-  /// The part of the theme whose getters are the variants, such as `surfaces`.
-  final String themePart;
+  /// The part of the theme whose getters are the variants, such as `surfaces`, or null when they come from [axes].
+  final String? themePart;
 
   /// The getter that gives the constructor without a name, or null when every variant is named.
   final String? unnamed;
@@ -51,33 +53,44 @@ final class WidgetVariantsSpec with Parity {
   /// The getters that are not variants of this widget.
   final List<String> excluded;
 
-  /// The variants read from [themePart].
-  const WidgetVariantsSpec({required this.themePart, this.unnamed, this.excluded = const <String>[]});
+  /// The axes the variants change along, such as the size, in their order.
+  final List<VariantAxisSpec> axes;
+
+  /// The variants read from [themePart] and [axes].
+  const WidgetVariantsSpec({
+    this.themePart,
+    this.unnamed,
+    this.excluded = const <String>[],
+    this.axes = const <VariantAxisSpec>[],
+  });
 
   /// Reads the variants from the JSON of a description.
   @internal
   factory WidgetVariantsSpec.read(JsonReader json) => WidgetVariantsSpec(
-    themePart: json.string('themePart'),
+    themePart: json.optionalString('themePart'),
     unnamed: json.optionalString('unnamed'),
     excluded: json.strings('excluded'),
+    axes: json.objects('axes', VariantAxisSpec.read),
   );
 
   /// The constructor a getter of the part gives, empty for the unnamed one, or null when it gives none.
   String? constructorOf(String getter) {
-    if (excluded.contains(getter)) return null;
+    if (themePart == null || excluded.contains(getter)) return null;
     return getter == unnamed ? '' : getter;
   }
 
   /// The variants as the JSON of a description writes them.
   Map<String, Object?> toJson() => <String, Object?>{
-    'themePart': themePart,
+    if (themePart case final value?) 'themePart': value,
     if (unnamed case final value?) 'unnamed': value,
     if (excluded.isNotEmpty) 'excluded': excluded,
+    if (axes.isNotEmpty) 'axes': <Map<String, Object?>>[for (final axis in axes) axis.toJson()],
   };
 
   @override
   void props(ParityProps props) => props
     ..value('themePart', themePart)
     ..value('unnamed', unnamed)
-    ..value('excluded', excluded);
+    ..value('excluded', excluded)
+    ..value('axes', axes);
 }
