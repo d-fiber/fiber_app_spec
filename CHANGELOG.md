@@ -3,7 +3,15 @@
 * Adds `Spec`, the description of the Fiber widgets, facets, styles, values, enums and theme parts, read from JSON with
   `Spec.fromJson` and `Spec.parse`, and shipped as `Spec.current` on every platform, the browser included.
 * Adds `FacetSpec`, `FieldSpec`, `TypeSpec`, `ValueSpec`, `VariantSpec`, `EnumSpec`, `StyleSpec`, `PartSpec`,
-  `WidgetSpec`, `WidgetVariantsSpec`, `ThemePartSpec`, `ThemeGroupSpec` and `StatesSpec` to read each part of it.
+  `WidgetSpec`, `SlotSpec`, `WidgetVariantsSpec`, `VariantAxisSpec`, `ThemePartSpec`, `ThemeGroupSpec` and
+  `StatesSpec` to read each part of it.
+* Adds `ComponentSpec` and `NodeSpec`, a component built from the widgets and the tree of nodes it draws.
+* Adds `StandardValue`, the typed value a field starts with or a node sets, from a number to a color per mode, a token,
+  a gradient, a translated text, a binding to a provider or an instance of a component, written as Dart by
+  `dartSource`.
+* Adds `renamedFrom` and `deprecated` to every entry, `tokens` and `rendering` to a field, and `editor` to an
+  external value.
+* Reads a key, a family, a unit or a kind of standard a newer description adds without failing.
 * Adds `Spec.problems`, which lists what does not hold together, such as a type nobody declares.
 * Adds `Spec.isCompatibleWith`, which tells whether an app on a given fiber_app has every field described.
 * Adds `SpecFormatException` and `SpecErrorCode`, which name the path of a fault in the JSON.

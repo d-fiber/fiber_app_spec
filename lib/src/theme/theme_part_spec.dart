@@ -82,6 +82,13 @@ final class ThemePartSpec with Parity {
   /// The groups of the part, each a class of its own given by a getter, such as the `action` colors.
   final List<ThemeGroupSpec> groups;
 
+  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
+  /// an older name can be read.
+  final List<String> renamedFrom;
+
+  /// Why the entry is deprecated and what replaces it, or null when it is not.
+  final String? deprecated;
+
   /// The part [name] written as [className].
   const ThemePartSpec({
     required this.name,
@@ -95,6 +102,8 @@ final class ThemePartSpec with Parity {
     this.unit,
     this.fields = const <FieldSpec>[],
     this.groups = const <ThemeGroupSpec>[],
+    this.renamedFrom = const <String>[],
+    this.deprecated,
   });
 
   /// Reads a part from the JSON of a description.
@@ -114,6 +123,8 @@ final class ThemePartSpec with Parity {
     unit: json.optionalEnum('unit', FieldUnit.values),
     fields: json.objects('fields', FieldSpec.read),
     groups: json.objects('groups', ThemeGroupSpec.read),
+    renamedFrom: json.strings('renamedFrom'),
+    deprecated: json.optionalString('deprecated'),
   );
 
   /// The getter named [name], or null when the part has none.
@@ -140,6 +151,8 @@ final class ThemePartSpec with Parity {
     if (unit case final value?) 'unit': value.name,
     if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
     if (groups.isNotEmpty) 'groups': <Map<String, Object?>>[for (final group in groups) group.toJson()],
+    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
+    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -154,5 +167,7 @@ final class ThemePartSpec with Parity {
     ..value('entryType', entryType)
     ..value('unit', unit)
     ..value('fields', fields)
-    ..value('groups', groups);
+    ..value('groups', groups)
+    ..value('renamedFrom', renamedFrom)
+    ..value('deprecated', deprecated);
 }

@@ -191,14 +191,15 @@ void main() {
       // Assert
       expect(pressable.isGenerated, isTrue);
       expect(spec.widgetNamed('Surface')?.isGenerated, isFalse);
-      expect(pressable.parameterNamed('child')?.isRequired, isTrue);
+      expect(pressable.slotNamed('child')?.isRequired, isTrue);
+      expect(pressable.slotNamed('label'), isNull);
+      expect(pressable.parameterNamed('label')?.isPositional, isTrue);
       expect(pressable.parameterNamed('onTap')?.type.isNullable, isTrue);
       expect(pressable.parameterNamed('onLongPress'), isNull);
       expect(defaults, <String, SpecDefault?>{
         'onTap': null,
         'isEnabled': const BoolDefault(true),
         'scale': const NumberDefault(0.96),
-        'label': const StringDefault('Go'),
         'style': const EnumDefault('solid'),
         'duration': const CodeDefault('Duration(milliseconds: 120)'),
       });
@@ -234,6 +235,65 @@ void main() {
 
       // Assert
       expect(constructors, <String?>['', 'card', null]);
+    });
+
+    test('read the model of a widget', () {
+      // Arrange
+      final pressable = spec.widgetNamed('Pressable')!;
+
+      // Act
+      final slots = <String, List<String>>{for (final slot in pressable.slots) slot.name: slot.accepts};
+
+      // Assert
+      expect(pressable.kind, WidgetKind.themed);
+      expect(slots, <String, List<String>>{
+        'child': <String>['Surface', 'SaveButton'],
+        'children': <String>[],
+      });
+      expect(pressable.slotNamed('children')?.isMultiple, isTrue);
+      expect(pressable.content.map((field) => field.name), <String>['label']);
+      expect(pressable.states, <String>['pressed', 'disabled']);
+      expect(pressable.variants?.axes.single.defaultValue, 'medium');
+      expect(pressable.renamedFrom, <String>['FiberPressable']);
+      expect(spec.widgetNamed('Gap')?.style, isNull);
+      expect(spec.widgetNamed('Gap')?.deprecated, isNotNull);
+      expect(spec.facetsOf(spec.widgetNamed('Gap')!), isEmpty);
+    });
+
+    test('read a component and the tree it draws', () {
+      // Arrange
+      final button = spec.componentNamed('SaveButton')!;
+
+      // Act
+      final built = <String?>[for (final node in button.tree.nodes) node.widget ?? node.component];
+
+      // Assert
+      expect(built, <String>['Pressable', 'Surface']);
+      expect(button.tree.axes, <String, String>{'size': 'small'});
+      expect(button.tree.content['label'], const StringStandard('task.save'));
+      expect(button.tree.parameters['onTap'], const ActionStandard('save', isContextPassed: true));
+      expect(button.tree.values, hasLength(4));
+      expect(button.variants?.themePart, isNull);
+      expect(spec.componentNamed('Missing'), isNull);
+    });
+
+    test('read how fiber_app draws, the editors and the tokens', () {
+      // Arrange
+      final opacity = spec.facetNamed('pointer')!.fieldNamed('opacity')!;
+      final noFill = spec.valueNamed('Fill')!.variantNamed('NoFill')!;
+
+      // Act
+      final rendering = opacity.rendering!;
+
+      // Assert
+      expect(rendering.status, RenderStatus.fallback);
+      expect(rendering.isDrawn, isFalse);
+      expect(rendering.issue, 'https://github.com/d-fiber/fiber_app/issues/50');
+      expect(noFill.rendering, const RenderingSpec(status: RenderStatus.planned));
+      expect(noFill.renamedFrom, <String>['FiberNoFill']);
+      expect(spec.valueNamed('Color')?.editor, ValueEditor.color);
+      expect(spec.facetNamed('border')?.renamedFrom, <String>['FiberBorderFacet']);
+      expect(spec.widgetNamed('Pressable')?.parameterNamed('duration')?.tokens, <String>['spacing', 'colors.action']);
     });
 
     test('give the families of a field within its owner', () {

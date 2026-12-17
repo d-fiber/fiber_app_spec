@@ -296,7 +296,7 @@ void main() {
             rawWidget: 'W',
             style: 'S',
             families: _all,
-            slots: <FieldSpec>[_field('Widget', name: 'child')],
+            slots: const <SlotSpec>[SlotSpec(name: 'child')],
             parameters: <FieldSpec>[_field('bool', name: 'child')],
           ),
         ],
@@ -307,6 +307,93 @@ void main() {
 
       // Assert
       expect(codes, <SpecProblemCode>[SpecProblemCode.duplicateName]);
+    });
+
+    test('finds what a widget, a component and its tree name but nobody declares', () {
+      // Arrange
+      final spec = Spec(
+        fiberApp: '2.0.0',
+        states: _states,
+        facets: <FacetSpec>[
+          _facet(<FieldSpec>[_field('bool?', name: 'isShown')]),
+        ],
+        styles: const <StyleSpec>[
+          StyleSpec(name: 'S', facets: <String>['border']),
+        ],
+        themeParts: const <ThemePartSpec>[
+          ThemePartSpec(
+            name: 'spacing',
+            className: 'Spacing',
+            baseClass: 'BaseSpacing',
+            file: 'lib/src/common/theme/spacing.dart',
+            families: _all,
+            groups: <ThemeGroupSpec>[ThemeGroupSpec(name: 'gaps', className: 'Gaps', fields: <FieldSpec>[])],
+          ),
+        ],
+        values: const <ValueSpec>[ValueSpec(name: 'double', kind: ValueKind.external)],
+        widgets: <WidgetSpec>[
+          WidgetSpec(
+            name: 'W',
+            rawWidget: 'W',
+            style: 'S',
+            families: _all,
+            slots: const <SlotSpec>[
+              SlotSpec(name: 'child', accepts: <String>['C', 'Missing']),
+            ],
+            content: <FieldSpec>[
+              FieldSpec(name: 'gap', type: TypeSpec.parse('double'), tokens: const <String>['spacing.gaps', 'sizes']),
+            ],
+            states: const <String>['pressed', 'error', 'hovered'],
+            variants: const WidgetVariantsSpec(
+              axes: <VariantAxisSpec>[
+                VariantAxisSpec(name: 'size', values: <String>['small'], defaultValue: 'large'),
+              ],
+            ),
+          ),
+        ],
+        components: const <ComponentSpec>[
+          ComponentSpec(
+            name: 'C',
+            families: _all,
+            variants: WidgetVariantsSpec(themePart: 'buttons'),
+            tree: NodeSpec(
+              id: 'root',
+              widget: 'W',
+              facets: <String, StandardValue>{'border': BoolStandard(true), 'shadow': BoolStandard(true)},
+              content: <String, StandardValue>{'gap': TokenStandard('spacing.gaps.none')},
+              parameters: <String, StandardValue>{'onTap': ActionStandard('tap')},
+              slots: <String, List<NodeSpec>>{
+                'child': <NodeSpec>[
+                  NodeSpec(component: 'C', parameters: <String, StandardValue>{'x': InstanceStandard('Other')}),
+                  NodeSpec(widget: 'Nothing'),
+                  NodeSpec(),
+                ],
+                'footer': <NodeSpec>[],
+              },
+            ),
+          ),
+        ],
+      );
+
+      // Act
+      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+
+      // Assert
+      expect(problems, <String>[
+        'unknownMember widgets[W].variants.axes[size]',
+        'unknownWidget widgets[W].slots[child]',
+        'unknownToken widgets[W].content.fields[gap].tokens',
+        'unknownState widgets[W].states',
+        'unknownThemePart components[C].variants',
+        'unknownMember components[C].tree[root]',
+        'unknownMember components[C].tree[root]',
+        'unknownFacet components[C].tree[root]',
+        'unknownToken components[C].tree[root]',
+        'unknownMember components[C].tree[root].slots[child][0]',
+        'unknownWidget components[C].tree[root].slots[child][0]',
+        'unknownWidget components[C].tree[root].slots[child][1]',
+        'unknownWidget components[C].tree[root].slots[child][2]',
+      ]);
     });
   });
 }

@@ -14,10 +14,30 @@ The root of `lib/spec/fiber_spec.json` holds:
 | `states` | the states of a `States` value, `inLayer` and `layers`, each from the one that wins to the one that loses |
 | `facets` | every facet: `name`, `className`, `mixin`, `families`, `doc`, `file` and its `fields` |
 | `styles` | every style: `name`, its `facets` by name, and its `parts` when it is composed |
-| `widgets` | every widget: `name`, `rawWidget`, `style`, `families`, `slots`, `parameters` and `variants` |
+| `widgets` | every widget: `name`, `kind`, `rawWidget`, `style`, `families`, `slots`, `content`, `parameters`, `states` and `variants` |
+| `components` | every component built from the widgets: its `parameters`, `slots`, `variants` and the `tree` it draws |
 | `themeParts` | every part of the theme: `name`, `className`, `baseClass`, `file`, `families`, `entryType`, `unit`, `fields` and `groups` |
-| `values` | every type a field takes that is not an enum: `data`, `sealed` with its `variants`, `extended` or `external` |
+| `values` | every type a field takes that is not an enum: `data`, `sealed` with its `variants`, `extended` or `external` with its `editor` |
 | `enums` | every enum a field takes, of fiber_app or `external`, with its `values` |
+
+Every entry, from a facet to a value of an enum, may also carry:
+
+| Key | What it says |
+| --- | --- |
+| `renamedFrom` | the names it had before, the latest last, such as `["FiberBorderFacet"]`, so that a document written with an older name still opens |
+| `deprecated` | why it is deprecated and what replaces it |
+
+## Versions
+
+The format grows without breaking the readers already shipped:
+
+- A reader skips a key it does not know, and a family or a unit it does not know; it reads a kind of value or an
+  origin of enum it does not know as `external`, and a standard of a kind it does not know as an `UnknownStandard`
+  that it writes back unchanged.
+- Adding a key, a kind of standard or a value to a list of names is a minor version of fiber_spec. The schema follows
+  it: it allows keys it does not name.
+- `formatVersion` changes only when a key changes its meaning or disappears, which is a major version. A reader
+  refuses a description of another `formatVersion`.
 
 ## A field
 
@@ -41,16 +61,133 @@ A field of a facet, of a value, a parameter of a widget and a getter of a theme 
 | `default` | `true`, a number, a text, the name of a value of an enum, or `{"code": "Duration.zero"}` |
 | `min`, `max`, `unit` | the bounds of a number and what it counts |
 | `families` | the families it is written for, when they are fewer than those of its owner |
+| `standard`, `standards` | the value a new app starts with, on every family or on one family |
+| `tokens` | the parts and groups of the theme whose tokens it takes, such as `["spacing", "colors.action"]` |
+| `rendering` | how fiber_app draws it, when it does not draw it fully: `status` `fallback` or `planned`, the `reason` and the `issue` that tracks it |
+
+A variant of a sealed value carries a `rendering` too. An `external` value names the `editor` that changes it, one of
+a closed list: `alignment`, `asset`, `borderRadius`, `callback`, `color`, `colorFilter`, `curve`, `cursor`,
+`duration`, `fontWeight`, `gradient`, `insets`, `locale`, `offset`, `radius`, `rect`, `runtime` (given while the app
+runs, such as a focus node), `shadow`, `shortcut`, `size`, `slot` (a widget of the tree), `strut`, `textStyle`,
+`textHeightBehavior` and `verticalAlignment`.
 
 Whether a field changes with the state is not written: `FieldSpec.isPerState` reads it from the type, true for
 `States`, `StateValues` and a `Responsive` of them. A field of a facet has no `default`: null means "not set", and
 Fiber or the system decide.
 
+## Standard values
+
+A getter of a theme part holds the value a new app starts with: `fiber create` writes it, and Fiber Forge shows it as
+the starting point of its editor. `standard` gives it for every family, and `standards` for one family where it
+differs:
+
+```json
+{ "name": "focus", "type": "double", "standard": 2, "standards": { "mobile": 3 } }
+```
+
+A standard is typed, so that an editor reads it without reading Dart, and `StandardValue.dartSource` writes it:
+
+| JSON | What it is | Dart |
+| --- | --- | --- |
+| `16`, `true` | a number, a flag | `16`, `true` |
+| `{"enum": "FontFamily.inter"}` | a value of an enum | `FontFamily.inter` |
+| `{"color": {"light": "0xFFFA062B", "dark": "0xFF0B0B0C"}}` | a color per mode, see below | `const ThemeColor(...).color` |
+| `{"brand": 0.16}` | the brand color at an opacity | `brandAt(0.16)` |
+| `{"token": "interaction.pressed", "alpha": 0}` | a token of the theme, at an opacity when given | `const Interaction().pressed.withValues(alpha: 0)` |
+| `{"milliseconds": 300}` | a duration | `const Duration(milliseconds: 300)` |
+| `{"cubic": [0.2, 0, 0, 1]}` | an easing curve | `const Cubic(0.2, 0, 0, 1)` |
+| `{"font": {"size": 16, "weight": 400, "lineHeight": 24}}` | a style of text | `const ThemeFont.all(Font(...)).style` |
+| `{"shadows": [{"color": {"token": "colors.shadow.primary"}, "y": 2, "blur": 6}]}` | the shadows of an elevation | `<BoxShadow>[...]` |
+| `{"insets": {"all": 16}}` | space around the four sides, or `left`, `top`, `right`, `bottom` | `const EdgeInsets.all(16)` |
+| `{"insets": {"start": 16, "end": 8}}` | the same, following the reading | `const EdgeInsetsDirectional.fromSTEB(...)` |
+| `{"gradient": {"kind": "linear", "colors": [...], "stops": [0, 1], "fields": {...}}}` | a `linear`, `radial` or `sweep` gradient | `LinearGradient(...)` |
+| `{"asset": "images.logo"}` | a file of the app | `Assets.images.logo` |
+| `{"icon": "add"}` | an icon of the family of the app | `FamilyIcons.add` |
+| `{"string": "task.count", "arguments": {...}}` | a text the app translates | `Strings.of(context).task.count(...)` |
+| `{"bind": "state.title"}` | a value of the provider of a view, or a parameter of a component | `state.title` |
+| `{"action": {"method": "save", "isContextPassed": true}}` | a call of a method of the provider | `() => provider.save(context)` |
+| `{"instance": {"component": "TaskRow", "parameters": {...}, "facets": {...}}}` | an instance of a component | `TaskRow(...)` |
+| `{"responsive": {"compact": 16, "expanded": 24}}` | a value per class of width | `const Responsive(...)` |
+| `{"object": {"type": "...", "constructor": "...", "positional": [...], "fields": {...}}}` | an object built field by field | `Type.constructor(...)` |
+| `{"list": {"type": "FeedbackEffect", "items": [...]}}` | a list | `<FeedbackEffect>[...]` |
+| `{"code": "..."}` | Dart, for what nothing else says | as written |
+
+A color gives `light` and `dark`, and may give, each with its own `light` and `dark`, `mediumContrast` and
+`highContrast` for the contrasts the user asks for, and `elevated` for a sheet or a dialog over the page. It may
+follow the accent the user picked, `"isDynamicAccent": true`, and be written in Display P3, `"space": "displayP3"`:
+
+```json
+{ "color": { "light": "0xFF007AFF", "dark": "0xFF0A84FF", "highContrast": { "light": "0xFF0040DD", "dark": "0xFF409CFF" } } }
+```
+
+A style is an object whose fields are its facets, each an object whose fields hold values, or `States` and
+`StateValues` whose fields are the states. An editor changes any of them on its own:
+
+```json
+{
+  "object": {
+    "type": "SurfaceStyle",
+    "fields": {
+      "effects": {
+        "object": {
+          "type": "EffectsFacet",
+          "fields": {
+            "opacity": {
+              "object": { "type": "States", "fields": { "normal": 1, "disabled": { "token": "opacities.disabled" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## A widget
+
+| Key | What it says |
+| --- | --- |
+| `kind` | `raw`, used as it is; `themed`, one constructor per getter of a theme part; `composed`, built from others |
+| `style` | the style it takes; none for a widget such as a gap |
+| `slots` | the places that take widgets: `name`, `isRequired`, `isMultiple`, and the widgets and components it `accepts`, any when empty |
+| `content` | the parameters that say what it shows, such as its label |
+| `parameters` | the others, such as its callbacks |
+| `states` | the states it takes; an editor offers only these |
+| `variants` | the `themePart` whose getters are its variants, and the `axes` they change along, each with its `values` and `default` |
+
+## Components and their tree
+
+A component is built from the widgets. Its `tree` is a node, and each node builds one `widget` or one `component`:
+
+```json
+{
+  "name": "SaveButton",
+  "families": ["mobile", "desktop", "web"],
+  "content": [{ "name": "title", "type": "String" }],
+  "tree": {
+    "id": "button",
+    "widget": "Pressable",
+    "variant": "card",
+    "axes": { "size": "small" },
+    "facets": { "border": { "object": { "type": "BorderFacet", "fields": {} } } },
+    "content": { "label": { "bind": "title" } },
+    "parameters": { "onTap": { "action": { "method": "save" } } },
+    "slots": { "child": [{ "widget": "Surface" }] }
+  }
+}
+```
+
+The values of a node are standards, so any of them may be bound to a parameter of the component, or later to the
+provider of a view. A frame with several children and a child placed at a position are a widget and its facets, so
+they come as new widgets and facets, without a new key.
+
 ## The rules a description keeps
 
 `Spec.problems` lists what does not hold together: a name written twice, a type nobody declares, a style that names
 an unknown facet, a widget whose style or theme part is unknown, a default that does not fit its type, bounds on a
-field that holds no number, and a field written for a family its owner is not written for. The description the
-package ships has none, and its tests check it.
+field that holds no number, a field written for a family its owner is not written for, a standard that names a
+token no part holds, a standard that gives a field its type does not have, a widget that takes an unknown state, a
+slot or a node that names an unknown widget, and a node that sets a parameter, a slot or a facet its widget does not
+have. The description the package ships has none, and its tests check it.
 
 A new value of an enum or a new variant of a sealed value is a major version of fiber_app, and of fiber_spec.

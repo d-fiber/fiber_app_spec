@@ -125,32 +125,34 @@ void main() {
       expect(error?.path, r'$.states.layers[1]');
     });
 
-    test('names an unknown family', () {
-      // Arrange
-      final json = _fixtureWith((json) => _firstFacet(json)['families'] = <String>['mobile', 'watch']);
-
-      // Act
-      final error = _errorOf(() => Spec.fromJson(json));
-
-      // Assert
-      expect(error?.code, SpecErrorCode.unknownName);
-      expect(error?.path, r'$.facets[0].families[1]');
-      expect(error?.message, contains('mobile, desktop, web'));
-    });
-
-    test('names an unknown unit', () {
+    test('skips a family and a unit a newer description may add', () {
       // Arrange
       final json = _fixtureWith((json) {
-        final field = (_firstFacet(json)['fields']! as List<Object?>).first! as Map<String, Object?>;
-        field['unit'] = 'inches';
+        final facet = _firstFacet(json)..['families'] = <String>['mobile', 'watch'];
+        ((facet['fields']! as List<Object?>).first! as Map<String, Object?>)['unit'] = 'inches';
       });
 
       // Act
-      final error = _errorOf(() => Spec.fromJson(json));
+      final facet = Spec.fromJson(json).facets.first;
 
       // Assert
-      expect(error?.code, SpecErrorCode.unknownName);
-      expect(error?.path, r'$.facets[0].fields[0].unit');
+      expect(facet.families, <PlatformFamily>[PlatformFamily.mobile]);
+      expect(facet.fields.first.unit, isNull);
+    });
+
+    test('reads a kind or an origin a newer description may add as external', () {
+      // Arrange
+      final json = _fixtureWith((json) {
+        ((json['values']! as List<Object?>).first! as Map<String, Object?>)['kind'] = 'record';
+        ((json['enums']! as List<Object?>).first! as Map<String, Object?>)['origin'] = 'plugin';
+      });
+
+      // Act
+      final spec = Spec.fromJson(json);
+
+      // Assert
+      expect(spec.values.first.kind, ValueKind.external);
+      expect(spec.enums.first.origin, EnumOrigin.external);
     });
 
     test('names a type that is not a type', () {
@@ -207,6 +209,20 @@ void main() {
       // Assert
       expect(error?.code, SpecErrorCode.missingKey);
       expect(error?.path, r'$.values[0].kind');
+    });
+
+    test('names a missing origin of an enum', () {
+      // Arrange
+      final json = _fixtureWith(
+        (json) => ((json['enums']! as List<Object?>).first! as Map<String, Object?>).remove('origin'),
+      );
+
+      // Act
+      final error = _errorOf(() => Spec.fromJson(json));
+
+      // Assert
+      expect(error?.code, SpecErrorCode.missingKey);
+      expect(error?.path, r'$.enums[0].origin');
     });
 
     test('refuses another version of the format', () {

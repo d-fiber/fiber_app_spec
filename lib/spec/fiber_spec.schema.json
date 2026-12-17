@@ -2,9 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/d-fiber/fiber_spec/blob/main/lib/spec/fiber_spec.schema.json",
   "title": "Fiber spec",
-  "description": "The single description of the Fiber widgets, facets and theme parts.",
+  "description": "The single description of the Fiber widgets, facets, theme parts and components. A key this schema does not name is allowed: a newer minor version of the format may add it.",
   "type": "object",
-  "additionalProperties": false,
   "required": ["formatVersion", "fiberApp", "states", "facets", "styles", "widgets", "themeParts", "values", "enums"],
   "properties": {
     "$schema": { "type": "string" },
@@ -12,7 +11,6 @@
     "fiberApp": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" },
     "states": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["inLayer", "layers"],
       "properties": {
         "inLayer": { "$ref": "#/$defs/names" },
@@ -22,6 +20,7 @@
     "facets": { "type": "array", "items": { "$ref": "#/$defs/facet" } },
     "styles": { "type": "array", "items": { "$ref": "#/$defs/style" } },
     "widgets": { "type": "array", "items": { "$ref": "#/$defs/widget" } },
+    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
     "themeParts": { "type": "array", "items": { "$ref": "#/$defs/themePart" } },
     "values": { "type": "array", "items": { "$ref": "#/$defs/value" } },
     "enums": { "type": "array", "items": { "$ref": "#/$defs/enum" } }
@@ -29,9 +28,12 @@
   "$defs": {
     "identifier": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },
     "names": { "type": "array", "items": { "$ref": "#/$defs/identifier" } },
+    "path": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*(\\.[A-Za-z_$][A-Za-z0-9_$]*)*$" },
     "type": { "type": "string", "minLength": 1 },
     "doc": { "type": "string" },
     "file": { "type": "string", "pattern": "^[a-z0-9_/]+\\.dart$" },
+    "renamedFrom": { "$ref": "#/$defs/names" },
+    "deprecated": { "type": "string", "minLength": 1 },
     "families": {
       "type": "array",
       "uniqueItems": true,
@@ -51,9 +53,223 @@
         "fontWeight"
       ]
     },
+    "rendering": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["drawn", "fallback", "planned"] },
+        "reason": { "type": "string" },
+        "issue": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "argb": { "type": "string", "pattern": "^0x[0-9A-F]{8}$" },
+    "colors": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "properties": {
+        "light": { "$ref": "#/$defs/argb" },
+        "dark": { "$ref": "#/$defs/argb" },
+        "mediumContrast": { "$ref": "#/$defs/colors" },
+        "highContrast": { "$ref": "#/$defs/colors" },
+        "elevated": { "$ref": "#/$defs/colors" },
+        "isDynamicAccent": { "type": "boolean" },
+        "space": { "enum": ["srgb", "displayP3"] }
+      }
+    },
+    "shadow": {
+      "type": "object",
+      "required": ["color"],
+      "properties": {
+        "color": { "$ref": "#/$defs/standard" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "blur": { "type": "number" },
+        "spread": { "type": "number" }
+      }
+    },
+    "standards": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/identifier" },
+      "additionalProperties": { "$ref": "#/$defs/standard" }
+    },
+    "standard": {
+      "anyOf": [
+        { "type": "boolean" },
+        { "type": "number" },
+        {
+          "type": "object",
+          "required": ["enum"],
+          "properties": { "enum": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*\\.[A-Za-z_$][A-Za-z0-9_$]*$" } }
+        },
+        { "type": "object", "required": ["color"], "properties": { "color": { "$ref": "#/$defs/colors" } } },
+        {
+          "type": "object",
+          "required": ["brand"],
+          "properties": { "brand": { "type": "number", "minimum": 0, "maximum": 1 } }
+        },
+        {
+          "type": "object",
+          "required": ["token"],
+          "properties": {
+            "token": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*){1,2}$" },
+            "alpha": { "$ref": "#/$defs/standard" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["milliseconds"],
+          "properties": { "milliseconds": { "type": "integer", "minimum": 0 } }
+        },
+        {
+          "type": "object",
+          "required": ["cubic"],
+          "properties": { "cubic": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 } }
+        },
+        {
+          "type": "object",
+          "required": ["font"],
+          "properties": {
+            "font": {
+              "type": "object",
+              "required": ["size", "weight", "lineHeight"],
+              "properties": {
+                "size": { "type": "number" },
+                "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
+                "lineHeight": { "type": "number" },
+                "letterSpacing": { "type": "number" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["shadows"],
+          "properties": { "shadows": { "type": "array", "items": { "$ref": "#/$defs/shadow" } } }
+        },
+        {
+          "type": "object",
+          "required": ["insets"],
+          "properties": {
+            "insets": {
+              "type": "object",
+              "properties": {
+                "all": { "type": "number" },
+                "left": { "type": "number" },
+                "top": { "type": "number" },
+                "right": { "type": "number" },
+                "bottom": { "type": "number" },
+                "start": { "type": "number" },
+                "end": { "type": "number" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["gradient"],
+          "properties": {
+            "gradient": {
+              "type": "object",
+              "required": ["kind", "colors"],
+              "properties": {
+                "kind": { "enum": ["linear", "radial", "sweep"] },
+                "colors": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/standard" } },
+                "stops": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+                "fields": { "$ref": "#/$defs/standards" }
+              }
+            }
+          }
+        },
+        { "type": "object", "required": ["asset"], "properties": { "asset": { "$ref": "#/$defs/path" } } },
+        { "type": "object", "required": ["icon"], "properties": { "icon": { "$ref": "#/$defs/identifier" } } },
+        {
+          "type": "object",
+          "required": ["string"],
+          "properties": { "string": { "$ref": "#/$defs/path" }, "arguments": { "$ref": "#/$defs/standards" } }
+        },
+        { "type": "object", "required": ["bind"], "properties": { "bind": { "$ref": "#/$defs/path" } } },
+        {
+          "type": "object",
+          "required": ["action"],
+          "properties": {
+            "action": {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": { "$ref": "#/$defs/identifier" },
+                "isContextPassed": { "type": "boolean" },
+                "isValuePassed": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["instance"],
+          "properties": {
+            "instance": {
+              "type": "object",
+              "required": ["component"],
+              "properties": {
+                "component": { "$ref": "#/$defs/identifier" },
+                "parameters": { "$ref": "#/$defs/standards" },
+                "facets": { "$ref": "#/$defs/standards" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["responsive"],
+          "properties": {
+            "responsive": {
+              "type": "object",
+              "required": ["compact"],
+              "properties": {
+                "compact": { "$ref": "#/$defs/standard" },
+                "medium": { "$ref": "#/$defs/standard" },
+                "expanded": { "$ref": "#/$defs/standard" },
+                "large": { "$ref": "#/$defs/standard" },
+                "extraLarge": { "$ref": "#/$defs/standard" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["object"],
+          "properties": {
+            "object": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "$ref": "#/$defs/identifier" },
+                "constructor": { "$ref": "#/$defs/identifier" },
+                "positional": { "type": "array", "items": { "$ref": "#/$defs/standard" } },
+                "fields": { "$ref": "#/$defs/standards" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["list"],
+          "properties": {
+            "list": {
+              "type": "object",
+              "required": ["type", "items"],
+              "properties": {
+                "type": { "$ref": "#/$defs/identifier" },
+                "items": { "type": "array", "items": { "$ref": "#/$defs/standard" } }
+              }
+            }
+          }
+        },
+        { "type": "object", "required": ["code"], "properties": { "code": { "type": "string", "minLength": 1 } } }
+      ]
+    },
     "field": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["name", "type"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
@@ -62,28 +278,37 @@
         "isRequired": { "type": "boolean" },
         "isPositional": { "type": "boolean" },
         "default": {
-          "oneOf": [
+          "anyOf": [
             { "type": "boolean" },
             { "type": "number" },
             { "type": "string" },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["code"],
-              "properties": { "code": { "type": "string", "minLength": 1 } }
-            }
+            { "type": "object", "required": ["code"], "properties": { "code": { "type": "string", "minLength": 1 } } }
           ]
         },
         "min": { "type": "number" },
         "max": { "type": "number" },
         "unit": { "$ref": "#/$defs/unit" },
-        "families": { "$ref": "#/$defs/families" }
+        "families": { "$ref": "#/$defs/families" },
+        "tokens": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" } },
+        "standard": { "$ref": "#/$defs/standard" },
+        "standards": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "mobile": { "$ref": "#/$defs/standard" },
+            "desktop": { "$ref": "#/$defs/standard" },
+            "web": { "$ref": "#/$defs/standard" }
+          },
+          "additionalProperties": { "$ref": "#/$defs/standard" }
+        },
+        "rendering": { "$ref": "#/$defs/rendering" },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
     "facet": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["name", "className", "mixin", "families", "fields"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
@@ -92,12 +317,13 @@
         "families": { "$ref": "#/$defs/families" },
         "doc": { "$ref": "#/$defs/doc" },
         "file": { "$ref": "#/$defs/file" },
-        "fields": { "$ref": "#/$defs/fields" }
+        "fields": { "$ref": "#/$defs/fields" },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "style": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["name", "facets"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
@@ -108,7 +334,6 @@
           "type": "array",
           "items": {
             "type": "object",
-            "additionalProperties": false,
             "required": ["name", "style"],
             "properties": {
               "name": { "$ref": "#/$defs/identifier" },
@@ -116,37 +341,106 @@
               "doc": { "$ref": "#/$defs/doc" }
             }
           }
+        },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "isRequired": { "type": "boolean" },
+        "isMultiple": { "type": "boolean" },
+        "accepts": { "$ref": "#/$defs/names" },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "properties": {
+        "themePart": { "$ref": "#/$defs/identifier" },
+        "unnamed": { "$ref": "#/$defs/identifier" },
+        "excluded": { "$ref": "#/$defs/names" },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "values"],
+            "properties": {
+              "name": { "$ref": "#/$defs/identifier" },
+              "doc": { "$ref": "#/$defs/doc" },
+              "values": { "$ref": "#/$defs/names", "minItems": 1 },
+              "default": { "$ref": "#/$defs/identifier" }
+            }
+          }
         }
       }
     },
     "widget": {
       "type": "object",
-      "additionalProperties": false,
-      "required": ["name", "rawWidget", "style", "families"],
+      "required": ["name", "rawWidget", "families"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
+        "kind": { "enum": ["raw", "themed", "composed"] },
         "rawWidget": { "$ref": "#/$defs/identifier" },
         "style": { "$ref": "#/$defs/identifier" },
         "families": { "$ref": "#/$defs/families" },
         "doc": { "$ref": "#/$defs/doc" },
         "file": { "$ref": "#/$defs/file" },
-        "slots": { "$ref": "#/$defs/fields" },
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/slot" } },
+        "content": { "$ref": "#/$defs/fields" },
         "parameters": { "$ref": "#/$defs/fields" },
-        "variants": {
+        "states": { "$ref": "#/$defs/names" },
+        "variants": { "$ref": "#/$defs/variants" },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "widget": { "$ref": "#/$defs/identifier" },
+        "component": { "$ref": "#/$defs/identifier" },
+        "variant": { "$ref": "#/$defs/identifier" },
+        "axes": {
           "type": "object",
-          "additionalProperties": false,
-          "required": ["themePart"],
-          "properties": {
-            "themePart": { "$ref": "#/$defs/identifier" },
-            "unnamed": { "$ref": "#/$defs/identifier" },
-            "excluded": { "$ref": "#/$defs/names" }
-          }
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/identifier" }
+        },
+        "facets": { "$ref": "#/$defs/standards" },
+        "content": { "$ref": "#/$defs/standards" },
+        "parameters": { "$ref": "#/$defs/standards" },
+        "slots": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/node" } }
         }
+      },
+      "oneOf": [{ "required": ["widget"] }, { "required": ["component"] }]
+    },
+    "component": {
+      "type": "object",
+      "required": ["name", "families", "tree"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "families": { "$ref": "#/$defs/families" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "content": { "$ref": "#/$defs/fields" },
+        "parameters": { "$ref": "#/$defs/fields" },
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/slot" } },
+        "variants": { "$ref": "#/$defs/variants" },
+        "tree": { "$ref": "#/$defs/node" },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "themeGroup": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["name", "className", "fields"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
@@ -156,12 +450,13 @@
         "doc": { "$ref": "#/$defs/doc" },
         "entryType": { "$ref": "#/$defs/type" },
         "unit": { "$ref": "#/$defs/unit" },
-        "fields": { "$ref": "#/$defs/fields" }
+        "fields": { "$ref": "#/$defs/fields" },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "themePart": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["name", "className", "baseClass", "file", "families"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
@@ -174,12 +469,13 @@
         "entryType": { "$ref": "#/$defs/type" },
         "unit": { "$ref": "#/$defs/unit" },
         "fields": { "$ref": "#/$defs/fields" },
-        "groups": { "type": "array", "items": { "$ref": "#/$defs/themeGroup" } }
+        "groups": { "type": "array", "items": { "$ref": "#/$defs/themeGroup" } },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "value": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["name", "kind"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
@@ -187,26 +483,58 @@
         "typeParameters": { "$ref": "#/$defs/names" },
         "doc": { "$ref": "#/$defs/doc" },
         "file": { "$ref": "#/$defs/file" },
+        "editor": {
+          "enum": [
+            "alignment",
+            "asset",
+            "borderRadius",
+            "callback",
+            "color",
+            "colorFilter",
+            "curve",
+            "cursor",
+            "duration",
+            "fontWeight",
+            "gradient",
+            "insets",
+            "locale",
+            "offset",
+            "radius",
+            "rect",
+            "runtime",
+            "shadow",
+            "shortcut",
+            "size",
+            "slot",
+            "strut",
+            "textStyle",
+            "textHeightBehavior",
+            "verticalAlignment"
+          ]
+        },
         "fields": { "$ref": "#/$defs/fields" },
         "variants": {
           "type": "array",
           "items": {
             "type": "object",
-            "additionalProperties": false,
             "required": ["name", "fields"],
             "properties": {
               "name": { "$ref": "#/$defs/identifier" },
               "constructor": { "$ref": "#/$defs/identifier" },
               "doc": { "$ref": "#/$defs/doc" },
-              "fields": { "$ref": "#/$defs/fields" }
+              "fields": { "$ref": "#/$defs/fields" },
+              "rendering": { "$ref": "#/$defs/rendering" },
+              "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+              "deprecated": { "$ref": "#/$defs/deprecated" }
             }
           }
-        }
+        },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "enum": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["name", "origin", "values"],
       "properties": {
         "name": { "$ref": "#/$defs/identifier" },
@@ -218,14 +546,17 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "additionalProperties": false,
             "required": ["name"],
             "properties": {
               "name": { "$ref": "#/$defs/identifier" },
-              "doc": { "$ref": "#/$defs/doc" }
+              "doc": { "$ref": "#/$defs/doc" },
+              "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+              "deprecated": { "$ref": "#/$defs/deprecated" }
             }
           }
-        }
+        },
+        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     }
   }
