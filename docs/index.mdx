@@ -6,13 +6,27 @@ description: The single description of the Fiber widgets, facets and theme parts
 # fiber_spec
 
 fiber_spec describes, in one place, what a Fiber widget is made of: its facets, the fields of each facet, the values
-and enums those fields take, and the parts of a theme. fiber_app, Fiber Forge and the Fiber CLI all read it, so a
-parameter exists in all three or in none.
+and enums those fields take, the styles, and the parts of the theme of an app. fiber_app, Fiber Forge and the Fiber
+CLI all read it, so a parameter exists in all three or in none:
+
+- **fiber_app** generates its facets, their `Has*` mixins, `FacetKind` and the styles from it, and its build writes
+  the widgets of an app, one constructor per variant of the theme.
+- **Fiber Forge** builds a panel per widget from the fields, their bounds and units, and writes the parts of the
+  theme.
+- **The Fiber CLI** knows which theme files `fiber create` writes, and checks that the fiber_app of an app matches
+  with `Spec.isCompatibleWith`.
 
 ```dart
 import 'package:fiber_spec/fiber_spec.dart';
 
 void main() {
-  print(PlatformFamily.values.map((family) => family.name));
+  final spec = Spec.current;
+  final pressable = spec.widgetNamed('Pressable')!;
+  for (final facet in spec.facetsFor(pressable, PlatformFamily.mobile)) {
+    print('${facet.name}: ${facet.fields.map((field) => field.name).join(', ')}');
+  }
 }
 ```
+
+The description is the file `lib/spec/fiber_spec.json` of the package, checked by `lib/spec/fiber_spec.schema.json`.
+`Spec.current` reads a copy embedded in Dart, so it works in a browser too. See [the format](/format) for every key.

@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/d-fiber/fiber_spec/blob/main/lib/spec/fiber_spec.schema.json",
+  "title": "Fiber spec",
+  "description": "The single description of the Fiber widgets, facets and theme parts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "fiberApp", "states", "facets", "styles", "widgets", "themeParts", "values", "enums"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "formatVersion": { "const": 1 },
+    "fiberApp": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inLayer", "layers"],
+      "properties": {
+        "inLayer": { "$ref": "#/$defs/names" },
+        "layers": { "$ref": "#/$defs/names" }
+      }
+    },
+    "facets": { "type": "array", "items": { "$ref": "#/$defs/facet" } },
+    "styles": { "type": "array", "items": { "$ref": "#/$defs/style" } },
+    "widgets": { "type": "array", "items": { "$ref": "#/$defs/widget" } },
+    "themeParts": { "type": "array", "items": { "$ref": "#/$defs/themePart" } },
+    "values": { "type": "array", "items": { "$ref": "#/$defs/value" } },
+    "enums": { "type": "array", "items": { "$ref": "#/$defs/enum" } }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },
+    "names": { "type": "array", "items": { "$ref": "#/$defs/identifier" } },
+    "type": { "type": "string", "minLength": 1 },
+    "doc": { "type": "string" },
+    "file": { "type": "string", "pattern": "^[a-z0-9_/]+\\.dart$" },
+    "families": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["mobile", "desktop", "web"] }
+    },
+    "unit": {
+      "enum": [
+        "logicalPixels",
+        "logicalPixelsPerSecond",
+        "fraction",
+        "factor",
+        "ratio",
+        "turns",
+        "degrees",
+        "sigma",
+        "count",
+        "fontWeight"
+      ]
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "type": { "$ref": "#/$defs/type" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "isRequired": { "type": "boolean" },
+        "isPositional": { "type": "boolean" },
+        "default": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "type": "number" },
+            { "type": "string" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code"],
+              "properties": { "code": { "type": "string", "minLength": 1 } }
+            }
+          ]
+        },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "unit": { "$ref": "#/$defs/unit" },
+        "families": { "$ref": "#/$defs/families" }
+      }
+    },
+    "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+    "facet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "className", "mixin", "families", "fields"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "className": { "$ref": "#/$defs/identifier" },
+        "mixin": { "$ref": "#/$defs/identifier" },
+        "families": { "$ref": "#/$defs/families" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "file": { "$ref": "#/$defs/file" },
+        "fields": { "$ref": "#/$defs/fields" }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "facets"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "file": { "$ref": "#/$defs/file" },
+        "facets": { "$ref": "#/$defs/names" },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "style"],
+            "properties": {
+              "name": { "$ref": "#/$defs/identifier" },
+              "style": { "$ref": "#/$defs/identifier" },
+              "doc": { "$ref": "#/$defs/doc" }
+            }
+          }
+        }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "rawWidget", "style", "families"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "rawWidget": { "$ref": "#/$defs/identifier" },
+        "style": { "$ref": "#/$defs/identifier" },
+        "families": { "$ref": "#/$defs/families" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "file": { "$ref": "#/$defs/file" },
+        "slots": { "$ref": "#/$defs/fields" },
+        "parameters": { "$ref": "#/$defs/fields" },
+        "variants": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["themePart"],
+          "properties": {
+            "themePart": { "$ref": "#/$defs/identifier" },
+            "unnamed": { "$ref": "#/$defs/identifier" },
+            "excluded": { "$ref": "#/$defs/names" }
+          }
+        }
+      }
+    },
+    "themeGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "className", "fields"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "className": { "$ref": "#/$defs/identifier" },
+        "baseClass": { "$ref": "#/$defs/identifier" },
+        "isRequired": { "type": "boolean" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "entryType": { "$ref": "#/$defs/type" },
+        "unit": { "$ref": "#/$defs/unit" },
+        "fields": { "$ref": "#/$defs/fields" }
+      }
+    },
+    "themePart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "className", "baseClass", "file", "families"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "className": { "$ref": "#/$defs/identifier" },
+        "baseClass": { "$ref": "#/$defs/identifier" },
+        "file": { "type": "string", "pattern": "^lib/[a-z0-9_/]+\\.dart$" },
+        "families": { "$ref": "#/$defs/families" },
+        "isGivenToTheme": { "type": "boolean" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "entryType": { "$ref": "#/$defs/type" },
+        "unit": { "$ref": "#/$defs/unit" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "groups": { "type": "array", "items": { "$ref": "#/$defs/themeGroup" } }
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "kind": { "enum": ["data", "sealed", "extended", "external"] },
+        "typeParameters": { "$ref": "#/$defs/names" },
+        "doc": { "$ref": "#/$defs/doc" },
+        "file": { "$ref": "#/$defs/file" },
+        "fields": { "$ref": "#/$defs/fields" },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "fields"],
+            "properties": {
+              "name": { "$ref": "#/$defs/identifier" },
+              "constructor": { "$ref": "#/$defs/identifier" },
+              "doc": { "$ref": "#/$defs/doc" },
+              "fields": { "$ref": "#/$defs/fields" }
+            }
+          }
+        }
+      }
+    },
+    "enum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "origin", "values"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "origin": { "enum": ["fiber", "external"] },
+        "doc": { "$ref": "#/$defs/doc" },
+        "file": { "$ref": "#/$defs/file" },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "$ref": "#/$defs/identifier" },
+              "doc": { "$ref": "#/$defs/doc" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

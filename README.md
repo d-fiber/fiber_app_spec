@@ -17,7 +17,9 @@
 </p>
 
 fiber_app, Fiber Forge and the Fiber CLI read this package so that all three agree on every widget, every facet and
-every part of a theme. It is pure Dart and works on every platform, the browser included.
+every part of a theme. One JSON file, checked by a JSON schema, describes each facet and each of its fields, with their
+types, defaults, bounds, units and families of devices. It is pure Dart and works on every platform, the browser
+included.
 
 ## Usage
 
@@ -25,13 +27,17 @@ every part of a theme. It is pure Dart and works on every platform, the browser 
 import 'package:fiber_spec/fiber_spec.dart';
 
 void main() {
-  for (final family in PlatformFamily.values) {
-    print(family.name);
+  final border = Spec.current.facetNamed('border')!;
+  for (final field in border.fields) {
+    print('${field.name}: ${field.type}${field.isPerState ? ' (per state)' : ''}');
   }
 }
 ```
 
-The [documentation](https://docs.page/d-fiber/fiber_spec) explains the format and how to add a widget or a field.
+An app on fiber_app has every field described here when `Spec.current.isCompatibleWith(version)` is true for the
+version in its `pubspec.lock`.
+
+The [documentation](https://docs.page/d-fiber/fiber_spec) explains the format, and how to add a widget or a field.
 
 ## License
 
