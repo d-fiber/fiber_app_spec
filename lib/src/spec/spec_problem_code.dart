@@ -64,4 +64,10 @@ enum SpecProblemCode {
 
   /// A slot accepts, or a node builds, a widget or a component the description does not declare.
   unknownWidget,
+
+  /// A setting is a fallback or has no effect on a platform, and does not say what happens there.
+  missingFallback,
+
+  /// A setting names a native target the description does not declare.
+  unknownTarget,
 }

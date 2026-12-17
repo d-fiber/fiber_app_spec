@@ -30,6 +30,7 @@
 import 'dart:convert';
 
 import 'package:fiber_parity/fiber_parity.dart';
+import 'package:fiber_spec/src/app/app_spec.dart';
 import 'package:fiber_spec/src/data/spec_json.g.dart';
 import 'package:fiber_spec/src/documents/component_spec.dart';
 import 'package:fiber_spec/src/facets/facet_spec.dart';
@@ -38,6 +39,8 @@ import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:fiber_spec/src/format/spec_error_code.dart';
 import 'package:fiber_spec/src/format/spec_format_exception.dart';
 import 'package:fiber_spec/src/platform_family.dart';
+import 'package:fiber_spec/src/platforms/host_platform.dart';
+import 'package:fiber_spec/src/platforms/platform_spec.dart';
 import 'package:fiber_spec/src/spec/spec_checker.dart';
 import 'package:fiber_spec/src/spec/spec_problem.dart';
 import 'package:fiber_spec/src/standards/standard_value.dart';
@@ -96,6 +99,12 @@ final class Spec with Parity {
   /// Every component built from the widgets, with the tree of nodes it draws.
   final List<ComponentSpec> components;
 
+  /// The platforms an app targets, with the oldest version of each.
+  final List<PlatformSpec> platforms;
+
+  /// The settings of the shell of an app: its icon, its launch screen and the other settings that are not a widget.
+  final AppSpec app;
+
   /// A description of fiber_app [fiberApp].
   const Spec({
     required this.fiberApp,
@@ -107,6 +116,8 @@ final class Spec with Parity {
     this.themeParts = const <ThemePartSpec>[],
     this.values = const <ValueSpec>[],
     this.enums = const <EnumSpec>[],
+    this.platforms = const <PlatformSpec>[],
+    this.app = const AppSpec(),
   });
 
   /// The description read from [json], the decoded JSON of a description.
@@ -132,6 +143,11 @@ final class Spec with Parity {
       themeParts: reader.objects('themeParts', ThemePartSpec.read),
       values: reader.objects('values', ValueSpec.read),
       enums: reader.objects('enums', EnumSpec.read),
+      platforms: <PlatformSpec>[...reader.objects('platforms', PlatformSpec.read).nonNulls],
+      app: switch (reader.optionalObject('app')) {
+        final JsonReader app => AppSpec.read(app),
+        null => const AppSpec(),
+      },
     );
   }
 
@@ -156,8 +172,9 @@ final class Spec with Parity {
     widgets: widgets,
     components: components,
     themeParts: themeParts,
-    values: values,
-    enums: enums,
+    values: <ValueSpec>[...values, ...app.values],
+    enums: <EnumSpec>[...enums, ...app.enums],
+    app: app,
     states: <String>[...states.inLayer, ...states.layers],
   ).check();
 
@@ -179,6 +196,10 @@ final class Spec with Parity {
 
   /// The widget named [name], such as `Pressable`, or null when there is none.
   WidgetSpec? widgetNamed(String name) => _findNamed(widgets, name, (widget) => widget.name);
+
+  /// The platform [platform] as an app targets it, or null when the description does not list it.
+  PlatformSpec? platformNamed(HostPlatform platform) =>
+      _findNamed(platforms, platform.name, (spec) => spec.platform.name);
 
   /// The component named [name], such as `TaskRow`, or null when there is none.
   ComponentSpec? componentNamed(String name) => _findNamed(components, name, (component) => component.name);
@@ -211,6 +232,7 @@ final class Spec with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     'formatVersion': formatVersion,
     'fiberApp': fiberApp,
+    if (platforms.isNotEmpty) 'platforms': <Map<String, Object?>>[for (final platform in platforms) platform.toJson()],
     'states': states.toJson(),
     'facets': <Map<String, Object?>>[for (final facet in facets) facet.toJson()],
     'styles': <Map<String, Object?>>[for (final style in styles) style.toJson()],
@@ -220,6 +242,7 @@ final class Spec with Parity {
     'themeParts': <Map<String, Object?>>[for (final part in themeParts) part.toJson()],
     'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
     'enums': <Map<String, Object?>>[for (final value in enums) value.toJson()],
+    if (!app.isEmpty) 'app': app.toJson(),
   };
 
   /// The description as JSON text, two spaces per level, as the file of the package is written.
@@ -233,6 +256,8 @@ final class Spec with Parity {
     ..value('styles', styles)
     ..value('widgets', widgets)
     ..value('components', components)
+    ..value('platforms', platforms)
+    ..value('app', app)
     ..value('themeParts', themeParts)
     ..value('values', values)
     ..value('enums', enums);

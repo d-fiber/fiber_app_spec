@@ -102,9 +102,11 @@ void main() {
       expect(result.errors, isEmpty);
     });
 
-    test('accepts the shell of an app, kept for a later version', () {
+    test('accepts a section key of the app a newer description may add', () {
       // Arrange
-      final json = jsonDecode(jsonEncode(specFixture()..['app'] = <String, Object?>{'window': <String, Object?>{}}));
+      final fixture = specFixture();
+      (fixture['app']! as Map<String, Object?>)['menus'] = <Object?>[];
+      final json = jsonDecode(jsonEncode(fixture));
 
       // Act
       final result = schema.validate(json);
@@ -112,7 +114,7 @@ void main() {
 
       // Assert
       expect(result.errors, isEmpty);
-      expect(spec.widgets, isNotEmpty);
+      expect(spec.app.sections, isNotEmpty);
     });
 
     test('refuses a description of another format', () {
