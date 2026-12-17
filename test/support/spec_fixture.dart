@@ -1,0 +1,235 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+/// A description that uses every part of the format once, valid for the checker and the schema.
+Map<String, Object?> specFixture() => <String, Object?>{
+  'formatVersion': 1,
+  'fiberApp': '2.0.0',
+  'states': <String, Object?>{
+    'inLayer': <String>['disabled', 'pressed'],
+    'layers': <String>['error', 'selected'],
+  },
+  'facets': <Object?>[
+    <String, Object?>{
+      'name': 'border',
+      'className': 'BorderFacet',
+      'mixin': 'HasBorder',
+      'families': <String>['mobile', 'desktop', 'web'],
+      'doc': 'The border of a widget.',
+      'file': 'src/widgets/box/border/border_facet.dart',
+      'fields': <Object?>[
+        <String, Object?>{'name': 'sides', 'type': 'States<StrokeSides>?', 'doc': 'The sides.'},
+        <String, Object?>{'name': 'isPaintedOverContent', 'type': 'bool?'},
+      ],
+    },
+    <String, Object?>{
+      'name': 'pointer',
+      'className': 'PointerFacet',
+      'mixin': 'HasPointer',
+      'families': <String>['desktop', 'web'],
+      'fields': <Object?>[
+        <String, Object?>{'name': 'cursor', 'type': 'States<MouseCursor>?'},
+        <String, Object?>{
+          'name': 'opacity',
+          'type': 'double?',
+          'min': 0,
+          'max': 1,
+          'unit': 'fraction',
+          'families': <String>['web'],
+        },
+      ],
+    },
+  ],
+  'styles': <Object?>[
+    <String, Object?>{
+      'name': 'SurfaceStyle',
+      'doc': 'Every facet of a surface.',
+      'file': 'src/widgets/surface/surface_style.dart',
+      'facets': <String>['border', 'pointer'],
+    },
+    <String, Object?>{
+      'name': 'FieldStyle',
+      'facets': <String>['border'],
+      'parts': <Object?>[
+        <String, Object?>{'name': 'container', 'style': 'SurfaceStyle', 'doc': 'The box.'},
+      ],
+    },
+  ],
+  'widgets': <Object?>[
+    <String, Object?>{
+      'name': 'Pressable',
+      'rawWidget': 'RawPressable',
+      'style': 'SurfaceStyle',
+      'families': <String>['mobile', 'desktop', 'web'],
+      'doc': 'A surface that answers a tap.',
+      'file': 'src/widgets/interaction/raw_pressable.dart',
+      'slots': <Object?>[
+        <String, Object?>{'name': 'child', 'type': 'Widget', 'isRequired': true},
+      ],
+      'parameters': <Object?>[
+        <String, Object?>{'name': 'onTap', 'type': 'VoidCallback?'},
+        <String, Object?>{'name': 'isEnabled', 'type': 'bool', 'default': true},
+        <String, Object?>{'name': 'scale', 'type': 'double', 'default': 0.96, 'unit': 'factor'},
+        <String, Object?>{'name': 'label', 'type': 'String', 'isPositional': true, 'default': 'Go'},
+        <String, Object?>{'name': 'style', 'type': 'StrokeStyle', 'default': 'solid'},
+        <String, Object?>{
+          'name': 'duration',
+          'type': 'Duration',
+          'default': <String, Object?>{'code': 'Duration(milliseconds: 120)'},
+        },
+      ],
+      'variants': <String, Object?>{
+        'themePart': 'surfaces',
+        'unnamed': 'pressable',
+        'excluded': <String>['bounceable'],
+      },
+    },
+    <String, Object?>{
+      'name': 'Surface',
+      'rawWidget': 'Surface',
+      'style': 'SurfaceStyle',
+      'families': <String>['mobile', 'desktop', 'web'],
+    },
+  ],
+  'themeParts': <Object?>[
+    <String, Object?>{
+      'name': 'surfaces',
+      'className': 'Surfaces',
+      'baseClass': 'BaseSurfaces',
+      'file': 'lib/src/common/theme/surfaces.dart',
+      'families': <String>['mobile', 'desktop', 'web'],
+      'entryType': 'SurfaceStyle',
+      'fields': <Object?>[
+        <String, Object?>{'name': 'pressable', 'type': 'SurfaceStyle'},
+      ],
+    },
+    <String, Object?>{
+      'name': 'colors',
+      'className': 'Colors',
+      'baseClass': 'BaseColors',
+      'file': 'lib/src/common/theme/colors.dart',
+      'families': <String>['mobile', 'desktop', 'web'],
+      'isGivenToTheme': true,
+      'doc': 'The colors.',
+      'groups': <Object?>[
+        <String, Object?>{
+          'name': 'action',
+          'className': 'ActionColors',
+          'baseClass': 'BaseActionColors',
+          'isRequired': true,
+          'doc': 'The colors of the actions.',
+          'entryType': 'Color',
+          'fields': <Object?>[
+            <String, Object?>{'name': 'primary', 'type': 'Color', 'isRequired': true},
+          ],
+        },
+      ],
+    },
+    <String, Object?>{
+      'name': 'spacing',
+      'className': 'Spacing',
+      'baseClass': 'BaseSpacing',
+      'file': 'lib/src/common/theme/spacing.dart',
+      'families': <String>['mobile', 'desktop', 'web'],
+      'entryType': 'double',
+      'unit': 'logicalPixels',
+      'fields': <Object?>[
+        <String, Object?>{'name': 'small', 'type': 'double', 'min': 0, 'unit': 'logicalPixels'},
+      ],
+      'groups': <Object?>[
+        <String, Object?>{'name': 'icon', 'className': 'IconSpaces', 'unit': 'logicalPixels', 'fields': <Object?>[]},
+      ],
+    },
+  ],
+  'values': <Object?>[
+    <String, Object?>{
+      'name': 'States',
+      'kind': 'data',
+      'typeParameters': <String>['T'],
+      'file': 'src/widgets/style/context/states.dart',
+      'fields': <Object?>[
+        <String, Object?>{'name': 'normal', 'type': 'T', 'isRequired': true},
+        <String, Object?>{'name': 'pressed', 'type': 'T?'},
+      ],
+    },
+    <String, Object?>{
+      'name': 'StrokeSides',
+      'kind': 'data',
+      'fields': <Object?>[
+        <String, Object?>{'name': 'top', 'type': 'StrokeSide?'},
+      ],
+    },
+    <String, Object?>{
+      'name': 'StrokeSide',
+      'kind': 'data',
+      'fields': <Object?>[
+        <String, Object?>{'name': 'width', 'type': 'double?', 'min': 0, 'unit': 'logicalPixels'},
+        <String, Object?>{'name': 'style', 'type': 'StrokeStyle?'},
+      ],
+    },
+    <String, Object?>{
+      'name': 'Fill',
+      'kind': 'sealed',
+      'doc': 'A paint.',
+      'variants': <Object?>[
+        <String, Object?>{
+          'name': 'ColorFill',
+          'constructor': 'color',
+          'doc': 'One color.',
+          'fields': <Object?>[
+            <String, Object?>{'name': 'color', 'type': 'Color', 'isRequired': true, 'isPositional': true},
+          ],
+        },
+        <String, Object?>{'name': 'NoFill', 'fields': <Object?>[]},
+      ],
+    },
+    <String, Object?>{'name': 'ShapePath', 'kind': 'extended'},
+    for (final name in <String>['Color', 'MouseCursor', 'Widget', 'VoidCallback', 'Duration'])
+      <String, Object?>{'name': name, 'kind': 'external'},
+  ],
+  'enums': <Object?>[
+    <String, Object?>{
+      'name': 'StrokeStyle',
+      'origin': 'fiber',
+      'doc': 'How a line is drawn.',
+      'file': 'src/values/stroke/stroke_style.dart',
+      'values': <Object?>[
+        <String, Object?>{'name': 'solid', 'doc': 'One line.'},
+        <String, Object?>{'name': 'dashed'},
+      ],
+    },
+    <String, Object?>{
+      'name': 'BlendMode',
+      'origin': 'external',
+      'values': <Object?>[
+        <String, Object?>{'name': 'srcOver'},
+      ],
+    },
+  ],
+};

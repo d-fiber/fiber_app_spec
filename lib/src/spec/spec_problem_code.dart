@@ -1,0 +1,55 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+/// What is wrong in a description that reads well but does not hold together, carried by a `SpecProblem`.
+enum SpecProblemCode {
+  /// Two facets, values, enums, styles, widgets, parts or fields of one place have the same name.
+  duplicateName,
+
+  /// A type names a type the description does not declare.
+  unknownType,
+
+  /// A style names a facet the description does not declare.
+  unknownFacet,
+
+  /// A widget or a part names a style the description does not declare.
+  unknownStyle,
+
+  /// The variants of a widget come from a part of the theme the description does not declare.
+  unknownThemePart,
+
+  /// A default does not fit the type of its field, such as a number for a `bool`.
+  defaultMismatch,
+
+  /// The bounds or the unit of a field do not fit, such as a minimum above the maximum or a unit on a text.
+  invalidBounds,
+
+  /// A field is written for a family its facet, widget or part is not written for.
+  familyOutsideOwner,
+}

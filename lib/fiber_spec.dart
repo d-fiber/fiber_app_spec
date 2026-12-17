@@ -30,4 +30,27 @@
 /// The single description of the Fiber widgets, their facets and the parts of a theme.
 library;
 
+export 'package:fiber_spec/src/facets/facet_spec.dart';
+export 'package:fiber_spec/src/facets/states_spec.dart';
+export 'package:fiber_spec/src/fields/field_spec.dart' show FieldSpec;
+export 'package:fiber_spec/src/fields/field_unit.dart';
+export 'package:fiber_spec/src/fields/spec_default.dart';
+export 'package:fiber_spec/src/format/spec_error_code.dart';
+export 'package:fiber_spec/src/format/spec_format_exception.dart';
 export 'package:fiber_spec/src/platform_family.dart';
+export 'package:fiber_spec/src/spec/spec.dart';
+export 'package:fiber_spec/src/spec/spec_problem.dart';
+export 'package:fiber_spec/src/spec/spec_problem_code.dart';
+export 'package:fiber_spec/src/theme/theme_group_spec.dart';
+export 'package:fiber_spec/src/theme/theme_part_spec.dart';
+export 'package:fiber_spec/src/types/type_spec.dart';
+export 'package:fiber_spec/src/values/enum_origin.dart';
+export 'package:fiber_spec/src/values/enum_spec.dart';
+export 'package:fiber_spec/src/values/enum_value_spec.dart';
+export 'package:fiber_spec/src/values/value_kind.dart';
+export 'package:fiber_spec/src/values/value_spec.dart';
+export 'package:fiber_spec/src/values/variant_spec.dart';
+export 'package:fiber_spec/src/widgets/part_spec.dart';
+export 'package:fiber_spec/src/widgets/style_spec.dart';
+export 'package:fiber_spec/src/widgets/widget_spec.dart';
+export 'package:fiber_spec/src/widgets/widget_variants_spec.dart';

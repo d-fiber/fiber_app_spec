@@ -1,0 +1,262 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'package:fiber_spec/src/facets/facet_spec.dart';
+import 'package:fiber_spec/src/fields/field_spec.dart';
+import 'package:fiber_spec/src/fields/spec_default.dart';
+import 'package:fiber_spec/src/platform_family.dart';
+import 'package:fiber_spec/src/spec/spec_problem.dart';
+import 'package:fiber_spec/src/spec/spec_problem_code.dart';
+import 'package:fiber_spec/src/theme/theme_part_spec.dart';
+import 'package:fiber_spec/src/types/type_spec.dart';
+import 'package:fiber_spec/src/values/enum_spec.dart';
+import 'package:fiber_spec/src/values/value_spec.dart';
+import 'package:fiber_spec/src/widgets/style_spec.dart';
+import 'package:fiber_spec/src/widgets/widget_spec.dart';
+import 'package:meta/meta.dart';
+
+/// Finds what does not hold together in the content of a description.
+@internal
+final class SpecChecker {
+  /// The types every description knows without declaring them.
+  static const List<String> builtInTypes = <String>[
+    'bool',
+    'int',
+    'double',
+    'num',
+    'String',
+    'Object',
+    'dynamic',
+    'void',
+    'List',
+  ];
+
+  static const List<String> _numberTypes = <String>['int', 'double', 'num'];
+
+  static const List<String> _wrapperTypes = <String>['States', 'StateValues', 'Responsive', 'List'];
+
+  final List<FacetSpec> _facets;
+  final List<StyleSpec> _styles;
+  final List<WidgetSpec> _widgets;
+  final List<ThemePartSpec> _themeParts;
+  final List<ValueSpec> _values;
+  final List<EnumSpec> _enums;
+  final List<SpecProblem> _problems = <SpecProblem>[];
+  final Set<String> _knownTypes = <String>{};
+
+  /// A checker of the given content.
+  SpecChecker({
+    required this._facets,
+    required this._styles,
+    required this._widgets,
+    required this._themeParts,
+    required this._values,
+    required this._enums,
+  });
+
+  /// Every problem of the content, in the order of the description.
+  List<SpecProblem> check() {
+    _problems.clear();
+    _knownTypes
+      ..clear()
+      ..addAll(builtInTypes)
+      ..addAll(_values.map((value) => value.name))
+      ..addAll(_enums.map((value) => value.name))
+      ..addAll(_styles.map((style) => style.name))
+      ..addAll(_facets.map((facet) => facet.className));
+    _unique('facets', _facets.map((facet) => facet.name));
+    _unique('types', <String>[for (final value in _values) value.name, for (final value in _enums) value.name]);
+    _unique('styles', _styles.map((style) => style.name));
+    _unique('widgets', _widgets.map((widget) => widget.name));
+    _unique('themeParts', _themeParts.map((part) => part.name));
+    for (final facet in _facets) {
+      _fields('facets[${facet.name}]', facet.fields, owner: facet.families);
+    }
+    for (final value in _values) {
+      final path = 'values[${value.name}]';
+      _fields(path, value.fields, owner: PlatformFamily.values, typeParameters: value.typeParameters);
+      _unique('$path.variants', value.variants.map((variant) => variant.name));
+      for (final variant in value.variants) {
+        _fields(
+          '$path.variants[${variant.name}]',
+          variant.fields,
+          owner: PlatformFamily.values,
+          typeParameters: value.typeParameters,
+        );
+      }
+    }
+    for (final value in _enums) {
+      _unique('enums[${value.name}].values', value.valueNames);
+    }
+    _checkStyles();
+    _checkWidgets();
+    _checkThemeParts();
+    return List<SpecProblem>.unmodifiable(_problems);
+  }
+
+  void _checkStyles() {
+    final facetNames = _facets.map((facet) => facet.name).toSet();
+    final styleNames = _styles.map((style) => style.name).toSet();
+    for (final style in _styles) {
+      final path = 'styles[${style.name}]';
+      _unique('$path.facets', style.facets);
+      _unique('$path.parts', style.parts.map((part) => part.name));
+      for (final facet in style.facets) {
+        if (!facetNames.contains(facet)) {
+          _add(SpecProblemCode.unknownFacet, '$path.facets', 'names an unknown facet, "$facet".');
+        }
+      }
+      for (final part in style.parts) {
+        if (!styleNames.contains(part.style)) {
+          _add(SpecProblemCode.unknownStyle, '$path.parts[${part.name}]', 'names an unknown style, "${part.style}".');
+        }
+      }
+    }
+  }
+
+  void _checkWidgets() {
+    final styleNames = _styles.map((style) => style.name).toSet();
+    final partNames = _themeParts.map((part) => part.name).toSet();
+    for (final widget in _widgets) {
+      final path = 'widgets[${widget.name}]';
+      if (!styleNames.contains(widget.style)) {
+        _add(SpecProblemCode.unknownStyle, '$path.style', 'names an unknown style, "${widget.style}".');
+      }
+      if (widget.variants case final variants? when !partNames.contains(variants.themePart)) {
+        _add(
+          SpecProblemCode.unknownThemePart,
+          '$path.variants',
+          'names an unknown part of the theme, "${variants.themePart}".',
+        );
+      }
+      _unique('$path.parameters', <String>[
+        for (final field in widget.slots) field.name,
+        for (final field in widget.parameters) field.name,
+      ]);
+      _fields('$path.slots', widget.slots, owner: widget.families, isUniqueChecked: false);
+      _fields('$path.parameters', widget.parameters, owner: widget.families, isUniqueChecked: false);
+    }
+  }
+
+  void _checkThemeParts() {
+    for (final part in _themeParts) {
+      final path = 'themeParts[${part.name}]';
+      if (part.entryType case final type?) _type('$path.entryType', type, const <String>[]);
+      _fields(path, part.fields, owner: part.families);
+      _unique('$path.groups', part.groups.map((group) => group.name));
+      for (final group in part.groups) {
+        if (group.entryType case final type?) _type('$path.groups[${group.name}].entryType', type, const <String>[]);
+        _fields('$path.groups[${group.name}]', group.fields, owner: part.families);
+      }
+    }
+  }
+
+  void _fields(
+    String path,
+    List<FieldSpec> fields, {
+    required List<PlatformFamily> owner,
+    List<String> typeParameters = const <String>[],
+    bool isUniqueChecked = true,
+  }) {
+    if (isUniqueChecked) _unique('$path.fields', fields.map((field) => field.name));
+    for (final field in fields) {
+      final fieldPath = '$path.fields[${field.name}]';
+      _type('$fieldPath.type', field.type, typeParameters);
+      _default(fieldPath, field);
+      _bounds(fieldPath, field);
+      for (final family in field.families ?? const <PlatformFamily>[]) {
+        if (!owner.contains(family)) {
+          _add(
+            SpecProblemCode.familyOutsideOwner,
+            '$fieldPath.families',
+            'names ${family.name}, which its owner is not written for.',
+          );
+        }
+      }
+    }
+  }
+
+  void _type(String path, TypeSpec type, List<String> typeParameters) {
+    for (final name in type.names) {
+      if (!_knownTypes.contains(name) && !typeParameters.contains(name)) {
+        _add(SpecProblemCode.unknownType, path, '"${type.source}" names an unknown type, "$name".');
+      }
+    }
+  }
+
+  void _default(String path, FieldSpec field) {
+    final type = field.type;
+    final name = type is NamedTypeSpec ? type.name : '';
+    final reason = switch (field.defaultValue) {
+      BoolDefault() when name != 'bool' => 'true or false',
+      NumberDefault() when !_numberTypes.contains(name) => 'a number',
+      EnumDefault(:final value) => _enumDefaultProblem(name, value),
+      _ => null,
+    };
+    if (reason != null) {
+      _add(SpecProblemCode.defaultMismatch, '$path.default', 'is $reason, which does not fit "${type.source}".');
+    }
+  }
+
+  String? _enumDefaultProblem(String typeName, String value) {
+    for (final candidate in _enums) {
+      if (candidate.name == typeName) {
+        return candidate.valueNames.contains(value) ? null : '"$value", not a value of $typeName,';
+      }
+    }
+    return 'the name "$value"';
+  }
+
+  void _bounds(String path, FieldSpec field) {
+    final isBounded = field.min != null || field.max != null || field.unit != null;
+    if (!isBounded) return;
+    if (!_isNumber(field.type)) {
+      _add(SpecProblemCode.invalidBounds, path, 'has bounds or a unit, but "${field.type.source}" holds no number.');
+    }
+    if (field case FieldSpec(:final num min, :final num max) when min > max) {
+      _add(SpecProblemCode.invalidBounds, path, 'has a minimum of $min above its maximum of $max.');
+    }
+  }
+
+  bool _isNumber(TypeSpec type) {
+    if (type is! NamedTypeSpec) return false;
+    if (_numberTypes.contains(type.name)) return true;
+    return _wrapperTypes.contains(type.name) && type.arguments.length == 1 && _isNumber(type.arguments.single);
+  }
+
+  void _unique(String path, Iterable<String> names) {
+    final seen = <String>{};
+    for (final name in names) {
+      if (!seen.add(name)) _add(SpecProblemCode.duplicateName, path, '"$name" is written twice.');
+    }
+  }
+
+  void _add(SpecProblemCode code, String path, String message) =>
+      _problems.add(SpecProblem(code: code, path: path, message: message));
+}

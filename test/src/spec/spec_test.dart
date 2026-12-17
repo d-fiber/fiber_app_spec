@@ -1,0 +1,295 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'dart:convert';
+
+import 'package:fiber_spec/fiber_spec.dart';
+import 'package:test/test.dart';
+
+import '../../support/spec_fixture.dart';
+
+void main() {
+  late Spec spec;
+
+  setUp(() => spec = Spec.fromJson(specFixture()));
+
+  group('Spec reading and writing', () {
+    test('writes back the JSON it read', () {
+      // Arrange
+      final json = jsonDecode(jsonEncode(specFixture()));
+
+      // Act
+      final written = jsonDecode(jsonEncode(Spec.fromJson(json).toJson()));
+
+      // Assert
+      expect(written, json);
+    });
+
+    test('reads again what it wrote as text', () {
+      // Arrange
+      final text = spec.toJsonText();
+
+      // Act
+      final read = Spec.parse(text);
+
+      // Assert
+      expect(read, spec);
+      expect(text, endsWith('}\n'));
+    });
+
+    test('holds together', () {
+      // Arrange
+      final checked = spec;
+
+      // Act
+      final problems = checked.problems;
+
+      // Assert
+      expect(problems, isEmpty);
+    });
+
+    test('ships a description that holds together', () {
+      // Arrange
+      final current = Spec.current;
+
+      // Act
+      final problems = current.problems;
+
+      // Assert
+      expect(problems, isEmpty);
+      expect(current.states.inLayer, contains('pressed'));
+    });
+  });
+
+  group('Spec lookups', () {
+    test('find each part by its name', () {
+      // Arrange
+      const unknown = 'unknown';
+
+      // Act
+      final found = <Object?>[
+        spec.facetNamed('border')?.className,
+        spec.styleNamed('SurfaceStyle')?.facets,
+        spec.widgetNamed('Pressable')?.rawWidget,
+        spec.themePartNamed('spacing')?.className,
+        spec.valueNamed('Fill')?.kind,
+        spec.enumNamed('StrokeStyle')?.valueNames,
+      ];
+      final missing = <Object?>[
+        spec.facetNamed(unknown),
+        spec.styleNamed(unknown),
+        spec.widgetNamed(unknown),
+        spec.themePartNamed(unknown),
+        spec.valueNamed(unknown),
+        spec.enumNamed(unknown),
+      ];
+
+      // Assert
+      expect(found, <Object?>[
+        'BorderFacet',
+        <String>['border', 'pointer'],
+        'RawPressable',
+        'Spacing',
+        ValueKind.sealed,
+        <String>['solid', 'dashed'],
+      ]);
+      expect(missing, everyElement(isNull));
+    });
+
+    test('find fields, variants and groups by their name', () {
+      // Arrange
+      final fill = spec.valueNamed('Fill')!;
+      final colors = spec.themePartNamed('colors')!;
+
+      // Act
+      final color = fill.variantNamed('ColorFill');
+      final action = colors.groupNamed('action');
+
+      // Assert
+      expect(color?.constructor, 'color');
+      expect(color?.fieldNamed('color')?.isPositional, isTrue);
+      expect(color?.fieldNamed('alpha'), isNull);
+      expect(fill.variantNamed('GradientFill'), isNull);
+      expect(spec.valueNamed('StrokeSide')?.fieldNamed('width')?.unit, FieldUnit.logicalPixels);
+      expect(spec.valueNamed('StrokeSide')?.fieldNamed('alpha'), isNull);
+      expect(action?.baseClass, 'BaseActionColors');
+      expect(action?.fieldNamed('primary')?.isRequired, isTrue);
+      expect(action?.fieldNamed('link'), isNull);
+      expect(colors.groupNamed('text'), isNull);
+      expect(colors.fieldNamed('primary'), isNull);
+      expect(spec.themePartNamed('spacing')?.fieldNamed('small')?.min, 0);
+    });
+
+    test('give the facets of a widget through its style', () {
+      // Arrange
+      final pressable = spec.widgetNamed('Pressable')!;
+
+      // Act
+      final all = spec.facetsOf(pressable).map((facet) => facet.name);
+      final onMobile = spec.facetsFor(pressable, PlatformFamily.mobile).map((facet) => facet.name);
+      final onWeb = spec.facetsFor(pressable, PlatformFamily.web).map((facet) => facet.name);
+
+      // Assert
+      expect(all, <String>['border', 'pointer']);
+      expect(onMobile, <String>['border']);
+      expect(onWeb, <String>['border', 'pointer']);
+    });
+
+    test('give no facet to a widget whose style is unknown', () {
+      // Arrange
+      const widget = WidgetSpec(
+        name: 'Ghost',
+        rawWidget: 'Ghost',
+        style: 'GhostStyle',
+        families: PlatformFamily.values,
+      );
+
+      // Act
+      final facets = spec.facetsOf(widget);
+
+      // Assert
+      expect(facets, isEmpty);
+    });
+  });
+
+  group('Spec parts', () {
+    test('read the parameters of a widget', () {
+      // Arrange
+      final pressable = spec.widgetNamed('Pressable')!;
+
+      // Act
+      final defaults = <String, SpecDefault?>{
+        for (final parameter in pressable.parameters) parameter.name: parameter.defaultValue,
+      };
+
+      // Assert
+      expect(pressable.isGenerated, isTrue);
+      expect(spec.widgetNamed('Surface')?.isGenerated, isFalse);
+      expect(pressable.parameterNamed('child')?.isRequired, isTrue);
+      expect(pressable.parameterNamed('onTap')?.type.isNullable, isTrue);
+      expect(pressable.parameterNamed('onLongPress'), isNull);
+      expect(defaults, <String, SpecDefault?>{
+        'onTap': null,
+        'isEnabled': const BoolDefault(true),
+        'scale': const NumberDefault(0.96),
+        'label': const StringDefault('Go'),
+        'style': const EnumDefault('solid'),
+        'duration': const CodeDefault('Duration(milliseconds: 120)'),
+      });
+    });
+
+    test('write each default as Dart writes it', () {
+      // Arrange
+      const defaults = <SpecDefault>[
+        BoolDefault(false),
+        NumberDefault(1.5),
+        StringDefault(r"it's a \ path"),
+        EnumDefault('dashed'),
+        CodeDefault('Duration.zero'),
+      ];
+
+      // Act
+      final sources = <String>[for (final value in defaults) value.dartSource(typeName: 'StrokeStyle')];
+
+      // Assert
+      expect(sources, <String>['false', '1.5', r"'it\'s a \\ path'", 'StrokeStyle.dashed', 'Duration.zero']);
+    });
+
+    test('give the constructor of each variant of a widget', () {
+      // Arrange
+      final variants = spec.widgetNamed('Pressable')!.variants!;
+
+      // Act
+      final constructors = <String?>[
+        variants.constructorOf('pressable'),
+        variants.constructorOf('card'),
+        variants.constructorOf('bounceable'),
+      ];
+
+      // Assert
+      expect(constructors, <String?>['', 'card', null]);
+    });
+
+    test('give the families of a field within its owner', () {
+      // Arrange
+      final pointer = spec.facetNamed('pointer')!;
+
+      // Act
+      final cursor = pointer.fieldNamed('cursor')!.familiesWithin(pointer.families);
+      final opacity = pointer.fieldNamed('opacity')!.familiesWithin(pointer.families);
+
+      // Assert
+      expect(cursor, <PlatformFamily>[PlatformFamily.desktop, PlatformFamily.web]);
+      expect(opacity, <PlatformFamily>[PlatformFamily.web]);
+      expect(pointer.isWrittenFor(PlatformFamily.mobile), isFalse);
+      expect(pointer.fieldNamed('cursor')!.isPerState, isTrue);
+      expect(pointer.fieldNamed('missing'), isNull);
+    });
+
+    test('tell a composed style', () {
+      // Arrange
+      final field = spec.styleNamed('FieldStyle')!;
+
+      // Act
+      final isComposed = field.isComposed;
+
+      // Assert
+      expect(isComposed, isTrue);
+      expect(spec.styleNamed('SurfaceStyle')!.isComposed, isFalse);
+      expect(field.parts.single.style, 'SurfaceStyle');
+    });
+  });
+
+  group('Spec.isCompatibleWith', () {
+    final cases = <String, bool>{'2.0.0': true, '2.3.1': true, '1.9.0': false, '3.0.0': false, '2.0.0-dev.1': false};
+    for (final MapEntry(key: version, value: isCompatible) in cases.entries) {
+      test('is $isCompatible for fiber_app $version', () {
+        // Arrange
+        final described = spec;
+
+        // Act
+        final result = described.isCompatibleWith(version);
+
+        // Assert
+        expect(result, isCompatible);
+      });
+    }
+
+    test('throws for a text that is not a version', () {
+      // Arrange
+      const version = 'latest';
+
+      // Act
+      void check() => spec.isCompatibleWith(version);
+
+      // Assert
+      expect(check, throwsFormatException);
+    });
+  });
+}

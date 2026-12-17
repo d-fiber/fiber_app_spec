@@ -1,0 +1,66 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'package:fiber_parity/fiber_parity.dart';
+import 'package:fiber_spec/src/format/json_reader.dart';
+import 'package:meta/meta.dart';
+
+/// The states a value of `States` is given for, in the order Fiber picks them.
+///
+/// A value is looked up first in the first active [layers], then, inside that layer, for the first active state of
+/// [inLayer]; `normal` comes last:
+///
+/// ```dart
+/// final states = Spec.current.states;
+/// states.inLayer.first; // 'disabled'
+/// states.layers.first; // 'error'
+/// ```
+final class StatesSpec with Parity {
+  /// The states inside a layer, from the one that wins to the one that loses, such as `disabled` and `pressed`.
+  final List<String> inLayer;
+
+  /// The layers of value, from the one that wins to the one that loses, such as `error` and `selected`.
+  final List<String> layers;
+
+  /// The states [inLayer] and the [layers].
+  const StatesSpec({required this.inLayer, required this.layers});
+
+  /// Reads the states from the JSON of a description.
+  @internal
+  factory StatesSpec.read(JsonReader json) =>
+      StatesSpec(inLayer: json.strings('inLayer'), layers: json.strings('layers'));
+
+  /// The states as the JSON of a description writes them.
+  Map<String, Object?> toJson() => <String, Object?>{'inLayer': inLayer, 'layers': layers};
+
+  @override
+  void props(ParityProps props) => props
+    ..value('inLayer', inLayer)
+    ..value('layers', layers);
+}

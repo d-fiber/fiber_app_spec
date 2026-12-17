@@ -1,0 +1,56 @@
+---
+title: The format
+description: Every key of the JSON that describes the Fiber widgets.
+---
+
+# The format
+
+The root of `lib/spec/fiber_spec.json` holds:
+
+| Key | What it holds |
+| --- | --- |
+| `formatVersion` | the version of the format, `1` |
+| `fiberApp` | the version of fiber_app the description matches, such as `2.0.0` |
+| `states` | the states of a `States` value, `inLayer` and `layers`, each from the one that wins to the one that loses |
+| `facets` | every facet: `name`, `className`, `mixin`, `families`, `doc`, `file` and its `fields` |
+| `styles` | every style: `name`, its `facets` by name, and its `parts` when it is composed |
+| `widgets` | every widget: `name`, `rawWidget`, `style`, `families`, `slots`, `parameters` and `variants` |
+| `themeParts` | every part of the theme: `name`, `className`, `baseClass`, `file`, `families`, `entryType`, `unit`, `fields` and `groups` |
+| `values` | every type a field takes that is not an enum: `data`, `sealed` with its `variants`, `extended` or `external` |
+| `enums` | every enum a field takes, of fiber_app or `external`, with its `values` |
+
+## A field
+
+A field of a facet, of a value, a parameter of a widget and a getter of a theme part are all written the same way:
+
+```json
+{
+  "name": "widthFactor",
+  "type": "double?",
+  "doc": "The width as a share of the width offered, from 0 to 1.",
+  "min": 0,
+  "max": 1,
+  "unit": "fraction"
+}
+```
+
+| Key | What it says |
+| --- | --- |
+| `type` | the type as Dart writes it; `TypeSpec.parse` reads it into its parts |
+| `isRequired`, `isPositional` | how the constructor takes it |
+| `default` | `true`, a number, a text, the name of a value of an enum, or `{"code": "Duration.zero"}` |
+| `min`, `max`, `unit` | the bounds of a number and what it counts |
+| `families` | the families it is written for, when they are fewer than those of its owner |
+
+Whether a field changes with the state is not written: `FieldSpec.isPerState` reads it from the type, true for
+`States`, `StateValues` and a `Responsive` of them. A field of a facet has no `default`: null means "not set", and
+Fiber or the system decide.
+
+## The rules a description keeps
+
+`Spec.problems` lists what does not hold together: a name written twice, a type nobody declares, a style that names
+an unknown facet, a widget whose style or theme part is unknown, a default that does not fit its type, bounds on a
+field that holds no number, and a field written for a family its owner is not written for. The description the
+package ships has none, and its tests check it.
+
+A new value of an enum or a new variant of a sealed value is a major version of fiber_app, and of fiber_spec.
