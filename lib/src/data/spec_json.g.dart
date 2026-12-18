@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "3.0.0",
+  "fiberApp": "5.0.0",
   "platforms": [
     {
       "name": "ios",
@@ -1629,19 +1629,15 @@ const String specJson = r'''
       "className": "HapticsFacet",
       "mixin": "HasHaptics",
       "families": [
-        "mobile",
-        "desktop"
+        "mobile"
       ],
-      "doc": "How a widget makes the device vibrate, on a phone and on the trackpad of a Mac.",
+      "doc": "How a widget makes a phone vibrate.",
       "file": "src/widgets/interaction/haptics/haptics_facet.dart",
       "fields": [
         {
           "name": "rules",
           "type": "List<HapticRule>?",
           "doc": "How the device vibrates at each moment.",
-          "families": [
-            "mobile"
-          ],
           "rendering": {
             "status": "fallback",
             "reason": "Flutter plays five kinds of haptics; the others play the closest kind.",
@@ -1652,9 +1648,6 @@ const String specJson = r'''
           "name": "sound",
           "type": "SoundRef?",
           "doc": "The sound played with the vibration, such as the click of the system.",
-          "families": [
-            "mobile"
-          ],
           "rendering": {
             "status": "fallback",
             "reason": "A sound of the app plays nothing; the system sounds play.",
@@ -1665,9 +1658,6 @@ const String specJson = r'''
           "name": "minInterval",
           "type": "Duration?",
           "doc": "The least time between two vibrations, so that a fast scroll does not buzz.",
-          "families": [
-            "mobile"
-          ],
           "tokens": [
             "durations"
           ]
@@ -1676,9 +1666,6 @@ const String specJson = r'''
           "name": "pattern",
           "type": "HapticPattern?",
           "doc": "A pattern of vibrations played in place of the kind, such as the signature of a brand.",
-          "families": [
-            "mobile"
-          ],
           "rendering": {
             "status": "fallback",
             "reason": "Flutter plays five kinds of haptics; the others play the closest kind.",
@@ -3962,6 +3949,170 @@ const String specJson = r'''
         "accessibility",
         "indicator"
       ]
+    },
+    {
+      "name": "ControlPartStyle",
+      "doc": "The style of a part of a control, such as the track, the thumb or the mark of a switch: its size, its outline, its fill, its border and its shadow.",
+      "file": "src/widgets/control/control_part_style.dart",
+      "facets": [
+        "sizing",
+        "shape",
+        "background",
+        "border",
+        "shadow"
+      ]
+    },
+    {
+      "name": "SegmentStyle",
+      "doc": "The style of the segments of a segmented control: the space around their label and icon, their text and their colors.",
+      "file": "src/widgets/control/segment_style.dart",
+      "facets": [
+        "spacing",
+        "typography",
+        "foreground",
+        "feedback"
+      ]
+    },
+    {
+      "name": "DividerPartStyle",
+      "doc": "The style of the lines between the segments of a segmented control.",
+      "file": "src/widgets/control/divider_part_style.dart",
+      "facets": [
+        "separator"
+      ]
+    },
+    {
+      "name": "SwitchStyle",
+      "doc": "The style of a switch: its track, its thumb and the marks of on and off, how it moves, vibrates and answers.",
+      "file": "src/widgets/control/switch_style.dart",
+      "facets": [
+        "indicator",
+        "focusRing",
+        "effects",
+        "feedback",
+        "haptics",
+        "sound",
+        "motion",
+        "pointer",
+        "keyboard",
+        "activation",
+        "accessibility"
+      ],
+      "parts": [
+        {
+          "name": "track",
+          "style": "ControlPartStyle",
+          "doc": "The track the thumb slides along, filled once the switch is on."
+        },
+        {
+          "name": "thumb",
+          "style": "ControlPartStyle",
+          "doc": "The thumb, at the start of the track when off and at its end when on."
+        },
+        {
+          "name": "mark",
+          "style": "ControlPartStyle",
+          "doc": "The marks of on and off on the track, shown when the indicator asks for them."
+        }
+      ]
+    },
+    {
+      "name": "CheckboxStyle",
+      "doc": "The style of a checkbox: its box, its mark, how it moves, vibrates and answers.",
+      "file": "src/widgets/control/checkbox_style.dart",
+      "facets": [
+        "indicator",
+        "focusRing",
+        "effects",
+        "feedback",
+        "haptics",
+        "sound",
+        "motion",
+        "pointer",
+        "keyboard",
+        "activation",
+        "accessibility"
+      ],
+      "parts": [
+        {
+          "name": "track",
+          "style": "ControlPartStyle",
+          "doc": "The box, filled once the checkbox is checked."
+        },
+        {
+          "name": "mark",
+          "style": "ControlPartStyle",
+          "doc": "The mark drawn in the box, a check or the dash of a mixed value; its fill is the color of the line."
+        }
+      ]
+    },
+    {
+      "name": "RadioStyle",
+      "doc": "The style of a radio button: its ring, its dot, how it moves, vibrates and answers.",
+      "file": "src/widgets/control/radio_style.dart",
+      "facets": [
+        "indicator",
+        "focusRing",
+        "effects",
+        "feedback",
+        "haptics",
+        "sound",
+        "motion",
+        "pointer",
+        "keyboard",
+        "activation",
+        "accessibility"
+      ],
+      "parts": [
+        {
+          "name": "track",
+          "style": "ControlPartStyle",
+          "doc": "The ring around the dot."
+        },
+        {
+          "name": "mark",
+          "style": "ControlPartStyle",
+          "doc": "The dot shown in the ring once the radio button is selected."
+        }
+      ]
+    },
+    {
+      "name": "SegmentedControlStyle",
+      "doc": "The style of a segmented control: its frame, the thumb that slides under the selected segment, the segments and the lines between them.",
+      "file": "src/widgets/control/segmented_control_style.dart",
+      "facets": [
+        "sizing",
+        "spacing",
+        "shape",
+        "background",
+        "border",
+        "focusRing",
+        "effects",
+        "indicator",
+        "motion",
+        "haptics",
+        "sound",
+        "pointer",
+        "keyboard",
+        "accessibility"
+      ],
+      "parts": [
+        {
+          "name": "segment",
+          "style": "SegmentStyle",
+          "doc": "Each segment, with its label and its icon."
+        },
+        {
+          "name": "thumb",
+          "style": "ControlPartStyle",
+          "doc": "The thumb under the selected segment."
+        },
+        {
+          "name": "divider",
+          "style": "DividerPartStyle",
+          "doc": "The lines between two segments."
+        }
+      ]
     }
   ],
   "widgets": [
@@ -4053,6 +4204,12 @@ const String specJson = r'''
           "name": "isSelected",
           "type": "bool",
           "doc": "Whether the surface is selected, which picks the `selected` layer of its facets.",
+          "default": false
+        },
+        {
+          "name": "isChecked",
+          "type": "bool",
+          "doc": "Whether the surface is checked, such as a switch turned on, which picks the `checked` layer of its facets.",
           "default": false
         },
         {
@@ -4491,6 +4648,244 @@ const String specJson = r'''
           "doc": "What a screen reader says of the loader."
         }
       ]
+    },
+    {
+      "name": "Switch",
+      "kind": "themed",
+      "rawWidget": "RawSwitch",
+      "style": "SwitchStyle",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A switch that turns a setting on or off, drawn from its style, that slides its thumb, vibrates and answers the keyboard.",
+      "file": "src/widgets/control/raw_switch.dart",
+      "content": [
+        {
+          "name": "semanticLabel",
+          "type": "String?",
+          "doc": "What a screen reader says of the switch, such as the setting it changes."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "isOn",
+          "type": "bool",
+          "doc": "Whether the switch is on, which picks the `checked` layer of its facets.",
+          "isRequired": true
+        },
+        {
+          "name": "onChanged",
+          "type": "void Function(bool isOn)?",
+          "doc": "Called with the new value on a tap, a drag of the thumb, or the keyboard; the switch does not answer when null.",
+          "isRequired": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether the switch answers; a disabled one takes the `disabled` values of its facets.",
+          "default": true
+        },
+        {
+          "name": "focusNode",
+          "type": "FocusNode?",
+          "doc": "The focus of the switch, one of its own when null."
+        }
+      ],
+      "states": [
+        "disabled",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "checked"
+      ],
+      "variants": {
+        "themePart": "switches"
+      }
+    },
+    {
+      "name": "Checkbox",
+      "kind": "themed",
+      "rawWidget": "RawCheckbox",
+      "style": "CheckboxStyle",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A checkbox that checks or unchecks an item, drawn from its style, with the dash of a mixed value.",
+      "file": "src/widgets/control/raw_checkbox.dart",
+      "content": [
+        {
+          "name": "semanticLabel",
+          "type": "String?",
+          "doc": "What a screen reader says of the checkbox, such as the setting it changes."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "isChecked",
+          "type": "bool",
+          "doc": "Whether the checkbox is checked, which picks the `checked` layer of its facets.",
+          "isRequired": true
+        },
+        {
+          "name": "onChanged",
+          "type": "void Function(bool isChecked)?",
+          "doc": "Called with the new value on a tap or the keyboard; the checkbox does not answer when null.",
+          "isRequired": true
+        },
+        {
+          "name": "isIndeterminate",
+          "type": "bool",
+          "doc": "Whether the checkbox shows a mixed value, such as a group where some items are checked; a tap then checks it.",
+          "default": false
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether the checkbox answers; a disabled one takes the `disabled` values of its facets.",
+          "default": true
+        },
+        {
+          "name": "focusNode",
+          "type": "FocusNode?",
+          "doc": "The focus of the checkbox, one of its own when null."
+        }
+      ],
+      "states": [
+        "disabled",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "indeterminate",
+        "checked"
+      ],
+      "variants": {
+        "themePart": "checkboxes"
+      }
+    },
+    {
+      "name": "Radio",
+      "kind": "themed",
+      "rawWidget": "RawRadioButton",
+      "style": "RadioStyle",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A radio button, one choice among several, drawn from its style; the screen that holds the choices knows which is selected.",
+      "file": "src/widgets/control/raw_radio_button.dart",
+      "content": [
+        {
+          "name": "semanticLabel",
+          "type": "String?",
+          "doc": "What a screen reader says of the radio button, such as the setting it changes."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "isSelected",
+          "type": "bool",
+          "doc": "Whether this choice is the selected one, which picks the `selected` layer of its facets.",
+          "isRequired": true
+        },
+        {
+          "name": "onSelected",
+          "type": "void Function()?",
+          "doc": "Called when the user picks this choice; the radio button does not answer when null.",
+          "isRequired": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether the radio button answers; a disabled one takes the `disabled` values of its facets.",
+          "default": true
+        },
+        {
+          "name": "focusNode",
+          "type": "FocusNode?",
+          "doc": "The focus of the radio button, one of its own when null."
+        }
+      ],
+      "states": [
+        "disabled",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "selected"
+      ],
+      "variants": {
+        "themePart": "radios"
+      }
+    },
+    {
+      "name": "SegmentedControl",
+      "kind": "themed",
+      "rawWidget": "RawSegmentedControl",
+      "style": "SegmentedControlStyle",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A row of segments, one of them selected, drawn from its style, whose thumb slides to the segment picked.",
+      "file": "src/widgets/control/raw_segmented_control.dart",
+      "content": [
+        {
+          "name": "segments",
+          "type": "List<Segment>",
+          "doc": "The segments, in their order, each with its label.",
+          "isRequired": true
+        },
+        {
+          "name": "semanticLabel",
+          "type": "String?",
+          "doc": "What a screen reader says of the segmented control, such as the setting it changes."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "selectedIndex",
+          "type": "int",
+          "doc": "The index of the selected segment in [segments].",
+          "isRequired": true,
+          "min": 0
+        },
+        {
+          "name": "onSelected",
+          "type": "void Function(int index)?",
+          "doc": "Called with the index of the segment the user picks; the control does not answer when null.",
+          "isRequired": true
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether the segmented control answers; a disabled one takes the `disabled` values of its facets.",
+          "default": true
+        },
+        {
+          "name": "focusNode",
+          "type": "FocusNode?",
+          "doc": "The focus of the segmented control, one of its own when null."
+        }
+      ],
+      "states": [
+        "disabled",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "selected"
+      ],
+      "variants": {
+        "themePart": "segmentedControls"
+      }
     }
   ],
   "themeParts": [
@@ -9643,6 +10038,3915 @@ const String specJson = r'''
           }
         }
       ]
+    },
+    {
+      "name": "switches",
+      "className": "Switches",
+      "baseClass": "BaseSwitches",
+      "file": "lib/src/common/theme/switches.dart",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "The styles of the switches: each SwitchStyle getter is a variant of Switch.",
+      "fields": [
+        {
+          "name": "standard",
+          "type": "SwitchStyle",
+          "doc": "The switch of a setting.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "SwitchStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 51,
+                            "height": 31
+                          }
+                        },
+                        "thumbSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "size": {
+                                  "width": 27,
+                                  "height": 27
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "thumbInset": 2
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.toggleOn"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.toggleOn"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.toggleOff"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.toggleOff"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "PillShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.surface.inactive"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "thumb": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.onPrimary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "shadow": {
+                          "object": {
+                            "type": "ShadowFacet",
+                            "fields": {
+                              "layers": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "ShadowLayers",
+                                        "fields": {
+                                          "layers": {
+                                            "list": {
+                                              "type": "ShadowLayer",
+                                              "items": [
+                                                {
+                                                  "object": {
+                                                    "type": "ShadowLayer",
+                                                    "fields": {
+                                                      "color": {
+                                                        "token": "colors.shadow.primary"
+                                                      },
+                                                      "offset": {
+                                                        "point": {
+                                                          "x": 0,
+                                                          "y": 2
+                                                        }
+                                                      },
+                                                      "blurRadius": 4
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "SwitchStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 40,
+                            "height": 24
+                          }
+                        },
+                        "thumbSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "size": {
+                                  "width": 20,
+                                  "height": 20
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "thumbInset": 2
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "PillShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.surface.inactive"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "thumb": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.onPrimary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "shadow": {
+                          "object": {
+                            "type": "ShadowFacet",
+                            "fields": {
+                              "layers": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "ShadowLayers",
+                                        "fields": {
+                                          "layers": {
+                                            "list": {
+                                              "type": "ShadowLayer",
+                                              "items": [
+                                                {
+                                                  "object": {
+                                                    "type": "ShadowLayer",
+                                                    "fields": {
+                                                      "color": {
+                                                        "token": "colors.shadow.primary"
+                                                      },
+                                                      "offset": {
+                                                        "point": {
+                                                          "x": 0,
+                                                          "y": 2
+                                                        }
+                                                      },
+                                                      "blurRadius": 4
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "SwitchStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 40,
+                            "height": 24
+                          }
+                        },
+                        "thumbSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "size": {
+                                  "width": 20,
+                                  "height": 20
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "thumbInset": 2
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "PillShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.surface.inactive"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "thumb": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.onPrimary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "shadow": {
+                          "object": {
+                            "type": "ShadowFacet",
+                            "fields": {
+                              "layers": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "ShadowLayers",
+                                        "fields": {
+                                          "layers": {
+                                            "list": {
+                                              "type": "ShadowLayer",
+                                              "items": [
+                                                {
+                                                  "object": {
+                                                    "type": "ShadowLayer",
+                                                    "fields": {
+                                                      "color": {
+                                                        "token": "colors.shadow.primary"
+                                                      },
+                                                      "offset": {
+                                                        "point": {
+                                                          "x": 0,
+                                                          "y": 2
+                                                        }
+                                                      },
+                                                      "blurRadius": 4
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "checkboxes",
+      "className": "Checkboxes",
+      "baseClass": "BaseCheckboxes",
+      "file": "lib/src/common/theme/checkboxes.dart",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "The styles of the checkboxes: each CheckboxStyle getter is a variant of Checkbox.",
+      "fields": [
+        {
+          "name": "standard",
+          "type": "CheckboxStyle",
+          "doc": "The checkbox of an item of a list or a form.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "CheckboxStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 22,
+                            "height": 22
+                          }
+                        },
+                        "mark": {
+                          "enum": "Mark.check"
+                        },
+                        "markStrokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.toggleOn"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.selection"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.toggleOff"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.selection"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "RoundedShape",
+                                        "fields": {
+                                          "radius": {
+                                            "code": "BorderRadius.circular(const Radii().small)"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "none"
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "indeterminate": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "border": {
+                          "object": {
+                            "type": "BorderFacet",
+                            "fields": {
+                              "sides": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "StrokeSides",
+                                        "constructor": "all",
+                                        "positional": [
+                                          {
+                                            "object": {
+                                              "type": "StrokeSide",
+                                              "fields": {
+                                                "fill": {
+                                                  "object": {
+                                                    "type": "Fill",
+                                                    "constructor": "color",
+                                                    "positional": [
+                                                      {
+                                                        "token": "colors.outline.border"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "width": {
+                                                  "token": "borders.thick"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "indeterminate": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mark": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.onPrimary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "CheckboxStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 18,
+                            "height": 18
+                          }
+                        },
+                        "mark": {
+                          "enum": "Mark.check"
+                        },
+                        "markStrokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "RoundedShape",
+                                        "fields": {
+                                          "radius": {
+                                            "code": "BorderRadius.circular(const Radii().small)"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "none"
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "indeterminate": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "border": {
+                          "object": {
+                            "type": "BorderFacet",
+                            "fields": {
+                              "sides": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "StrokeSides",
+                                        "constructor": "all",
+                                        "positional": [
+                                          {
+                                            "object": {
+                                              "type": "StrokeSide",
+                                              "fields": {
+                                                "fill": {
+                                                  "object": {
+                                                    "type": "Fill",
+                                                    "constructor": "color",
+                                                    "positional": [
+                                                      {
+                                                        "token": "colors.outline.border"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "width": {
+                                                  "token": "borders.thick"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "indeterminate": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mark": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.onPrimary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "CheckboxStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 18,
+                            "height": 18
+                          }
+                        },
+                        "mark": {
+                          "enum": "Mark.check"
+                        },
+                        "markStrokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "RoundedShape",
+                                        "fields": {
+                                          "radius": {
+                                            "code": "BorderRadius.circular(const Radii().small)"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "none"
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "indeterminate": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "Fill",
+                                              "constructor": "color",
+                                              "positional": [
+                                                {
+                                                  "token": "colors.action.primary"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "border": {
+                          "object": {
+                            "type": "BorderFacet",
+                            "fields": {
+                              "sides": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "StrokeSides",
+                                        "constructor": "all",
+                                        "positional": [
+                                          {
+                                            "object": {
+                                              "type": "StrokeSide",
+                                              "fields": {
+                                                "fill": {
+                                                  "object": {
+                                                    "type": "Fill",
+                                                    "constructor": "color",
+                                                    "positional": [
+                                                      {
+                                                        "token": "colors.outline.border"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "width": {
+                                                  "token": "borders.thick"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "checked": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "indeterminate": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mark": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.onPrimary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "radios",
+      "className": "Radios",
+      "baseClass": "BaseRadios",
+      "file": "lib/src/common/theme/radios.dart",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "The styles of the radio buttons: each RadioStyle getter is a variant of Radio.",
+      "fields": [
+        {
+          "name": "standard",
+          "type": "RadioStyle",
+          "doc": "The radio button of a choice among several.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "RadioStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 22,
+                            "height": 22
+                          }
+                        },
+                        "mark": {
+                          "enum": "Mark.dot"
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.select"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.selection"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "border": {
+                          "object": {
+                            "type": "BorderFacet",
+                            "fields": {
+                              "sides": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "StrokeSides",
+                                        "constructor": "all",
+                                        "positional": [
+                                          {
+                                            "object": {
+                                              "type": "StrokeSide",
+                                              "fields": {
+                                                "fill": {
+                                                  "object": {
+                                                    "type": "Fill",
+                                                    "constructor": "color",
+                                                    "positional": [
+                                                      {
+                                                        "token": "colors.outline.border"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "width": {
+                                                  "token": "borders.thick"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "selected": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mark": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "sizing": {
+                          "object": {
+                            "type": "SizingFacet",
+                            "fields": {
+                              "width": 10,
+                              "height": 10
+                            }
+                          }
+                        },
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.primary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "RadioStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 18,
+                            "height": 18
+                          }
+                        },
+                        "mark": {
+                          "enum": "Mark.dot"
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "border": {
+                          "object": {
+                            "type": "BorderFacet",
+                            "fields": {
+                              "sides": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "StrokeSides",
+                                        "constructor": "all",
+                                        "positional": [
+                                          {
+                                            "object": {
+                                              "type": "StrokeSide",
+                                              "fields": {
+                                                "fill": {
+                                                  "object": {
+                                                    "type": "Fill",
+                                                    "constructor": "color",
+                                                    "positional": [
+                                                      {
+                                                        "token": "colors.outline.border"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "width": {
+                                                  "token": "borders.thick"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "selected": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mark": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "sizing": {
+                          "object": {
+                            "type": "SizingFacet",
+                            "fields": {
+                              "width": 8,
+                              "height": 8
+                            }
+                          }
+                        },
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.primary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "RadioStyle",
+                "fields": {
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "trackSize": {
+                          "size": {
+                            "width": 18,
+                            "height": 18
+                          }
+                        },
+                        "mark": {
+                          "enum": "Mark.dot"
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "border": {
+                          "object": {
+                            "type": "BorderFacet",
+                            "fields": {
+                              "sides": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "StrokeSides",
+                                        "constructor": "all",
+                                        "positional": [
+                                          {
+                                            "object": {
+                                              "type": "StrokeSide",
+                                              "fields": {
+                                                "fill": {
+                                                  "object": {
+                                                    "type": "Fill",
+                                                    "constructor": "color",
+                                                    "positional": [
+                                                      {
+                                                        "token": "colors.outline.border"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "width": {
+                                                  "token": "borders.thick"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "selected": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "object": {
+                                              "type": "StrokeSides",
+                                              "constructor": "all",
+                                              "positional": [
+                                                {
+                                                  "object": {
+                                                    "type": "StrokeSide",
+                                                    "fields": {
+                                                      "fill": {
+                                                        "object": {
+                                                          "type": "Fill",
+                                                          "constructor": "color",
+                                                          "positional": [
+                                                            {
+                                                              "token": "colors.action.primary"
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      "width": {
+                                                        "token": "borders.thick"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mark": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "sizing": {
+                          "object": {
+                            "type": "SizingFacet",
+                            "fields": {
+                              "width": 8,
+                              "height": 8
+                            }
+                          }
+                        },
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "CircleShape"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.action.primary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "segmentedControls",
+      "className": "SegmentedControls",
+      "baseClass": "BaseSegmentedControls",
+      "file": "lib/src/common/theme/segmented_controls.dart",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "The styles of the segmented controls: each SegmentedControlStyle getter is a variant of SegmentedControl.",
+      "fields": [
+        {
+          "name": "standard",
+          "type": "SegmentedControlStyle",
+          "doc": "The segmented control of a filter or of a view among several.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "SegmentedControlStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.small"
+                        },
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "all",
+                            "positional": [
+                              2
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.surface.fill"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.select"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.selection"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "segment": {
+                    "object": {
+                      "type": "SegmentStyle",
+                      "fields": {
+                        "spacing": {
+                          "object": {
+                            "type": "SpacingFacet",
+                            "fields": {
+                              "padding": {
+                                "object": {
+                                  "type": "EdgeInsets",
+                                  "constructor": "symmetric",
+                                  "fields": {
+                                    "horizontal": {
+                                      "token": "spacing.medium"
+                                    }
+                                  }
+                                }
+                              },
+                              "gap": {
+                                "token": "spacing.extraSmall"
+                              }
+                            }
+                          }
+                        },
+                        "typography": {
+                          "object": {
+                            "type": "TypographyFacet",
+                            "fields": {
+                              "style": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "fonts.body2"
+                                    },
+                                    "selected": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "token": "fonts.body2Strong"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "maxLines": 1
+                            }
+                          }
+                        },
+                        "foreground": {
+                          "object": {
+                            "type": "ForegroundFacet",
+                            "fields": {
+                              "color": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "colors.text.primary"
+                                    }
+                                  }
+                                }
+                              },
+                              "iconSize": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "sizes.icon.small"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "thumb": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "RoundedShape",
+                                        "fields": {
+                                          "radius": {
+                                            "code": "BorderRadius.circular(const Radii().small)"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.background.primary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "shadow": {
+                          "object": {
+                            "type": "ShadowFacet",
+                            "fields": {
+                              "layers": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "ShadowLayers",
+                                        "fields": {
+                                          "layers": {
+                                            "list": {
+                                              "type": "ShadowLayer",
+                                              "items": [
+                                                {
+                                                  "object": {
+                                                    "type": "ShadowLayer",
+                                                    "fields": {
+                                                      "color": {
+                                                        "token": "colors.shadow.secondary"
+                                                      },
+                                                      "offset": {
+                                                        "point": {
+                                                          "x": 0,
+                                                          "y": 1
+                                                        }
+                                                      },
+                                                      "blurRadius": 3
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "divider": {
+                    "object": {
+                      "type": "DividerPartStyle",
+                      "fields": {
+                        "separator": {
+                          "object": {
+                            "type": "SeparatorFacet",
+                            "fields": {
+                              "color": {
+                                "token": "colors.outline.separator"
+                              },
+                              "thickness": {
+                                "token": "borders.thin"
+                              },
+                              "indent": {
+                                "token": "spacing.small"
+                              },
+                              "endIndent": {
+                                "token": "spacing.small"
+                              },
+                              "isHiddenNextToActive": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "SegmentedControlStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.small"
+                        },
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "all",
+                            "positional": [
+                              2
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.surface.fill"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "segment": {
+                    "object": {
+                      "type": "SegmentStyle",
+                      "fields": {
+                        "spacing": {
+                          "object": {
+                            "type": "SpacingFacet",
+                            "fields": {
+                              "padding": {
+                                "object": {
+                                  "type": "EdgeInsets",
+                                  "constructor": "symmetric",
+                                  "fields": {
+                                    "horizontal": {
+                                      "token": "spacing.medium"
+                                    }
+                                  }
+                                }
+                              },
+                              "gap": {
+                                "token": "spacing.extraSmall"
+                              }
+                            }
+                          }
+                        },
+                        "typography": {
+                          "object": {
+                            "type": "TypographyFacet",
+                            "fields": {
+                              "style": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "fonts.body2"
+                                    },
+                                    "selected": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "token": "fonts.body2Strong"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "maxLines": 1
+                            }
+                          }
+                        },
+                        "foreground": {
+                          "object": {
+                            "type": "ForegroundFacet",
+                            "fields": {
+                              "color": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "colors.text.primary"
+                                    }
+                                  }
+                                }
+                              },
+                              "iconSize": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "sizes.icon.small"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "thumb": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "RoundedShape",
+                                        "fields": {
+                                          "radius": {
+                                            "code": "BorderRadius.circular(const Radii().small)"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.background.primary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "shadow": {
+                          "object": {
+                            "type": "ShadowFacet",
+                            "fields": {
+                              "layers": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "ShadowLayers",
+                                        "fields": {
+                                          "layers": {
+                                            "list": {
+                                              "type": "ShadowLayer",
+                                              "items": [
+                                                {
+                                                  "object": {
+                                                    "type": "ShadowLayer",
+                                                    "fields": {
+                                                      "color": {
+                                                        "token": "colors.shadow.secondary"
+                                                      },
+                                                      "offset": {
+                                                        "point": {
+                                                          "x": 0,
+                                                          "y": 1
+                                                        }
+                                                      },
+                                                      "blurRadius": 3
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "divider": {
+                    "object": {
+                      "type": "DividerPartStyle",
+                      "fields": {
+                        "separator": {
+                          "object": {
+                            "type": "SeparatorFacet",
+                            "fields": {
+                              "color": {
+                                "token": "colors.outline.separator"
+                              },
+                              "thickness": {
+                                "token": "borders.thin"
+                              },
+                              "indent": {
+                                "token": "spacing.small"
+                              },
+                              "endIndent": {
+                                "token": "spacing.small"
+                              },
+                              "isHiddenNextToActive": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "SegmentedControlStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.small"
+                        },
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "all",
+                            "positional": [
+                              2
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.surface.fill"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "focusRing": {
+                    "object": {
+                      "type": "FocusRingFacet",
+                      "fields": {
+                        "color": {
+                          "token": "colors.action.primary"
+                        },
+                        "width": {
+                          "token": "borders.focus"
+                        },
+                        "offset": 2
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "motion": {
+                    "object": {
+                      "type": "MotionFacet",
+                      "fields": {
+                        "spatial": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastSpatial"
+                              }
+                            ]
+                          }
+                        },
+                        "effects": {
+                          "object": {
+                            "type": "MotionSpec",
+                            "constructor": "themed",
+                            "positional": [
+                              {
+                                "enum": "SpringToken.fastEffects"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "segment": {
+                    "object": {
+                      "type": "SegmentStyle",
+                      "fields": {
+                        "spacing": {
+                          "object": {
+                            "type": "SpacingFacet",
+                            "fields": {
+                              "padding": {
+                                "object": {
+                                  "type": "EdgeInsets",
+                                  "constructor": "symmetric",
+                                  "fields": {
+                                    "horizontal": {
+                                      "token": "spacing.medium"
+                                    }
+                                  }
+                                }
+                              },
+                              "gap": {
+                                "token": "spacing.extraSmall"
+                              }
+                            }
+                          }
+                        },
+                        "typography": {
+                          "object": {
+                            "type": "TypographyFacet",
+                            "fields": {
+                              "style": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "fonts.body2"
+                                    },
+                                    "selected": {
+                                      "object": {
+                                        "type": "StateValues",
+                                        "fields": {
+                                          "normal": {
+                                            "token": "fonts.body2Strong"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "maxLines": 1
+                            }
+                          }
+                        },
+                        "foreground": {
+                          "object": {
+                            "type": "ForegroundFacet",
+                            "fields": {
+                              "color": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "colors.text.primary"
+                                    }
+                                  }
+                                }
+                              },
+                              "iconSize": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "token": "sizes.icon.small"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "thumb": {
+                    "object": {
+                      "type": "ControlPartStyle",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "ShapeFacet",
+                            "fields": {
+                              "shape": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "RoundedShape",
+                                        "fields": {
+                                          "radius": {
+                                            "code": "BorderRadius.circular(const Radii().small)"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "background": {
+                          "object": {
+                            "type": "BackgroundFacet",
+                            "fields": {
+                              "fill": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "Fill",
+                                        "constructor": "color",
+                                        "positional": [
+                                          {
+                                            "token": "colors.background.primary"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "shadow": {
+                          "object": {
+                            "type": "ShadowFacet",
+                            "fields": {
+                              "layers": {
+                                "object": {
+                                  "type": "States",
+                                  "fields": {
+                                    "normal": {
+                                      "object": {
+                                        "type": "ShadowLayers",
+                                        "fields": {
+                                          "layers": {
+                                            "list": {
+                                              "type": "ShadowLayer",
+                                              "items": [
+                                                {
+                                                  "object": {
+                                                    "type": "ShadowLayer",
+                                                    "fields": {
+                                                      "color": {
+                                                        "token": "colors.shadow.secondary"
+                                                      },
+                                                      "offset": {
+                                                        "point": {
+                                                          "x": 0,
+                                                          "y": 1
+                                                        }
+                                                      },
+                                                      "blurRadius": 3
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "divider": {
+                    "object": {
+                      "type": "DividerPartStyle",
+                      "fields": {
+                        "separator": {
+                          "object": {
+                            "type": "SeparatorFacet",
+                            "fields": {
+                              "color": {
+                                "token": "colors.outline.separator"
+                              },
+                              "thickness": {
+                                "token": "borders.thin"
+                              },
+                              "indent": {
+                                "token": "spacing.small"
+                              },
+                              "endIndent": {
+                                "token": "spacing.small"
+                              },
+                              "isHiddenNextToActive": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   "values": [
@@ -14328,6 +18632,30 @@ const String specJson = r'''
       "name": "Widget",
       "kind": "external",
       "editor": "slot"
+    },
+    {
+      "name": "Segment",
+      "kind": "data",
+      "doc": "A segment of a segmented control: its label, and an icon and a tooltip when given.",
+      "file": "src/widgets/control/segment.dart",
+      "fields": [
+        {
+          "name": "label",
+          "type": "String",
+          "doc": "The text of the segment, which a screen reader reads even when an icon shows alone.",
+          "isRequired": true
+        },
+        {
+          "name": "icon",
+          "type": "Widget?",
+          "doc": "The icon before the label."
+        },
+        {
+          "name": "tooltip",
+          "type": "String?",
+          "doc": "A text shown next to the segment while the mouse rests on it, on a computer and in a browser only."
+        }
+      ]
     }
   ],
   "enums": [

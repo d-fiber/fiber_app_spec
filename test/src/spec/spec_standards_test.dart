@@ -100,6 +100,11 @@ const List<FacetSpec> _facets = <FacetSpec>[
 
 const List<StyleSpec> _styles = <StyleSpec>[
   StyleSpec(name: 'SurfaceStyle', facets: <String>['border']),
+  StyleSpec(
+    name: 'SwitchStyle',
+    facets: <String>['border'],
+    parts: <PartSpec>[PartSpec(name: 'track', style: 'SurfaceStyle')],
+  ),
 ];
 
 List<SpecProblem> _problemsOf(StandardValue standard) => Spec(
@@ -252,6 +257,24 @@ void main() {
         'unknownMember themeParts[surfaces].fields[pressable].standard',
         'unknownMember themeParts[surfaces].fields[pressable].standard',
       ]);
+    });
+
+    test('accepts the parts of a composed style next to its facets', () {
+      // Arrange
+      const standard = ObjectStandard(
+        type: 'SwitchStyle',
+        fields: <String, StandardValue>{
+          'border': ObjectStandard(type: 'BorderFacet'),
+          'track': ObjectStandard(type: 'SurfaceStyle'),
+          'thumb': ObjectStandard(type: 'SurfaceStyle'),
+        },
+      );
+
+      // Act
+      final problems = _problemsOf(standard);
+
+      // Assert
+      expect(problems.map((problem) => problem.message), <String>['gives "thumb", which SwitchStyle does not have.']);
     });
 
     test('checks the standards of every family', () {

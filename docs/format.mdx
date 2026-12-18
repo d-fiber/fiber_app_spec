@@ -144,7 +144,8 @@ follow the accent the user picked, `"isDynamicAccent": true`, and be written in 
 ```
 
 A style is an object whose fields are its facets, each an object whose fields hold values, or `States` and
-`StateValues` whose fields are the states. An editor changes any of them on its own:
+`StateValues` whose fields are the states. A composed style also gives its parts as fields, each the object of the
+style of the part, such as the `track` of a `SwitchStyle`. An editor changes any of them on its own:
 
 ```json
 {

@@ -1,3 +1,16 @@
+## 1.2.0
+
+* Describes the controls of fiber_app 5.0.0: the themed widgets `Switch`, `Checkbox`, `Radio` and `SegmentedControl`
+  with their content, parameters and states, and the value `Segment`, a segment of a segmented control.
+* Adds their composed styles, `SwitchStyle`, `CheckboxStyle`, `RadioStyle` and `SegmentedControlStyle`, made of parts
+  drawn with `ControlPartStyle`, `SegmentStyle` and `DividerPartStyle`: the track, the thumb and the mark of a control,
+  the segments, the thumb and the dividers of a segmented control.
+* Adds the theme parts `switches`, `checkboxes`, `radios` and `segmentedControls`, each with the getter `standard` and
+  the style a new app starts with on each family.
+* The facet `haptics` is written for the mobile family only, since Windows and Linux have no haptics; its fields lose
+  their own families.
+* A standard of a composed style may give its parts next to its facets.
+
 ## 1.1.0
 
 * Describes the buttons of fiber_app 3.0.0: the styles `ButtonStyle` and `IconButtonStyle`, the themed widgets
