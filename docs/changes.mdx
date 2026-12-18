@@ -37,10 +37,10 @@ standard value is written in `lib/spec/fiber_app_spec.json` first, then fiber_ap
 
 `tool/fiber_app_check.dart` reads a checkout of fiber_app, without running it, and lists every difference with the
 description: a facet, a field, a type, a default, a variant or a value of an enum that one has and the other has not.
-The CI clones fiber_app at the tag of the version `fiberApp` names and runs it, so that the two never drift:
+The CI clones fiber_app at the tag of the version `fiberApp` names and runs it, so that the two never drift. On your machine, with fiber_app cloned in `app/` beside this clone in `spec/`, as `tool/dev/clone.sh` of d-fiber/fiber lays them out:
 
 ```sh
-dart run tool/fiber_app_check.dart --fiber-app ../fiber_app
+dart run tool/fiber_app_check.dart --fiber-app ../app
 ```
 
 It only compares what fiber_app says. The docs, the bounds, the units, the families, the standard values, the tokens,
