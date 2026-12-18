@@ -1,6 +1,6 @@
 ## 1.1.0
 
-* Describes the buttons of fiber_app 2.1.0: the styles `ButtonStyle` and `IconButtonStyle`, the themed widgets
+* Describes the buttons of fiber_app 3.0.0: the styles `ButtonStyle` and `IconButtonStyle`, the themed widgets
   `Button` and `IconButton` with their slots, content, parameters and states, and the raw widget `Spinner`, the loader
   a button shows while its action runs.
 * Adds the theme part `buttons`, whose getters are the variants of both buttons: `primary`, `secondary` and `text` for
