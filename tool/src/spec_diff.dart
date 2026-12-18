@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_spec/fiber_spec.dart';
+import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 const List<String> _ownFieldKeys = <String>['doc', 'min', 'max', 'unit', 'families', 'standard', 'standards'];
 

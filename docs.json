@@ -1,13 +1,13 @@
 {
   "$schema": "https://docs.page/schema.json",
-  "name": "fiber_spec",
+  "name": "fiber_app_spec",
   "description": "The single description of the Fiber widgets, facets and theme parts.",
   "social": {
-    "github": "d-fiber/fiber_spec"
+    "github": "d-fiber/fiber_app_spec"
   },
   "sidebar": [
     {
-      "group": "fiber_spec",
+      "group": "fiber_app_spec",
       "pages": [
         {
           "title": "Overview",

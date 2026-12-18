@@ -6,16 +6,16 @@ description: How the description changes, and how fiber_app follows it.
 # Adding a widget or a field
 
 The description is the source. fiber_app, Fiber Forge and the Fiber CLI follow it: a new widget, facet, field or
-standard value is written in `lib/spec/fiber_spec.json` first, then fiber_app is written from it.
+standard value is written in `lib/spec/fiber_app_spec.json` first, then fiber_app is written from it.
 
 ## Adding a field
 
-1. Add the field to its facet, value or widget in `lib/spec/fiber_spec.json`, with its type, and its bounds and unit
+1. Add the field to its facet, value or widget in `lib/spec/fiber_app_spec.json`, with its type, and its bounds and unit
    when it holds a number.
 2. Run `dart run tool/embed.dart`, which writes the description into the package, and `dart test`, which checks it
    against the schema and lists what does not hold together.
 3. Add the field to fiber_app, release fiber_app, and set `fiberApp` to that version.
-4. Release fiber_spec. Forge shows the field in its editors, and the CLI checks it against the version of fiber_app
+4. Release fiber_app_spec. Forge shows the field in its editors, and the CLI checks it against the version of fiber_app
    an app uses.
 
 ## Adding a widget

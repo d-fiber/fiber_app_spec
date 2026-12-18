@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/standards/standard_value.dart';
 import 'package:meta/meta.dart';
 
 /// One node of the tree of a component: a widget of the description or another component, with its facets, its

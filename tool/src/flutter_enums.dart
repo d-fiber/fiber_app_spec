@@ -32,7 +32,7 @@ import 'dart:io';
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:fiber_spec/fiber_spec.dart';
+import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 import 'fiber_app_reader.dart';
 

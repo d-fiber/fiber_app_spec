@@ -29,7 +29,7 @@
 
 import 'dart:io';
 
-import 'package:fiber_spec/fiber_spec.dart';
+import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 import 'src/fiber_app_reader.dart';
 import 'src/flutter_enums.dart';
@@ -38,7 +38,7 @@ import 'src/spec_builder.dart';
 import 'src/spec_diff.dart';
 import 'src/theme_check.dart';
 
-/// Checks that `lib/spec/fiber_spec.json` describes exactly what a checkout of fiber_app exposes.
+/// Checks that `lib/spec/fiber_app_spec.json` describes exactly what a checkout of fiber_app exposes.
 ///
 /// ```sh
 /// dart run tool/fiber_app_check.dart --fiber-app ../fiber_app
@@ -53,7 +53,7 @@ Future<void> main(List<String> arguments) async {
     exitCode = 64;
     return;
   }
-  final file = File('lib/spec/fiber_spec.json');
+  final file = File('lib/spec/fiber_app_spec.json');
   final described = Spec.parse(file.readAsStringSync());
   final builder = SpecBuilder(
     fiberApp: options.fiberApp,

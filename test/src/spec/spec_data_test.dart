@@ -33,16 +33,18 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fiber_spec/fiber_spec.dart';
-import 'package:fiber_spec/src/data/spec_json.g.dart';
+import 'package:fiber_app_spec/fiber_app_spec.dart';
+import 'package:fiber_app_spec/src/data/spec_json.g.dart';
 import 'package:json_schema/json_schema.dart';
 import 'package:test/test.dart';
 
 import '../../support/spec_fixture.dart';
 
 void main() {
-  final text = File('lib/spec/fiber_spec.json').readAsStringSync();
-  final schema = JsonSchema.create(jsonDecode(File('lib/spec/fiber_spec.schema.json').readAsStringSync()) as Object);
+  final text = File('lib/spec/fiber_app_spec.json').readAsStringSync();
+  final schema = JsonSchema.create(
+    jsonDecode(File('lib/spec/fiber_app_spec.schema.json').readAsStringSync()) as Object,
+  );
 
   group('The description the package ships', () {
     test('is the JSON file, embedded as it is', () {

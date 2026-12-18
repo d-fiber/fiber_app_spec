@@ -27,11 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/fields/availability.dart';
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/fields/availability.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/platforms/host_platform.dart';
-import 'package:fiber_spec/src/platforms/platform_maps.dart';
 import 'package:meta/meta.dart';
 
 /// One value of an enum, such as `dashed` of `StrokeStyle`.

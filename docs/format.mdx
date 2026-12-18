@@ -5,7 +5,7 @@ description: Every key of the JSON that describes the Fiber widgets.
 
 # The format
 
-The root of `lib/spec/fiber_spec.json` holds:
+The root of `lib/spec/fiber_app_spec.json` holds:
 
 | Key | What it holds |
 | --- | --- |
@@ -36,7 +36,7 @@ The format grows without breaking the readers already shipped:
 - A reader skips a key it does not know, and a family or a unit it does not know; it reads a kind of value or an
   origin of enum it does not know as `external`, and a standard of a kind it does not know as an `UnknownStandard`
   that it writes back unchanged.
-- Adding a key, a kind of standard or a value to a list of names is a minor version of fiber_spec. The schema follows
+- Adding a key, a kind of standard or a value to a list of names is a minor version of fiber_app_spec. The schema follows
   it: it allows keys it does not name.
 - `formatVersion` changes only when a key changes its meaning or disappears, which is a major version. A reader
   refuses a description of another `formatVersion`.
@@ -243,4 +243,4 @@ slot or a node that names an unknown widget, a node that sets a parameter, a slo
 have, a setting that falls back on a platform without saying how, and a setting that names an unknown native target.
 The description the package ships has none, and its tests check it.
 
-A new value of an enum or a new variant of a sealed value is a major version of fiber_app, and of fiber_spec.
+A new value of an enum or a new variant of a sealed value is a major version of fiber_app, and of fiber_app_spec.

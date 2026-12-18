@@ -29,7 +29,7 @@
 
 import 'dart:io';
 
-import 'package:fiber_spec/fiber_spec.dart';
+import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 void main() {
   final spec = Spec.current;

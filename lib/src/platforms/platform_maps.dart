@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:meta/meta.dart';
 
 /// Reads the object at [key] of [json] keyed by platform, skipping a platform this version does not know.
