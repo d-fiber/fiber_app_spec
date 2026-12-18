@@ -205,12 +205,10 @@ jobs:
           key: pub-stable-${{ hashFiles('pubspec.yaml', 'example/pubspec.yaml') }}
       - run: dart pub get
       - name: Clone the described fiber_app
-        env:
-          EVENT: ${{ github.event_name }}
         run: |
           version="$(jq -r .fiberApp lib/spec/fiber_app_spec.json)"
           target="$RUNNER_TEMP/fiber_app"
-          if [[ "$EVENT" == "pull_request" && -f .github/fiber_app_commit ]]; then
+          if [[ -f .github/fiber_app_commit ]]; then
             commit="$(tr -d '[:space:]' < .github/fiber_app_commit)"
             if [[ ! "$commit" =~ ^[0-9a-f]{40}$ ]]; then
               echo ".github/fiber_app_commit must hold one full commit sha." >&2
