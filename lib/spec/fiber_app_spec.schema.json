@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/d-fiber/fiber_spec/blob/main/lib/spec/fiber_spec.schema.json",
+  "$id": "https://github.com/d-fiber/fiber_app_spec/blob/main/lib/spec/fiber_app_spec.schema.json",
   "title": "Fiber spec",
   "description": "The single description of the Fiber widgets, facets, theme parts and components. A key this schema does not name is allowed: a newer minor version of the format may add it.",
   "type": "object",

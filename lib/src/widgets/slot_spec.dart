@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:meta/meta.dart';
 
 /// A place of a widget that takes other widgets, such as the `child` of a surface or the `children` of a frame.

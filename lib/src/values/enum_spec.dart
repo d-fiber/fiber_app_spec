@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/values/enum_origin.dart';
+import 'package:fiber_app_spec/src/values/enum_value_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/values/enum_origin.dart';
-import 'package:fiber_spec/src/values/enum_value_spec.dart';
 import 'package:meta/meta.dart';
 
 /// One enum a field takes, with each of its values, so that an editor offers them as a choice.

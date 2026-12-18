@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/spec/spec_problem_code.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/spec/spec_problem_code.dart';
 
 /// One thing that does not hold together in a description, found by `Spec.problems`.
 ///

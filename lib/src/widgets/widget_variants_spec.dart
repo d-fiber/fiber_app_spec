@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/widgets/variant_axis_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/widgets/variant_axis_spec.dart';
 import 'package:meta/meta.dart';
 
 /// Where the variants of a widget come from: the getters of a part of the theme, the axes they change along, or both.

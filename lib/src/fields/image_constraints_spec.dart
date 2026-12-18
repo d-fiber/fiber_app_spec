@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/fields/safe_area_shape.dart';
+import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/fields/safe_area_shape.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:meta/meta.dart';
 
 /// What an image a setting takes must be, so that an editor checks it and shows it under the masks of the systems.

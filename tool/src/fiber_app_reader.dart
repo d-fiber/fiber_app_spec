@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:fiber_spec/fiber_spec.dart';
+import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 import 'source_index.dart';
 

@@ -1,11 +1,11 @@
 ---
-title: fiber_spec
+title: fiber_app_spec
 description: The single description of the Fiber widgets, facets and theme parts.
 ---
 
-# fiber_spec
+# fiber_app_spec
 
-fiber_spec describes, in one place, what a Fiber widget is made of: its facets, the fields of each facet, the values
+fiber_app_spec describes, in one place, what a Fiber widget is made of: its facets, the fields of each facet, the values
 and enums those fields take, the styles, and the parts of the theme of an app. fiber_app, Fiber Forge and the Fiber
 CLI all read it, so a parameter exists in all three or in none:
 
@@ -17,7 +17,7 @@ CLI all read it, so a parameter exists in all three or in none:
   with `Spec.isCompatibleWith`.
 
 ```dart
-import 'package:fiber_spec/fiber_spec.dart';
+import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 void main() {
   final spec = Spec.current;
@@ -28,5 +28,5 @@ void main() {
 }
 ```
 
-The description is the file `lib/spec/fiber_spec.json` of the package, checked by `lib/spec/fiber_spec.schema.json`.
+The description is the file `lib/spec/fiber_app_spec.json` of the package, checked by `lib/spec/fiber_app_spec.schema.json`.
 `Spec.current` reads a copy embedded in Dart, so it works in a browser too. See [the format](/format) for every key.

@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/fields/field_spec.dart';
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/widgets/slot_spec.dart';
+import 'package:fiber_app_spec/src/widgets/widget_kind.dart';
+import 'package:fiber_app_spec/src/widgets/widget_variants_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/fields/field_spec.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/platform_family.dart';
-import 'package:fiber_spec/src/widgets/slot_spec.dart';
-import 'package:fiber_spec/src/widgets/widget_kind.dart';
-import 'package:fiber_spec/src/widgets/widget_variants_spec.dart';
 import 'package:meta/meta.dart';
 
 /// One widget: how the app gets it, its style, its slots, what it shows, how it behaves, the states it takes and its

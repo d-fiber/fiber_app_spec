@@ -27,20 +27,20 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/fields/applier.dart';
+import 'package:fiber_app_spec/src/fields/availability.dart';
+import 'package:fiber_app_spec/src/fields/field_scope.dart';
+import 'package:fiber_app_spec/src/fields/field_unit.dart';
+import 'package:fiber_app_spec/src/fields/image_constraints_spec.dart';
+import 'package:fiber_app_spec/src/fields/rendering_spec.dart';
+import 'package:fiber_app_spec/src/fields/spec_default.dart';
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
+import 'package:fiber_app_spec/src/standards/standard_value.dart';
+import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/fields/applier.dart';
-import 'package:fiber_spec/src/fields/availability.dart';
-import 'package:fiber_spec/src/fields/field_scope.dart';
-import 'package:fiber_spec/src/fields/field_unit.dart';
-import 'package:fiber_spec/src/fields/image_constraints_spec.dart';
-import 'package:fiber_spec/src/fields/rendering_spec.dart';
-import 'package:fiber_spec/src/fields/spec_default.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/platform_family.dart';
-import 'package:fiber_spec/src/platforms/host_platform.dart';
-import 'package:fiber_spec/src/platforms/platform_maps.dart';
-import 'package:fiber_spec/src/standards/standard_value.dart';
-import 'package:fiber_spec/src/types/type_spec.dart';
 import 'package:meta/meta.dart';
 
 /// One field: of a facet, of a value, a parameter of a widget or a getter of a theme part.

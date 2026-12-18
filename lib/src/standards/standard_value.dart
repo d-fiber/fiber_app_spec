@@ -29,13 +29,13 @@
 
 import 'dart:convert';
 
+import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/format/spec_error_code.dart';
+import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
+import 'package:fiber_app_spec/src/standards/token_resolver.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
-import 'package:fiber_spec/src/format/spec_error_code.dart';
-import 'package:fiber_spec/src/format/spec_format_exception.dart';
-import 'package:fiber_spec/src/platforms/host_platform.dart';
-import 'package:fiber_spec/src/platforms/platform_maps.dart';
-import 'package:fiber_spec/src/standards/token_resolver.dart';
 import 'package:meta/meta.dart';
 
 /// A value a new app starts with, such as the 16 of the `medium` spacing or the style of the `pressable` surfaces.
@@ -1574,7 +1574,7 @@ final class FileStandard extends StandardValue {
 
 /// A value of a kind a newer version of the format added, kept as it was read so that it is written back unchanged.
 ///
-/// This version cannot write it as Dart: a tool that meets one asks for a newer fiber_spec.
+/// This version cannot write it as Dart: a tool that meets one asks for a newer fiber_app_spec.
 final class UnknownStandard extends StandardValue {
   /// The JSON of the value.
   final Map<String, Object?> json;
@@ -1587,7 +1587,7 @@ final class UnknownStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
-      throw UnsupportedError('A newer fiber_spec writes the value ${jsonEncode(json)}.');
+      throw UnsupportedError('A newer fiber_app_spec writes the value ${jsonEncode(json)}.');
 
   @override
   Object toJson() => json;

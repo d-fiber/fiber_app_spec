@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_spec/src/theme/theme_part_spec.dart';
+import 'package:fiber_app_spec/src/theme/theme_part_spec.dart';
 import 'package:meta/meta.dart';
 
 /// The class among [parts] that holds the token at [path], such as `ShadowColors` for `colors.shadow.primary`, or

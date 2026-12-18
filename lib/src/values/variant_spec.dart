@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/fields/field_spec.dart';
+import 'package:fiber_app_spec/src/fields/rendering_spec.dart';
+import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:fiber_spec/src/fields/field_spec.dart';
-import 'package:fiber_spec/src/fields/rendering_spec.dart';
-import 'package:fiber_spec/src/format/json_reader.dart';
 import 'package:meta/meta.dart';
 
 /// One variant of a sealed value, such as `ColorFill`, the variant of `Fill` built by `Fill.color`.
