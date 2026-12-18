@@ -6,6 +6,7 @@
 * Adds the theme part `buttons`, whose getters are the variants of both buttons: `primary`, `secondary` and `text` for
   `Button`, `plain` and `filled` for `IconButton`, each with the style a new app starts with on each family.
 * Adds the external type `FutureOr`, which the actions of a button return.
+* The check against fiber_app reads the positional parameter of a themed widget, such as the label of `Button`.
 
 ## 1.0.0
 
