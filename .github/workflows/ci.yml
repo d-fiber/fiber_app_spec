@@ -205,9 +205,23 @@ jobs:
           key: pub-stable-${{ hashFiles('pubspec.yaml', 'example/pubspec.yaml') }}
       - run: dart pub get
       - name: Clone the described fiber_app
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
           version="$(jq -r .fiberApp lib/spec/fiber_app_spec.json)"
-          git clone --depth 1 --branch "fiber_app-v$version" https://github.com/d-fiber/fiber_app.git "$RUNNER_TEMP/fiber_app"
+          target="$RUNNER_TEMP/fiber_app"
+          if [[ "$EVENT" == "pull_request" && -f .github/fiber_app_commit ]]; then
+            commit="$(tr -d '[:space:]' < .github/fiber_app_commit)"
+            if [[ ! "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+              echo ".github/fiber_app_commit must hold one full commit sha." >&2
+              exit 1
+            fi
+            git init -q "$target"
+            git -C "$target" fetch -q --depth 1 https://github.com/d-fiber/fiber_app.git "$commit"
+            git -C "$target" checkout -q FETCH_HEAD
+          else
+            git clone --depth 1 --branch "fiber_app-v$version" https://github.com/d-fiber/fiber_app.git "$target"
+          fi
       - run: dart run tool/fiber_app_check.dart --fiber-app "$RUNNER_TEMP/fiber_app"
 
   ci-passed:
