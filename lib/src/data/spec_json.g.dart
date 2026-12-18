@@ -4207,6 +4207,12 @@ const String specJson = r'''
           "default": false
         },
         {
+          "name": "isChecked",
+          "type": "bool",
+          "doc": "Whether the surface is checked, such as a switch turned on, which picks the `checked` layer of its facets.",
+          "default": false
+        },
+        {
           "name": "isError",
           "type": "bool",
           "doc": "Whether the surface shows an error, which picks the `error` layer of its facets.",
@@ -4672,7 +4678,8 @@ const String specJson = r'''
         {
           "name": "onChanged",
           "type": "void Function(bool isOn)?",
-          "doc": "Called with the new value on a tap, a drag of the thumb, or the keyboard; the switch does not answer when null."
+          "doc": "Called with the new value on a tap, a drag of the thumb, or the keyboard; the switch does not answer when null.",
+          "isRequired": true
         },
         {
           "name": "isEnabled",
@@ -4727,7 +4734,8 @@ const String specJson = r'''
         {
           "name": "onChanged",
           "type": "void Function(bool isChecked)?",
-          "doc": "Called with the new value on a tap or the keyboard; the checkbox does not answer when null."
+          "doc": "Called with the new value on a tap or the keyboard; the checkbox does not answer when null.",
+          "isRequired": true
         },
         {
           "name": "isIndeterminate",
@@ -4763,7 +4771,7 @@ const String specJson = r'''
     {
       "name": "Radio",
       "kind": "themed",
-      "rawWidget": "RawRadio",
+      "rawWidget": "RawRadioButton",
       "style": "RadioStyle",
       "families": [
         "mobile",
@@ -4771,7 +4779,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A radio button, one choice among several, drawn from its style; the screen that holds the choices knows which is selected.",
-      "file": "src/widgets/control/raw_radio.dart",
+      "file": "src/widgets/control/raw_radio_button.dart",
       "content": [
         {
           "name": "semanticLabel",
@@ -4789,7 +4797,8 @@ const String specJson = r'''
         {
           "name": "onSelected",
           "type": "void Function()?",
-          "doc": "Called when the user picks this choice; the radio button does not answer when null."
+          "doc": "Called when the user picks this choice; the radio button does not answer when null.",
+          "isRequired": true
         },
         {
           "name": "isEnabled",
@@ -4851,7 +4860,8 @@ const String specJson = r'''
         {
           "name": "onSelected",
           "type": "void Function(int index)?",
-          "doc": "Called with the index of the segment the user picks; the control does not answer when null."
+          "doc": "Called with the index of the segment the user picks; the control does not answer when null.",
+          "isRequired": true
         },
         {
           "name": "isEnabled",
