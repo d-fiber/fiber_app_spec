@@ -3912,6 +3912,56 @@ const String specJson = r'''
       "renamedFrom": [
         "FiberSurfaceStyle"
       ]
+    },
+    {
+      "name": "ButtonStyle",
+      "doc": "The style of a button with a label: every facet a surface draws, and the indicator of the loader it shows while its action runs.",
+      "file": "src/widgets/button/button_style.dart",
+      "facets": [
+        "sizing",
+        "spacing",
+        "layout",
+        "shape",
+        "background",
+        "border",
+        "focusRing",
+        "shadow",
+        "foreground",
+        "typography",
+        "effects",
+        "feedback",
+        "haptics",
+        "motion",
+        "pointer",
+        "keyboard",
+        "activation",
+        "accessibility",
+        "indicator"
+      ]
+    },
+    {
+      "name": "IconButtonStyle",
+      "doc": "The style of a button that shows an icon alone: the facets of a button, without the layout and the typography of a label.",
+      "file": "src/widgets/button/icon_button_style.dart",
+      "facets": [
+        "sizing",
+        "spacing",
+        "shape",
+        "background",
+        "border",
+        "focusRing",
+        "shadow",
+        "foreground",
+        "effects",
+        "feedback",
+        "haptics",
+        "motion",
+        "pointer",
+        "keyboard",
+        "activation",
+        "accessibility",
+        "indicator"
+      ]
     }
   ],
   "widgets": [
@@ -4200,6 +4250,247 @@ const String specJson = r'''
           "pressable"
         ]
       }
+    },
+    {
+      "name": "Button",
+      "kind": "themed",
+      "rawWidget": "RawButton",
+      "style": "ButtonStyle",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A button with a label, drawn from every facet of its style, that runs its action and shows a loader while the action runs.",
+      "file": "src/widgets/button/raw_button.dart",
+      "slots": [
+        {
+          "name": "leading",
+          "doc": "The widget before the label, such as an icon."
+        },
+        {
+          "name": "trailing",
+          "doc": "The widget after the label, such as a chevron."
+        },
+        {
+          "name": "loader",
+          "doc": "The widget shown while the action runs: a Spinner drawn from the indicator facet of the style, in the loader color of its foreground, when null."
+        }
+      ],
+      "content": [
+        {
+          "name": "label",
+          "type": "String",
+          "doc": "The text of the button, which a screen reader reads even when the layout hides it.",
+          "isRequired": true,
+          "isPositional": true
+        },
+        {
+          "name": "tooltip",
+          "type": "String?",
+          "doc": "A text shown next to the button while the mouse rests on it, on a computer and in a browser only."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "onTap",
+          "type": "FutureOr<void> Function()?",
+          "doc": "Called on a tap, and when the keyboard activates the button; a future blocks the next taps, as the activation facet says, and shows the loader until it ends."
+        },
+        {
+          "name": "onLongPress",
+          "type": "FutureOr<void> Function()?",
+          "doc": "Called on a long press; a future shows the loader until it ends."
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether the button answers; a disabled one takes the `disabled` values of its facets.",
+          "default": true
+        },
+        {
+          "name": "isLoading",
+          "type": "bool",
+          "doc": "Whether the button shows its loader, whatever its actions do, such as while a form sends.",
+          "default": false
+        },
+        {
+          "name": "isSelected",
+          "type": "bool",
+          "doc": "Whether the button is selected, which picks the `selected` layer of its facets.",
+          "default": false
+        },
+        {
+          "name": "focusNode",
+          "type": "FocusNode?",
+          "doc": "The focus of the button, one of its own when null."
+        }
+      ],
+      "states": [
+        "disabled",
+        "loading",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "selected"
+      ],
+      "variants": {
+        "themePart": "buttons"
+      }
+    },
+    {
+      "name": "IconButton",
+      "kind": "themed",
+      "rawWidget": "RawIconButton",
+      "style": "IconButtonStyle",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A button that shows an icon alone, drawn from every facet of its style, that runs its action and shows a loader in place of its icon while the action runs.",
+      "file": "src/widgets/button/raw_icon_button.dart",
+      "slots": [
+        {
+          "name": "icon",
+          "doc": "The icon of the button.",
+          "isRequired": true
+        },
+        {
+          "name": "loader",
+          "doc": "The widget shown while the action runs: a Spinner drawn from the indicator facet of the style, in the loader color of its foreground, when null."
+        }
+      ],
+      "content": [
+        {
+          "name": "tooltip",
+          "type": "String?",
+          "doc": "What the button does: a screen reader reads it on every device, and it shows next to the button while the mouse rests on it, on a computer and in a browser."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "onTap",
+          "type": "FutureOr<void> Function()?",
+          "doc": "Called on a tap, and when the keyboard activates the button; a future blocks the next taps, as the activation facet says, and shows the loader until it ends."
+        },
+        {
+          "name": "onLongPress",
+          "type": "FutureOr<void> Function()?",
+          "doc": "Called on a long press; a future shows the loader until it ends."
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether the button answers; a disabled one takes the `disabled` values of its facets.",
+          "default": true
+        },
+        {
+          "name": "isLoading",
+          "type": "bool",
+          "doc": "Whether the button shows its loader, whatever its actions do, such as while a form sends.",
+          "default": false
+        },
+        {
+          "name": "isSelected",
+          "type": "bool",
+          "doc": "Whether the button is selected, which picks the `selected` layer of its facets.",
+          "default": false
+        },
+        {
+          "name": "focusNode",
+          "type": "FocusNode?",
+          "doc": "The focus of the button, one of its own when null."
+        }
+      ],
+      "states": [
+        "disabled",
+        "loading",
+        "pressed",
+        "hovered",
+        "focused",
+        "focusVisible",
+        "selected"
+      ],
+      "variants": {
+        "themePart": "buttons"
+      }
+    },
+    {
+      "name": "Spinner",
+      "kind": "raw",
+      "rawWidget": "Spinner",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A loader that turns while something is under way, such as the action of a button, drawn by Fiber in any kind of LoaderKind.",
+      "file": "src/widgets/loader/spinner.dart",
+      "parameters": [
+        {
+          "name": "kind",
+          "type": "LoaderKind?",
+          "doc": "How the loader is drawn, a circle that turns when null."
+        },
+        {
+          "name": "size",
+          "type": "double?",
+          "doc": "The side of the square the loader fills, the size of the icons around it when null.",
+          "min": 0,
+          "unit": "logicalPixels",
+          "tokens": [
+            "sizes.icon"
+          ]
+        },
+        {
+          "name": "strokeWidth",
+          "type": "double?",
+          "doc": "The width of the strokes of the loader, a tenth of its size when null.",
+          "min": 0,
+          "unit": "logicalPixels",
+          "tokens": [
+            "borders"
+          ]
+        },
+        {
+          "name": "strokeCap",
+          "type": "StrokeCap?",
+          "doc": "How the strokes end."
+        },
+        {
+          "name": "fill",
+          "type": "Fill?",
+          "doc": "What the loader is painted with, its color when null."
+        },
+        {
+          "name": "trackFill",
+          "type": "Fill?",
+          "doc": "What the track under the loader is painted with, none when null."
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of the loader, the color of the icons around it, then of the text, when null.",
+          "tokens": [
+            "colors"
+          ]
+        },
+        {
+          "name": "period",
+          "type": "Duration?",
+          "doc": "The time of one turn.",
+          "tokens": [
+            "durations"
+          ]
+        },
+        {
+          "name": "semanticLabel",
+          "type": "String?",
+          "doc": "What a screen reader says of the loader."
+        }
+      ]
     }
   ],
   "themeParts": [
@@ -6204,6 +6495,3153 @@ const String specJson = r'''
       ],
       "renamedFrom": [
         "FiberSurfaces"
+      ]
+    },
+    {
+      "name": "buttons",
+      "className": "Buttons",
+      "baseClass": "BaseButtons",
+      "file": "lib/src/common/theme/buttons.dart",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "The styles of the buttons: a ButtonStyle getter is a variant of Button, an IconButtonStyle getter one of IconButton.",
+      "fields": [
+        {
+          "name": "primary",
+          "type": "ButtonStyle",
+          "doc": "The button of the main action of a screen.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.large"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.action.primary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.onPrimary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.tap"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.light"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.large"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.action.primary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.onPrimary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.large"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.action.primary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.onPrimary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "secondary",
+          "type": "ButtonStyle",
+          "doc": "The button of an action next to the main one.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.large"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.background.secondary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.tap"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.light"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.large"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.background.secondary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.large"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.background.secondary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "text",
+          "type": "ButtonStyle",
+          "doc": "A button drawn as its label alone, such as an action in a bar.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.none"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "none"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.tap"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.light"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.none"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "none"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "ButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true,
+                        "isShrinkWrapped": true
+                      }
+                    }
+                  },
+                  "spacing": {
+                    "object": {
+                      "type": "SpacingFacet",
+                      "fields": {
+                        "padding": {
+                          "object": {
+                            "type": "EdgeInsets",
+                            "constructor": "symmetric",
+                            "fields": {
+                              "horizontal": {
+                                "token": "spacing.none"
+                              }
+                            }
+                          }
+                        },
+                        "gap": {
+                          "token": "spacing.small"
+                        }
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "RoundedShape",
+                                  "fields": {
+                                    "radius": {
+                                      "code": "BorderRadius.circular(const Radii().medium)"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "none"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "typography": {
+                    "object": {
+                      "type": "TypographyFacet",
+                      "fields": {
+                        "style": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "fonts.body1Strong"
+                              }
+                            }
+                          }
+                        },
+                        "maxLines": 1
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "plain",
+          "type": "IconButtonStyle",
+          "doc": "An icon button without a fill, such as the close button of a sheet.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "IconButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "width": {
+                          "token": "sizes.control.medium"
+                        },
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "CircleShape"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "none"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        },
+                        "iconSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "sizes.icon.medium"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.tap"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.light"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "IconButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "width": {
+                          "token": "sizes.control.medium"
+                        },
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "CircleShape"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "none"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        },
+                        "iconSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "sizes.icon.medium"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "IconButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "width": {
+                          "token": "sizes.control.medium"
+                        },
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "CircleShape"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "none"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.primary"
+                              }
+                            }
+                          }
+                        },
+                        "iconSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "sizes.icon.medium"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "filled",
+          "type": "IconButtonStyle",
+          "doc": "An icon button on the color of the main action.",
+          "standards": {
+            "mobile": {
+              "object": {
+                "type": "IconButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "width": {
+                          "token": "sizes.control.medium"
+                        },
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "CircleShape"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.action.primary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.onPrimary"
+                              }
+                            }
+                          }
+                        },
+                        "iconSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "sizes.icon.medium"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "haptics": {
+                    "object": {
+                      "type": "HapticsFacet",
+                      "fields": {
+                        "rules": {
+                          "list": {
+                            "type": "HapticRule",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "HapticRule",
+                                  "fields": {
+                                    "trigger": {
+                                      "enum": "HapticTrigger.tap"
+                                    },
+                                    "kind": {
+                                      "enum": "HapticKind.light"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "desktop": {
+              "object": {
+                "type": "IconButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "width": {
+                          "token": "sizes.control.medium"
+                        },
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "CircleShape"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.action.primary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.onPrimary"
+                              }
+                            }
+                          }
+                        },
+                        "iconSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "sizes.icon.medium"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "web": {
+              "object": {
+                "type": "IconButtonStyle",
+                "fields": {
+                  "sizing": {
+                    "object": {
+                      "type": "SizingFacet",
+                      "fields": {
+                        "width": {
+                          "token": "sizes.control.medium"
+                        },
+                        "height": {
+                          "token": "sizes.control.medium"
+                        },
+                        "isMinTargetKept": true
+                      }
+                    }
+                  },
+                  "shape": {
+                    "object": {
+                      "type": "ShapeFacet",
+                      "fields": {
+                        "shape": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "CircleShape"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "background": {
+                    "object": {
+                      "type": "BackgroundFacet",
+                      "fields": {
+                        "fill": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "object": {
+                                  "type": "Fill",
+                                  "constructor": "color",
+                                  "positional": [
+                                    {
+                                      "token": "colors.action.primary"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "object": {
+                      "type": "ForegroundFacet",
+                      "fields": {
+                        "color": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "colors.action.onPrimary"
+                              }
+                            }
+                          }
+                        },
+                        "iconSize": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "token": "sizes.icon.medium"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "effects": {
+                    "object": {
+                      "type": "EffectsFacet",
+                      "fields": {
+                        "opacity": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": 1,
+                              "disabled": {
+                                "token": "opacities.disabled"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "feedback": {
+                    "object": {
+                      "type": "FeedbackFacet",
+                      "fields": {
+                        "effects": {
+                          "list": {
+                            "type": "FeedbackEffect",
+                            "items": [
+                              {
+                                "object": {
+                                  "type": "ScaleFeedback",
+                                  "fields": {
+                                    "scale": 0.96,
+                                    "motion": {
+                                      "object": {
+                                        "type": "MotionSpec",
+                                        "constructor": "themed",
+                                        "positional": [
+                                          {
+                                            "enum": "SpringToken.fastSpatial"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "activation": {
+                    "object": {
+                      "type": "ActivationFacet",
+                      "fields": {
+                        "asyncPolicy": {
+                          "enum": "AsyncPolicy.blockWhileRunning"
+                        },
+                        "loadingDelay": {
+                          "token": "durations.fastest"
+                        }
+                      }
+                    }
+                  },
+                  "indicator": {
+                    "object": {
+                      "type": "IndicatorFacet",
+                      "fields": {
+                        "size": {
+                          "token": "sizes.icon.small"
+                        },
+                        "strokeWidth": {
+                          "token": "borders.thick"
+                        }
+                      }
+                    }
+                  },
+                  "pointer": {
+                    "object": {
+                      "type": "PointerFacet",
+                      "fields": {
+                        "cursor": {
+                          "object": {
+                            "type": "States",
+                            "fields": {
+                              "normal": {
+                                "code": "SystemMouseCursors.click"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     }
   ],
@@ -10795,6 +14233,11 @@ const String specJson = r'''
       "name": "FontWeight",
       "kind": "external",
       "editor": "fontWeight"
+    },
+    {
+      "name": "FutureOr",
+      "kind": "external",
+      "editor": "callback"
     },
     {
       "name": "Gradient",
