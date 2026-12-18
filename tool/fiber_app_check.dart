@@ -41,7 +41,7 @@ import 'src/theme_check.dart';
 /// Checks that `lib/spec/fiber_app_spec.json` describes exactly what a checkout of fiber_app exposes.
 ///
 /// ```sh
-/// dart run tool/fiber_app_check.dart --fiber-app ../fiber_app
+/// dart run tool/fiber_app_check.dart --fiber-app ../app
 /// ```
 ///
 /// The description is the source: fiber_app follows it, and this check is the guard that tells when the two drift.
