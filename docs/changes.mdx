@@ -37,9 +37,9 @@ standard value is written in `lib/spec/fiber_app_spec.json` first, then fiber_ap
 
 `tool/fiber_app_check.dart` reads a checkout of fiber_app, without running it, and lists every difference with the
 description: a facet, a field, a type, a default, a variant or a value of an enum that one has and the other has not.
-The CI clones fiber_app at the tag of the version `fiberApp` names and runs it, so that the two never drift. A pull request that describes a fiber_app not released yet names the commit
-to check in `.github/fiber_app_commit`, one full sha of d-fiber/fiber_app. Only pull requests read it: the CI of
-`main` always clones the tag, so the file goes away in the pull request that follows the release of that fiber_app. On your machine, with fiber_app cloned in `app/` beside this clone in `spec/`, as `tool/dev/clone.sh` of d-fiber/fiber lays them out:
+The CI clones fiber_app at the tag of the version `fiberApp` names and runs it, so that the two never drift. A description of a fiber_app not released yet names the commit to check in
+`.github/fiber_app_commit`, one full sha of d-fiber/fiber_app; the job fails when the commit does not exist. The pull
+request that follows the release of that fiber_app removes the file, and the job checks the tag again. On your machine, with fiber_app cloned in `app/` beside this clone in `spec/`, as `tool/dev/clone.sh` of d-fiber/fiber lays them out:
 
 ```sh
 dart run tool/fiber_app_check.dart --fiber-app ../app
