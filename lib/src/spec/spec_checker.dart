@@ -474,7 +474,7 @@ final class SpecChecker {
   /// The names of the fields [object] may give, or null when the description does not list them.
   List<String>? _memberNames(ObjectStandard object) {
     for (final style in _styles) {
-      if (style.name == object.type) return style.facets;
+      if (style.name == object.type) return <String>[...style.facets, for (final part in style.parts) part.name];
     }
     for (final facet in _facets) {
       if (facet.className == object.type) return _names(facet.fields);
