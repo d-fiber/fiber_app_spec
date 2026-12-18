@@ -220,6 +220,7 @@ const StyledWidget pressable = StyledWidget(
   style: 'SurfaceStyle',
   widgetGetter: 'pressable',
   reservedGetters: <String>['bounceable'],
+  positional: WidgetParameter(name: 'label', type: 'String', docs: 'The label.', isRequired: true),
   parameters: <WidgetParameter>[
     ..._common,
     WidgetParameter(name: 'isEnabled', type: 'bool', docs: 'Whether it answers.', flagDefault: 'true'),

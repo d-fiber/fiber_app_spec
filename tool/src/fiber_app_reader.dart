@@ -471,7 +471,10 @@ final class FiberAppReader {
         themePart: _themePartOf(_string(arguments['part']) ?? ''),
         unnamed: _string(arguments['widgetGetter']),
         excluded: _strings(arguments['reservedGetters']),
-        parameters: _widgetParameters(arguments['parameters'], constants),
+        parameters: <FieldSpec>[
+          ..._widgetParameters(arguments['positional'], constants, isPositional: true),
+          ..._widgetParameters(arguments['parameters'], constants),
+        ],
       );
     }
     return null;
@@ -482,7 +485,7 @@ final class FiberAppReader {
     return name.isEmpty ? name : '${name[0].toLowerCase()}${name.substring(1)}';
   }
 
-  List<FieldSpec> _widgetParameters(Expression? list, Map<String, Expression> constants) {
+  List<FieldSpec> _widgetParameters(Expression? list, Map<String, Expression> constants, {bool isPositional = false}) {
     final fields = <FieldSpec>[];
     void add(AstNode node) {
       switch (node) {
@@ -504,6 +507,7 @@ final class FiberAppReader {
               type: type,
               doc: _firstParagraph(_string(arguments['docs']) ?? ''),
               isRequired: isRequired is BooleanLiteral && isRequired.value,
+              isPositional: isPositional,
               defaultValue: flag == null ? null : _defaultOf(flag, type),
             ),
           );

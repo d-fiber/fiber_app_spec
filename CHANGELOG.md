@@ -1,3 +1,13 @@
+## 1.1.0
+
+* Describes the buttons of fiber_app 3.0.0: the styles `ButtonStyle` and `IconButtonStyle`, the themed widgets
+  `Button` and `IconButton` with their slots, content, parameters and states, and the raw widget `Spinner`, the loader
+  a button shows while its action runs.
+* Adds the theme part `buttons`, whose getters are the variants of both buttons: `primary`, `secondary` and `text` for
+  `Button`, `plain` and `filled` for `IconButton`, each with the style a new app starts with on each family.
+* Adds the external type `FutureOr`, which the actions of a button return.
+* The check against fiber_app reads the positional parameter of a themed widget, such as the label of `Button`.
+
 ## 1.0.0
 
 * Adds `Spec`, the description of the Fiber widgets, facets, styles, values, enums and theme parts, read from JSON with

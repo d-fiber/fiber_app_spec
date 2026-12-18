@@ -105,7 +105,9 @@ void main() {
       expect(surface.parameters.map((field) => field.name), <String>['onTap']);
       final pressable = spec.widgetNamed('Pressable')!;
       expect(pressable.slots.single.doc, 'The content.');
-      expect(pressable.parameters.map((field) => field.defaultValue), const <SpecDefault>[
+      final label = pressable.parameters.first;
+      expect('${label.name} ${label.isRequired} ${label.isPositional}', 'label true true');
+      expect(pressable.parameters.skip(1).map((field) => field.defaultValue), const <SpecDefault>[
         BoolDefault(true),
         EnumDefault('solid'),
       ]);
