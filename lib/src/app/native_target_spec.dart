@@ -43,12 +43,12 @@ import 'package:meta/meta.dart';
 ///   "id": "android.theme.windowSplashScreenBackground",
 ///   "platform": "android",
 ///   "file": "android/app/src/main/res/values/styles.xml",
-///   "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBackground']",
+///   "path": "resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenBackground']",
 ///   "kind": "xmlElement"
 /// }
 /// ```
 final class NativeTargetSpec with Parity {
-  /// The id settings name it by, such as `ios.infoPlist.UILaunchScreen`: the platform, the file, then the key.
+  /// The id settings name it by, such as `ios.assets.launchBackground`: the platform, the file, then the key.
   final String id;
 
   /// The platform whose file it is.

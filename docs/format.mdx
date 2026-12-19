@@ -65,7 +65,7 @@ A field of a facet, of a value, a parameter of a widget and a getter of a theme 
 | `families` | the families it is written for, when they are fewer than those of its owner |
 | `standard`, `standards` | the value a new app starts with, on every family or on one family |
 | `tokens` | the parts and groups of the theme whose tokens it takes, such as `["spacing", "colors.action"]` |
-| `rendering` | how fiber_app draws it, when it does not draw it fully: `status` `fallback` or `planned`, the `reason` and the `issue` that tracks it |
+| `rendering` | how fiber_app draws it, when it does not draw it fully, or for a setting of the app, whether the native files are written yet: `status` `fallback` or `planned`, the `reason` and the `issue` that tracks it |
 | `availability` | by platform, `full`, `fallback` or `none`, for the platforms where it does not fully work; a platform left out works fully |
 | `fallback` | by platform, what happens instead where it is `fallback` or `none`; `Spec.problems` requires it |
 | `minOs` | by platform, the oldest version it works on, such as `{"android": "31"}`; below it, the fallback |
@@ -208,8 +208,8 @@ they come as new widgets and facets, without a new key.
 ## The settings of the app
 
 `app` describes the settings of the shell of an app, which are not widgets: its icon, its launch screen, its
-orientation, its page on the web and the texts of its permissions, and later its window, its menus and its tray. The
-values of a project live in its `.forge` file; the description lists the settings that exist.
+orientation, its page on the web, the texts of its permissions and the size of its window, and later its menus and its
+tray. The values of a project live in its `.forge` file; the description lists the settings that exist.
 
 | Key | What it holds |
 | --- | --- |
@@ -226,7 +226,7 @@ write the same files from them. An id reads as the platform, the file, then the 
   "id": "android.theme.windowSplashScreenBackground",
   "platform": "android",
   "file": "android/app/src/main/res/values/styles.xml",
-  "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBackground']",
+  "path": "resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenBackground']",
   "kind": "xmlElement"
 }
 ```

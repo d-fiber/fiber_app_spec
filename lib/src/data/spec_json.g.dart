@@ -22534,10 +22534,13 @@ const String specJson = r'''
               "ios.assets.appIcon",
               "macos.assets.appIcon",
               "android.mipmap.legacyIcon",
+              "android.mipmap.adaptiveForeground",
+              "android.mipmap.monochrome",
               "windows.runner.appIcon",
               "linux.packaging.icons",
+              "linux.packaging.desktopEntry",
               "web.icons",
-              "web.index.favicon",
+              "web.favicon",
               "web.index.appleTouchIcon"
             ],
             "scope": "app",
@@ -22554,7 +22557,7 @@ const String specJson = r'''
           {
             "name": "dark",
             "type": "ImageRef?",
-            "doc": "The icon iOS shows in dark mode, on a transparent background; derived from the icon when null.",
+            "doc": "The icon iOS shows in dark mode, on a transparent background; the icon on its transparency when null.",
             "families": [
               "mobile"
             ],
@@ -22585,7 +22588,7 @@ const String specJson = r'''
           {
             "name": "tinted",
             "type": "ImageRef?",
-            "doc": "The icon iOS tints, in shades of grey; derived from the icon when null.",
+            "doc": "The icon iOS tints, in shades of grey; the icon in grey when null.",
             "families": [
               "mobile"
             ],
@@ -22616,7 +22619,7 @@ const String specJson = r'''
           {
             "name": "adaptiveForeground",
             "type": "ImageRef?",
-            "doc": "The foreground of the adaptive icon of Android; derived from the icon with a margin when null.",
+            "doc": "The foreground of the adaptive icon of Android; the icon with a margin of a sixth of each side when null.",
             "families": [
               "mobile"
             ],
@@ -22633,7 +22636,8 @@ const String specJson = r'''
               "cli"
             ],
             "targets": [
-              "android.mipmap.adaptiveIcon"
+              "android.mipmap.adaptiveIcon",
+              "android.mipmap.adaptiveForeground"
             ],
             "scope": "app",
             "image": {
@@ -22682,7 +22686,7 @@ const String specJson = r'''
           {
             "name": "monochrome",
             "type": "ImageRef?",
-            "doc": "The layer Android tints with the colors of the wallpaper; derived from the alpha of the foreground when null.",
+            "doc": "The layer Android tints with the colors of the wallpaper; when null, the shape of the foreground, drawn from its transparency, or from its dark parts when it has none.",
             "families": [
               "mobile"
             ],
@@ -22699,7 +22703,8 @@ const String specJson = r'''
               "cli"
             ],
             "targets": [
-              "android.mipmap.adaptiveIcon"
+              "android.mipmap.adaptiveIcon",
+              "android.mipmap.monochrome"
             ],
             "scope": "app",
             "image": {
@@ -22757,7 +22762,7 @@ const String specJson = r'''
               "cli"
             ],
             "targets": [
-              "web.index.favicon"
+              "web.favicon"
             ],
             "scope": "app",
             "image": {
@@ -22795,10 +22800,19 @@ const String specJson = r'''
               "cli"
             ],
             "targets": [
-              "ios.infoPlist.launchScreen",
+              "ios.launchScreen.backgroundColor",
+              "ios.launchScreen.namedColor",
               "ios.assets.launchBackground",
+              "android.values.launchBackground",
+              "android.valuesNight.launchBackground",
               "android.theme.windowSplashScreenBackground",
-              "web.index.loader",
+              "android.theme.postSplashScreenTheme",
+              "android.theme.normalWindowBackground",
+              "android.themeNight.normalWindowBackground",
+              "android.drawable.launchBackground",
+              "android.drawableV21.launchBackground",
+              "android.gradle.splashScreen",
+              "android.mainActivity.installSplashScreen",
               "web.manifest.backgroundColor"
             ],
             "scope": "app"
@@ -22906,7 +22920,7 @@ const String specJson = r'''
               "cli"
             ],
             "targets": [
-              "android.theme.windowSplashScreenBrandingImage"
+              "android.themeV31.windowSplashScreenBrandingImage"
             ],
             "scope": "app",
             "image": {
@@ -22963,6 +22977,10 @@ const String specJson = r'''
             ],
             "standard": {
               "enum": "LaunchIndicator.spinner"
+            },
+            "rendering": {
+              "status": "planned",
+              "reason": "fiber forge writes no loader yet: the page stays empty until Flutter draws."
             },
             "appliedBy": [
               "cli"
@@ -23142,8 +23160,30 @@ const String specJson = r'''
         "families": [
           "desktop"
         ],
-        "doc": "The window of a desktop app: its size, place, title bar, buttons and material. Its settings come in a minor version.",
-        "fields": [],
+        "doc": "The window of a desktop app: its size at the start, and later its place, title bar, buttons and material.",
+        "fields": [
+          {
+            "name": "initialSize",
+            "type": "Size",
+            "doc": "The size of the window at the start, its title bar apart, in logical pixels: the largest 16:10 window that fits whole on a screen of 1366 by 768 and on one of 1920 by 1080 shown at 150 %.",
+            "standard": {
+              "size": {
+                "width": 1024,
+                "height": 640
+              }
+            },
+            "appliedBy": [
+              "cli"
+            ],
+            "targets": [
+              "macos.mainMenu.contentRect",
+              "macos.mainMenu.contentFrame",
+              "windows.runner.windowSize",
+              "linux.runner.windowSize"
+            ],
+            "scope": "app"
+          }
+        ],
         "renamedFrom": [
           "WindowFacet"
         ]
@@ -23166,7 +23206,7 @@ const String specJson = r'''
         "platform": "ios",
         "file": "ios/Runner/Assets.xcassets/AppIcon.appiconset",
         "kind": "assetSet",
-        "doc": "The icon, with its dark and tinted appearances."
+        "doc": "One icon of 1024 pixels per appearance, from which Xcode draws every size: Icon-App-1024x1024@1x.png on white, Icon-App-Dark-1024x1024@1x.png and Icon-App-Tinted-1024x1024@1x.png, with the luminosity dark and tinted."
       },
       {
         "id": "ios.iconComposer",
@@ -23180,7 +23220,7 @@ const String specJson = r'''
         "platform": "macos",
         "file": "macos/Runner/Assets.xcassets/AppIcon.appiconset",
         "kind": "assetSet",
-        "doc": "The icon at 16 to 1024 pixels."
+        "doc": "The icon at 16 to 1024 pixels, cut to the rounded square of macOS: 824 pixels of 1024, corners of 0.225 of its side, transparent around."
       },
       {
         "id": "macos.iconComposer",
@@ -23194,51 +23234,71 @@ const String specJson = r'''
         "platform": "android",
         "file": "android/app/src/main/res/mipmap-{density}/ic_launcher.png",
         "kind": "file",
-        "doc": "The icon of Android 7, at each density."
+        "doc": "The icon of Android 7, at each density, 48 to 192 pixels."
+      },
+      {
+        "id": "android.mipmap.adaptiveForeground",
+        "platform": "android",
+        "file": "android/app/src/main/res/mipmap-{density}/ic_launcher_foreground.png",
+        "kind": "file",
+        "doc": "The foreground of the adaptive icon at each density, 108 dp: 108 to 432 pixels."
+      },
+      {
+        "id": "android.mipmap.monochrome",
+        "platform": "android",
+        "file": "android/app/src/main/res/mipmap-{density}/ic_launcher_monochrome.png",
+        "kind": "file",
+        "doc": "The monochrome layer of the adaptive icon at each density, 108 dp: 108 to 432 pixels."
       },
       {
         "id": "android.mipmap.adaptiveIcon",
         "platform": "android",
         "file": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
         "kind": "file",
-        "doc": "The adaptive icon: its foreground, background and monochrome layers."
+        "doc": "The adaptive icon, which names its background, foreground and monochrome layers."
       },
       {
         "id": "android.values.iconBackground",
         "platform": "android",
-        "file": "android/app/src/main/res/values/colors.xml",
+        "file": "android/app/src/main/res/values/ic_launcher_background.xml",
         "path": "resources/color[@name='ic_launcher_background']",
         "kind": "xmlElement",
-        "doc": "The background of the adaptive icon."
+        "doc": "The background of the adaptive icon, in its own file and in light mode only."
       },
       {
         "id": "windows.runner.appIcon",
         "platform": "windows",
         "file": "windows/runner/resources/app_icon.ico",
         "kind": "file",
-        "doc": "The icon at 16 to 256 pixels."
+        "doc": "The icon at 16, 20, 24, 32, 40, 48, 64, 96, 128 and 256 pixels."
       },
       {
         "id": "linux.packaging.icons",
         "platform": "linux",
-        "file": "linux/packaging/icons/hicolor",
+        "file": "linux/packaging/icons/hicolor/{size}x{size}/apps/{applicationId}.png",
         "kind": "file",
-        "doc": "The icons of the hicolor theme, at 16 to 512 pixels and as SVG."
+        "doc": "The icons of the hicolor theme at 16, 22, 24, 32, 48, 64, 128, 256 and 512 pixels, which a package of the app installs."
+      },
+      {
+        "id": "linux.packaging.desktopEntry",
+        "platform": "linux",
+        "file": "linux/packaging/{applicationId}.desktop",
+        "kind": "file",
+        "doc": "The entry of the app in the menus, with its Name, Exec, Icon and StartupWMClass."
       },
       {
         "id": "web.icons",
         "platform": "chromium",
         "file": "web/icons",
         "kind": "file",
-        "doc": "The icons of the manifest, maskable ones included."
+        "doc": "The icons of the manifest, maskable ones included, and Icon-180.png, the icon of the home screen of iOS."
       },
       {
-        "id": "web.index.favicon",
+        "id": "web.favicon",
         "platform": "chromium",
-        "file": "web/index.html",
-        "path": "head/link[@rel='icon']",
-        "kind": "htmlElement",
-        "doc": "The favicon."
+        "file": "web/favicon.png",
+        "kind": "file",
+        "doc": "The favicon, 32 pixels, which index.html names."
       },
       {
         "id": "web.index.appleTouchIcon",
@@ -23246,15 +23306,23 @@ const String specJson = r'''
         "file": "web/index.html",
         "path": "head/link[@rel='apple-touch-icon']",
         "kind": "htmlElement",
-        "doc": "The icon of a page added to the home screen, 180 pixels and opaque."
+        "doc": "The icon of a page added to the home screen, icons/Icon-180.png, 180 pixels and opaque."
       },
       {
-        "id": "ios.infoPlist.launchScreen",
+        "id": "ios.launchScreen.backgroundColor",
         "platform": "ios",
-        "file": "ios/Runner/Info.plist",
-        "path": "UILaunchScreen",
-        "kind": "plistKey",
-        "doc": "The launch screen, its color and its image."
+        "file": "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+        "path": "document/scenes/scene/objects/viewController/view/color[@key='backgroundColor']",
+        "kind": "xmlElement",
+        "doc": "The background of the launch storyboard, the color named LaunchBackground, which Flutter keeps over its view until the first frame."
+      },
+      {
+        "id": "ios.launchScreen.namedColor",
+        "platform": "ios",
+        "file": "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+        "path": "document/resources/namedColor[@name='LaunchBackground']",
+        "kind": "xmlElement",
+        "doc": "The resource of the color LaunchBackground, in light mode, for Interface Builder."
       },
       {
         "id": "ios.assets.launchBackground",
@@ -23271,36 +23339,98 @@ const String specJson = r'''
         "doc": "The image of the launch screen, in light and dark mode."
       },
       {
+        "id": "android.values.launchBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/colors.xml",
+        "path": "resources/color[@name='launch_background']",
+        "kind": "xmlElement",
+        "doc": "The color of the launch screen in light mode."
+      },
+      {
+        "id": "android.valuesNight.launchBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/values-night/colors.xml",
+        "path": "resources/color[@name='launch_background']",
+        "kind": "xmlElement",
+        "doc": "The color of the launch screen in dark mode."
+      },
+      {
         "id": "android.theme.windowSplashScreenBackground",
         "platform": "android",
         "file": "android/app/src/main/res/values/styles.xml",
-        "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBackground']",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenBackground']",
         "kind": "xmlElement",
-        "doc": "The color of the splash screen."
+        "doc": "The color of the splash screen, @color/launch_background, in the theme of the compat library, whose parent is Theme.SplashScreen."
       },
       {
         "id": "android.theme.windowSplashScreenAnimatedIcon",
         "platform": "android",
         "file": "android/app/src/main/res/values/styles.xml",
-        "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenAnimatedIcon']",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenAnimatedIcon']",
         "kind": "xmlElement",
-        "doc": "The icon of the splash screen."
+        "doc": "The icon of the splash screen, @mipmap/ic_launcher by default."
       },
       {
         "id": "android.theme.windowSplashScreenIconBackgroundColor",
         "platform": "android",
         "file": "android/app/src/main/res/values/styles.xml",
-        "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenIconBackgroundColor']",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenIconBackgroundColor']",
         "kind": "xmlElement",
-        "doc": "The circle behind the icon of the splash screen."
+        "doc": "The circle behind the icon of the splash screen, which the compat library draws only when the parent of the theme is Theme.SplashScreen.IconBackground."
       },
       {
-        "id": "android.theme.windowSplashScreenBrandingImage",
+        "id": "android.themeV31.windowSplashScreenBrandingImage",
         "platform": "android",
-        "file": "android/app/src/main/res/values/styles.xml",
+        "file": "android/app/src/main/res/values-v31/styles.xml",
         "path": "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBrandingImage']",
         "kind": "xmlElement",
-        "doc": "The image at the bottom of the splash screen."
+        "doc": "The image at the bottom of the splash screen, an attribute of Android 12 the compat library does not have."
+      },
+      {
+        "id": "android.theme.postSplashScreenTheme",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/styles.xml",
+        "path": "resources/style[@name='LaunchTheme']/item[@name='postSplashScreenTheme']",
+        "kind": "xmlElement",
+        "doc": "The theme after the splash screen, @style/NormalTheme."
+      },
+      {
+        "id": "android.theme.normalWindowBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/values/styles.xml",
+        "path": "resources/style[@name='NormalTheme']/item[@name='android:windowBackground']",
+        "kind": "xmlElement",
+        "doc": "The background of the window until the first frame of Flutter, @color/launch_background, in light mode."
+      },
+      {
+        "id": "android.themeNight.normalWindowBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/values-night/styles.xml",
+        "path": "resources/style[@name='NormalTheme']/item[@name='android:windowBackground']",
+        "kind": "xmlElement",
+        "doc": "The background of the window until the first frame of Flutter, @color/launch_background, in dark mode."
+      },
+      {
+        "id": "android.drawable.launchBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/drawable/launch_background.xml",
+        "kind": "file",
+        "doc": "The launch screen of flutter create, removed: the splash screen takes its place."
+      },
+      {
+        "id": "android.drawableV21.launchBackground",
+        "platform": "android",
+        "file": "android/app/src/main/res/drawable-v21/launch_background.xml",
+        "kind": "file",
+        "doc": "The launch screen of flutter create for Android 5, removed: the splash screen takes its place."
+      },
+      {
+        "id": "android.gradle.splashScreen",
+        "platform": "android",
+        "file": "android/app/build.gradle.kts",
+        "path": "dependencies",
+        "kind": "code",
+        "doc": "The dependency androidx.core:core-splashscreen:1.2.0, the compat library of the splash screen."
       },
       {
         "id": "android.mainActivity.installSplashScreen",
@@ -23389,6 +23519,38 @@ const String specJson = r'''
         "path": "manifest/application/activity/@android:screenOrientation",
         "kind": "xmlAttribute",
         "doc": "The orientation of a phone."
+      },
+      {
+        "id": "macos.mainMenu.contentRect",
+        "platform": "macos",
+        "file": "macos/Runner/Base.lproj/MainMenu.xib",
+        "path": "document/objects/window/rect[@key='contentRect']",
+        "kind": "xmlElement",
+        "doc": "The width and the height of the window at the start."
+      },
+      {
+        "id": "macos.mainMenu.contentFrame",
+        "platform": "macos",
+        "file": "macos/Runner/Base.lproj/MainMenu.xib",
+        "path": "document/objects/window/view[@key='contentView']/rect[@key='frame']",
+        "kind": "xmlElement",
+        "doc": "The width and the height of the view of the window at the start."
+      },
+      {
+        "id": "windows.runner.windowSize",
+        "platform": "windows",
+        "file": "windows/runner/main.cpp",
+        "path": "Win32Window::Size size",
+        "kind": "cppLiteral",
+        "doc": "The width and the height of the window at the start."
+      },
+      {
+        "id": "linux.runner.windowSize",
+        "platform": "linux",
+        "file": "linux/runner/my_application.cc",
+        "path": "gtk_window_set_default_size",
+        "kind": "cppLiteral",
+        "doc": "The width and the height of the window at the start."
       },
       {
         "id": "ios.infoPlist.usageDescriptions",

@@ -540,7 +540,7 @@ Map<String, Object?> specFixture() => <String, Object?>{
         'id': 'android.theme.windowSplashScreenBackground',
         'platform': 'android',
         'file': 'android/app/src/main/res/values/styles.xml',
-        'path': "resources/style[@name='LaunchTheme']/item[@name='android:windowSplashScreenBackground']",
+        'path': "resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenBackground']",
         'kind': 'xmlElement',
       },
     ],
