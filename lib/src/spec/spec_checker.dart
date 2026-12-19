@@ -352,9 +352,12 @@ final class SpecChecker {
         if (!_isTokenGroup(token))
           _add(SpecProblemCode.unknownToken, '$fieldPath.tokens', 'names an unknown part or group, "$token".');
       }
-      if (field.standard case final standard?) _standard('$fieldPath.standard', standard);
+      if (field.standard case final standard?) {
+        final families = (field.families ?? owner).where((family) => !field.standards.containsKey(family));
+        _standard('$fieldPath.standard', standard, families: families.toList());
+      }
       for (final MapEntry(key: family, value: standard) in field.standards.entries) {
-        _standard('$fieldPath.standards.${family.name}', standard);
+        _standard('$fieldPath.standards.${family.name}', standard, families: <PlatformFamily>[family]);
       }
       for (final family in field.families ?? const <PlatformFamily>[]) {
         if (!owner.contains(family)) {
@@ -422,10 +425,25 @@ final class SpecChecker {
     return _wrapperTypes.contains(type.name) && type.arguments.length == 1 && _isNumber(type.arguments.single);
   }
 
-  void _standard(String path, StandardValue standard) {
+  /// The families that have the token at [path], a known one: those of its field, or else those of its part.
+  List<PlatformFamily> _familiesOfToken(String path) {
+    final names = path.split('.');
+    final part = _themeParts.firstWhere((candidate) => candidate.name == names.first);
+    final field = names.length == 2 ? part.fieldNamed(names[1]) : part.groupNamed(names[1])?.fieldNamed(names[2]);
+    return field?.families ?? part.families;
+  }
+
+  void _standard(String path, StandardValue standard, {List<PlatformFamily> families = const <PlatformFamily>[]}) {
     for (final token in standard.tokens) {
       if (tokenClassIn(_themeParts, token) == null) {
         _add(SpecProblemCode.unknownToken, path, 'names an unknown token of the theme, "$token".');
+        continue;
+      }
+      final holders = _familiesOfToken(token);
+      for (final family in families) {
+        if (!holders.contains(family)) {
+          _add(SpecProblemCode.unknownToken, path, 'names "$token", which the ${family.name} family does not have.');
+        }
       }
     }
     for (final object in standard.objects) {

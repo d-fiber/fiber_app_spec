@@ -13392,14 +13392,14 @@ const String specJson = r'''
                                   "type": "States",
                                   "fields": {
                                     "normal": {
-                                      "token": "fonts.body2"
+                                      "token": "fonts.body1"
                                     },
                                     "selected": {
                                       "object": {
                                         "type": "StateValues",
                                         "fields": {
                                           "normal": {
-                                            "token": "fonts.body2Strong"
+                                            "token": "fonts.body1Strong"
                                           }
                                         }
                                       }
@@ -13764,14 +13764,14 @@ const String specJson = r'''
                                   "type": "States",
                                   "fields": {
                                     "normal": {
-                                      "token": "fonts.body2"
+                                      "token": "fonts.body1"
                                     },
                                     "selected": {
                                       "object": {
                                         "type": "StateValues",
                                         "fields": {
                                           "normal": {
-                                            "token": "fonts.body2Strong"
+                                            "token": "fonts.body1Strong"
                                           }
                                         }
                                       }
