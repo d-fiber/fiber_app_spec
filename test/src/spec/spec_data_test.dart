@@ -79,6 +79,42 @@ void main() {
       // Assert
       expect(result.errors, isEmpty);
     });
+
+    test('starts a window at 1024 by 640 on the three desktop systems', () {
+      // Arrange
+      final window = Spec.current.app.sectionNamed('window')!;
+
+      // Act
+      final initialSize = window.fieldNamed('initialSize')!;
+
+      // Assert
+      final standard = initialSize.standard! as SizeStandard;
+      expect(window.isReserved, isFalse);
+      expect(<num>[standard.width, standard.height], <num>[1024, 640]);
+      expect(initialSize.targets.map((id) => Spec.current.app.targetNamed(id)?.platform).toList(), <HostPlatform>[
+        HostPlatform.macos,
+        HostPlatform.macos,
+        HostPlatform.windows,
+        HostPlatform.linux,
+      ]);
+    });
+
+    test('names the splash screen attributes of the compat library of Android', () {
+      // Arrange
+      final launch = Spec.current.app.sectionNamed('launch')!;
+
+      // Act
+      final paths = <String>[
+        for (final id in launch.fieldNamed('background')!.targets)
+          if (Spec.current.app.targetNamed(id) case final target? when target.platform == HostPlatform.android)
+            target.path,
+      ];
+
+      // Assert
+      expect(paths, contains("resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenBackground']"));
+      expect(paths.where((path) => path.contains("@name='android:windowSplash")), isEmpty);
+      expect(launch.fieldNamed('webIndicator')?.rendering?.status, RenderStatus.planned);
+    });
   });
 
   group('The schema', () {

@@ -1,3 +1,27 @@
+## 1.3.0
+
+* Adds `window.initialSize`, the size of the window of a desktop app at the start, 1024 by 640 logical pixels by
+  default, written to `MainMenu.xib` on macOS, `main.cpp` on Windows and `my_application.cc` on Linux. The section
+  `window` is no longer reserved.
+* The targets of `app` name what fiber forge writes:
+  * the launch screen of iOS is `LaunchScreen.storyboard`, its background the color `LaunchBackground`, in place of
+    `UILaunchScreen` of `Info.plist`;
+  * the splash screen of Android uses the compat library: the attributes of `LaunchTheme` have no `android:` prefix,
+    the color is `@color/launch_background` of `colors.xml` in light and dark mode, and `launch.background` names
+    `postSplashScreenTheme`, `NormalTheme`, the dependency `core-splashscreen`, `MainActivity` and the drawables of
+    `flutter create` it removes; the brand image, an attribute of Android 12, goes to `values-v31/styles.xml`;
+  * the icons: the background of the adaptive icon in `ic_launcher_background.xml`, its foreground and monochrome
+    layers at each density, the three appearances of the icon of iOS, the rounded square of macOS, the sizes of the
+    `.ico` of Windows, the entry and the icons of Linux in `linux/packaging`, `favicon.png` and `Icon-180.png` of the
+    web.
+* `launch.background` no longer names the loader of the web, and `launch.webIndicator` is `planned`: fiber forge
+  writes no loader yet.
+* Removes the targets `ios.infoPlist.launchScreen` and `web.index.favicon`, which nothing writes, and renames
+  `android.theme.windowSplashScreenBrandingImage` to `android.themeV31.windowSplashScreenBrandingImage`.
+* Describes `HapticKind` and `SoundFacet.isSilentModeRespected` as fiber_app 5.1.0 plays them: every kind plays as iOS
+  and Android play it, and the silent mode is respected on iOS and Android, true when unset. A sound file of the app
+  plays nothing on a desktop alone.
+
 ## 1.2.2
 
 * Tests with `json_schema` 5.2.3, its latest version.
