@@ -2,7 +2,7 @@ name: fiber_app_spec
 description: >-
   The single description of the Fiber widgets, facets and theme parts, read by fiber_app, Fiber Forge and the Fiber
   CLI so that all three agree on every parameter.
-version: 1.2.1
+version: 1.2.2
 repository: https://github.com/d-fiber/fiber_app_spec
 topics:
   - fiber
@@ -19,5 +19,5 @@ dependencies:
 
 dev_dependencies:
   analyzer: ^14.8.0
-  json_schema: ^5.2.2
+  json_schema: ^5.2.3
   test: ^1.34.0

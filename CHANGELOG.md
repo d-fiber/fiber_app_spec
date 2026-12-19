@@ -1,3 +1,7 @@
+## 1.2.2
+
+* Tests with `json_schema` 5.2.3, its latest version.
+
 ## 1.2.1
 
 * The standard segmented control of the desktop and web families writes its labels with `fonts.body1` and
