@@ -1650,8 +1650,8 @@ const String specJson = r'''
           "doc": "The sound played with the vibration, such as the click of the system.",
           "rendering": {
             "status": "fallback",
-            "reason": "A sound of the app plays nothing; the system sounds play.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
+            "reason": "A sound file of the app plays nothing on a desktop; the system sounds play.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/103"
           }
         },
         {
@@ -2202,12 +2202,7 @@ const String specJson = r'''
         {
           "name": "isSilentModeRespected",
           "type": "bool?",
-          "doc": "Whether the sounds stay quiet while the device is set to silent.",
-          "rendering": {
-            "status": "planned",
-            "reason": "The sounds play even when the device is muted.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
-          }
+          "doc": "Whether the sounds stay quiet while the device is set to silent. Unset, they stay quiet. It holds for the sound files of the app on iOS and Android; a system sound follows the silent mode of the system."
         }
       ],
       "renamedFrom": [
@@ -16831,8 +16826,8 @@ const String specJson = r'''
           "isRequired": true,
           "rendering": {
             "status": "fallback",
-            "reason": "A sound of the app plays nothing; the system sounds play.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
+            "reason": "A sound file of the app plays nothing on a desktop; the system sounds play.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/103"
           }
         }
       ],
@@ -16873,8 +16868,8 @@ const String specJson = r'''
           "doc": "The sound the widget plays.",
           "rendering": {
             "status": "fallback",
-            "reason": "A sound of the app plays nothing; the system sounds play.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/55"
+            "reason": "A sound file of the app plays nothing on a desktop; the system sounds play.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/103"
           }
         }
       ],
@@ -21283,7 +21278,7 @@ const String specJson = r'''
     {
       "name": "HapticKind",
       "origin": "fiber",
-      "doc": "How a device vibrates for a widget, from the lightest tick to the pattern of an error.",
+      "doc": "How a device vibrates for a widget, from the lightest tick to the pattern of an error. The list holds every kind Apple and Android systems know. On iOS and Android, a kind plays as the system plays it, and as the closest one the system has when it lacks it, such as an Android kind on an iPhone or a kind of Android 14 on an older Android. Elsewhere it plays the nearest vibration Flutter has.",
       "file": "src/values/haptic/haptic_kind.dart",
       "values": [
         {
@@ -21300,11 +21295,11 @@ const String specJson = r'''
         },
         {
           "name": "soft",
-          "doc": "A soft, cushioned tap. Until Fiber plays it, a light tap."
+          "doc": "A soft, cushioned tap."
         },
         {
           "name": "rigid",
-          "doc": "A hard, short tap. Until Fiber plays it, a heavy tap."
+          "doc": "A hard, short tap."
         },
         {
           "name": "selection",
@@ -21328,83 +21323,83 @@ const String specJson = r'''
         },
         {
           "name": "confirm",
-          "doc": "A choice confirmed, as Android plays it. Until Fiber plays it, the pattern of success."
+          "doc": "A choice confirmed, as Android plays it."
         },
         {
           "name": "reject",
-          "doc": "A choice refused, as Android plays it. Until Fiber plays it, the pattern of an error."
+          "doc": "A choice refused, as Android plays it."
         },
         {
           "name": "gestureStart",
-          "doc": "The start of a gesture, as Android plays it. Until Fiber plays it, a light tap."
+          "doc": "The start of a gesture, as Android plays it."
         },
         {
           "name": "gestureEnd",
-          "doc": "The end of a gesture, as Android plays it. Until Fiber plays it, a light tap."
+          "doc": "The end of a gesture, as Android plays it."
         },
         {
           "name": "segmentTick",
-          "doc": "A step of a value moved by a drag, as Android plays it. Until Fiber plays it, the tick of a selection."
+          "doc": "A step of a value moved by a drag, as Android plays it."
         },
         {
           "name": "segmentFrequentTick",
-          "doc": "A small step of a value moved quickly, as Android plays it. Until Fiber plays it, the tick of a selection."
+          "doc": "A small step of a value moved quickly, as Android plays it."
         },
         {
           "name": "toggleOn",
-          "doc": "A switch turned on, as Android plays it. Until Fiber plays it, a medium tap."
+          "doc": "A switch turned on, as Android plays it."
         },
         {
           "name": "toggleOff",
-          "doc": "A switch turned off, as Android plays it. Until Fiber plays it, a light tap."
+          "doc": "A switch turned off, as Android plays it."
         },
         {
           "name": "dragStart",
-          "doc": "The start of a drag, as Android plays it. Until Fiber plays it, a medium tap."
+          "doc": "The start of a drag, as Android plays it."
         },
         {
           "name": "contextClick",
-          "doc": "A menu opened by a long press, as Android plays it. Until Fiber plays it, a heavy tap."
+          "doc": "A menu opened by a long press, as Android plays it."
         },
         {
           "name": "keyboardTap",
-          "doc": "A key of the keyboard on screen, as Android plays it. Until Fiber plays it, a light tap."
+          "doc": "A key of the keyboard on screen, as Android plays it."
         },
         {
           "name": "clockTick",
-          "doc": "The tick of a clock or a timer, as Android plays it. Until Fiber plays it, the tick of a selection."
+          "doc": "The tick of a clock or a timer, as Android plays it."
         },
         {
           "name": "textHandleMove",
-          "doc": "A handle of a text selection that moves, as Android plays it. Until Fiber plays it, the tick of a selection."
+          "doc": "A handle of a text selection that moves, as Android plays it."
         },
         {
           "name": "alignment",
-          "doc": "Something that snaps into line with a guide, as Apple systems play it. Until Fiber plays it, the tick of a selection."
+          "doc": "Something that snaps into line with a guide, as Apple systems play it."
         },
         {
           "name": "levelChange",
-          "doc": "A change of level, such as a pressure that deepens, as Apple systems play it. Until Fiber plays it, a medium tap."
+          "doc": "A change of level, such as a pressure that deepens, as Apple systems play it."
         },
         {
           "name": "increase",
-          "doc": "A value that goes up, as Apple systems play it. Until Fiber plays it, the tick of a selection."
+          "doc": "A value that goes up, as Apple systems play it."
         },
         {
           "name": "decrease",
-          "doc": "A value that goes down, as Apple systems play it. Until Fiber plays it, the tick of a selection."
+          "doc": "A value that goes down, as Apple systems play it."
         },
         {
           "name": "start",
-          "doc": "Something that starts, such as a recording, as Apple systems play it. Until Fiber plays it, a medium tap."
+          "doc": "Something that starts, such as a recording, as Apple systems play it."
         },
         {
           "name": "stop",
-          "doc": "Something that stops, as Apple systems play it. Until Fiber plays it, a medium tap."
+          "doc": "Something that stops, as Apple systems play it."
         },
         {
           "name": "pathComplete",
-          "doc": "A path drawn to its end, as Apple systems play it. Until Fiber plays it, the pattern of success."
+          "doc": "A path drawn to its end, as Apple systems play it."
         }
       ],
       "renamedFrom": [
