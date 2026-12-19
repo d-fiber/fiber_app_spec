@@ -1,3 +1,9 @@
+## 1.2.1
+
+* The standard segmented control of the desktop and web families writes its labels with `fonts.body1` and
+  `fonts.body1Strong`: `fonts.body2` and `fonts.body2Strong` belong to the mobile family only.
+* `Spec.problems` reports, as `unknownToken`, a standard that names a token its family does not have.
+
 ## 1.2.0
 
 * Describes the controls of fiber_app 5.0.0: the themed widgets `Switch`, `Checkbox`, `Radio` and `SegmentedControl`

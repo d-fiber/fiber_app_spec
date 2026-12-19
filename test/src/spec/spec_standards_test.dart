@@ -306,5 +306,55 @@ void main() {
       // Assert
       expect(paths, <String>['themeParts[spacing].fields[small].standards.desktop']);
     });
+    test('finds a token the family of a standard does not have', () {
+      // Arrange
+      const spec = Spec(
+        fiberApp: '2.0.0',
+        states: _states,
+        themeParts: <ThemePartSpec>[
+          ThemePartSpec(
+            name: 'fonts',
+            className: 'Fonts',
+            baseClass: 'BaseFonts',
+            file: 'lib/src/common/theme/fonts.dart',
+            families: _all,
+            fields: <FieldSpec>[
+              FieldSpec(name: 'body1', type: NamedTypeSpec('double')),
+              FieldSpec(
+                name: 'body2',
+                type: NamedTypeSpec('double'),
+                families: <PlatformFamily>[PlatformFamily.mobile],
+              ),
+              FieldSpec(
+                name: 'label',
+                type: NamedTypeSpec('double'),
+                standard: TokenStandard('fonts.body2'),
+                standards: <PlatformFamily, StandardValue>{
+                  PlatformFamily.mobile: TokenStandard('fonts.body2'),
+                  PlatformFamily.desktop: TokenStandard('fonts.body2'),
+                  PlatformFamily.web: TokenStandard('fonts.body1'),
+                },
+              ),
+              FieldSpec(
+                name: 'caption',
+                type: NamedTypeSpec('double'),
+                standard: TokenStandard('fonts.body2'),
+                standards: <PlatformFamily, StandardValue>{PlatformFamily.mobile: TokenStandard('fonts.body2')},
+              ),
+            ],
+          ),
+        ],
+      );
+
+      // Act
+      final problems = <String>[for (final problem in spec.problems) '${problem.path} ${problem.message}'];
+
+      // Assert
+      expect(problems, <String>[
+        'themeParts[fonts].fields[label].standards.desktop names "fonts.body2", which the desktop family does not have.',
+        'themeParts[fonts].fields[caption].standard names "fonts.body2", which the desktop family does not have.',
+        'themeParts[fonts].fields[caption].standard names "fonts.body2", which the web family does not have.',
+      ]);
+    });
   });
 }
