@@ -40,7 +40,7 @@ ThemePartSpec _part(StandardValue standard, {String type = 'Object'}) => ThemePa
   name: 'surfaces',
   className: 'Surfaces',
   baseClass: 'BaseSurfaces',
-  file: 'lib/src/common/theme/surfaces.dart',
+  file: 'lib/gen/widgets/styles/surfaces.g.dart',
   families: _all,
   fields: <FieldSpec>[
     FieldSpec(name: 'pressable', type: TypeSpec.parse(type), standard: standard),

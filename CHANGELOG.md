@@ -1,3 +1,10 @@
+## 1.4.0
+
+* The parts of styles, `surfaces`, `buttons`, `switches`, `checkboxes`, `radios` and `segmentedControls`, name their
+  file in `lib/gen/widgets/styles/`, such as `lib/gen/widgets/styles/buttons.g.dart`: fiber forge generates them
+  there from the values of the theme, and `Theme` no longer holds them. The parts of values stay in
+  `lib/src/common/theme/`. The schema accepts a `file` of a part that ends with `.g.dart`.
+
 ## 1.3.0
 
 * Adds `window.initialSize`, the size of the window of a desktop app at the start, 1024 by 640 logical pixels by

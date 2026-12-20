@@ -640,7 +640,7 @@
         "name": { "$ref": "#/$defs/identifier" },
         "className": { "$ref": "#/$defs/identifier" },
         "baseClass": { "$ref": "#/$defs/identifier" },
-        "file": { "type": "string", "pattern": "^lib/[a-z0-9_/]+\\.dart$" },
+        "file": { "type": "string", "pattern": "^lib/[a-z0-9_/]+(\\.g)?\\.dart$" },
         "families": { "$ref": "#/$defs/families" },
         "isGivenToTheme": { "type": "boolean" },
         "doc": { "$ref": "#/$defs/doc" },

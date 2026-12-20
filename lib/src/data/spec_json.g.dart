@@ -6733,7 +6733,7 @@ const String specJson = r'''
       "name": "surfaces",
       "className": "Surfaces",
       "baseClass": "BaseSurfaces",
-      "file": "lib/src/common/theme/surfaces.dart",
+      "file": "lib/gen/widgets/styles/surfaces.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6891,7 +6891,7 @@ const String specJson = r'''
       "name": "buttons",
       "className": "Buttons",
       "baseClass": "BaseButtons",
-      "file": "lib/src/common/theme/buttons.dart",
+      "file": "lib/gen/widgets/styles/buttons.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -10038,7 +10038,7 @@ const String specJson = r'''
       "name": "switches",
       "className": "Switches",
       "baseClass": "BaseSwitches",
-      "file": "lib/src/common/theme/switches.dart",
+      "file": "lib/gen/widgets/styles/switches.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -10913,7 +10913,7 @@ const String specJson = r'''
       "name": "checkboxes",
       "className": "Checkboxes",
       "baseClass": "BaseCheckboxes",
-      "file": "lib/src/common/theme/checkboxes.dart",
+      "file": "lib/gen/widgets/styles/checkboxes.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -11971,7 +11971,7 @@ const String specJson = r'''
       "name": "radios",
       "className": "Radios",
       "baseClass": "BaseRadios",
-      "file": "lib/src/common/theme/radios.dart",
+      "file": "lib/gen/widgets/styles/radios.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -12800,7 +12800,7 @@ const String specJson = r'''
       "name": "segmentedControls",
       "className": "SegmentedControls",
       "baseClass": "BaseSegmentedControls",
-      "file": "lib/src/common/theme/segmented_controls.dart",
+      "file": "lib/gen/widgets/styles/segmented_controls.g.dart",
       "families": [
         "mobile",
         "desktop",
