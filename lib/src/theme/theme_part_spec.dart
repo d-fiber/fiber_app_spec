@@ -39,8 +39,11 @@ import 'package:meta/meta.dart';
 /// One part of the theme of an app, such as its spacing or its surfaces: the class the app writes, the class of
 /// fiber_app it extends, and the getters it holds.
 ///
-/// The app writes each part in [file], and its `Theme` holds it as `static const <className> <name>`. A part whose
-/// [entryType] is set lets the app add its own getters of that type; [fields] are those a new app starts with:
+/// The app holds each part in [file]. A part of values, such as the spacing, lives in `lib/src/common/theme/`, and its
+/// `Theme` holds it as `static const <className> <name>`. A part of styles, such as the buttons, is generated from
+/// those values into `lib/gen/widgets/styles/`, where the widgets built on it read it, and `Theme` does not hold it. A
+/// part whose [entryType] is set lets the app add its own getters of that type; [fields] are those a new app starts
+/// with:
 ///
 /// ```dart
 /// final spacing = Spec.current.themePartNamed('spacing')!;
@@ -49,7 +52,7 @@ import 'package:meta/meta.dart';
 /// spacing.fields.map((field) => field.name); // none, tiny, extraSmall, ...
 /// ```
 final class ThemePartSpec with Parity {
-  /// The field of `Theme` that holds the part, such as `spacing`.
+  /// The name of the part, such as `spacing`: the field of `Theme` that holds a part of values.
   final String name;
 
   /// The class the app writes, such as `Spacing`.
@@ -58,7 +61,8 @@ final class ThemePartSpec with Parity {
   /// The class of fiber_app it extends, such as `BaseSpacing`.
   final String baseClass;
 
-  /// The file of the app that holds the part, from the root of the app, such as `lib/src/common/theme/spacing.dart`.
+  /// The file of the app that holds the part, from the root of the app, such as `lib/src/common/theme/spacing.dart`
+  /// for a part of values or `lib/gen/widgets/styles/buttons.g.dart` for a part of styles.
   final String file;
 
   /// The families of devices the part is written for.

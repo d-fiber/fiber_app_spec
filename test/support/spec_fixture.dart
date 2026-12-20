@@ -213,7 +213,7 @@ Map<String, Object?> specFixture() => <String, Object?>{
       'name': 'surfaces',
       'className': 'Surfaces',
       'baseClass': 'BaseSurfaces',
-      'file': 'lib/src/common/theme/surfaces.dart',
+      'file': 'lib/gen/widgets/styles/surfaces.g.dart',
       'families': <String>['mobile', 'desktop', 'web'],
       'entryType': 'SurfaceStyle',
       'fields': <Object?>[
