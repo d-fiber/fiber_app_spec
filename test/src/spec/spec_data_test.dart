@@ -115,6 +115,28 @@ void main() {
       expect(paths.where((path) => path.contains("@name='android:windowSplash")), isEmpty);
       expect(launch.fieldNamed('webIndicator')?.rendering?.status, RenderStatus.planned);
     });
+
+    test('draws the entry and the exit of a widget, with RawPresence and RawPresenceList', () {
+      // Arrange
+      final motion = Spec.current.facetNamed('motion')!;
+
+      // Act
+      final entryAndExit = <FieldSpec>[
+        for (final name in <String>['appear', 'disappear', 'stagger', 'appearFrom', 'disappearTo'])
+          ?motion.fieldNamed(name),
+      ];
+
+      // Assert
+      expect(entryAndExit, hasLength(5));
+      expect(entryAndExit.map((field) => field.rendering), everyElement(isNull));
+      final presence = Spec.current.widgetNamed('RawPresence')!;
+      expect(presence.kind, WidgetKind.raw);
+      expect(presence.style, isNull);
+      expect(presence.parameters.map((field) => field.name), <String>['motion', 'isShown', 'index', 'onHidden']);
+      final list = Spec.current.widgetNamed('RawPresenceList')!;
+      expect(list.slots.single.isMultiple, isTrue);
+      expect(list.parameters.map((field) => field.name), <String>['builder', 'motion']);
+    });
   });
 
   group('The schema', () {

@@ -1,3 +1,11 @@
+## 1.6.0
+
+* Describes fiber_app 7.1.0: `fiberApp` is `7.1.0`.
+  * Adds the raw widgets `RawPresence`, which animates the coming and the going of its child along a `MotionFacet`,
+    and `RawPresenceList`, whose children come in one after the other and play their going before they leave it.
+  * `motion.appear`, `disappear`, `appearFrom`, `disappearTo` and `stagger` are drawn: `RawPresence` plays them, and so
+    does `RawSurface` when the motion of its style sets them. `sizeChange` moves `RawSurface` to its new size.
+
 ## 1.5.1
 
 * The docs of the catalogue say how a project uses it: the Fiber CLI copies it into the design of the project,

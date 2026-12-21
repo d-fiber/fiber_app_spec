@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "7.0.0",
+  "fiberApp": "7.1.0",
   "platforms": [
     {
       "name": "ios",
@@ -1720,22 +1720,12 @@ const String specJson = r'''
         {
           "name": "appear",
           "type": "MotionSpec?",
-          "doc": "How the widget comes onto the screen.",
-          "rendering": {
-            "status": "planned",
-            "reason": "No widget animates its entry or exit yet.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
-          }
+          "doc": "How the widget comes onto the screen."
         },
         {
           "name": "disappear",
           "type": "MotionSpec?",
-          "doc": "How the widget leaves the screen.",
-          "rendering": {
-            "status": "planned",
-            "reason": "No widget animates its entry or exit yet.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
-          }
+          "doc": "How the widget leaves the screen."
         },
         {
           "name": "contentSwap",
@@ -1763,32 +1753,17 @@ const String specJson = r'''
           "doc": "The time between the appearing of two children, so that a list comes in one row after the other.",
           "tokens": [
             "durations"
-          ],
-          "rendering": {
-            "status": "planned",
-            "reason": "No widget animates its entry or exit yet.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
-          }
+          ]
         },
         {
           "name": "appearFrom",
           "type": "TransitionValues?",
-          "doc": "What the widget comes from as it appears, such as smaller and see-through.",
-          "rendering": {
-            "status": "planned",
-            "reason": "No widget animates its entry or exit yet.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
-          }
+          "doc": "What the widget comes from as it appears, such as smaller and see-through."
         },
         {
           "name": "disappearTo",
           "type": "TransitionValues?",
-          "doc": "What the widget goes to as it leaves.",
-          "rendering": {
-            "status": "planned",
-            "reason": "No widget animates its entry or exit yet.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
-          }
+          "doc": "What the widget goes to as it leaves."
         },
         {
           "name": "isEssential",
@@ -4952,6 +4927,82 @@ const String specJson = r'''
       "renamedFrom": [
         "FiberSurface",
         "Surface"
+      ]
+    },
+    {
+      "name": "RawPresence",
+      "kind": "raw",
+      "rawWidget": "RawPresence",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "Animates the coming and the going of [child], as the `appear` and `disappear` fields of [motion] say.",
+      "file": "src/widgets/presence/raw_presence.dart",
+      "slots": [
+        {
+          "name": "child",
+          "doc": "The widget that comes and goes.",
+          "isRequired": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "motion",
+          "type": "MotionFacet?",
+          "doc": "How [child] comes and goes; with no `appear` nor `disappear`, it shows and hides at once, and lets the widgets inside it play their own."
+        },
+        {
+          "name": "isShown",
+          "type": "bool",
+          "doc": "Whether [child] is on the screen: turning it false plays the going, turning it true again plays the coming.",
+          "default": true
+        },
+        {
+          "name": "index",
+          "type": "int",
+          "doc": "The place of [child] in a list, which delays its coming by this many times the `stagger` of [motion].",
+          "default": 0
+        },
+        {
+          "name": "onHidden",
+          "type": "VoidCallback?",
+          "doc": "Called once [child] has left, after its going."
+        }
+      ]
+    },
+    {
+      "name": "RawPresenceList",
+      "kind": "raw",
+      "rawWidget": "RawPresenceList",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A list whose children come in one after the other, and play their going before they leave it.",
+      "file": "src/widgets/presence/raw_presence_list.dart",
+      "slots": [
+        {
+          "name": "children",
+          "doc": "The children on the screen, in their order.",
+          "isRequired": true,
+          "isMultiple": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "builder",
+          "type": "Widget Function(BuildContext context, List<Widget> children)",
+          "doc": "Lays out the children, those that are leaving included, such as in a `Column`.",
+          "isRequired": true
+        },
+        {
+          "name": "motion",
+          "type": "MotionFacet?",
+          "doc": "How the children come and go, and the time between two of them."
+        }
       ]
     },
     {
