@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "5.0.0",
+  "fiberApp": "6.2.0",
   "platforms": [
     {
       "name": "ios",
@@ -489,12 +489,7 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "spacing"
-          ],
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          ]
         },
         {
           "name": "trailingGap",
@@ -504,12 +499,7 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "spacing"
-          ],
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          ]
         },
         {
           "name": "leadingSize",
@@ -519,12 +509,7 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes"
-          ],
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          ]
         },
         {
           "name": "trailingSize",
@@ -534,162 +519,82 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes"
-          ],
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          ]
         },
         {
           "name": "slotAlignment",
           "type": "CrossAxisAlignment?",
-          "doc": "How the slots line up with the label.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "How the slots line up with the label."
         },
         {
           "name": "isLabelExpanded",
           "type": "bool?",
-          "doc": "Whether the label takes all the room left between the slots.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Whether the label takes all the room left between the slots."
         },
         {
           "name": "labelAlignment",
           "type": "AlignmentGeometry?",
-          "doc": "Where the label sits in its room.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Where the label sits in its room."
         },
         {
           "name": "isTrailingPinned",
           "type": "bool?",
-          "doc": "Whether the trailing slot sits at the far end when the widget is wider than its content.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Whether the trailing slot sits at the far end when the widget is wider than its content."
         },
         {
           "name": "textDirection",
           "type": "ReadingDirection?",
-          "doc": "The reading direction of the content.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "The reading direction of the content."
         },
         {
           "name": "isLeadingHiddenWhileLoading",
           "type": "bool?",
-          "doc": "Whether the leading slot hides while the action of the widget runs.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Whether the leading slot hides while the action of the widget runs."
         },
         {
           "name": "isTrailingHiddenWhileLoading",
           "type": "bool?",
-          "doc": "Whether the trailing slot hides while the action of the widget runs.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Whether the trailing slot hides while the action of the widget runs."
         },
         {
           "name": "slotPlacement",
           "type": "SlotPlacement?",
-          "doc": "Where the leading slot sits next to the label, such as above it on a tab.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Where the leading slot sits next to the label, such as above it on a tab."
         },
         {
           "name": "labelVisibility",
           "type": "Responsive<States<LabelVisibility>>?",
-          "doc": "Whether the label shows, per state and per width, such as on a tab only while it is selected.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Whether the label shows, per state and per width, such as on a tab only while it is selected."
         },
         {
           "name": "layoutPriority",
           "type": "LayoutPriority?",
-          "doc": "What gives way first when room is short: the label or the slots.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "What gives way first when room is short: the label or the slots."
         },
         {
           "name": "isIconOnlyWhenTight",
           "type": "bool?",
-          "doc": "Whether the widget drops its label and shows its icon alone when the label does not fit.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Whether the widget drops its label and shows its icon alone when the label does not fit."
         },
         {
           "name": "loaderPlacement",
           "type": "LoaderPlacement?",
-          "doc": "Where the loader shows while the action of the widget runs.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Where the loader shows while the action of the widget runs."
         },
         {
           "name": "isWidthKeptWhileLoading",
           "type": "bool?",
-          "doc": "Whether the widget keeps its width while its loader takes the place of its label.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "Whether the widget keeps its width while its loader takes the place of its label."
         },
         {
           "name": "leadingVisibility",
           "type": "SlotVisibility?",
-          "doc": "When the leading slot shows.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "When the leading slot shows."
         },
         {
           "name": "trailingVisibility",
           "type": "SlotVisibility?",
-          "doc": "When the trailing slot shows, such as a clear button only while there is text.",
-          "rendering": {
-            "status": "planned",
-            "reason": "A surface holds one child; the composed widgets will read it.",
-            "issue": "https://github.com/d-fiber/fiber_app/issues/74"
-          }
+          "doc": "When the trailing slot shows, such as a clear button only while there is text."
         }
       ],
       "renamedFrom": [
@@ -1045,7 +950,11 @@ const String specJson = r'''
           "type": "Responsive<int>?",
           "doc": "The number of columns, per width.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "minItemWidth",
@@ -1055,17 +964,29 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "columnTracks",
           "type": "List<GridTrack>?",
-          "doc": "The size of each column, in place of equal columns."
+          "doc": "The size of each column, in place of equal columns.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "rowTracks",
           "type": "List<GridTrack>?",
-          "doc": "The size of each row, in place of rows as high as their content."
+          "doc": "The size of each row, in place of rows as high as their content.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "rowGap",
@@ -1075,7 +996,11 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "spacing"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "columnGap",
@@ -1085,43 +1010,71 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "spacing"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "areas",
           "type": "List<String>?",
-          "doc": "The named areas of the grid, one string per row and one name per cell, such as `header header`."
+          "doc": "The named areas of the grid, one string per row and one name per cell, such as `header header`.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isMasonry",
           "type": "bool?",
-          "doc": "Whether each item sits right under the one above it, with no row lining them up."
+          "doc": "Whether each item sits right under the one above it, with no row lining them up.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "itemAspectRatio",
           "type": "double?",
           "doc": "The width of each item divided by its height.",
           "min": 0,
-          "unit": "ratio"
+          "unit": "ratio",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "columnSpan",
           "type": "int?",
           "doc": "The number of columns a child of a grid spans.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "rowSpan",
           "type": "int?",
           "doc": "The number of rows a child of a grid spans.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "area",
           "type": "String?",
-          "doc": "The named area a child of a grid fills."
+          "doc": "The named area a child of a grid fills.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -1143,7 +1096,11 @@ const String specJson = r'''
         {
           "name": "columnWidths",
           "type": "List<ColumnWidth>?",
-          "doc": "The width of each column, in order."
+          "doc": "The width of each column, in order.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "rowHeight",
@@ -1153,17 +1110,29 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isHeaderSticky",
           "type": "bool?",
-          "doc": "Whether the header stays at the top while the rows scroll."
+          "doc": "Whether the header stays at the top while the rows scroll.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "stripeFill",
           "type": "Fill?",
-          "doc": "What every other row is painted with."
+          "doc": "What every other row is painted with.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "cellPadding",
@@ -1172,27 +1141,47 @@ const String specJson = r'''
           "tokens": [
             "spacing",
             "layout"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "horizontalInnerBorder",
           "type": "StrokeSide?",
-          "doc": "The line between two rows."
+          "doc": "The line between two rows.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "verticalInnerBorder",
           "type": "StrokeSide?",
-          "doc": "The line between two columns."
+          "doc": "The line between two columns.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "outerBorder",
           "type": "StrokeSides?",
-          "doc": "The border around the table."
+          "doc": "The border around the table.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isCollapsed",
           "type": "bool?",
-          "doc": "Whether the borders of neighboring cells merge into one line."
+          "doc": "Whether the borders of neighboring cells merge into one line.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -1214,7 +1203,11 @@ const String specJson = r'''
         {
           "name": "isRedacted",
           "type": "bool?",
-          "doc": "Whether the text turns into bars of the same size."
+          "doc": "Whether the text turns into bars of the same size.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "lineHeightRatio",
@@ -1222,7 +1215,11 @@ const String specJson = r'''
           "doc": "The height of a bar as a share of the height of its line of text.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "radius",
@@ -1230,22 +1227,38 @@ const String specJson = r'''
           "doc": "The corners of each bar and block.",
           "tokens": [
             "radii"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "fill",
           "type": "Fill?",
-          "doc": "What the bars and blocks are painted with."
+          "doc": "What the bars and blocks are painted with.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "shimmer",
           "type": "Shimmer?",
-          "doc": "The light that sweeps over the bars and blocks."
+          "doc": "The light that sweeps over the bars and blocks.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isLastLineShortened",
           "type": "bool?",
-          "doc": "Whether the last bar of a paragraph is shorter, as a real last line is."
+          "doc": "Whether the last bar of a paragraph is shorter, as a real last line is.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -1702,12 +1715,22 @@ const String specJson = r'''
         {
           "name": "appear",
           "type": "MotionSpec?",
-          "doc": "How the widget comes onto the screen."
+          "doc": "How the widget comes onto the screen.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget animates its entry or exit yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
+          }
         },
         {
           "name": "disappear",
           "type": "MotionSpec?",
-          "doc": "How the widget leaves the screen."
+          "doc": "How the widget leaves the screen.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget animates its entry or exit yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
+          }
         },
         {
           "name": "contentSwap",
@@ -1735,17 +1758,32 @@ const String specJson = r'''
           "doc": "The time between the appearing of two children, so that a list comes in one row after the other.",
           "tokens": [
             "durations"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget animates its entry or exit yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
+          }
         },
         {
           "name": "appearFrom",
           "type": "TransitionValues?",
-          "doc": "What the widget comes from as it appears, such as smaller and see-through."
+          "doc": "What the widget comes from as it appears, such as smaller and see-through.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget animates its entry or exit yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
+          }
         },
         {
           "name": "disappearTo",
           "type": "TransitionValues?",
-          "doc": "What the widget goes to as it leaves."
+          "doc": "What the widget goes to as it leaves.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget animates its entry or exit yet.",
+            "issue": "https://github.com/d-fiber/fiber_app/issues/123"
+          }
         },
         {
           "name": "isEssential",
@@ -2226,27 +2264,39 @@ const String specJson = r'''
           "type": "SymbolEffect?",
           "doc": "The animation the icons play.",
           "rendering": {
-            "status": "fallback",
-            "reason": "The variable color pulses the icon: an icon font gives no layers.",
+            "status": "planned",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/52"
           }
         },
         {
           "name": "effectTrigger",
           "type": "SymbolTrigger?",
-          "doc": "When the icons play it."
+          "doc": "When the icons play it.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "repeatCount",
           "type": "int?",
           "doc": "How many times the animation plays each time, once when null.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "variant",
           "type": "SymbolVariant?",
-          "doc": "The form of the icons, such as filled."
+          "doc": "The form of the icons, such as filled.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2268,7 +2318,11 @@ const String specJson = r'''
         {
           "name": "kind",
           "type": "AttentionKind?",
-          "doc": "The motion."
+          "doc": "The motion.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "interval",
@@ -2276,14 +2330,22 @@ const String specJson = r'''
           "doc": "The time between two plays of the motion.",
           "tokens": [
             "durations"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "repeatCount",
           "type": "int?",
           "doc": "How many times the motion plays, until it stops when null.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "stopAfter",
@@ -2291,12 +2353,20 @@ const String specJson = r'''
           "doc": "How long the motion goes on before it stops.",
           "tokens": [
             "durations"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isEssential",
           "type": "bool?",
-          "doc": "Whether the motion stays when the system asks for less."
+          "doc": "Whether the motion stays when the system asks for less.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2318,7 +2388,11 @@ const String specJson = r'''
         {
           "name": "rules",
           "type": "List<StateEventRule>?",
-          "doc": "What the widget plays on each event."
+          "doc": "What the widget plays on each event.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2340,32 +2414,56 @@ const String specJson = r'''
         {
           "name": "id",
           "type": "String?",
-          "doc": "The identifier shared by the two widgets, set by the screen."
+          "doc": "The identifier shared by the two widgets, set by the screen.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "motion",
           "type": "MotionSpec?",
-          "doc": "How the widget flies."
+          "doc": "How the widget flies.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isContentMorphed",
           "type": "bool?",
-          "doc": "Whether the old content fades into the new one as the widget flies."
+          "doc": "Whether the old content fades into the new one as the widget flies.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isPlaceholderKept",
           "type": "bool?",
-          "doc": "Whether the place the widget left stays taken while it flies."
+          "doc": "Whether the place the widget left stays taken while it flies.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "flightZIndex",
           "type": "int?",
-          "doc": "The order the widget is drawn in while it flies, the highest on top."
+          "doc": "The order the widget is drawn in while it flies, the highest on top.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "flightClip",
           "type": "Clip?",
-          "doc": "How the widget cuts its content while it flies."
+          "doc": "How the widget cuts its content while it flies.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2387,17 +2485,29 @@ const String specJson = r'''
         {
           "name": "physics",
           "type": "ScrollPhysicsKind?",
-          "doc": "How the content moves under the finger and stops at its ends."
+          "doc": "How the content moves under the finger and stops at its ends.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "scrollbar",
           "type": "ScrollbarStyle?",
-          "doc": "The look of the scrollbar."
+          "doc": "The look of the scrollbar.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "overscroll",
           "type": "Overscroll?",
-          "doc": "What shows when the content is pulled past its end."
+          "doc": "What shows when the content is pulled past its end.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "overscrollColor",
@@ -2406,7 +2516,11 @@ const String specJson = r'''
           "tokens": [
             "colors",
             "interaction"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "contentPadding",
@@ -2415,22 +2529,38 @@ const String specJson = r'''
           "tokens": [
             "spacing",
             "layout"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "keyboardDismiss",
           "type": "KeyboardDismiss?",
-          "doc": "When scrolling hides the keyboard."
+          "doc": "When scrolling hides the keyboard.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "clip",
           "type": "Clip?",
-          "doc": "How the area cuts the content past its edges."
+          "doc": "How the area cuts the content past its edges.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "snap",
           "type": "ScrollSnap?",
-          "doc": "Where the content settles once the finger lifts."
+          "doc": "Where the content settles once the finger lifts.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "viewportFraction",
@@ -2438,27 +2568,47 @@ const String specJson = r'''
           "doc": "The share of the viewport an item takes, such as 0.8 for a carousel that shows the next card.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isPaddedAtEnds",
           "type": "bool?",
-          "doc": "Whether the first and last items can reach the middle of the viewport."
+          "doc": "Whether the first and last items can reach the middle of the viewport.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isTopTapScrolling",
           "type": "bool?",
-          "doc": "Whether a tap on the status bar scrolls back to the top."
+          "doc": "Whether a tap on the status bar scrolls back to the top.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "snapAlign",
           "type": "SnapAlign?",
-          "doc": "Which edge of an item the content settles on."
+          "doc": "Which edge of an item the content settles on.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isSnapStopped",
           "type": "bool?",
-          "doc": "Whether a fling stops at the next item, never past it."
+          "doc": "Whether a fling stops at the next item, never past it.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "snapPadding",
@@ -2467,37 +2617,65 @@ const String specJson = r'''
           "tokens": [
             "spacing",
             "layout"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isChainingPrevented",
           "type": "bool?",
-          "doc": "Whether the scroll stays in the area at its end, rather than moving the page around it."
+          "doc": "Whether the scroll stays in the area at its end, rather than moving the page around it.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isGutterReserved",
           "type": "bool?",
-          "doc": "Whether the room of the scrollbar is kept, so that the content does not jump when it shows."
+          "doc": "Whether the room of the scrollbar is kept, so that the content does not jump when it shows.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "edgeFade",
           "type": "EdgeFade?",
-          "doc": "The fade of the edges, so that the content melts under the bars."
+          "doc": "The fade of the edges, so that the content melts under the bars.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "programmaticMotion",
           "type": "MotionSpec?",
-          "doc": "How the content scrolls when the app scrolls it, such as to an anchor."
+          "doc": "How the content scrolls when the app scrolls it, such as to an anchor.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "dragDevices",
           "type": "List<PointerKind>?",
-          "doc": "What can drag the content, such as a mouse in a carousel on the web."
+          "doc": "What can drag the content, such as a mouse in a carousel on the web.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "decelerationRate",
           "type": "DecelerationRate?",
-          "doc": "How fast a fling slows down."
+          "doc": "How fast a fling slows down.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2520,32 +2698,56 @@ const String specJson = r'''
           "name": "parallax",
           "type": "double?",
           "doc": "How fast the widget moves against the content, 0.5 being half as fast.",
-          "unit": "factor"
+          "unit": "factor",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "phases",
           "type": "ScrollPhases?",
-          "doc": "How the widget looks at the top, in the middle and at the bottom of the viewport."
+          "doc": "How the widget looks at the top, in the middle and at the bottom of the viewport.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "pinning",
           "type": "Pinning?",
-          "doc": "How the widget stays in sight while the content scrolls."
+          "doc": "How the widget stays in sight while the content scrolls.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isTitleCollapsed",
           "type": "bool?",
-          "doc": "Whether a large title shrinks into the bar as the content scrolls."
+          "doc": "Whether a large title shrinks into the bar as the content scrolls.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isStretchedOnOverscroll",
           "type": "bool?",
-          "doc": "Whether the widget stretches when the content is pulled past its top."
+          "doc": "Whether the widget stretches when the content is pulled past its top.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isHiddenOnScroll",
           "type": "bool?",
-          "doc": "Whether the widget hides while the content scrolls down, and comes back as it scrolls up."
+          "doc": "Whether the widget hides while the content scrolls down, and comes back as it scrolls up.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2567,7 +2769,11 @@ const String specJson = r'''
         {
           "name": "kind",
           "type": "RefreshKind?",
-          "doc": "The look of the indicator."
+          "doc": "The look of the indicator.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "color",
@@ -2576,7 +2782,11 @@ const String specJson = r'''
           "tokens": [
             "colors",
             "interaction"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "backgroundColor",
@@ -2585,27 +2795,43 @@ const String specJson = r'''
           "tokens": [
             "colors",
             "interaction"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "displacement",
           "type": "double?",
           "doc": "How far down the indicator rests while the list refreshes.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "edgeOffset",
           "type": "double?",
           "doc": "How far from the top the indicator starts.",
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "triggerDistance",
           "type": "double?",
           "doc": "How far the list is pulled before it refreshes.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "strokeWidth",
@@ -2616,12 +2842,20 @@ const String specJson = r'''
           "tokens": [
             "borders",
             "sizes"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "triggerMode",
           "type": "RefreshTriggerMode?",
-          "doc": "Where the pull may start."
+          "doc": "Where the pull may start.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2643,12 +2877,20 @@ const String specJson = r'''
         {
           "name": "barrier",
           "type": "Barrier?",
-          "doc": "The veil laid over the page."
+          "doc": "The veil laid over the page.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "alignment",
           "type": "AlignmentGeometry?",
-          "doc": "Where the overlay sits on the screen."
+          "doc": "Where the overlay sits on the screen.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "margin",
@@ -2657,17 +2899,29 @@ const String specJson = r'''
           "tokens": [
             "spacing",
             "layout"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isSafeAreaKept",
           "type": "bool?",
-          "doc": "Whether the overlay keeps clear of the notch and the bars."
+          "doc": "Whether the overlay keeps clear of the notch and the bars.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isKeyboardAvoided",
           "type": "bool?",
-          "doc": "Whether the overlay rises above the keyboard."
+          "doc": "Whether the overlay rises above the keyboard.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "maxWidth",
@@ -2677,7 +2931,11 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "maxHeight",
@@ -2687,17 +2945,29 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "transition",
           "type": "OverlayTransition?",
-          "doc": "How the overlay comes and goes."
+          "doc": "How the overlay comes and goes.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "motion",
           "type": "MotionSpec?",
-          "doc": "The timing of the transition."
+          "doc": "The timing of the transition.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "autoDismissAfter",
@@ -2705,22 +2975,38 @@ const String specJson = r'''
           "doc": "How long the overlay stays before it closes by itself, as a toast.",
           "tokens": [
             "durations"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isFocusTrapped",
           "type": "bool?",
-          "doc": "Whether the keyboard focus stays inside the overlay."
+          "doc": "Whether the keyboard focus stays inside the overlay.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isFocusRestored",
           "type": "bool?",
-          "doc": "Whether the focus goes back where it was once the overlay closes."
+          "doc": "Whether the focus goes back where it was once the overlay closes.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isDragDismissible",
           "type": "bool?",
-          "doc": "Whether a drag closes the overlay."
+          "doc": "Whether a drag closes the overlay.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "dismissThreshold",
@@ -2728,12 +3014,20 @@ const String specJson = r'''
           "doc": "How far the overlay is dragged before it closes, from 0 to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isModal",
           "type": "bool?",
-          "doc": "Whether the page behind stops answering while the overlay shows."
+          "doc": "Whether the page behind stops answering while the overlay shows.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "backgroundInteractionUpTo",
@@ -2741,29 +3035,49 @@ const String specJson = r'''
           "doc": "The height of a sheet, from 0 to 1, up to which the page behind keeps answering.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "backgroundEffect",
           "type": "BackgroundEffect?",
-          "doc": "What happens to the page behind."
+          "doc": "What happens to the page behind.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "compactAdaptation",
           "type": "Responsive<OverlayPresentation>?",
-          "doc": "How the overlay shows, per width, such as a popover that becomes a sheet on a phone."
+          "doc": "How the overlay shows, per width, such as a popover that becomes a sheet on a phone.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isPredictiveBack",
           "type": "bool?",
-          "doc": "Whether the overlay follows the back gesture of Android as it is made."
+          "doc": "Whether the overlay follows the back gesture of Android as it is made.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "maxVisible",
           "type": "int?",
           "doc": "The most toasts shown at once.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "stackGap",
@@ -2773,52 +3087,92 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "spacing"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "stackMode",
           "type": "ToastStack?",
-          "doc": "How several toasts are laid out."
+          "doc": "How several toasts are laid out.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "dismissDirections",
           "type": "List<DragDirection>?",
-          "doc": "The directions a drag closes the overlay in."
+          "doc": "The directions a drag closes the overlay in.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isTimerPausedOnHover",
           "type": "bool?",
-          "doc": "Whether the time before the overlay closes stops while the mouse is over it."
+          "doc": "Whether the time before the overlay closes stops while the mouse is over it.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isTimerPausedOnFocus",
           "type": "bool?",
-          "doc": "Whether the time before the overlay closes stops while it has the focus."
+          "doc": "Whether the time before the overlay closes stops while it has the focus.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isTimerOffWithScreenReader",
           "type": "bool?",
-          "doc": "Whether the overlay stays until it is closed while a screen reader runs."
+          "doc": "Whether the overlay stays until it is closed while a screen reader runs.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isDismissedOnOutsideTap",
           "type": "bool?",
-          "doc": "Whether a tap outside the overlay closes it, even with no veil."
+          "doc": "Whether a tap outside the overlay closes it, even with no veil.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isDismissedOnScroll",
           "type": "bool?",
-          "doc": "Whether a scroll of the page closes the overlay."
+          "doc": "Whether a scroll of the page closes the overlay.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isClosedOnSelect",
           "type": "bool?",
-          "doc": "Whether picking an item of a menu closes it."
+          "doc": "Whether picking an item of a menu closes it.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isHingeAvoided",
           "type": "bool?",
-          "doc": "Whether the overlay keeps clear of the hinge of a foldable."
+          "doc": "Whether the overlay keeps clear of the hinge of a foldable.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -2840,7 +3194,11 @@ const String specJson = r'''
         {
           "name": "anchor",
           "type": "Anchor?",
-          "doc": "How the widget is placed."
+          "doc": "How the widget is placed.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -3068,12 +3426,20 @@ const String specJson = r'''
         {
           "name": "dotSize",
           "type": "Size?",
-          "doc": "The size of a dot."
+          "doc": "The size of a dot.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "activeDotSize",
           "type": "Size?",
-          "doc": "The size of the dot of the current page."
+          "doc": "The size of the dot of the current page.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "dotSpacing",
@@ -3083,29 +3449,49 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "spacing"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "dotShape",
           "type": "Shape?",
-          "doc": "The outline of a dot."
+          "doc": "The outline of a dot.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "dotFill",
           "type": "States<Fill>?",
-          "doc": "What the dots are painted with, per state; the current page is selected."
+          "doc": "What the dots are painted with, per state; the current page is selected.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "effect",
           "type": "PageIndicatorEffect?",
-          "doc": "How the current dot moves to the next one."
+          "doc": "How the current dot moves to the next one.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "maxVisibleDots",
           "type": "int?",
           "doc": "The most dots shown; the others shrink at the ends.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -3131,7 +3517,11 @@ const String specJson = r'''
           "tokens": [
             "colors",
             "interaction"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "cursorWidth",
@@ -3142,7 +3532,11 @@ const String specJson = r'''
           "tokens": [
             "borders",
             "sizes"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "cursorHeight",
@@ -3152,7 +3546,11 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "cursorRadius",
@@ -3160,17 +3558,29 @@ const String specJson = r'''
           "doc": "The corners of the cursor.",
           "tokens": [
             "radii"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isCursorBlinking",
           "type": "bool?",
-          "doc": "Whether the cursor blinks."
+          "doc": "Whether the cursor blinks.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isCursorOpacityAnimated",
           "type": "bool?",
-          "doc": "Whether the cursor fades as it blinks."
+          "doc": "Whether the cursor fades as it blinks.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "selectionColor",
@@ -3179,7 +3589,11 @@ const String specJson = r'''
           "tokens": [
             "colors",
             "interaction"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "selectionHandleColor",
@@ -3188,22 +3602,38 @@ const String specJson = r'''
           "tokens": [
             "colors",
             "interaction"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isMagnifierEnabled",
           "type": "bool?",
-          "doc": "Whether a magnifier shows while the cursor is dragged."
+          "doc": "Whether a magnifier shows while the cursor is dragged.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "obscuringCharacter",
           "type": "String?",
-          "doc": "The character shown for each letter of a password."
+          "doc": "The character shown for each letter of a password.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "keyboardAppearance",
           "type": "KeyboardAppearance?",
-          "doc": "The colors of the keyboard."
+          "doc": "The colors of the keyboard.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "scrollPadding",
@@ -3212,54 +3642,94 @@ const String specJson = r'''
           "tokens": [
             "spacing",
             "layout"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "labelBehavior",
           "type": "LabelBehavior?",
-          "doc": "Where the label sits."
+          "doc": "Where the label sits.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isLabelAlignedWithHint",
           "type": "bool?",
-          "doc": "Whether the label lines up with the hint of a field of several lines."
+          "doc": "Whether the label lines up with the hint of a field of several lines.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isDense",
           "type": "bool?",
-          "doc": "Whether the field takes less room."
+          "doc": "Whether the field takes less room.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isCounterShown",
           "type": "bool?",
-          "doc": "Whether the count of letters shows."
+          "doc": "Whether the count of letters shows.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "minLines",
           "type": "int?",
           "doc": "The fewest lines the field shows.",
           "min": 1,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isAutoGrowing",
           "type": "bool?",
-          "doc": "Whether the field grows with its text, up to its most lines."
+          "doc": "Whether the field grows with its text, up to its most lines.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "textAlignVertical",
           "type": "TextAlignVertical?",
-          "doc": "Where the text sits in a high field."
+          "doc": "Where the text sits in a high field.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "selectionHeightStyle",
           "type": "BoxHeightStyle?",
-          "doc": "How high the selection is drawn."
+          "doc": "How high the selection is drawn.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "selectionWidthStyle",
           "type": "BoxWidthStyle?",
-          "doc": "How wide the selection is drawn."
+          "doc": "How wide the selection is drawn.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "misspelledStyle",
@@ -3267,50 +3737,74 @@ const String specJson = r'''
           "doc": "The style of a word spelled wrong.",
           "tokens": [
             "fonts"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "cursorOffset",
           "type": "Offset?",
-          "doc": "How far the cursor moves from its place."
+          "doc": "How far the cursor moves from its place.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "cursorShape",
           "type": "CursorShape?",
           "doc": "The shape of the cursor.",
           "rendering": {
-            "status": "fallback",
-            "reason": "The block cursor is a bar as wide as a letter.",
+            "status": "planned",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/56"
           }
         },
         {
           "name": "hintFade",
           "type": "MotionSpec?",
-          "doc": "How the hint fades as the field is typed in."
+          "doc": "How the hint fades as the field is typed in.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isHintHiddenOnFocus",
           "type": "bool?",
-          "doc": "Whether the hint hides as soon as the field has the focus."
+          "doc": "Whether the hint hides as soon as the field has the focus.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "selectionToolbar",
           "type": "SelectionToolbar?",
-          "doc": "The toolbar over a selected text."
+          "doc": "The toolbar over a selected text.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "magnifier",
           "type": "MagnifierStyle?",
-          "doc": "The look of the magnifier."
+          "doc": "The look of the magnifier.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isLastCharacterShown",
           "type": "bool?",
           "doc": "Whether the last letter typed in a password shows a moment.",
           "rendering": {
-            "status": "fallback",
-            "reason": "The last letter shows on Android only.",
+            "status": "planned",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/58"
           }
         }
@@ -3334,69 +3828,121 @@ const String specJson = r'''
         {
           "name": "fit",
           "type": "BoxFit?",
-          "doc": "How the image covers its room."
+          "doc": "How the image covers its room.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "alignment",
           "type": "AlignmentGeometry?",
-          "doc": "Where the image sits in its room."
+          "doc": "Where the image sits in its room.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "repeat",
           "type": "ImageRepeat?",
-          "doc": "Whether the image repeats to fill its room."
+          "doc": "Whether the image repeats to fill its room.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "filterQuality",
           "type": "FilterQuality?",
-          "doc": "How finely the image is sampled when it is resized."
+          "doc": "How finely the image is sampled when it is resized.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isAntiAliased",
           "type": "bool?",
-          "doc": "Whether the edges of the image are smoothed."
+          "doc": "Whether the edges of the image are smoothed.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "centerSlice",
           "type": "Rect?",
-          "doc": "The middle of the image that stretches while its edges keep their size."
+          "doc": "The middle of the image that stretches while its edges keep their size.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isTextDirectionMatched",
           "type": "bool?",
-          "doc": "Whether the image is mirrored in a language read from right to left."
+          "doc": "Whether the image is mirrored in a language read from right to left.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "placeholder",
           "type": "ImagePlaceholder?",
-          "doc": "What shows while the image loads."
+          "doc": "What shows while the image loads.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "fadeIn",
           "type": "MotionSpec?",
-          "doc": "How the image fades in once loaded."
+          "doc": "How the image fades in once loaded.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isGaplessPlayback",
           "type": "bool?",
-          "doc": "Whether the old image stays while the new one loads."
+          "doc": "Whether the old image stays while the new one loads.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "errorPlaceholder",
           "type": "ImagePlaceholder?",
-          "doc": "What shows when the image fails."
+          "doc": "What shows when the image fails.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isAnimationPausedWhenReducedMotion",
           "type": "bool?",
-          "doc": "Whether an animated image stays still when the system asks for less motion."
+          "doc": "Whether an animated image stays still when the system asks for less motion.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "loopCount",
           "type": "int?",
           "doc": "How many times an animated image plays, without end when null.",
           "min": 0,
-          "unit": "count"
+          "unit": "count",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -3523,7 +4069,11 @@ const String specJson = r'''
         {
           "name": "directions",
           "type": "List<DragDirection>?",
-          "doc": "The directions the widget can be dragged in."
+          "doc": "The directions the widget can be dragged in.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "dismissThreshold",
@@ -3531,14 +4081,22 @@ const String specJson = r'''
           "doc": "How far the widget is dragged before it is dismissed, from 0 to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "flingVelocity",
           "type": "double?",
           "doc": "How fast a fling dismisses the widget, in logical pixels per second.",
           "min": 0,
-          "unit": "logicalPixelsPerSecond"
+          "unit": "logicalPixelsPerSecond",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "resistance",
@@ -3546,12 +4104,20 @@ const String specJson = r'''
           "doc": "How much the widget resists past its ends, from 0, none, to 1, stuck.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool?",
-          "doc": "Whether the widget can be dragged."
+          "doc": "Whether the widget can be dragged.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "snapPoints",
@@ -3559,17 +4125,29 @@ const String specJson = r'''
           "doc": "The heights a sheet settles at, from 0 to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isHandleShown",
           "type": "bool?",
-          "doc": "Whether the handle shows."
+          "doc": "Whether the handle shows.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "thresholds",
           "type": "List<DragThreshold>?",
-          "doc": "How far the widget is dragged before it is dismissed, per direction."
+          "doc": "How far the widget is dragged before it is dismissed, per direction.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "startDelay",
@@ -3577,12 +4155,20 @@ const String specJson = r'''
           "doc": "How long the widget is held before it can be dragged, so that a list still scrolls.",
           "tokens": [
             "durations"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "lift",
           "type": "DragLift?",
-          "doc": "How the widget looks while it is lifted."
+          "doc": "How the widget looks while it is lifted.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "sourceOpacity",
@@ -3593,22 +4179,38 @@ const String specJson = r'''
           "unit": "fraction",
           "tokens": [
             "opacities"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "autoScroll",
           "type": "AutoScroll?",
-          "doc": "How a list scrolls by itself near its edges."
+          "doc": "How a list scrolls by itself near its edges.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "handle",
           "type": "DragHandle?",
-          "doc": "The look of the handle."
+          "doc": "The look of the handle.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isSystemGestureEdgeAvoided",
           "type": "bool?",
-          "doc": "Whether a drag from the edge of the screen is left to the back gesture of the system."
+          "doc": "Whether a drag from the edge of the screen is left to the back gesture of the system.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -3630,12 +4232,20 @@ const String specJson = r'''
         {
           "name": "revealMode",
           "type": "SwipeReveal?",
-          "doc": "How the actions show."
+          "doc": "How the actions show.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isFullSwipeEnabled",
           "type": "bool?",
-          "doc": "Whether a swipe all the way runs the first action."
+          "doc": "Whether a swipe all the way runs the first action.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "fullSwipeThreshold",
@@ -3643,29 +4253,49 @@ const String specJson = r'''
           "doc": "How far a full swipe goes, from 0 to 1.",
           "min": 0,
           "max": 1,
-          "unit": "fraction"
+          "unit": "fraction",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "actionExtent",
           "type": "double?",
           "doc": "The width of each action.",
           "min": 0,
-          "unit": "logicalPixels"
+          "unit": "logicalPixels",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "motion",
           "type": "MotionSpec?",
-          "doc": "How the row opens and closes."
+          "doc": "How the row opens and closes.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isClosedOnScroll",
           "type": "bool?",
-          "doc": "Whether the row closes when the list scrolls."
+          "doc": "Whether the row closes when the list scrolls.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isClosedOnOtherOpen",
           "type": "bool?",
-          "doc": "Whether the row closes when another one opens."
+          "doc": "Whether the row closes when another one opens.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -3689,27 +4319,47 @@ const String specJson = r'''
           "type": "double?",
           "doc": "The size of the widget as it lifts, 1 being its own size.",
           "min": 0,
-          "unit": "factor"
+          "unit": "factor",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "background",
           "type": "Barrier?",
-          "doc": "The veil and the blur of the page behind."
+          "doc": "The veil and the blur of the page behind.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "previewShape",
           "type": "Shape?",
-          "doc": "The outline of the preview."
+          "doc": "The outline of the preview.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "motion",
           "type": "MotionSpec?",
-          "doc": "How the preview comes and goes."
+          "doc": "How the preview comes and goes.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isMenuAttached",
           "type": "bool?",
-          "doc": "Whether the menu shows next to the preview."
+          "doc": "Whether the menu shows next to the preview.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -3732,22 +4382,38 @@ const String specJson = r'''
           "name": "chevronRotation",
           "type": "double?",
           "doc": "How far the chevron turns as the section opens, in turns.",
-          "unit": "turns"
+          "unit": "turns",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "chevronPosition",
           "type": "ChevronPosition?",
-          "doc": "Where the chevron sits."
+          "doc": "Where the chevron sits.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isStateKept",
           "type": "bool?",
-          "doc": "Whether the content keeps its state while the section is folded."
+          "doc": "Whether the content keeps its state while the section is folded.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "headerTapArea",
           "type": "HeaderTapArea?",
-          "doc": "What part of the header opens the section."
+          "doc": "What part of the header opens the section.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -3769,8 +4435,8 @@ const String specJson = r'''
           "type": "WindowMaterial?",
           "doc": "What the background of the window is made of.",
           "rendering": {
-            "status": "fallback",
-            "reason": "Mica and acrylic are Windows only and vibrancy macOS only; Linux keeps a plain background. Nothing talks to the window yet.",
+            "status": "planned",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/57"
           }
         },
@@ -3780,7 +4446,7 @@ const String specJson = r'''
           "doc": "How the title bar looks.",
           "rendering": {
             "status": "planned",
-            "reason": "Nothing talks to the window yet: it keeps the title bar of the system.",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/57"
           }
         },
@@ -3790,7 +4456,7 @@ const String specJson = r'''
           "doc": "Whether the content runs under the title bar.",
           "rendering": {
             "status": "planned",
-            "reason": "Nothing talks to the window yet: the content stays below the title bar.",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/57"
           }
         },
@@ -3799,8 +4465,8 @@ const String specJson = r'''
           "type": "WindowCorner?",
           "doc": "The corners of the window.",
           "rendering": {
-            "status": "fallback",
-            "reason": "Windows 11 only; the other systems keep their own corners. Nothing talks to the window yet.",
+            "status": "planned",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/57"
           }
         },
@@ -3809,8 +4475,8 @@ const String specJson = r'''
           "type": "Offset?",
           "doc": "Where the buttons of the window sit, on macOS.",
           "rendering": {
-            "status": "fallback",
-            "reason": "macOS only; Windows and Linux place their own buttons. Nothing talks to the window yet.",
+            "status": "planned",
+            "reason": "No widget takes this facet yet.",
             "issue": "https://github.com/d-fiber/fiber_app/issues/57"
           }
         }
@@ -3833,7 +4499,11 @@ const String specJson = r'''
         {
           "name": "statusBarIconBrightness",
           "type": "Brightness?",
-          "doc": "Whether the icons of the status bar are dark or light."
+          "doc": "Whether the icons of the status bar are dark or light.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "navigationBarColor",
@@ -3842,22 +4512,38 @@ const String specJson = r'''
           "tokens": [
             "colors",
             "interaction"
-          ]
+          ],
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "navigationBarIconBrightness",
           "type": "Brightness?",
-          "doc": "Whether the icons of the navigation bar are dark or light."
+          "doc": "Whether the icons of the navigation bar are dark or light.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isContrastEnforced",
           "type": "bool?",
-          "doc": "Whether the system keeps the bars readable over the content."
+          "doc": "Whether the system keeps the bars readable over the content.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         },
         {
           "name": "isEdgeToEdge",
           "type": "bool?",
-          "doc": "Whether the content runs under the bars."
+          "doc": "Whether the content runs under the bars.",
+          "rendering": {
+            "status": "planned",
+            "reason": "No widget takes this facet yet."
+          }
         }
       ],
       "renamedFrom": [
@@ -4847,8 +5533,8 @@ const String specJson = r'''
       "parameters": [
         {
           "name": "selectedIndex",
-          "type": "int",
-          "doc": "The index of the selected segment in [segments].",
+          "type": "int?",
+          "doc": "The index of the selected segment in [segments], or null when none is selected.",
           "isRequired": true,
           "min": 0
         },
