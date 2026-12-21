@@ -9,9 +9,12 @@ The description says what can be set: the facets, the fields, the raw widgets an
 catalogue says what is set: the values a new app starts with, and the look of each variant of each generated widget,
 by family of devices and by platform.
 
-The Fiber CLI ships one catalogue. fiber forge writes `lib/gen/theme` and `lib/gen/widgets` of an app from it, with
-the changes of the project on top, so that a new version of the CLI gives every app the new looks. Each generated
-widget holds its look in a private style of its own file:
+The Fiber CLI ships one catalogue. When it creates an app, it copies every widget, every variant and every value of
+the catalogue into the design of the project, `<name>.forge`. From then on that file is the only source: the project
+changes what it wants there, and fiber forge writes `lib/gen/theme` and `lib/gen/widgets` from it. A new version of
+the CLI adds the new widgets, variants and facets to the design on its own, and proposes each changed value, widget by
+widget, without ever changing a value on its own. Each generated widget holds its look in a private style of its own
+file:
 
 ```dart
 final class Button extends StatelessWidget {

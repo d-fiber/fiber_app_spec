@@ -1,3 +1,9 @@
+## 1.5.1
+
+* The docs of the catalogue say how a project uses it: the Fiber CLI copies it into the design of the project,
+  `<name>.forge`, which is then the only source of the generated theme and widgets.
+* Checks the description against the published fiber_app 7.0.0.
+
 ## 1.5.0
 
 * Adds the widget catalogue: `Catalogue` reads the JSON the Fiber CLI ships, the values of the theme and the variants

@@ -41,8 +41,9 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// The widget catalogue: what a new app starts with, the values of its theme and the looks of its generated
 /// widgets, by family of devices and by platform.
 ///
-/// The description of fiber_app says what can be set; the catalogue says what is set. The Fiber CLI ships one, and
-/// fiber forge writes the theme and the widgets of an app from it, with the changes of the project on top:
+/// The description of fiber_app says what can be set; the catalogue says what is set. The Fiber CLI ships one and
+/// copies it into the design of a new project, `<name>.forge`, the file fiber forge writes the theme and the widgets
+/// of the app from:
 ///
 /// ```dart
 /// final catalogue = Catalogue.parse(File('catalogue.json').readAsStringSync());
