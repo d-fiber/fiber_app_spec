@@ -1,3 +1,13 @@
+## 1.4.1
+
+* Describes fiber_app 6.2.0: `fiberApp` is `6.2.0`, and `SegmentedControl.selectedIndex` is `int?`, null when no
+  segment is selected.
+* The fields of `layout` are drawn: the button lays out its leading, label and trailing with them.
+* The fields of the facets that no style holds, such as `grid`, `scroll` or `input`, are `planned`: no widget takes
+  them yet.
+* `motion.appear`, `disappear`, `appearFrom`, `disappearTo` and `stagger` are `planned` until fiber_app animates the
+  entry and the exit of a widget.
+
 ## 1.4.0
 
 * The parts of styles, `surfaces`, `buttons`, `switches`, `checkboxes`, `radios` and `segmentedControls`, name their
