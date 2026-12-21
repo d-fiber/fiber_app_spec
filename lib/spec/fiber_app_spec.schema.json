@@ -540,6 +540,9 @@
     "variants": {
       "type": "object",
       "properties": {
+        "source": { "enum": ["themePart", "catalogue", "tokens", "icons"] },
+        "tokens": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" },
+        "parameter": { "$ref": "#/$defs/identifier" },
         "themePart": { "$ref": "#/$defs/identifier" },
         "unnamed": { "$ref": "#/$defs/identifier" },
         "excluded": { "$ref": "#/$defs/names" },

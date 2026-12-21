@@ -48,6 +48,7 @@ import 'package:fiber_app_spec/src/values/value_spec.dart';
 import 'package:fiber_app_spec/src/values/variant_spec.dart';
 import 'package:fiber_app_spec/src/widgets/slot_spec.dart';
 import 'package:fiber_app_spec/src/widgets/style_spec.dart';
+import 'package:fiber_app_spec/src/widgets/variant_source.dart';
 import 'package:fiber_app_spec/src/widgets/widget_spec.dart';
 import 'package:fiber_app_spec/src/widgets/widget_variants_spec.dart';
 import 'package:meta/meta.dart';
@@ -100,17 +101,7 @@ final class SpecChecker {
   /// Every problem of the content, in the order of the description.
   List<SpecProblem> check() {
     _problems.clear();
-    _knownTypes
-      ..clear()
-      ..addAll(builtInTypes)
-      ..addAll(_values.map((value) => value.name))
-      ..addAll(_enums.map((value) => value.name))
-      ..addAll(_styles.map((style) => style.name))
-      ..addAll(_facets.map((facet) => facet.className))
-      ..addAll(<String>[
-        for (final value in _values)
-          for (final VariantSpec(:name) in value.variants) name,
-      ]);
+    _prepare();
     _unique('facets', _facets.map((facet) => facet.name));
     _unique('types', <String>[for (final value in _values) value.name, for (final value in _enums) value.name]);
     _unique('styles', _styles.map((style) => style.name));
@@ -144,6 +135,33 @@ final class SpecChecker {
     _checkComponents();
     _checkApp();
     return List<SpecProblem>.unmodifiable(_problems);
+  }
+
+  /// The problems of [standard], written at [path] for [families]: the tokens it names, the types it builds and the
+  /// fields it gives them, as for a standard value of the description.
+  List<SpecProblem> standardProblems(
+    String path,
+    StandardValue standard, {
+    List<PlatformFamily> families = const <PlatformFamily>[],
+  }) {
+    _problems.clear();
+    _prepare();
+    _standard(path, standard, families: families);
+    return List<SpecProblem>.unmodifiable(_problems);
+  }
+
+  void _prepare() {
+    _knownTypes
+      ..clear()
+      ..addAll(builtInTypes)
+      ..addAll(_values.map((value) => value.name))
+      ..addAll(_enums.map((value) => value.name))
+      ..addAll(_styles.map((style) => style.name))
+      ..addAll(_facets.map((facet) => facet.className))
+      ..addAll(<String>[
+        for (final value in _values)
+          for (final VariantSpec(:name) in value.variants) name,
+      ]);
   }
 
   void _checkStyles() {
@@ -224,6 +242,30 @@ final class SpecChecker {
     if (variants == null) return;
     if (variants.themePart case final part? when !_themeParts.any((known) => known.name == part)) {
       _add(SpecProblemCode.unknownThemePart, '$path.variants', 'names an unknown part of the theme, "$part".');
+    }
+    switch (variants.source) {
+      case VariantSource.tokens:
+        final tokens = variants.tokens;
+        if (tokens == null || !_isTokenGroup(tokens)) {
+          _add(
+            SpecProblemCode.unknownToken,
+            '$path.variants',
+            'takes its variants from no part or group of the theme.',
+          );
+        }
+        if (variants.parameter == null) {
+          _add(SpecProblemCode.unknownMember, '$path.variants', 'names no parameter its tokens set.');
+        }
+      case VariantSource.icons:
+        if (variants.parameter == null) {
+          _add(SpecProblemCode.unknownMember, '$path.variants', 'names no parameter its icons set.');
+        }
+      case VariantSource.themePart:
+        if (variants.themePart == null) {
+          _add(SpecProblemCode.unknownThemePart, '$path.variants', 'takes its variants from no part of the theme.');
+        }
+      case VariantSource.catalogue:
+        break;
     }
     _unique('$path.variants.axes', variants.axes.map((axis) => axis.name));
     for (final axis in variants.axes) {
@@ -491,6 +533,16 @@ final class SpecChecker {
 
   /// The names of the fields [object] may give, or null when the description does not list them.
   List<String>? _memberNames(ObjectStandard object) {
+    for (final widget in _widgets) {
+      if (widget.rawWidget == object.type && widget.isGenerated) {
+        return <String>[
+          for (final slot in widget.slots) slot.name,
+          ..._names(widget.content),
+          ..._names(widget.parameters),
+          ?widget.variants?.parameter,
+        ];
+      }
+    }
     for (final style in _styles) {
       if (style.name == object.type) return <String>[...style.facets, for (final part in style.parts) part.name];
     }

@@ -42,20 +42,20 @@ import 'source_index.dart';
 final class SpecBuilder {
   /// The widgets a description starts with when it has none.
   static const List<WidgetSpec> firstWidgets = <WidgetSpec>[
-    WidgetSpec(name: 'Surface', rawWidget: 'Surface', style: 'SurfaceStyle', families: PlatformFamily.values),
+    WidgetSpec(name: 'RawSurface', rawWidget: 'RawSurface', style: 'SurfaceStyle', families: PlatformFamily.values),
     WidgetSpec(
       name: 'Pressable',
       rawWidget: 'RawPressable',
       style: 'SurfaceStyle',
       families: PlatformFamily.values,
-      variants: WidgetVariantsSpec(themePart: 'surfaces'),
+      variants: WidgetVariantsSpec(unnamed: 'pressable'),
     ),
     WidgetSpec(
       name: 'Bounceable',
       rawWidget: 'RawBounceable',
       style: 'SurfaceStyle',
       families: PlatformFamily.values,
-      variants: WidgetVariantsSpec(themePart: 'surfaces'),
+      variants: WidgetVariantsSpec(unnamed: 'bounceable'),
     ),
   ];
 
@@ -212,12 +212,15 @@ final class SpecBuilder {
       states: known?.states ?? const <String>[],
       variants: switch (widget.variants) {
         final WidgetVariantsSpec variants => WidgetVariantsSpec(
+          source: variants.source,
+          tokens: variants.tokens,
+          parameter: variants.parameter,
           themePart: variants.themePart,
           unnamed: variants.unnamed,
           excluded: variants.excluded,
           axes: known?.variants?.axes ?? const <VariantAxisSpec>[],
         ),
-        null => known?.variants?.themePart == null ? known?.variants : null,
+        null => known?.variants,
       },
       renamedFrom: known?.renamedFrom ?? const <String>[],
       deprecated: known?.deprecated,

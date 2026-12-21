@@ -51,6 +51,7 @@ import 'package:fiber_app_spec/src/values/value_spec.dart';
 import 'package:fiber_app_spec/src/widgets/style_spec.dart';
 import 'package:fiber_app_spec/src/widgets/widget_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
+import 'package:meta/meta.dart';
 import 'package:pub_semver/pub_semver.dart';
 
 /// The description of the Fiber widgets, their facets, the values and enums those take, and the parts of a theme.
@@ -166,7 +167,11 @@ final class Spec with Parity {
 
   /// Every thing that does not hold together, such as a type nobody declares or a style that names an unknown
   /// facet; empty for the description [current] gives.
-  List<SpecProblem> get problems => SpecChecker(
+  List<SpecProblem> get problems => checker.check();
+
+  /// The checker of this description, which also checks the values a catalogue writes against it.
+  @internal
+  SpecChecker get checker => SpecChecker(
     facets: facets,
     styles: styles,
     widgets: widgets,
@@ -176,7 +181,7 @@ final class Spec with Parity {
     enums: <EnumSpec>[...enums, ...app.enums],
     app: app,
     states: <String>[...states.inLayer, ...states.layers],
-  ).check();
+  );
 
   /// Whether an app whose lock file holds fiber_app [fiberAppVersion] has everything this description names.
   ///

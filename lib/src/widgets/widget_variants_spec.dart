@@ -29,58 +29,87 @@
 
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/widgets/variant_axis_spec.dart';
+import 'package:fiber_app_spec/src/widgets/variant_source.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// Where the variants of a widget come from: the getters of a part of the theme, the axes they change along, or both.
+/// Where the constructors of a generated widget come from: the widget catalogue, the tokens of a part of the theme,
+/// the icons of the family, or the getters of a part of styles, and the axes they change along.
 ///
-/// With [themePart], each getter gives a constructor: the getter named [unnamed] the one without a name, every other
-/// a named one, except those [excluded], which belong to another widget of the same part. [axes] add parameters that
-/// pick a value along each axis:
+/// The catalogue gives the variants of a styled widget, such as `Button.primary`; the tokens give one constructor
+/// each, which sets the raw widget's [parameter] to the token; the icons do the same with each icon of the family.
+/// The variant named [unnamed] gives the constructor without a name:
 ///
 /// ```dart
-/// // Surfaces has the getters pressable, bounceable and card.
-/// const WidgetVariantsSpec(themePart: 'surfaces', unnamed: 'pressable', excluded: ['bounceable']);
-/// // Pressable(...) and Pressable.card(...).
+/// const WidgetVariantsSpec(source: VariantSource.catalogue, unnamed: 'pressable'); // Pressable(...)
+/// const WidgetVariantsSpec(source: VariantSource.tokens, tokens: 'fonts', parameter: 'style'); // Text.body1(...)
 /// ```
 final class WidgetVariantsSpec with Parity {
-  /// The part of the theme whose getters are the variants, such as `surfaces`, or null when they come from [axes].
+  /// Where the constructors come from.
+  final VariantSource source;
+
+  /// The part or the group of the theme whose tokens are the variants, such as `fonts` or `spacing`, when [source] is
+  /// [VariantSource.tokens].
+  final String? tokens;
+
+  /// The parameter of the raw widget each variant sets, such as `style` for `RawText` or `icon` for `RawIcon`, when
+  /// [source] is [VariantSource.tokens] or [VariantSource.icons].
+  final String? parameter;
+
+  /// The part of styles of the theme whose getters are the variants, such as `surfaces`, when [source] is
+  /// [VariantSource.themePart]; deprecated with that source, which fiber_app 7 no longer has.
   final String? themePart;
 
-  /// The getter that gives the constructor without a name, or null when every variant is named.
+  /// The variant that gives the constructor without a name, or null when every variant is named.
   final String? unnamed;
 
-  /// The getters that are not variants of this widget.
+  /// The getters of [themePart] that are not variants of this widget.
   final List<String> excluded;
 
   /// The axes the variants change along, such as the size, in their order.
   final List<VariantAxisSpec> axes;
 
-  /// The variants read from [themePart] and [axes].
+  /// The variants from [source].
   const WidgetVariantsSpec({
+    this.source = VariantSource.catalogue,
+    this.tokens,
+    this.parameter,
     this.themePart,
     this.unnamed,
     this.excluded = const <String>[],
     this.axes = const <VariantAxisSpec>[],
   });
 
-  /// Reads the variants from the JSON of a description.
+  /// Reads the variants from the JSON of a description; without a source, they come from [themePart] when it is set,
+  /// else from the catalogue.
   @internal
-  factory WidgetVariantsSpec.read(JsonReader json) => WidgetVariantsSpec(
-    themePart: json.optionalString('themePart'),
-    unnamed: json.optionalString('unnamed'),
-    excluded: json.strings('excluded'),
-    axes: json.objects('axes', VariantAxisSpec.read),
-  );
+  factory WidgetVariantsSpec.read(JsonReader json) {
+    final themePart = json.optionalString('themePart');
+    return WidgetVariantsSpec(
+      source:
+          json.optionalEnum('source', VariantSource.values) ??
+          (themePart == null ? VariantSource.catalogue : VariantSource.themePart),
+      tokens: json.optionalString('tokens'),
+      parameter: json.optionalString('parameter'),
+      themePart: themePart,
+      unnamed: json.optionalString('unnamed'),
+      excluded: json.strings('excluded'),
+      axes: json.objects('axes', VariantAxisSpec.read),
+    );
+  }
 
-  /// The constructor a getter of the part gives, empty for the unnamed one, or null when it gives none.
-  String? constructorOf(String getter) {
-    if (themePart == null || excluded.contains(getter)) return null;
-    return getter == unnamed ? '' : getter;
+  /// The constructor a variant named [name] gives, empty for the unnamed one, or null when a getter of [themePart]
+  /// that is [excluded] gives none.
+  String? constructorOf(String name) {
+    if (excluded.contains(name)) return null;
+    return name == unnamed ? '' : name;
   }
 
   /// The variants as the JSON of a description writes them.
   Map<String, Object?> toJson() => <String, Object?>{
+    'source': source.name,
+    if (tokens case final value?) 'tokens': value,
+    if (parameter case final value?) 'parameter': value,
     if (themePart case final value?) 'themePart': value,
     if (unnamed case final value?) 'unnamed': value,
     if (excluded.isNotEmpty) 'excluded': excluded,
@@ -89,6 +118,9 @@ final class WidgetVariantsSpec with Parity {
 
   @override
   void props(ParityProps props) => props
+    ..value('source', source)
+    ..value('tokens', tokens)
+    ..value('parameter', parameter)
     ..value('themePart', themePart)
     ..value('unnamed', unnamed)
     ..value('excluded', excluded)

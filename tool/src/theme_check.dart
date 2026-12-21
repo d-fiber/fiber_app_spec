@@ -32,10 +32,12 @@ import 'package:fiber_app_spec/fiber_app_spec.dart';
 import 'fiber_app_reader.dart';
 
 /// The problems of the parts of the theme of [spec] against fiber_app, one line each: each class they extend exists,
-/// and the getters it requires are those the description marks required.
+/// and the getters it requires are those the description marks required. A deprecated part describes a former
+/// version of fiber_app, and is not checked.
 List<String> themeProblems(Spec spec, FiberAppReader reader) {
   final lines = <String>[];
   for (final part in spec.themeParts) {
+    if (part.deprecated != null) continue;
     _base(
       'themeParts[${part.name}]',
       part.baseClass,

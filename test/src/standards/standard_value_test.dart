@@ -338,6 +338,30 @@ void main() {
   });
 
   group('StandardValue.dartSource', () {
+    test('reads the tokens through Theme when they are static', () {
+      // Arrange
+      const value = ObjectStandard(
+        type: 'SpacingFacet',
+        fields: <String, StandardValue>{
+          'gap': TokenStandard('spacing.small'),
+          'padding': InsetsStandard.all(16),
+          'shadow': ShadowsStandard(<ShadowStandard>[
+            ShadowStandard(color: TokenStandard('colors.shadow.primary', alpha: NumberStandard(0.5)), y: 2),
+          ]),
+        },
+      );
+
+      // Act
+      final source = value.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true);
+
+      // Assert
+      expect(
+        source,
+        'SpacingFacet(gap: Theme.spacing.small, padding: const EdgeInsets.all(16), shadow: <BoxShadow>[BoxShadow(color: '
+        'Theme.colors.shadow.primary.withValues(alpha: 0.5), offset: const Offset(0, 2))])',
+      );
+    });
+
     test('writes each kind as Dart', () {
       // Arrange
       final values = <StandardValue>[

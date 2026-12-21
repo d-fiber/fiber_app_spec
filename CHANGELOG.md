@@ -1,3 +1,25 @@
+## 1.5.0
+
+* Adds the widget catalogue: `Catalogue` reads the JSON the Fiber CLI ships, the values of the theme and the variants
+  of each generated widget by family and by platform, checked by `lib/spec/catalogue.schema.json`.
+  `CatalogueWidget.valuesOf` merges a variant with those it extends and with the values of a platform, and
+  `Catalogue.problemsAgainst` finds a token, a type or a field the description does not have, a duration or a curve
+  written by hand, and a part of the theme built in place of `Theme`. See
+  [the widget catalogue](https://docs.page/d-fiber/fiber_app_spec/catalogue).
+* `StandardValue.dartSource` takes `isThemeStatic`, to read each token through `Theme`, as in `Theme.spacing.small`.
+* Describes fiber_app 7.0.0: `fiberApp` is `7.0.0`.
+  * `Surface` is `RawSurface`, and `Spinner` is the generated `Spinner` on `RawSpinner`, with `isEssential`.
+  * Adds the generated widgets `Icon`, `Gap`, `Separator`, `Text`, `RichText` and `LinkText`, with their raw widgets
+    and their parameters.
+  * `motion.properties` takes a list of `PropertyMotion`, with `AnimatedProperty` and `StyleState`.
+  * The parts of values name their file in `lib/gen/theme/`, such as `lib/gen/theme/spacing.g.dart`.
+* `variants` of a widget takes a `source`: `catalogue`, `tokens` with the part or the group in `tokens`, `icons`, or
+  `themePart`. Without one, the variants come from `themePart` when it is set, and from the catalogue otherwise.
+* The parts of styles, `surfaces`, `buttons`, `switches`, `checkboxes`, `radios` and `segmentedControls`, are
+  deprecated: the catalogue gives the looks of the widgets. They are removed in 2.0.0, with the `standard` and
+  `standards` of the fields of the theme, which the catalogue replaces.
+* `SpecProblemCode` adds `literalMotion`, `partInstance`, `unknownVariant` and `missingValue`.
+
 ## 1.4.1
 
 * Describes fiber_app 6.2.0: `fiberApp` is `6.2.0`, and `SegmentedControl.selectedIndex` is `int?`, null when no

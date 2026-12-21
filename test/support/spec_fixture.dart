@@ -126,6 +126,7 @@ Map<String, Object?> specFixture() => <String, Object?>{
       ],
       'states': <String>['pressed', 'disabled'],
       'variants': <String, Object?>{
+        'source': 'themePart',
         'themePart': 'surfaces',
         'unnamed': 'pressable',
         'excluded': <String>['bounceable'],
@@ -170,6 +171,7 @@ Map<String, Object?> specFixture() => <String, Object?>{
         <String, Object?>{'name': 'icon'},
       ],
       'variants': <String, Object?>{
+        'source': 'catalogue',
         'axes': <Object?>[
           <String, Object?>{
             'name': 'tone',
