@@ -111,8 +111,14 @@ sealed class StandardValue with Parity {
 
   /// The value as Dart writes it, the tokens it names written through [tokens].
   ///
-  /// Inside a constant, where `const` is already written, set [isInConstant] so that it is not written again.
-  String dartSource({required TokenResolver tokens, bool isInConstant = false});
+  /// Inside a constant, where `const` is already written, set [isInConstant] so that it is not written again. Set
+  /// [isThemeStatic] to read each token through the parts `Theme` holds, as a generated widget does:
+  ///
+  /// ```dart
+  /// const TokenStandard('spacing.small').dartSource(tokens: Spec.current.tokenClassOf); // 'const Spacing().small'
+  /// const TokenStandard('spacing.small').dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'Theme.spacing.small'
+  /// ```
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false});
 
   /// The value as the JSON of a description writes it.
   Object toJson();
@@ -166,7 +172,8 @@ final class NumberStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => StandardValue._number(value);
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      StandardValue._number(value);
 
   @override
   Object toJson() => value;
@@ -187,7 +194,7 @@ final class BoolStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => '$value';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) => '$value';
 
   @override
   Object toJson() => value;
@@ -224,7 +231,8 @@ final class EnumStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => '$type.$value';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      '$type.$value';
 
   @override
   Object toJson() => <String, Object?>{'enum': '$type.$value'};
@@ -327,7 +335,8 @@ final class ColorStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => 'const ${_themeColor()}.color';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      'const ${_themeColor()}.color';
 
   @override
   Object toJson() => <String, Object?>{'color': _toJson()};
@@ -369,7 +378,7 @@ final class BrandStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
       'brandAt(${StandardValue._number(opacity)})';
 
   @override
@@ -400,11 +409,11 @@ final class TokenStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final className = tokens(path) ?? (throw ArgumentError.value(path, 'path', 'is not a known token'));
-    final token = 'const $className().${path.substring(path.lastIndexOf('.') + 1)}';
+    final token = isThemeStatic ? 'Theme.$path' : 'const $className().${path.substring(path.lastIndexOf('.') + 1)}';
     return switch (alpha) {
-      final alpha? => '$token.withValues(alpha: ${alpha.dartSource(tokens: tokens)})',
+      final alpha? => '$token.withValues(alpha: ${alpha.dartSource(tokens: tokens, isThemeStatic: isThemeStatic)})',
       null => token,
     };
   }
@@ -438,7 +447,7 @@ final class DurationStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
       '${StandardValue._const(this, isInConstant: isInConstant)}Duration(milliseconds: $milliseconds)';
 
   @override
@@ -483,7 +492,7 @@ final class CubicStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
       '${StandardValue._const(this, isInConstant: isInConstant)}Cubic(${_points.map(StandardValue._number).join(', ')})';
 
   @override
@@ -524,7 +533,7 @@ final class FontStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     const number = StandardValue._number;
     final font =
         'size: ${number(size)}, weight: FontWeight.w$weight, height: ${number(lineHeight)} / ${number(size)}, '
@@ -573,10 +582,10 @@ final class ShadowStandard with Parity {
     spread: json.optionalNumber('spread') ?? 0,
   );
 
-  String _dartSource(TokenResolver tokens) {
+  String _dartSource(TokenResolver tokens, {required bool isThemeStatic}) {
     const number = StandardValue._number;
     return <String>[
-      'color: ${color.dartSource(tokens: tokens)}',
+      'color: ${color.dartSource(tokens: tokens, isThemeStatic: isThemeStatic)}',
       'offset: const Offset(${number(x)}, ${number(y)})',
       if (blur != 0) 'blurRadius: ${number(blur)}',
       if (spread != 0) 'spreadRadius: ${number(spread)}',
@@ -615,8 +624,8 @@ final class ShadowsStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
-      '<BoxShadow>[${shadows.map((shadow) => 'BoxShadow(${shadow._dartSource(tokens)})').join(', ')}]';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      '<BoxShadow>[${shadows.map((shadow) => 'BoxShadow(${shadow._dartSource(tokens, isThemeStatic: isThemeStatic)})').join(', ')}]';
 
   @override
   Object toJson() => <String, Object?>{
@@ -683,7 +692,7 @@ final class InsetsStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final prefix = StandardValue._const(this, isInConstant: isInConstant);
     const number = StandardValue._number;
     if (_isEven) return '${prefix}EdgeInsets.all(${number(left)})';
@@ -766,12 +775,13 @@ final class ObjectStandard extends StandardValue {
   bool get isConstant => _values.every((value) => value.isConstant);
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final isInner = isInConstant || isConstant;
     final arguments = <String>[
-      for (final value in positional) value.dartSource(tokens: tokens, isInConstant: isInner),
+      for (final value in positional)
+        value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner),
       for (final MapEntry(:key, :value) in fields.entries)
-        '$key: ${value.dartSource(tokens: tokens, isInConstant: isInner)}',
+        '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     final name = constructor == null ? type : '$type.$constructor';
     return '${StandardValue._const(this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
@@ -832,9 +842,11 @@ final class ListStandard extends StandardValue {
   bool get isConstant => items.every((item) => item.isConstant);
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final isInner = isInConstant || isConstant;
-    final values = items.map((item) => item.dartSource(tokens: tokens, isInConstant: isInner)).join(', ');
+    final values = items
+        .map((item) => item.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner))
+        .join(', ');
     return '${StandardValue._const(this, isInConstant: isInConstant)}<$type>[$values]';
   }
 
@@ -914,13 +926,13 @@ final class GradientStandard extends StandardValue {
   bool get isConstant => colors.every((color) => color.isConstant) && fields.values.every((value) => value.isConstant);
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final isInner = isInConstant || isConstant;
     final arguments = <String>[
-      'colors: <Color>[${colors.map((color) => color.dartSource(tokens: tokens, isInConstant: isInner)).join(', ')}]',
+      'colors: <Color>[${colors.map((color) => color.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)).join(', ')}]',
       if (stops.isNotEmpty) 'stops: <double>[${stops.map(StandardValue._number).join(', ')}]',
       for (final MapEntry(:key, :value) in fields.entries)
-        '$key: ${value.dartSource(tokens: tokens, isInConstant: isInner)}',
+        '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     final name = '${kind[0].toUpperCase()}${kind.substring(1)}Gradient';
     return '${StandardValue._const(this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
@@ -962,7 +974,8 @@ final class AssetStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => 'Assets.$path';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      'Assets.$path';
 
   @override
   Object toJson() => <String, Object?>{'asset': path};
@@ -985,7 +998,8 @@ final class IconStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => 'FamilyIcons.$name';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      'FamilyIcons.$name';
 
   @override
   Object toJson() => <String, Object?>{'icon': name};
@@ -1013,11 +1027,12 @@ final class StringStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final getter = key;
     if (arguments.isEmpty) return 'Strings.of(context).$getter';
     final values = <String>[
-      for (final MapEntry(:key, :value) in arguments.entries) '$key: ${value.dartSource(tokens: tokens)}',
+      for (final MapEntry(:key, :value) in arguments.entries)
+        '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic)}',
     ];
     return 'Strings.of(context).$getter(${values.join(', ')})';
   }
@@ -1052,7 +1067,7 @@ final class BindStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => path;
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) => path;
 
   @override
   Object toJson() => <String, Object?>{'bind': path};
@@ -1092,7 +1107,7 @@ final class ActionStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final arguments = <String>[if (isContextPassed) 'context', if (isValuePassed) 'value'].join(', ');
     return '(${isValuePassed ? 'value' : ''}) => provider.$method($arguments)';
   }
@@ -1147,10 +1162,10 @@ final class InstanceStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final arguments = <String>[
       for (final MapEntry(:key, :value) in <String, StandardValue>{...parameters, ...facets}.entries)
-        '$key: ${value.dartSource(tokens: tokens)}',
+        '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic)}',
     ];
     return '$component(${arguments.join(', ')})';
   }
@@ -1200,11 +1215,11 @@ final class ResponsiveStandard extends StandardValue {
   bool get isConstant => values.values.every((value) => value.isConstant);
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final isInner = isInConstant || isConstant;
     final arguments = <String>[
       for (final MapEntry(:key, :value) in values.entries)
-        '$key: ${value.dartSource(tokens: tokens, isInConstant: isInner)}',
+        '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     return '${StandardValue._const(this, isInConstant: isInConstant)}Responsive(${arguments.join(', ')})';
   }
@@ -1250,8 +1265,8 @@ final class ColorRefStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
-      color.dartSource(tokens: tokens, isInConstant: isInConstant);
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      color.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInConstant);
 
   @override
   Object toJson() => <String, Object?>{
@@ -1298,7 +1313,8 @@ final class ImageStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => 'Assets.$asset';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      'Assets.$asset';
 
   @override
   Object toJson() => <String, Object?>{
@@ -1330,7 +1346,8 @@ final class VectorStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => 'Assets.$asset';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      'Assets.$asset';
 
   @override
   Object toJson() => <String, Object?>{'vector': asset};
@@ -1368,7 +1385,7 @@ final class LocalizedStandard extends StandardValue {
   bool get isConstant => key == null;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     if (key case final value?) return 'Strings.of(context).$value';
     final entries = <String>[for (final MapEntry(:key, :value) in texts.entries) "'$key': ${_quote(value)}"];
     return '${StandardValue._const(this, isInConstant: isInConstant)}<String, String>{${entries.join(', ')}}';
@@ -1417,11 +1434,11 @@ final class PerPlatformStandard extends StandardValue {
   bool get isConstant => values.values.every((value) => value.isConstant);
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) {
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     final isInner = isInConstant || isConstant;
     final arguments = <String>[
       for (final MapEntry(:key, :value) in values.entries)
-        '${key.name}: ${value.dartSource(tokens: tokens, isInConstant: isInner)}',
+        '${key.name}: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     return '${StandardValue._const(this, isInConstant: isInConstant)}$type(${arguments.join(', ')})';
   }
@@ -1463,7 +1480,7 @@ final class SizeStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
       '${StandardValue._const(this, isInConstant: isInConstant)}Size(${StandardValue._number(width)}, '
       '${StandardValue._number(height)})';
 
@@ -1498,7 +1515,7 @@ final class PointStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
       '${StandardValue._const(this, isInConstant: isInConstant)}Offset(${StandardValue._number(x)}, '
       '${StandardValue._number(y)})';
 
@@ -1534,7 +1551,7 @@ final class EnumSetStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
       '${StandardValue._const(this, isInConstant: isInConstant)}<$type>[${values.map((value) => '$type.$value').join(', ')}]';
 
   @override
@@ -1563,7 +1580,8 @@ final class FileStandard extends StandardValue {
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => "'$path'";
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      "'$path'";
 
   @override
   Object toJson() => <String, Object?>{'file': path};
@@ -1586,7 +1604,7 @@ final class UnknownStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) =>
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
       throw UnsupportedError('A newer fiber_app_spec writes the value ${jsonEncode(json)}.');
 
   @override
@@ -1610,7 +1628,7 @@ final class CodeStandard extends StandardValue {
   bool get isConstant => false;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false}) => code;
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) => code;
 
   @override
   Object toJson() => <String, Object?>{'code': code};

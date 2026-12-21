@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "fiberApp": "6.2.0",
+  "fiberApp": "7.0.0",
   "platforms": [
     {
       "name": "ios",
@@ -1707,6 +1707,11 @@
           "name": "effects",
           "type": "MotionSpec?",
           "doc": "How the colors and the opacity move from one state to the next."
+        },
+        {
+          "name": "properties",
+          "type": "List<PropertyMotion>?",
+          "doc": "How some looks move on their own time, such as the background faster than the border; a look left out moves with its channel."
         },
         {
           "name": "appear",
@@ -4480,7 +4485,7 @@
       "renamedFrom": [
         "FiberWindowFacet"
       ],
-      "deprecated": "The window is a setting of the app: set it in the window section of app. fiber_app removes this facet in its next major version."
+      "deprecated": "The window is a setting of the app: set it in the window section of app. fiber_app will remove this facet in a later major version."
     },
     {
       "name": "systemBars",
@@ -4545,7 +4550,7 @@
       "renamedFrom": [
         "FiberSystemBarsFacet"
       ],
-      "deprecated": "The system bars of the whole app are settings of the app, in the systemBars section of app; what a screen changes moves to the document of its view. fiber_app removes this facet in its next major version."
+      "deprecated": "The system bars of the whole app are settings of the app, in the systemBars section of app; what a screen changes moves to the document of its view. fiber_app will remove this facet in a later major version."
     }
   ],
   "styles": [
@@ -4794,9 +4799,9 @@
   ],
   "widgets": [
     {
-      "name": "Surface",
+      "name": "RawSurface",
       "kind": "raw",
-      "rawWidget": "Surface",
+      "rawWidget": "RawSurface",
       "style": "SurfaceStyle",
       "families": [
         "mobile",
@@ -4804,7 +4809,7 @@
         "web"
       ],
       "doc": "The one engine that draws a surface from its style: a card, a row of a list, a tile, and later every button of Fiber.",
-      "file": "src/widgets/surface/surface.dart",
+      "file": "src/widgets/surface/raw_surface.dart",
       "slots": [
         {
           "name": "child",
@@ -4941,7 +4946,8 @@
         "scrolledUnder"
       ],
       "renamedFrom": [
-        "FiberSurface"
+        "FiberSurface",
+        "Surface"
       ]
     },
     {
@@ -5010,11 +5016,8 @@
         "focusWithin"
       ],
       "variants": {
-        "themePart": "surfaces",
-        "unnamed": "pressable",
-        "excluded": [
-          "bounceable"
-        ]
+        "source": "catalogue",
+        "unnamed": "pressable"
       }
     },
     {
@@ -5078,11 +5081,8 @@
         "focusWithin"
       ],
       "variants": {
-        "themePart": "surfaces",
-        "unnamed": "bounceable",
-        "excluded": [
-          "pressable"
-        ]
+        "source": "catalogue",
+        "unnamed": "bounceable"
       }
     },
     {
@@ -5170,7 +5170,7 @@
         "selected"
       ],
       "variants": {
-        "themePart": "buttons"
+        "source": "catalogue"
       }
     },
     {
@@ -5248,20 +5248,20 @@
         "selected"
       ],
       "variants": {
-        "themePart": "buttons"
+        "source": "catalogue"
       }
     },
     {
       "name": "Spinner",
-      "kind": "raw",
-      "rawWidget": "Spinner",
+      "kind": "themed",
+      "rawWidget": "RawSpinner",
       "families": [
         "mobile",
         "desktop",
         "web"
       ],
       "doc": "A loader that turns while something is under way, such as the action of a button, drawn by Fiber in any kind of LoaderKind.",
-      "file": "src/widgets/loader/spinner.dart",
+      "file": "src/widgets/loader/raw_spinner.dart",
       "parameters": [
         {
           "name": "kind",
@@ -5323,8 +5323,17 @@
           "name": "semanticLabel",
           "type": "String?",
           "doc": "What a screen reader says of the loader."
+        },
+        {
+          "name": "isEssential",
+          "type": "bool",
+          "doc": "Whether the spinner keeps turning, slower, when the system asks for less motion, as a loader that tells that something is under way must; it stands still when false.",
+          "default": true
         }
-      ]
+      ],
+      "variants": {
+        "source": "catalogue"
+      }
     },
     {
       "name": "Switch",
@@ -5379,7 +5388,7 @@
         "checked"
       ],
       "variants": {
-        "themePart": "switches"
+        "source": "catalogue"
       }
     },
     {
@@ -5442,7 +5451,7 @@
         "checked"
       ],
       "variants": {
-        "themePart": "checkboxes"
+        "source": "catalogue"
       }
     },
     {
@@ -5498,7 +5507,7 @@
         "selected"
       ],
       "variants": {
-        "themePart": "radios"
+        "source": "catalogue"
       }
     },
     {
@@ -5561,7 +5570,300 @@
         "selected"
       ],
       "variants": {
-        "themePart": "segmentedControls"
+        "source": "catalogue"
+      }
+    },
+    {
+      "name": "Icon",
+      "kind": "themed",
+      "rawWidget": "RawIcon",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "An icon drawn with the glyph of the system the app runs on, at a size and in a color the app gives.",
+      "file": "src/widgets/icon/raw_icon.dart",
+      "parameters": [
+        {
+          "name": "size",
+          "type": "double?",
+          "doc": "The side of the square of the icon, in logical pixels."
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of the icon."
+        },
+        {
+          "name": "semanticLabel",
+          "type": "String?",
+          "doc": "What a screen reader says of the icon; nothing when null, for an icon beside a text that says it already."
+        },
+        {
+          "name": "isScaleUsed",
+          "type": "bool",
+          "doc": "Whether the glyph grows by its measured scale; when false, it is drawn as its font draws it.",
+          "default": true
+        },
+        {
+          "name": "animation",
+          "type": "IconAnimation?",
+          "doc": "How the icon moves when [animateOn] changes; it stays still when null."
+        },
+        {
+          "name": "animateOn",
+          "type": "Object?",
+          "doc": "The value that plays [animation] each time it changes, such as `isLiked` or a count."
+        }
+      ],
+      "variants": {
+        "source": "icons",
+        "parameter": "icon"
+      }
+    },
+    {
+      "name": "Gap",
+      "kind": "themed",
+      "rawWidget": "RawGap",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "An empty space of [extent] logical pixels between two widgets of a column, or of a row with [axis] set to [Axis.horizontal].",
+      "file": "src/widgets/layout/raw_gap.dart",
+      "parameters": [
+        {
+          "name": "axis",
+          "type": "Axis?",
+          "doc": "The direction the space runs along: down a column when null."
+        }
+      ],
+      "variants": {
+        "source": "tokens",
+        "tokens": "spacing",
+        "parameter": "extent"
+      }
+    },
+    {
+      "name": "Separator",
+      "kind": "themed",
+      "rawWidget": "RawSeparator",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A thin line of [color] with [space] on each side, to split a form, a list or a page into parts.",
+      "file": "src/widgets/layout/raw_separator.dart",
+      "parameters": [
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of the line."
+        },
+        {
+          "name": "thickness",
+          "type": "double?",
+          "doc": "The thickness of the line, in logical pixels."
+        },
+        {
+          "name": "indent",
+          "type": "double?",
+          "doc": "The space left empty before the start of the line."
+        },
+        {
+          "name": "endIndent",
+          "type": "double?",
+          "doc": "The space left empty after the end of the line."
+        },
+        {
+          "name": "axis",
+          "type": "Axis?",
+          "doc": "The direction of the list the line splits: down a column when null."
+        }
+      ],
+      "variants": {
+        "source": "tokens",
+        "tokens": "spacing",
+        "parameter": "space"
+      }
+    },
+    {
+      "name": "Text",
+      "kind": "themed",
+      "rawWidget": "RawText",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A text in a style the app gives, which can be cut to a number of characters or open on a tap when it is long.",
+      "file": "src/widgets/text/raw_text.dart",
+      "content": [
+        {
+          "name": "data",
+          "type": "String",
+          "doc": "The text to show.",
+          "isRequired": true,
+          "isPositional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of the text."
+        },
+        {
+          "name": "textAlign",
+          "type": "TextAlign?",
+          "doc": "How the lines align, the start of the line when null."
+        },
+        {
+          "name": "overflow",
+          "type": "TextOverflow?",
+          "doc": "How a text too long for its lines ends."
+        },
+        {
+          "name": "maxLines",
+          "type": "int?",
+          "doc": "The most lines the text takes, no limit when null."
+        },
+        {
+          "name": "decoration",
+          "type": "TextDecoration?",
+          "doc": "A line drawn with the text, such as an underline."
+        },
+        {
+          "name": "maxLength",
+          "type": "int?",
+          "doc": "The most characters shown, no limit when null."
+        },
+        {
+          "name": "readMore",
+          "type": "ReadMore?",
+          "doc": "How a long text opens on a tap, instead of being cut."
+        },
+        {
+          "name": "readMoreColor",
+          "type": "Color?",
+          "doc": "The color of the button of [readMore]."
+        }
+      ],
+      "variants": {
+        "source": "tokens",
+        "tokens": "fonts",
+        "parameter": "style"
+      }
+    },
+    {
+      "name": "RichText",
+      "kind": "themed",
+      "rawWidget": "RawRichText",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A line of text made of [items], each with its own style, color, icon or action, in a style the app gives.",
+      "file": "src/widgets/text/raw_rich_text.dart",
+      "content": [
+        {
+          "name": "items",
+          "type": "List<RichTextItem>",
+          "doc": "The pieces of the line, in order; two are joined by a space.",
+          "isRequired": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of a piece with no action."
+        },
+        {
+          "name": "linkColor",
+          "type": "Color?",
+          "doc": "The color of a piece with an action."
+        },
+        {
+          "name": "textAlign",
+          "type": "TextAlign?",
+          "doc": "How the lines align, the start of the line when null."
+        },
+        {
+          "name": "iconSpacing",
+          "type": "double?",
+          "doc": "The space between the icon of a piece and its text, the one Fiber leaves when null."
+        }
+      ],
+      "variants": {
+        "source": "tokens",
+        "tokens": "fonts",
+        "parameter": "style"
+      }
+    },
+    {
+      "name": "LinkText",
+      "kind": "themed",
+      "rawWidget": "RawLinkText",
+      "families": [
+        "mobile",
+        "desktop",
+        "web"
+      ],
+      "doc": "A text that works as a link, in a style and a color the app gives: a tap runs [onTap], after a brief vibration, and, on desktop and the web, the pointer becomes a hand over it.",
+      "file": "src/widgets/text/raw_link_text.dart",
+      "content": [
+        {
+          "name": "data",
+          "type": "String",
+          "doc": "The text to show.",
+          "isRequired": true,
+          "isPositional": true
+        }
+      ],
+      "parameters": [
+        {
+          "name": "onTap",
+          "type": "VoidCallback",
+          "doc": "Called on a tap.",
+          "isRequired": true
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of the link."
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether a tap runs [onTap]; a disabled link is drawn at half opacity.",
+          "default": true
+        },
+        {
+          "name": "textAlign",
+          "type": "TextAlign?",
+          "doc": "How the lines align, the start of the line when null."
+        },
+        {
+          "name": "decoration",
+          "type": "TextDecoration?",
+          "doc": "A line drawn with the text, such as an underline."
+        },
+        {
+          "name": "isHapticFeedbackOn",
+          "type": "bool",
+          "doc": "Whether a tap makes the device vibrate briefly.",
+          "default": true
+        }
+      ],
+      "variants": {
+        "source": "tokens",
+        "tokens": "fonts",
+        "parameter": "style"
       }
     }
   ],
@@ -5570,7 +5872,7 @@
       "name": "colors",
       "className": "Colors",
       "baseClass": "BaseColors",
-      "file": "lib/src/common/theme/colors.dart",
+      "file": "lib/gen/theme/colors.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -5900,7 +6202,7 @@
       "name": "fonts",
       "className": "Fonts",
       "baseClass": "BaseFonts",
-      "file": "lib/src/common/theme/fonts.dart",
+      "file": "lib/gen/theme/fonts.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6482,7 +6784,7 @@
       "name": "interaction",
       "className": "Interaction",
       "baseClass": "BaseInteraction",
-      "file": "lib/src/common/theme/interaction.dart",
+      "file": "lib/gen/theme/interaction.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6532,7 +6834,7 @@
       "name": "spacing",
       "className": "Spacing",
       "baseClass": "BaseSpacing",
-      "file": "lib/src/common/theme/spacing.dart",
+      "file": "lib/gen/theme/spacing.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6606,7 +6908,7 @@
       "name": "radii",
       "className": "Radii",
       "baseClass": "BaseRadii",
-      "file": "lib/src/common/theme/radii.dart",
+      "file": "lib/gen/theme/radii.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6650,7 +6952,7 @@
       "name": "borders",
       "className": "Borders",
       "baseClass": "BaseBorders",
-      "file": "lib/src/common/theme/borders.dart",
+      "file": "lib/gen/theme/borders.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6692,7 +6994,7 @@
       "name": "shadows",
       "className": "Shadows",
       "baseClass": "BaseShadows",
-      "file": "lib/src/common/theme/shadows.dart",
+      "file": "lib/gen/theme/shadows.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6828,7 +7130,7 @@
       "name": "opacities",
       "className": "Opacities",
       "baseClass": "BaseOpacities",
-      "file": "lib/src/common/theme/opacities.dart",
+      "file": "lib/gen/theme/opacities.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -6877,7 +7179,7 @@
       "name": "sizes",
       "className": "Sizes",
       "baseClass": "BaseSizes",
-      "file": "lib/src/common/theme/sizes.dart",
+      "file": "lib/gen/theme/sizes.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -7016,7 +7318,7 @@
       "name": "durations",
       "className": "Durations",
       "baseClass": "BaseDurations",
-      "file": "lib/src/common/theme/durations.dart",
+      "file": "lib/gen/theme/durations.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -7091,7 +7393,7 @@
       "name": "easings",
       "className": "Easings",
       "baseClass": "BaseEasings",
-      "file": "lib/src/common/theme/easings.dart",
+      "file": "lib/gen/theme/easings.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -7230,7 +7532,7 @@
       "name": "layout",
       "className": "Layout",
       "baseClass": "BaseLayout",
-      "file": "lib/src/common/theme/layout.dart",
+      "file": "lib/gen/theme/layout.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -7267,7 +7569,7 @@
       "name": "transitions",
       "className": "Transitions",
       "baseClass": "BaseTransitions",
-      "file": "lib/src/common/theme/transitions.dart",
+      "file": "lib/gen/theme/transitions.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -7301,7 +7603,7 @@
       "name": "springs",
       "className": "Springs",
       "baseClass": "BaseSprings",
-      "file": "lib/src/common/theme/springs.dart",
+      "file": "lib/gen/theme/springs.g.dart",
       "families": [
         "mobile",
         "desktop",
@@ -7567,7 +7869,8 @@
       ],
       "renamedFrom": [
         "FiberSurfaces"
-      ]
+      ],
+      "deprecated": "fiber_app 7 has no parts of styles: the widget catalogue of the Fiber CLI gives the variants of each widget, written as private styles in its file of lib/gen/widgets/. Removed in 2.0.0."
     },
     {
       "name": "buttons",
@@ -10714,7 +11017,8 @@
             }
           }
         }
-      ]
+      ],
+      "deprecated": "fiber_app 7 has no parts of styles: the widget catalogue of the Fiber CLI gives the variants of each widget, written as private styles in its file of lib/gen/widgets/. Removed in 2.0.0."
     },
     {
       "name": "switches",
@@ -11589,7 +11893,8 @@
             }
           }
         }
-      ]
+      ],
+      "deprecated": "fiber_app 7 has no parts of styles: the widget catalogue of the Fiber CLI gives the variants of each widget, written as private styles in its file of lib/gen/widgets/. Removed in 2.0.0."
     },
     {
       "name": "checkboxes",
@@ -12647,7 +12952,8 @@
             }
           }
         }
-      ]
+      ],
+      "deprecated": "fiber_app 7 has no parts of styles: the widget catalogue of the Fiber CLI gives the variants of each widget, written as private styles in its file of lib/gen/widgets/. Removed in 2.0.0."
     },
     {
       "name": "radios",
@@ -13476,7 +13782,8 @@
             }
           }
         }
-      ]
+      ],
+      "deprecated": "fiber_app 7 has no parts of styles: the widget catalogue of the Fiber CLI gives the variants of each widget, written as private styles in its file of lib/gen/widgets/. Removed in 2.0.0."
     },
     {
       "name": "segmentedControls",
@@ -14623,7 +14930,8 @@
             }
           }
         }
-      ]
+      ],
+      "deprecated": "fiber_app 7 has no parts of styles: the widget catalogue of the Fiber CLI gives the variants of each widget, written as private styles in its file of lib/gen/widgets/. Removed in 2.0.0."
     }
   ],
   "values": [
@@ -17179,6 +17487,31 @@
       ]
     },
     {
+      "name": "PropertyMotion",
+      "kind": "data",
+      "doc": "How one look of a widget moves, apart from the channel of `MotionFacet` it belongs to, such as a background that changes fast while the border takes its time.",
+      "file": "src/widgets/effect/motion/property_motion.dart",
+      "fields": [
+        {
+          "name": "property",
+          "type": "AnimatedProperty",
+          "doc": "The look that moves.",
+          "isRequired": true
+        },
+        {
+          "name": "motion",
+          "type": "MotionSpec",
+          "doc": "How it moves; the reverse fields of a `TimingMotion` give the way out of [states].",
+          "isRequired": true
+        },
+        {
+          "name": "states",
+          "type": "List<StyleState>?",
+          "doc": "The states whose entry and exit move this way, or null for every change of state."
+        }
+      ]
+    },
+    {
       "name": "TransitionValues",
       "kind": "data",
       "doc": "How a widget looks when it starts to appear or ends disappearing: faded, smaller, moved, blurred or turned.",
@@ -18314,6 +18647,190 @@
       ]
     },
     {
+      "name": "Segment",
+      "kind": "data",
+      "doc": "A segment of a segmented control: its label, and an icon and a tooltip when given.",
+      "file": "src/widgets/control/segment.dart",
+      "fields": [
+        {
+          "name": "label",
+          "type": "String",
+          "doc": "The text of the segment, which a screen reader reads even when an icon shows alone.",
+          "isRequired": true
+        },
+        {
+          "name": "icon",
+          "type": "Widget?",
+          "doc": "The icon before the label."
+        },
+        {
+          "name": "tooltip",
+          "type": "String?",
+          "doc": "A text shown next to the segment while the mouse rests on it, on a computer and in a browser only."
+        }
+      ]
+    },
+    {
+      "name": "IconAnimation",
+      "kind": "data",
+      "doc": "How an icon moves when the value it follows changes.",
+      "file": "src/widgets/icon/icon_animation.dart",
+      "fields": [
+        {
+          "name": "motion",
+          "type": "IconMotion",
+          "doc": "The way the icon moves."
+        },
+        {
+          "name": "duration",
+          "type": "Duration",
+          "doc": "How long one play takes."
+        },
+        {
+          "name": "isRepeating",
+          "type": "bool",
+          "doc": "Whether the animation plays again and again for as long as the icon is given it, instead of once each time the value it follows changes. Only a pulse repeats."
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of the burst of [IconAnimation.particles], or null for the color of the icon."
+        }
+      ]
+    },
+    {
+      "name": "ReadMore",
+      "kind": "sealed",
+      "doc": "How a long `RawText` opens on a tap instead of being cut.",
+      "file": "src/widgets/text/read_more.dart",
+      "variants": [
+        {
+          "name": "InlineReadMore",
+          "constructor": "inline",
+          "doc": "A [ReadMore.inline]: the last closed line ends with [more], the open text with [less].",
+          "fields": [
+            {
+              "name": "more",
+              "type": "String",
+              "doc": "The words of the button that opens the text, such as \"Read more\".",
+              "isRequired": true
+            },
+            {
+              "name": "less",
+              "type": "String",
+              "doc": "The words that close the text once open, such as \"Read less\".",
+              "isRequired": true
+            },
+            {
+              "name": "maxLines",
+              "type": "int",
+              "doc": "The most lines shown while the text is closed.",
+              "default": 4
+            },
+            {
+              "name": "duration",
+              "type": "Duration",
+              "doc": "The time the text takes to open or to close.",
+              "default": {
+                "code": "const Duration(milliseconds: 250)"
+              }
+            }
+          ]
+        },
+        {
+          "name": "FadeReadMore",
+          "constructor": "fade",
+          "doc": "A [ReadMore.fade]: the last closed lines fade out above the button.",
+          "fields": [
+            {
+              "name": "more",
+              "type": "String",
+              "doc": "The words of the button that opens the text, such as \"Read more\".",
+              "isRequired": true
+            },
+            {
+              "name": "maxLines",
+              "type": "int",
+              "doc": "The most lines shown while the text is closed.",
+              "default": 4
+            },
+            {
+              "name": "alignment",
+              "type": "ReadMoreAlignment",
+              "doc": "Where the button sits under the text.",
+              "default": "start"
+            },
+            {
+              "name": "duration",
+              "type": "Duration",
+              "doc": "The time the text takes to open or to close.",
+              "default": {
+                "code": "const Duration(milliseconds: 250)"
+              }
+            },
+            {
+              "name": "button",
+              "type": "ReadMoreButton?",
+              "doc": "The widget shown instead of the words of [more], `null` for the words."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RichTextItem",
+      "kind": "data",
+      "doc": "One piece of a [RawRichText]: a text, and, when it needs them, its own style, color, icon or action.",
+      "file": "src/widgets/text/raw_rich_text.dart",
+      "fields": [
+        {
+          "name": "text",
+          "type": "String",
+          "doc": "The text of the piece.",
+          "isRequired": true,
+          "isPositional": true
+        },
+        {
+          "name": "style",
+          "type": "TextStyle?",
+          "doc": "The style of the piece, such as another font of the theme, the style of the line when null."
+        },
+        {
+          "name": "color",
+          "type": "Color?",
+          "doc": "The color of the text and of the icon; when null, the link color of the line for a piece with an [onTap], its text color otherwise."
+        },
+        {
+          "name": "icon",
+          "type": "FamilyIcon?",
+          "doc": "An icon beside the text, at 0.7 of the size of its font, drawn with the glyph of the system the app runs on; none when null."
+        },
+        {
+          "name": "iconPosition",
+          "type": "RichTextIconPosition",
+          "doc": "The side of the text the [icon] sits on.",
+          "default": "left"
+        },
+        {
+          "name": "onTap",
+          "type": "VoidCallback?",
+          "doc": "Called on a tap, which makes the piece a link; none when null."
+        },
+        {
+          "name": "isEnabled",
+          "type": "bool",
+          "doc": "Whether a tap runs [onTap]. A disabled link with no [color] of its own is drawn at half opacity.",
+          "default": true
+        },
+        {
+          "name": "isHapticFeedbackOn",
+          "type": "bool",
+          "doc": "Whether a tap makes the device vibrate briefly.",
+          "default": true
+        }
+      ]
+    },
+    {
       "name": "ThemeFontFamily",
       "kind": "extended",
       "doc": "What the theme takes as a font family: a `FontFamily`, the font of the system or one of Google Fonts, or a font the app ships in `assets/fonts/`, as the getter `fiber assets` writes for it.",
@@ -19046,6 +19563,12 @@
       ]
     },
     {
+      "name": "FamilyIcon",
+      "kind": "extended",
+      "doc": "An icon with a glyph for each system of a family of devices, which `RawIcon` draws.",
+      "file": "src/widgets/icon/family_icon.dart"
+    },
+    {
       "name": "ContextCondition",
       "kind": "data",
       "doc": "When a value given for a context applies: every field set must match, and a field left null matches any context.",
@@ -19251,6 +19774,10 @@
       "editor": "radius"
     },
     {
+      "name": "ReadMoreButton",
+      "kind": "external"
+    },
+    {
       "name": "Rect",
       "kind": "external",
       "editor": "rect"
@@ -19281,6 +19808,10 @@
       "editor": "verticalAlignment"
     },
     {
+      "name": "TextDecoration",
+      "kind": "external"
+    },
+    {
       "name": "TextHeightBehavior",
       "kind": "external",
       "editor": "textHeightBehavior"
@@ -19309,30 +19840,6 @@
       "name": "Widget",
       "kind": "external",
       "editor": "slot"
-    },
-    {
-      "name": "Segment",
-      "kind": "data",
-      "doc": "A segment of a segmented control: its label, and an icon and a tooltip when given.",
-      "file": "src/widgets/control/segment.dart",
-      "fields": [
-        {
-          "name": "label",
-          "type": "String",
-          "doc": "The text of the segment, which a screen reader reads even when an icon shows alone.",
-          "isRequired": true
-        },
-        {
-          "name": "icon",
-          "type": "Widget?",
-          "doc": "The icon before the label."
-        },
-        {
-          "name": "tooltip",
-          "type": "String?",
-          "doc": "A text shown next to the segment while the mouse rests on it, on a computer and in a browser only."
-        }
-      ]
     }
   ],
   "enums": [
@@ -22112,6 +22619,198 @@
       ]
     },
     {
+      "name": "AnimatedProperty",
+      "origin": "fiber",
+      "doc": "A look of a widget that can move on its own time, set by a `PropertyMotion`.",
+      "file": "src/widgets/effect/motion/animated_property.dart",
+      "values": [
+        {
+          "name": "fill",
+          "doc": "The paint of the background."
+        },
+        {
+          "name": "borderColor",
+          "doc": "The colors of the border."
+        },
+        {
+          "name": "borderWidth",
+          "doc": "The widths of the border."
+        },
+        {
+          "name": "foreground",
+          "doc": "The color of the text and the icons, and the style of the text."
+        },
+        {
+          "name": "shadow",
+          "doc": "The shadows around the widget."
+        },
+        {
+          "name": "opacity",
+          "doc": "The opacity of the widget."
+        },
+        {
+          "name": "transform",
+          "doc": "The scale, the turn and the move of the widget."
+        },
+        {
+          "name": "shape",
+          "doc": "The outline of the widget."
+        }
+      ]
+    },
+    {
+      "name": "StyleState",
+      "origin": "fiber",
+      "doc": "A state a widget can be in, which changes how it looks.",
+      "file": "src/widgets/style/state/style_state.dart",
+      "values": [
+        {
+          "name": "disabled",
+          "doc": "The widget does not answer, such as a button with no action."
+        },
+        {
+          "name": "readOnly",
+          "doc": "The widget shows its value, which can be selected and copied but not changed, such as a locked field; it can still be focused and hovered."
+        },
+        {
+          "name": "loading",
+          "doc": "The widget runs an action and waits for its end."
+        },
+        {
+          "name": "skeleton",
+          "doc": "The content of the widget is not loaded yet, and a placeholder stands in its place."
+        },
+        {
+          "name": "dropRejected",
+          "doc": "Something dragged over the widget would be refused if dropped there."
+        },
+        {
+          "name": "dragOver",
+          "doc": "Something dragged over the widget would be taken if dropped there."
+        },
+        {
+          "name": "dragged",
+          "doc": "The widget follows a drag."
+        },
+        {
+          "name": "longPressed",
+          "doc": "The widget is held down for longer than a long press."
+        },
+        {
+          "name": "pressed",
+          "doc": "The widget is held down by a finger, a mouse button or a key."
+        },
+        {
+          "name": "focusVisible",
+          "doc": "The widget has the focus and shows it, because the keyboard or a remote moves the focus; such a widget is [focused] too. A focus ring reads this state."
+        },
+        {
+          "name": "focused",
+          "doc": "The widget has the focus, however it got it: a tap, a click or the keyboard. The border of a field reads this state."
+        },
+        {
+          "name": "focusWithin",
+          "doc": "A widget inside this one has the focus, such as the text inside the box of a field."
+        },
+        {
+          "name": "highlighted",
+          "doc": "The widget is the active choice of a list the arrow keys move through, such as an option of a menu, while the focus stays on the list."
+        },
+        {
+          "name": "hovered",
+          "doc": "The mouse rests over the widget."
+        },
+        {
+          "name": "scrolledUnder",
+          "doc": "Content scrolls under the widget, such as a bar at the top of a list."
+        },
+        {
+          "name": "stuck",
+          "doc": "The widget sticks to an edge of its scrolling area, such as a section header held at the top."
+        },
+        {
+          "name": "snapped",
+          "doc": "The widget is the one its scrolling area settled on, such as the centered card of a carousel."
+        },
+        {
+          "name": "atScrollStart",
+          "doc": "The scrolling area of the widget is at its start, with nothing before."
+        },
+        {
+          "name": "atScrollEnd",
+          "doc": "The scrolling area of the widget is at its end, with nothing after."
+        },
+        {
+          "name": "scrolled",
+          "doc": "The scrolling area of the widget has moved away from its start."
+        },
+        {
+          "name": "windowInactive",
+          "doc": "The window of the app is not the one in front, on a computer or in a browser, such as a list whose selection turns grey."
+        },
+        {
+          "name": "keyboardVisible",
+          "doc": "The keyboard of the screen is shown."
+        },
+        {
+          "name": "editMode",
+          "doc": "The list of the widget is being edited, its rows showing their handles and checkboxes."
+        },
+        {
+          "name": "error",
+          "doc": "The value of the widget is wrong, such as a field that failed its check."
+        },
+        {
+          "name": "warning",
+          "doc": "The value of the widget is accepted but needs care, such as a weak password."
+        },
+        {
+          "name": "success",
+          "doc": "The value of the widget passed its check, such as a field checked by the server."
+        },
+        {
+          "name": "indeterminate",
+          "doc": "The value of the widget is neither on nor off, such as a checkbox for a group partly checked."
+        },
+        {
+          "name": "checked",
+          "doc": "The widget is checked, such as a checkbox, or an item of a menu with a check mark that may be [selected] too."
+        },
+        {
+          "name": "selected",
+          "doc": "The widget is picked, such as a chip, a segment or a row."
+        },
+        {
+          "name": "rangeStart",
+          "doc": "The widget starts a range, such as the first night of a stay."
+        },
+        {
+          "name": "rangeEnd",
+          "doc": "The widget ends a range, such as the last night of a stay."
+        },
+        {
+          "name": "inRange",
+          "doc": "The widget lies inside a range, between its start and its end."
+        },
+        {
+          "name": "current",
+          "doc": "The widget is the current one of a set, such as today in a calendar, the page shown in a navigation or the step reached in a stepper."
+        },
+        {
+          "name": "open",
+          "doc": "The widget is open, such as an expanded section or a menu shown."
+        },
+        {
+          "name": "empty",
+          "doc": "The widget holds no value yet, such as a field with nothing typed."
+        },
+        {
+          "name": "visited",
+          "doc": "The widget leads where the user has already been, such as a link followed."
+        }
+      ]
+    },
+    {
       "name": "TooltipTrigger",
       "origin": "fiber",
       "doc": "What shows the tooltip of a widget.",
@@ -22381,6 +23080,66 @@
       ],
       "renamedFrom": [
         "FiberValueIndicatorVisibility"
+      ]
+    },
+    {
+      "name": "IconMotion",
+      "origin": "fiber",
+      "doc": "The ways an icon can move, one per constructor of [IconAnimation].",
+      "file": "src/widgets/icon/icon_animation.dart",
+      "values": [
+        {
+          "name": "pop",
+          "doc": "The icon grows, dips below its size and settles, like a press."
+        },
+        {
+          "name": "pulse",
+          "doc": "The icon swells and fades a little, then comes back."
+        },
+        {
+          "name": "flip",
+          "doc": "The icon turns around its vertical axis, and shows its new glyph from the middle of the turn."
+        },
+        {
+          "name": "particles",
+          "doc": "A ring and two rings of dots burst out around the icon."
+        }
+      ]
+    },
+    {
+      "name": "ReadMoreAlignment",
+      "origin": "fiber",
+      "doc": "Where the button of a [ReadMore.fade] sits under the text, at the start or at the end of the line as the language reads.",
+      "file": "src/widgets/text/read_more.dart",
+      "values": [
+        {
+          "name": "start",
+          "doc": "At the start of the line: on the left in English."
+        },
+        {
+          "name": "center",
+          "doc": "In the middle of the line."
+        },
+        {
+          "name": "end",
+          "doc": "At the end of the line: on the right in English."
+        }
+      ]
+    },
+    {
+      "name": "RichTextIconPosition",
+      "origin": "fiber",
+      "doc": "Which side of its text the icon of a [RichTextItem] sits on.",
+      "file": "src/widgets/text/raw_rich_text.dart",
+      "values": [
+        {
+          "name": "left",
+          "doc": "Before the text."
+        },
+        {
+          "name": "right",
+          "doc": "After the text."
+        }
       ]
     },
     {

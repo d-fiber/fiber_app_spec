@@ -188,9 +188,9 @@ final class Labels {
   write('lib/src/values/twice_a.dart', 'enum Twice { a }\n');
   write('lib/src/values/twice_b.dart', 'enum Twice { b }\n');
   write('lib/src/values/untyped.dart', 'typedef Untyped = int;\n');
-  write('lib/src/surface/surface.dart', '''
+  write('lib/src/surface/raw_surface.dart', '''
 /// The one engine that draws a surface.
-final class Surface extends StatelessWidget {
+final class RawSurface extends StatelessWidget {
   /// The content.
   final Widget child;
 
@@ -199,39 +199,20 @@ final class Surface extends StatelessWidget {
 
   final SurfaceStyle? style;
 
-  const Surface({super.key, required this.child, this.onTap, this.style, untyped});
+  const RawSurface({super.key, required this.child, this.onTap, this.style, untyped});
 }
 ''');
   write('lib/src/interaction/raw_pressable.dart', '''
 /// A surface that answers a tap.
 final class RawPressable extends StatelessWidget {
-  const RawPressable();
+  final String label;
+
+  final Widget child;
+
+  final bool isEnabled;
+
+  const RawPressable(this.label, {required this.child, this.isEnabled = true});
 }
-''');
-  write('lib/src/tooling/themed_widgets.dart', r'''
-const List<WidgetParameter> _common = <WidgetParameter>[
-  WidgetParameter(name: 'child', type: 'Widget', isRequired: true, docs: 'The content.\n\nMore.'),
-];
-
-const StyledWidget pressable = StyledWidget(
-  name: 'Pressable',
-  fiberWidget: 'RawPressable',
-  part: 'BaseSurfaces',
-  style: 'SurfaceStyle',
-  widgetGetter: 'pressable',
-  reservedGetters: <String>['bounceable'],
-  positional: WidgetParameter(name: 'label', type: 'String', docs: 'The label.', isRequired: true),
-  parameters: <WidgetParameter>[
-    ..._common,
-    WidgetParameter(name: 'isEnabled', type: 'bool', docs: 'Whether it answers.', flagDefault: 'true'),
-    WidgetParameter(name: 'mode', type: 'StrokeStyle', docs: '', flagDefault: 'StrokeStyle.solid'),
-    unknownParameter,
-  ],
-);
-
-const int notAWidget = 1;
-
-final other = Other(name: 'Pressable');
 ''');
   write('lib/src/theme/base_colors.dart', '''
 abstract base class BaseColors {

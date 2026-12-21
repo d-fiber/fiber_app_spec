@@ -18,6 +18,10 @@
           "href": "/format"
         },
         {
+          "title": "The widget catalogue",
+          "href": "/catalogue"
+        },
+        {
           "title": "Adding a widget or a field",
           "href": "/changes"
         }

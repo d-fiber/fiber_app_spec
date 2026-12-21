@@ -70,4 +70,17 @@ enum SpecProblemCode {
 
   /// A setting names a native target the description does not declare.
   unknownTarget,
+
+  /// The catalogue writes a duration or a curve by hand where it must name a token of the theme, so that a change of
+  /// the theme moves every animation.
+  literalMotion,
+
+  /// The catalogue builds a part of the theme, such as `const Spacing()`, where it must read it through `Theme`.
+  partInstance,
+
+  /// The catalogue names a variant a widget does not have, or gives variants to a widget that takes them elsewhere.
+  unknownVariant,
+
+  /// The catalogue gives no value to a token of the theme on a family that has it.
+  missingValue,
 }

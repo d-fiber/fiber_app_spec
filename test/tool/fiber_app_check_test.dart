@@ -99,22 +99,17 @@ void main() {
       expect(border.fieldNamed('style')!.defaultValue, const EnumDefault('solid'));
       expect(spec.facetNamed('pointer')!.families, <PlatformFamily>[PlatformFamily.desktop, PlatformFamily.web]);
       expect(spec.styles.single.facets, <String>['border', 'pointer']);
-      expect(spec.widgets.map((widget) => widget.name), <String>['Surface', 'Pressable']);
-      final surface = spec.widgetNamed('Surface')!;
+      expect(spec.widgets.map((widget) => widget.name), <String>['RawSurface', 'Pressable']);
+      final surface = spec.widgetNamed('RawSurface')!;
+      expect(surface.kind, WidgetKind.raw);
+      expect(surface.file, 'src/surface/raw_surface.dart');
       expect(surface.slots.map((field) => field.name), <String>['child']);
       expect(surface.parameters.map((field) => field.name), <String>['onTap']);
       final pressable = spec.widgetNamed('Pressable')!;
-      expect(pressable.slots.single.doc, 'The content.');
-      final label = pressable.parameters.first;
-      expect('${label.name} ${label.isRequired} ${label.isPositional}', 'label true true');
-      expect(pressable.parameters.skip(1).map((field) => field.defaultValue), const <SpecDefault>[
-        BoolDefault(true),
-        EnumDefault('solid'),
-      ]);
-      expect(
-        pressable.variants,
-        const WidgetVariantsSpec(themePart: 'surfaces', unnamed: 'pressable', excluded: <String>['bounceable']),
-      );
+      expect(pressable.kind, WidgetKind.themed);
+      expect(pressable.doc, 'A surface that answers a tap.');
+      expect(pressable.file, 'src/interaction/raw_pressable.dart');
+      expect(pressable.variants, const WidgetVariantsSpec(unnamed: 'pressable'));
       final fill = spec.valueNamed('Fill')!;
       expect(fill.kind, ValueKind.sealed);
       expect(fill.variants.map((variant) => '${variant.name}:${variant.constructor}'), <String>[
@@ -155,7 +150,7 @@ void main() {
         'FacetKind.wrong names its parameter "other".',
         'FacetKind.wrong lists the fields [missing], but WrongFacet has [isOn].',
         'No mixin is marked @FacetMixin(FacetKind.lonely).',
-        'The parameter untyped of Surface has no type.',
+        'The parameter untyped of RawSurface has no type.',
         'The widget RawBounceable is not found once.',
         'Twice is declared in src/values/twice_a.dart and src/values/twice_b.dart.',
       ]);
@@ -220,10 +215,43 @@ void main() {
         ],
       );
       expect(spec.styleNamed('SurfaceStyle')!.isComposed, isTrue);
-      expect(spec.widgets.map((widget) => widget.name), <String>['Surface']);
+      expect(spec.widgets.map((widget) => widget.name), <String>['RawSurface']);
       expect(spec.themeParts, const <ThemePartSpec>[_colors]);
       expect(spec.valueNamed('Color')!.doc, 'A color.');
       expect(spec.enumNamed('MouseCursor')!.origin, EnumOrigin.external);
+    });
+
+    test('checks what a generated widget takes against its raw widget', () {
+      // Arrange
+      const curated = Spec(
+        fiberApp: '2.0.0',
+        states: StatesSpec(inLayer: <String>[], layers: <String>[]),
+        widgets: <WidgetSpec>[
+          WidgetSpec(
+            name: 'Pressable',
+            rawWidget: 'RawPressable',
+            kind: WidgetKind.themed,
+            families: _all,
+            slots: <SlotSpec>[SlotSpec(name: 'child', isRequired: true)],
+            content: <FieldSpec>[FieldSpec(name: 'label', type: NamedTypeSpec('String'), isPositional: true)],
+            parameters: <FieldSpec>[
+              FieldSpec(name: 'isEnabled', type: NamedTypeSpec('bool'), defaultValue: BoolDefault(true)),
+              FieldSpec(name: 'mode', type: NamedTypeSpec('StrokeStyle')),
+            ],
+            variants: WidgetVariantsSpec(unnamed: 'pressable'),
+          ),
+        ],
+      );
+      final builder = SpecBuilder(fiberApp: root, curated: curated);
+
+      // Act
+      final spec = builder.build();
+
+      // Assert
+      final pressable = spec.widgetNamed('Pressable')!;
+      expect(pressable.content.single.name, 'label');
+      expect(pressable.parameters.map((field) => field.name), <String>['isEnabled', 'mode']);
+      expect(builder.faults, contains('The generated widget Pressable takes mode, which RawPressable does not.'));
     });
 
     test('reads the version of fiber_app or says it has none', () {
@@ -274,7 +302,7 @@ void main() {
       expect(reader.faults, <String>[
         'FacetKind is not found.',
         'StyleState is not found.',
-        'The widget Surface is not found once.',
+        'The widget RawSurface is not found once.',
         'The widget RawPressable is not found once.',
         'The widget RawBounceable is not found once.',
       ]);

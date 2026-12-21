@@ -171,13 +171,24 @@ style of the part, such as the `track` of a `SwitchStyle`. An editor changes any
 
 | Key | What it says |
 | --- | --- |
-| `kind` | `raw`, used as it is; `themed`, one constructor per getter of a theme part; `composed`, built from others |
+| `kind` | `raw`, used as it is; `themed`, generated in the app with one constructor per variant; `composed`, built from others |
 | `style` | the style it takes; none for a widget such as a gap |
 | `slots` | the places that take widgets: `name`, `isRequired`, `isMultiple`, and the widgets and components it `accepts`, any when empty |
 | `content` | the parameters that say what it shows, such as its label |
 | `parameters` | the others, such as its callbacks |
 | `states` | the states it takes; an editor offers only these |
-| `variants` | the `themePart` whose getters are its variants, and the `axes` they change along, each with its `values` and `default` |
+| `variants` | where its variants come from, and the `axes` they change along, each with its `values` and `default`; see below |
+
+The `source` of `variants` says where the constructors of a generated widget come from:
+
+| `source` | Its variants | With |
+| --- | --- | --- |
+| `catalogue` | the variants the [widget catalogue](/catalogue) gives it, such as `Button.primary` | `unnamed`, the variant of the constructor without a name |
+| `tokens` | one per token of a part or a group of the theme, such as `Text.body1` | `tokens`, such as `fonts`, and `parameter`, the parameter of the raw widget each token sets |
+| `icons` | one per icon of the family, such as `Icon.heartFill` | `parameter`, such as `icon` |
+| `themePart` | the getters of a part of styles; deprecated, fiber_app 7 has none | `themePart`, `unnamed` and `excluded` |
+
+Without a `source`, the variants come from `themePart` when it is set, and from the catalogue otherwise.
 
 ## Components and their tree
 
@@ -196,7 +207,7 @@ A component is built from the widgets. Its `tree` is a node, and each node build
     "facets": { "border": { "object": { "type": "BorderFacet", "fields": {} } } },
     "content": { "label": { "bind": "title" } },
     "parameters": { "onTap": { "action": { "method": "save" } } },
-    "slots": { "child": [{ "widget": "Surface" }] }
+    "slots": { "child": [{ "widget": "RawSurface" }] }
   }
 }
 ```

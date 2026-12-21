@@ -421,123 +421,32 @@ final class FiberAppReader {
         ],
       );
     }
-    final generated = _generatedWidget(described.name);
-    if (generated == null) {
-      faults.add('The generated widget ${described.name} is not in the list of themed widgets.');
-      return null;
+    final constructor = _constructorFields(node, className: described.rawWidget);
+    final accepted = <String>[for (final field in constructor) field.name];
+    final taken = <String>[
+      for (final slot in described.slots) slot.name,
+      for (final field in <FieldSpec>[...described.content, ...described.parameters]) field.name,
+      ?described.variants?.parameter,
+    ];
+    for (final name in taken) {
+      if (!accepted.contains(name)) {
+        faults.add('The generated widget ${described.name} takes $name, which ${described.rawWidget} does not.');
+      }
     }
     return WidgetSpec(
       name: described.name,
-      rawWidget: generated.rawWidget,
-      style: generated.style,
+      rawWidget: described.rawWidget,
+      style: described.style,
       families: described.families,
       doc: doc,
       file: declaration.file,
       kind: WidgetKind.themed,
-      slots: <SlotSpec>[
-        for (final field in generated.parameters)
-          if (_isWidget(field.type)) _slotOf(field),
-      ],
-      parameters: <FieldSpec>[
-        for (final field in generated.parameters)
-          if (!_isWidget(field.type)) field,
-      ],
-      variants: WidgetVariantsSpec(
-        themePart: generated.themePart,
-        unnamed: generated.unnamed,
-        excluded: generated.excluded,
-      ),
+      slots: described.slots,
+      content: described.content,
+      parameters: described.parameters,
+      variants: described.variants,
     );
   }
-
-  _GeneratedWidget? _generatedWidget(String name) {
-    final constants = <String, Expression>{};
-    for (final unit in index.units.values) {
-      for (final member in unit.declarations) {
-        if (member is! TopLevelVariableDeclaration) continue;
-        for (final variable in member.variables.variables) {
-          if (variable.initializer case final Expression initializer?) constants[variable.name.lexeme] = initializer;
-        }
-      }
-    }
-    for (final expression in constants.values) {
-      final creation = _creation(expression);
-      if (creation == null || creation.typeName != 'StyledWidget') continue;
-      final arguments = _namedArguments(creation.arguments);
-      if (_string(arguments['name']) != name) continue;
-      return _GeneratedWidget(
-        rawWidget: _string(arguments['fiberWidget']) ?? '',
-        style: _string(arguments['style']) ?? '',
-        themePart: _themePartOf(_string(arguments['part']) ?? ''),
-        unnamed: _string(arguments['widgetGetter']),
-        excluded: _strings(arguments['reservedGetters']),
-        parameters: <FieldSpec>[
-          ..._widgetParameters(arguments['positional'], constants, isPositional: true),
-          ..._widgetParameters(arguments['parameters'], constants),
-        ],
-      );
-    }
-    return null;
-  }
-
-  static String _themePartOf(String baseClass) {
-    final name = baseClass.startsWith('Base') ? baseClass.substring(4) : baseClass;
-    return name.isEmpty ? name : '${name[0].toLowerCase()}${name.substring(1)}';
-  }
-
-  List<FieldSpec> _widgetParameters(Expression? list, Map<String, Expression> constants, {bool isPositional = false}) {
-    final fields = <FieldSpec>[];
-    void add(AstNode node) {
-      switch (node) {
-        case SpreadElement(:final expression):
-          add(expression);
-        case SimpleIdentifier(:final name):
-          final constant = constants[name];
-          if (constant != null) add(constant);
-        case ListLiteral(:final elements):
-          elements.forEach(add);
-        case final Expression expression when _creation(expression)?.typeName == 'WidgetParameter':
-          final arguments = _namedArguments(_creation(expression)!.arguments);
-          final type = TypeSpec.parse(_string(arguments['type']) ?? 'dynamic');
-          final flag = _string(arguments['flagDefault']);
-          final isRequired = arguments['isRequired'];
-          fields.add(
-            FieldSpec(
-              name: _string(arguments['name']) ?? '',
-              type: type,
-              doc: _firstParagraph(_string(arguments['docs']) ?? ''),
-              isRequired: isRequired is BooleanLiteral && isRequired.value,
-              isPositional: isPositional,
-              defaultValue: flag == null ? null : _defaultOf(flag, type),
-            ),
-          );
-        default:
-          break;
-      }
-    }
-
-    if (list != null) add(list);
-    return fields;
-  }
-
-  static _Creation? _creation(Expression expression) => switch (expression) {
-    InstanceCreationExpression(:final constructorName, :final argumentList) => _Creation(
-      constructorName.type.name.lexeme,
-      argumentList,
-    ),
-    MethodInvocation(target: null, :final methodName, :final argumentList) => _Creation(methodName.name, argumentList),
-    _ => null,
-  };
-
-  static Map<String, Expression> _namedArguments(ArgumentList list) => <String, Expression>{
-    for (final argument in list.arguments)
-      if (argument is NamedArgument) argument.name.lexeme: argument.argumentExpression,
-  };
-
-  static String? _string(Expression? expression) => switch (expression) {
-    final StringLiteral literal => literal.stringValue,
-    _ => null,
-  };
 
   static List<String> _strings(Expression? expression) => <String>[
     if (expression is ListLiteral)
@@ -580,11 +489,13 @@ final class FiberAppReader {
   List<FieldSpec> _parameters(FormalParameterList list, ClassDeclaration owner, {required String className}) {
     final types = <String, String>{};
     final docs = <String, String>{};
-    for (final member in owner.body.members) {
-      if (member is! FieldDeclaration || member.isStatic) continue;
-      for (final variable in member.fields.variables) {
-        types[variable.name.lexeme] = member.fields.type?.toSource() ?? 'dynamic';
-        docs[variable.name.lexeme] = docOf(member.documentationComment);
+    for (ClassDeclaration? holder = owner; holder != null; holder = _superclassOf(holder)) {
+      for (final member in holder.body.members) {
+        if (member is! FieldDeclaration || member.isStatic) continue;
+        for (final variable in member.fields.variables) {
+          types.putIfAbsent(variable.name.lexeme, () => member.fields.type?.toSource() ?? 'dynamic');
+          docs.putIfAbsent(variable.name.lexeme, () => docOf(member.documentationComment));
+        }
       }
     }
     final result = <FieldSpec>[];
@@ -610,6 +521,16 @@ final class FiberAppReader {
       );
     }
     return result;
+  }
+
+  /// The class [node] extends, when fiber_app declares it once, so that a `super.` parameter finds its field there.
+  ClassDeclaration? _superclassOf(ClassDeclaration node) {
+    final name = node.extendsClause?.superclass.name.lexeme;
+    if (name == null) return null;
+    return switch (index.single(name)?.node) {
+      final ClassDeclaration superclass => superclass,
+      _ => null,
+    };
   }
 
   SpecDefault _defaultOf(String source, TypeSpec type) {
@@ -684,34 +605,9 @@ final class FiberAppReader {
   }
 }
 
-final class _Creation {
-  final String typeName;
-  final ArgumentList arguments;
-
-  const _Creation(this.typeName, this.arguments);
-}
-
 final class _FacetMixin {
   final String name;
   final String className;
 
   const _FacetMixin(this.name, this.className);
-}
-
-final class _GeneratedWidget {
-  final String rawWidget;
-  final String style;
-  final String themePart;
-  final String? unnamed;
-  final List<String> excluded;
-  final List<FieldSpec> parameters;
-
-  const _GeneratedWidget({
-    required this.rawWidget,
-    required this.style,
-    required this.themePart,
-    required this.unnamed,
-    required this.excluded,
-    required this.parameters,
-  });
 }
