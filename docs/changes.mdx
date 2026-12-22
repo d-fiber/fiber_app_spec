@@ -5,8 +5,8 @@ description: How the description changes, and how fiber_app follows it.
 
 # Adding a widget or a field
 
-The description is the source. fiber_app, Fiber Forge and the Fiber CLI follow it: a new widget, facet, field or
-standard value is written in `lib/spec/fiber_app_spec.json` first, then fiber_app is written from it.
+The description is the source. fiber_app, Fiber Forge and the Fiber CLI follow it: a new widget, facet or field is
+written in `lib/spec/fiber_app_spec.json` first, then fiber_app is written from it.
 
 ## Adding a field
 
@@ -20,11 +20,12 @@ standard value is written in `lib/spec/fiber_app_spec.json` first, then fiber_ap
 
 ## Adding a widget
 
-1. Add the widget to `widgets`, with its style, its slots, its parameters and, for a widget whose variants come from
-   a part of the theme, the part and its getters.
-2. Add the style, the facets and the values it needs when they are new, and the standard of each variant to the part
-   of the theme, field by field.
+1. Add the widget to `widgets`, with its style, its slots, its parameters and where its `variants` come from: the
+   widget catalogue, the tokens of a part of the theme, or the icons of the family.
+2. Add the style, the facets and the values it needs when they are new.
 3. Follow the steps of a field from step 2.
+4. Give its variants on each family in the widget catalogue of the Fiber CLI, `mobile.json`, `desktop.json` and
+   `web.json`, each checked by `FamilyCatalogue.problemsAgainst`.
 
 ## Adding a setting of the app
 
@@ -46,7 +47,7 @@ dart run tool/fiber_app_check.dart --fiber-app ../app
 ```
 
 It only compares what fiber_app says. The docs, the bounds, the units, the families, the standard values, the tokens,
-the rendering, the availability, the former names, the editors, the content and states of the widgets, and the
+the rendering, the availability, the editors, the content and states of the widgets, and the
 settings of the app are the description's own.
 
 `--write --flutter <flutter sdk>` writes the description from fiber_app instead, keeping what fiber_app does not say.

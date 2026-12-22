@@ -22,12 +22,8 @@ The root of `lib/spec/fiber_app_spec.json` holds:
 | `platforms` | the systems an app targets, `ios`, `android`, `macos`, `windows`, `linux`, `chromium`, `firefox` and `safari`, each with its family and the oldest version it runs on |
 | `app` | the settings of the shell of an app, see [The settings of the app](#the-settings-of-the-app) |
 
-Every entry, from a facet to a value of an enum, may also carry:
-
-| Key | What it says |
-| --- | --- |
-| `renamedFrom` | the names it had before, the latest last, such as `["FiberBorderFacet"]`, so that a document written with an older name still opens |
-| `deprecated` | why it is deprecated and what replaces it |
+Every entry, from a facet to a value of an enum, may also carry `deprecated`: why it is deprecated and what replaces
+it.
 
 ## Versions
 
@@ -63,7 +59,7 @@ A field of a facet, of a value, a parameter of a widget and a getter of a theme 
 | `default` | `true`, a number, a text, the name of a value of an enum, or `{"code": "Duration.zero"}` |
 | `min`, `max`, `unit` | the bounds of a number and what it counts |
 | `families` | the families it is written for, when they are fewer than those of its owner |
-| `standard`, `standards` | the value a new app starts with, on every family or on one family |
+| `standard` | for a setting of the app, the value a new app starts with |
 | `tokens` | the parts and groups of the theme whose tokens it takes, such as `["spacing", "colors.action"]` |
 | `rendering` | how fiber_app draws it, when it does not draw it fully, or for a setting of the app, whether the native files are written yet: `status` `fallback` or `planned`, the `reason` and the `issue` that tracks it |
 | `availability` | by platform, `full`, `fallback` or `none`, for the platforms where it does not fully work; a platform left out works fully |
@@ -91,15 +87,16 @@ Fiber or the system decide.
 
 ## Standard values
 
-A getter of a theme part holds the value a new app starts with: `fiber create` writes it, and Fiber Forge shows it as
-the starting point of its editor. `standard` gives it for every family, and `standards` for one family where it
-differs:
+A standard value is a value a new app starts with: `fiber create` writes it, and Fiber Forge shows it as the starting
+point of its editor. The [widget catalogue](/catalogue) writes the values of the theme and of the widgets of each
+family as standard values, and a setting of the app gives its own as `standard`:
 
 ```json
-{ "name": "focus", "type": "double", "standard": 2, "standards": { "mobile": 3 } }
+{ "name": "imageSize", "type": "double", "standard": 120 }
 ```
 
-A standard is typed, so that an editor reads it without reading Dart, and `StandardValue.dartSource` writes it:
+The getters of a theme part carry no `standard`: their values differ by family, and the catalogue of each family gives
+them. A standard is typed, so that an editor reads it without reading Dart, and `StandardValue.dartSource` writes it:
 
 | JSON | What it is | Dart |
 | --- | --- | --- |
@@ -186,9 +183,8 @@ The `source` of `variants` says where the constructors of a generated widget com
 | `catalogue` | the variants the [widget catalogue](/catalogue) gives it, such as `Button.primary` | `unnamed`, the variant of the constructor without a name |
 | `tokens` | one per token of a part or a group of the theme, such as `Text.body1` | `tokens`, such as `fonts`, and `parameter`, the parameter of the raw widget each token sets |
 | `icons` | one per icon of the family, such as `Icon.heartFill` | `parameter`, such as `icon` |
-| `themePart` | the getters of a part of styles; deprecated, fiber_app 7 has none | `themePart`, `unnamed` and `excluded` |
 
-Without a `source`, the variants come from `themePart` when it is set, and from the catalogue otherwise.
+Without a `source`, the variants come from the catalogue.
 
 ## Components and their tree
 
@@ -243,12 +239,12 @@ write the same files from them. An id reads as the platform, the file, then the 
 ```
 
 The facets `window` and `systemBars` are deprecated: their settings move to the sections `window` and `systemBars`
-of `app`, whose `renamedFrom` names them.
+of `app`.
 
 ## The rules a description keeps
 
 `Spec.problems` lists what does not hold together: a name written twice, a type nobody declares, a style that names
-an unknown facet, a widget whose style or theme part is unknown, a default that does not fit its type, bounds on a
+an unknown facet, a widget whose style is unknown, a default that does not fit its type, bounds on a
 field that holds no number, a field written for a family its owner is not written for, a standard that names a
 token no part holds, a standard that gives a field its type does not have, a widget that takes an unknown state, a
 slot or a node that names an unknown widget, a node that sets a parameter, a slot or a facet its widget does not

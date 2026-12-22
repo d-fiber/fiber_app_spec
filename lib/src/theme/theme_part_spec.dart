@@ -36,14 +36,12 @@ import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// One part of the theme of an app, such as its spacing or its surfaces: the class the app writes, the class of
+/// One part of the theme of an app, such as its spacing or its colors: the class the app writes, the class of
 /// fiber_app it extends, and the getters it holds.
 ///
-/// The app holds each part in [file]. A part of values, such as the spacing, lives in `lib/src/common/theme/`, and its
-/// `Theme` holds it as `static const <className> <name>`. A part of styles, such as the buttons, is generated from
-/// those values into `lib/gen/widgets/styles/`, where the widgets built on it read it, and `Theme` does not hold it. A
-/// part whose [entryType] is set lets the app add its own getters of that type; [fields] are those a new app starts
-/// with:
+/// The app holds each part in [file], generated into `lib/gen/theme/`, and its `Theme` holds it as
+/// `static const <className> <name>` and gives it to `BaseTheme`. A part whose [entryType] is set lets the app add its
+/// own getters of that type; [fields] are those a new app starts with, their values given by the widget catalogue:
 ///
 /// ```dart
 /// final spacing = Spec.current.themePartNamed('spacing')!;
@@ -61,15 +59,11 @@ final class ThemePartSpec with Parity {
   /// The class of fiber_app it extends, such as `BaseSpacing`.
   final String baseClass;
 
-  /// The file of the app that holds the part, from the root of the app, such as `lib/src/common/theme/spacing.dart`
-  /// for a part of values or `lib/gen/widgets/styles/buttons.g.dart` for a part of styles.
+  /// The file of the app that holds the part, from the root of the app, such as `lib/gen/theme/spacing.g.dart`.
   final String file;
 
   /// The families of devices the part is written for.
   final List<PlatformFamily> families;
-
-  /// Whether `Theme` gives the part to the constructor of `BaseTheme`, because fiber_app reads it.
-  final bool isGivenToTheme;
 
   /// What the part holds, in a sentence.
   final String doc;
@@ -86,10 +80,6 @@ final class ThemePartSpec with Parity {
   /// The groups of the part, each a class of its own given by a getter, such as the `action` colors.
   final List<ThemeGroupSpec> groups;
 
-  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
-  /// an older name can be read.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -100,13 +90,11 @@ final class ThemePartSpec with Parity {
     required this.baseClass,
     required this.file,
     required this.families,
-    this.isGivenToTheme = false,
     this.doc = '',
     this.entryType,
     this.unit,
     this.fields = const <FieldSpec>[],
     this.groups = const <ThemeGroupSpec>[],
-    this.renamedFrom = const <String>[],
     this.deprecated,
   });
 
@@ -118,7 +106,6 @@ final class ThemePartSpec with Parity {
     baseClass: json.string('baseClass'),
     file: json.string('file'),
     families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
-    isGivenToTheme: json.flag('isGivenToTheme'),
     doc: json.optionalString('doc') ?? '',
     entryType: switch (json.optionalString('entryType')) {
       final String type => TypeSpec.parse(type, path: json.pathOf('entryType')),
@@ -127,7 +114,6 @@ final class ThemePartSpec with Parity {
     unit: json.optionalEnum('unit', FieldUnit.values),
     fields: json.objects('fields', FieldSpec.read),
     groups: json.objects('groups', ThemeGroupSpec.read),
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
   );
 
@@ -149,13 +135,11 @@ final class ThemePartSpec with Parity {
     'baseClass': baseClass,
     'file': file,
     'families': <String>[for (final family in families) family.name],
-    if (isGivenToTheme) 'isGivenToTheme': true,
     if (doc.isNotEmpty) 'doc': doc,
     if (entryType case final value?) 'entryType': value.source,
     if (unit case final value?) 'unit': value.name,
     if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
     if (groups.isNotEmpty) 'groups': <Map<String, Object?>>[for (final group in groups) group.toJson()],
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
   };
 
@@ -166,12 +150,10 @@ final class ThemePartSpec with Parity {
     ..value('baseClass', baseClass)
     ..value('file', file)
     ..value('families', families)
-    ..value('isGivenToTheme', isGivenToTheme)
     ..value('doc', doc)
     ..value('entryType', entryType)
     ..value('unit', unit)
     ..value('fields', fields)
     ..value('groups', groups)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated);
 }

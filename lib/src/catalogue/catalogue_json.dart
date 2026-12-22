@@ -28,27 +28,11 @@
 // in legal action.
 import 'dart:convert';
 
-import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/format/spec_error_code.dart';
 import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:meta/meta.dart';
-
-/// Reads the values of [json] keyed by family, such as `{"mobile": {...}, "web": {...}}`, skipping [skipped] keys.
-@internal
-Map<PlatformFamily, CatalogueValues> readFamilies(JsonReader json, {List<String> skipped = const <String>[]}) =>
-    <PlatformFamily, CatalogueValues>{
-      for (final key in json.keys)
-        if (!skipped.contains(key)) familyNamed(key, path: json.pathOf(key)): CatalogueValues.read(json.object(key)),
-    };
-
-/// [values] as JSON, keyed by the names of the families, in their order.
-@internal
-Map<String, Object?> familiesJson(Map<PlatformFamily, CatalogueValues> values) => <String, Object?>{
-  for (final family in PlatformFamily.values)
-    if (values[family] case final value?) family.name: value.toJson(),
-};
 
 /// The family named [name], read at [path].
 @internal
@@ -82,21 +66,4 @@ Object? decodeCatalogue(String text) {
   } on FormatException catch (error) {
     throw SpecFormatException(code: SpecErrorCode.wrongType, path: r'$', message: 'not JSON: ${error.message}.');
   }
-}
-
-/// The latest of [versions], such as `2026.12.2` of `2026.12.1` and `2026.12.2`, compared number by number.
-@internal
-String latestVersion(List<String> versions) {
-  var latest = versions.first;
-  for (final version in versions.skip(1)) {
-    final current = version.split('.').map(int.parse).toList();
-    final best = latest.split('.').map(int.parse).toList();
-    for (var index = 0; index < current.length; index++) {
-      if (current[index] != best[index]) {
-        if (current[index] > best[index]) latest = version;
-        break;
-      }
-    }
-  }
-  return latest;
 }

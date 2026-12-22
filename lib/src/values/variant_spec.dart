@@ -57,10 +57,6 @@ final class VariantSpec with Parity {
   /// How fiber_app draws the variant, or null when it draws it.
   final RenderingSpec? rendering;
 
-  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
-  /// an older name can be read.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -70,7 +66,6 @@ final class VariantSpec with Parity {
     required this.fields,
     this.constructor,
     this.doc = '',
-    this.renamedFrom = const <String>[],
     this.deprecated,
     this.rendering,
   });
@@ -82,7 +77,6 @@ final class VariantSpec with Parity {
     constructor: json.optionalString('constructor'),
     doc: json.optionalString('doc') ?? '',
     fields: json.objects('fields', FieldSpec.read),
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
     rendering: switch (json.optionalObject('rendering')) {
       final JsonReader rendering => RenderingSpec.read(rendering),
@@ -99,7 +93,6 @@ final class VariantSpec with Parity {
     if (constructor case final value?) 'constructor': value,
     if (doc.isNotEmpty) 'doc': doc,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
     if (rendering case final value?) 'rendering': value.toJson(),
   };
@@ -110,7 +103,6 @@ final class VariantSpec with Parity {
     ..value('constructor', constructor)
     ..value('doc', doc)
     ..value('fields', fields)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated)
     ..value('rendering', rendering);
 }

@@ -33,8 +33,8 @@ import 'package:fiber_app_spec/src/widgets/variant_source.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// Where the constructors of a generated widget come from: the widget catalogue, the tokens of a part of the theme,
-/// the icons of the family, or the getters of a part of styles, and the axes they change along.
+/// Where the constructors of a generated widget come from: the widget catalogue, the tokens of a part of the theme or
+/// the icons of the family, and the axes they change along.
 ///
 /// The catalogue gives the variants of a styled widget, such as `Button.primary`; the tokens give one constructor
 /// each, which sets the raw widget's [parameter] to the token; the icons do the same with each icon of the family.
@@ -56,15 +56,8 @@ final class WidgetVariantsSpec with Parity {
   /// [source] is [VariantSource.tokens] or [VariantSource.icons].
   final String? parameter;
 
-  /// The part of styles of the theme whose getters are the variants, such as `surfaces`, when [source] is
-  /// [VariantSource.themePart]; deprecated with that source, which fiber_app 7 no longer has.
-  final String? themePart;
-
   /// The variant that gives the constructor without a name, or null when every variant is named.
   final String? unnamed;
-
-  /// The getters of [themePart] that are not variants of this widget.
-  final List<String> excluded;
 
   /// The axes the variants change along, such as the size, in their order.
   final List<VariantAxisSpec> axes;
@@ -74,45 +67,29 @@ final class WidgetVariantsSpec with Parity {
     this.source = VariantSource.catalogue,
     this.tokens,
     this.parameter,
-    this.themePart,
     this.unnamed,
-    this.excluded = const <String>[],
     this.axes = const <VariantAxisSpec>[],
   });
 
-  /// Reads the variants from the JSON of a description; without a source, they come from [themePart] when it is set,
-  /// else from the catalogue.
+  /// Reads the variants from the JSON of a description; without a source, they come from the catalogue.
   @internal
-  factory WidgetVariantsSpec.read(JsonReader json) {
-    final themePart = json.optionalString('themePart');
-    return WidgetVariantsSpec(
-      source:
-          json.optionalEnum('source', VariantSource.values) ??
-          (themePart == null ? VariantSource.catalogue : VariantSource.themePart),
-      tokens: json.optionalString('tokens'),
-      parameter: json.optionalString('parameter'),
-      themePart: themePart,
-      unnamed: json.optionalString('unnamed'),
-      excluded: json.strings('excluded'),
-      axes: json.objects('axes', VariantAxisSpec.read),
-    );
-  }
+  factory WidgetVariantsSpec.read(JsonReader json) => WidgetVariantsSpec(
+    source: json.optionalEnum('source', VariantSource.values) ?? VariantSource.catalogue,
+    tokens: json.optionalString('tokens'),
+    parameter: json.optionalString('parameter'),
+    unnamed: json.optionalString('unnamed'),
+    axes: json.objects('axes', VariantAxisSpec.read),
+  );
 
-  /// The constructor a variant named [name] gives, empty for the unnamed one, or null when a getter of [themePart]
-  /// that is [excluded] gives none.
-  String? constructorOf(String name) {
-    if (excluded.contains(name)) return null;
-    return name == unnamed ? '' : name;
-  }
+  /// The constructor a variant named [name] gives: empty for the [unnamed] one, else [name].
+  String constructorOf(String name) => name == unnamed ? '' : name;
 
   /// The variants as the JSON of a description writes them.
   Map<String, Object?> toJson() => <String, Object?>{
     'source': source.name,
     if (tokens case final value?) 'tokens': value,
     if (parameter case final value?) 'parameter': value,
-    if (themePart case final value?) 'themePart': value,
     if (unnamed case final value?) 'unnamed': value,
-    if (excluded.isNotEmpty) 'excluded': excluded,
     if (axes.isNotEmpty) 'axes': <Map<String, Object?>>[for (final axis in axes) axis.toJson()],
   };
 
@@ -121,8 +98,6 @@ final class WidgetVariantsSpec with Parity {
     ..value('source', source)
     ..value('tokens', tokens)
     ..value('parameter', parameter)
-    ..value('themePart', themePart)
     ..value('unnamed', unnamed)
-    ..value('excluded', excluded)
     ..value('axes', axes);
 }

@@ -240,9 +240,6 @@ final class SpecChecker {
 
   void _variants(String path, WidgetVariantsSpec? variants) {
     if (variants == null) return;
-    if (variants.themePart case final part? when !_themeParts.any((known) => known.name == part)) {
-      _add(SpecProblemCode.unknownThemePart, '$path.variants', 'names an unknown part of the theme, "$part".');
-    }
     switch (variants.source) {
       case VariantSource.tokens:
         final tokens = variants.tokens;
@@ -259,10 +256,6 @@ final class SpecChecker {
       case VariantSource.icons:
         if (variants.parameter == null) {
           _add(SpecProblemCode.unknownMember, '$path.variants', 'names no parameter its icons set.');
-        }
-      case VariantSource.themePart:
-        if (variants.themePart == null) {
-          _add(SpecProblemCode.unknownThemePart, '$path.variants', 'takes its variants from no part of the theme.');
         }
       case VariantSource.catalogue:
         break;
@@ -395,11 +388,7 @@ final class SpecChecker {
           _add(SpecProblemCode.unknownToken, '$fieldPath.tokens', 'names an unknown part or group, "$token".');
       }
       if (field.standard case final standard?) {
-        final families = (field.families ?? owner).where((family) => !field.standards.containsKey(family));
-        _standard('$fieldPath.standard', standard, families: families.toList());
-      }
-      for (final MapEntry(key: family, value: standard) in field.standards.entries) {
-        _standard('$fieldPath.standards.${family.name}', standard, families: <PlatformFamily>[family]);
+        _standard('$fieldPath.standard', standard, families: field.families ?? owner);
       }
       for (final family in field.families ?? const <PlatformFamily>[]) {
         if (!owner.contains(family)) {

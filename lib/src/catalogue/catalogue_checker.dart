@@ -26,10 +26,10 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app_spec/src/catalogue/catalogue_theme_part.dart';
 import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
-import 'package:fiber_app_spec/src/catalogue/catalogue_widget.dart';
 import 'package:fiber_app_spec/src/catalogue/editable_facet.dart';
+import 'package:fiber_app_spec/src/catalogue/family_catalogue.dart';
+import 'package:fiber_app_spec/src/catalogue/family_widget.dart';
 import 'package:fiber_app_spec/src/facets/facet_spec.dart';
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
@@ -44,7 +44,7 @@ import 'package:fiber_app_spec/src/widgets/variant_source.dart';
 import 'package:fiber_app_spec/src/widgets/widget_spec.dart';
 import 'package:meta/meta.dart';
 
-/// Finds what does not fit a description in a catalogue, or in the file of one family when [_family] is set.
+/// Finds what does not fit a description in the catalogue of one family.
 @internal
 final class CatalogueChecker {
   static final RegExp _partInstance = RegExp(r'\bconst\s+([A-Z][A-Za-z0-9]*)\s*\(\s*\)');
@@ -52,65 +52,50 @@ final class CatalogueChecker {
   static final RegExp _literalMotion = RegExp(r'\b(Duration|Cubic|SpringDescription)\s*\(');
 
   final Spec _spec;
-  final Map<String, CatalogueThemePart> _theme;
-  final Map<String, CatalogueWidget> _widgets;
-  final PlatformFamily? _family;
+  final FamilyCatalogue _file;
   final SpecChecker _checker;
   final List<SpecProblem> _problems = <SpecProblem>[];
 
-  /// A checker of the theme and the widgets of a catalogue against [_spec].
-  ///
-  /// With a family, they are those of the file of that family: the paths leave the family out, and every widget is
-  /// checked against the facets it lists, none when it lists none.
-  CatalogueChecker(this._spec, {required this._theme, required this._widgets, this._family}) : _checker = _spec.checker;
+  /// A checker of the theme and the widgets of [_file] against [_spec].
+  CatalogueChecker(this._spec, this._file) : _checker = _spec.checker;
 
-  /// Every problem of the catalogue, its theme first, then its widgets in their order.
+  PlatformFamily get _family => _file.family;
+
+  /// Every problem of the file, its theme first, then its widgets in their order.
   List<SpecProblem> check() {
     _problems.clear();
-    for (final MapEntry(key: name, value: part) in _theme.entries) {
-      _themePart('theme[$name]', name, part.families);
+    for (final MapEntry(key: name, value: values) in _file.theme.entries) {
+      _themePart('theme[$name]', name, values);
     }
-    for (final MapEntry(key: name, value: widget) in _widgets.entries) {
+    for (final MapEntry(key: name, value: widget) in _file.widgets.entries) {
       _widget('widgets[$name]', name, widget);
     }
     return List<SpecProblem>.unmodifiable(_problems);
   }
 
-  String _in(String path, PlatformFamily family) => _family == null ? '$path.${family.name}' : path;
-
-  List<EditableFacet>? _facetsOf(CatalogueWidget widget, PlatformFamily family) =>
-      widget.editableFacets[family] ?? (_family == null ? null : const <EditableFacet>[]);
-
-  void _themePart(String path, String name, Map<PlatformFamily, Map<String, StandardValue>> families) {
+  void _themePart(String path, String name, Map<String, StandardValue> values) {
     final part = _spec.themePartNamed(name);
     if (part == null) {
       _add(SpecProblemCode.unknownThemePart, path, 'names a part the theme does not have.');
       return;
     }
-    if (part.deprecated case final reason?) {
-      _add(SpecProblemCode.unknownThemePart, path, 'is deprecated: $reason');
+    if (!part.families.contains(_family)) {
+      _add(SpecProblemCode.familyOutsideOwner, path, 'names ${_family.name}, which $name is not written for.');
       return;
     }
-    for (final MapEntry(key: family, value: values) in families.entries) {
-      final familyPath = _in(path, family);
-      if (!part.families.contains(family)) {
-        _add(SpecProblemCode.familyOutsideOwner, familyPath, 'names ${family.name}, which $name is not written for.');
+    final fields = _fieldsOf(part);
+    for (final MapEntry(key: key, value: value) in values.entries) {
+      final field = fields[key];
+      if (field == null) {
+        _add(SpecProblemCode.unknownMember, '$path[$key]', 'names a token $name does not have.');
         continue;
       }
-      final fields = _fieldsOf(part);
-      for (final MapEntry(key: key, value: value) in values.entries) {
-        final field = fields[key];
-        if (field == null) {
-          _add(SpecProblemCode.unknownMember, '$familyPath[$key]', 'names a token $name does not have.');
-          continue;
-        }
-        _standard('$familyPath[$key]', value, family);
-      }
-      for (final MapEntry(key: key, value: field) in fields.entries) {
-        final isWritten = field.families?.contains(family) ?? true;
-        if (isWritten && !values.containsKey(key)) {
-          _add(SpecProblemCode.missingValue, familyPath, 'gives no value to $name.$key.');
-        }
+      _standard('$path[$key]', value);
+    }
+    for (final MapEntry(key: key, value: field) in fields.entries) {
+      final isWritten = field.families?.contains(_family) ?? true;
+      if (isWritten && !values.containsKey(key)) {
+        _add(SpecProblemCode.missingValue, path, 'gives no value to $name.$key.');
       }
     }
   }
@@ -121,25 +106,15 @@ final class CatalogueChecker {
       for (final field in group.fields) '${group.name}.${field.name}': field,
   };
 
-  void _widget(String path, String name, CatalogueWidget widget) {
+  void _widget(String path, String name, FamilyWidget widget) {
     final spec = _spec.widgetNamed(name);
     if (spec == null || !spec.isGenerated) {
       _add(SpecProblemCode.unknownWidget, path, 'names a widget fiber_app does not generate.');
       return;
     }
-    final families = _family == null ? widget.editableFacets.keys.toList() : <PlatformFamily>[_family];
-    for (final family in families) {
-      _facets(path, spec, family, _facetsOf(widget, family)!);
-    }
-    for (final MapEntry(key: family, value: values) in widget.defaults.entries) {
-      _values(
-        _in('$path.defaults', family),
-        spec,
-        family,
-        values,
-        type: spec.rawWidget,
-        facets: _facetsOf(widget, family),
-      );
+    _facets(path, spec, widget.editableFacets);
+    if (!widget.defaults.isEmpty) {
+      _values('$path.defaults', spec, widget.defaults, type: spec.rawWidget, facets: widget.editableFacets);
     }
     final source = spec.variants?.source ?? VariantSource.catalogue;
     if (widget.variants.isNotEmpty && source != VariantSource.catalogue) {
@@ -172,26 +147,19 @@ final class CatalogueChecker {
           _add(SpecProblemCode.unknownVariant, '$variantPath.extends', 'comes back to $variantName.');
         }
       }
-      for (final MapEntry(key: family, value: values) in variant.families.entries) {
-        _values(
-          _in(variantPath, family),
-          spec,
-          family,
-          values,
-          type: spec.style ?? spec.rawWidget,
-          facets: _facetsOf(widget, family),
-        );
+      if (!variant.values.isEmpty) {
+        _values(variantPath, spec, variant.values, type: spec.style ?? spec.rawWidget, facets: widget.editableFacets);
       }
     }
   }
 
-  void _facets(String path, WidgetSpec widget, PlatformFamily family, List<EditableFacet> facets) {
-    final facetsPath = _in('$path.facets', family);
-    if (!widget.families.contains(family)) {
+  void _facets(String path, WidgetSpec widget, List<EditableFacet> facets) {
+    final facetsPath = '$path.facets';
+    if (!widget.families.contains(_family)) {
       _add(
         SpecProblemCode.familyOutsideOwner,
         facetsPath,
-        'names ${family.name}, which ${widget.name} is not written for.',
+        'names ${_family.name}, which ${widget.name} is not written for.',
       );
       return;
     }
@@ -215,8 +183,8 @@ final class CatalogueChecker {
         );
         continue;
       }
-      if (editable[name] case final facet? when !facet.isWrittenFor(family)) {
-        _add(SpecProblemCode.familyOutsideOwner, entryPath, 'lists $name, which is not written for ${family.name}.');
+      if (editable[name] case final facet? when !facet.isWrittenFor(_family)) {
+        _add(SpecProblemCode.familyOutsideOwner, entryPath, 'lists $name, which is not written for ${_family.name}.');
       }
     }
   }
@@ -254,48 +222,45 @@ final class CatalogueChecker {
   void _values(
     String path,
     WidgetSpec widget,
-    PlatformFamily family,
     CatalogueValues values, {
     required String type,
-    required List<EditableFacet>? facets,
+    required List<EditableFacet> facets,
   }) {
-    if (!widget.families.contains(family)) {
-      _add(SpecProblemCode.familyOutsideOwner, path, 'names ${family.name}, which ${widget.name} is not written for.');
+    if (!widget.families.contains(_family)) {
+      _add(SpecProblemCode.familyOutsideOwner, path, 'names ${_family.name}, which ${widget.name} is not written for.');
       return;
     }
-    if (facets != null) {
-      if (values.all case final all?) _listed('$path.all', widget, all, facets);
-      for (final MapEntry(key: platform, value: object) in values.platforms.entries) {
-        _listed('$path.${platform.name}', widget, object, facets);
-      }
+    if (values.all case final all?) _listed('$path.all', widget, all, facets);
+    for (final MapEntry(key: platform, value: object) in values.platforms.entries) {
+      _listed('$path.${platform.name}', widget, object, facets);
     }
-    if (values.all case final all?) _object('$path.all', all, family, type: type);
+    if (values.all case final all?) _object('$path.all', all, type: type);
     for (final MapEntry(key: platform, value: object) in values.platforms.entries) {
       final platformPath = '$path.${platform.name}';
-      if (platform.family != family || family == PlatformFamily.web) {
+      if (platform.family != _family || _family == PlatformFamily.web) {
         _add(
           SpecProblemCode.familyOutsideOwner,
           platformPath,
-          family == PlatformFamily.web
+          _family == PlatformFamily.web
               ? 'gives a platform of the web, which takes only "all".'
-              : 'names ${platform.name}, which is not a platform of ${family.name}.',
+              : 'names ${platform.name}, which is not a platform of ${_family.name}.',
         );
         continue;
       }
-      _object(platformPath, object, family, type: type);
+      _object(platformPath, object, type: type);
     }
   }
 
-  void _object(String path, ObjectStandard object, PlatformFamily family, {required String type}) {
+  void _object(String path, ObjectStandard object, {required String type}) {
     if (object.type != type) {
       _add(SpecProblemCode.unknownType, path, 'builds ${object.type}, where $type is expected.');
     }
-    _standard(path, object, family);
+    _standard(path, object);
     _motion(path, object);
   }
 
-  void _standard(String path, StandardValue value, PlatformFamily family) {
-    _problems.addAll(_checker.standardProblems(path, value, families: <PlatformFamily>[family]));
+  void _standard(String path, StandardValue value) {
+    _problems.addAll(_checker.standardProblems(path, value, families: <PlatformFamily>[_family]));
     for (final code in _codesOf(value)) {
       for (final match in _partInstance.allMatches(code)) {
         final className = match.group(1)!;

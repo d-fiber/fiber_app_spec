@@ -176,18 +176,30 @@ void main() {
       expect(_source(android), contains('MotionSpec.timing(duration: Theme.durations.fast)'));
     });
 
-    test('gives the values a catalogue of every family gives for the same widget', () {
+    test('gives nothing for a variant it does not have', () {
       // Arrange
       final button = _mobile().widgets['Button']!;
-      final joined = button.toCatalogueWidget(PlatformFamily.mobile);
+
+      // Act
+      final values = button.valuesOf(variant: 'tertiary', platform: HostPlatform.ios);
+
+      // Assert
+      expect(values, isNull);
+    });
+
+    test('gives nothing for a variant that comes back to itself', () {
+      // Arrange
+      final button = _mobile(
+        (json) => catalogueAt(json, <String>['widgets', 'Button', 'variants', 'primary'])['extends'] = 'secondary',
+      ).widgets['Button']!;
 
       // Act
       final values = button.valuesOf(variant: 'secondary', platform: HostPlatform.ios);
 
       // Assert
-      expect(values, joined.valuesOf(variant: 'secondary', platform: HostPlatform.ios));
-      expect(joined.editableFacets[PlatformFamily.mobile], button.editableFacets);
-      expect(button.valuesOf(variant: 'tertiary', platform: HostPlatform.ios), isNull);
+      expect(button.isCircular('secondary'), isTrue);
+      expect(button.ancestorsOf('secondary'), <String>['primary']);
+      expect(values, isNull);
     });
   });
 
@@ -209,6 +221,68 @@ void main() {
 
       // Assert
       expect(problems, <List<SpecProblem>>[<SpecProblem>[], <SpecProblem>[]]);
+    });
+
+    test('finds each value that does not fit', () {
+      // Arrange
+      final mobile = _mobile((json) {
+        final spacing = catalogueAt(json, <String>['theme', 'spacing']);
+        spacing
+          ..remove('massive')
+          ..['enormous'] = 64
+          ..['icon.unknown'] = 1;
+        catalogueAt(json, <String>['theme'])['buttons'] = <String, Object?>{};
+        catalogueAt(json, <String>['theme'])['paddings'] = <String, Object?>{};
+        final variants = catalogueAt(json, <String>['widgets', 'Button', 'variants']);
+        variants['tertiary'] = <String, Object?>{
+          'extends': 'quaternary',
+          'all': catalogueButton(<String, Object?>{
+            'motion': catalogueObject('MotionFacet', <String, Object?>{
+              'effects': catalogueObject('MotionSpec', <String, Object?>{
+                'duration': <String, Object?>{'milliseconds': 200},
+                'curve': <String, Object?>{'code': 'Cubic(0.2, 0, 0, 1)'},
+              }, constructor: 'timing'),
+            }),
+            'spacing': catalogueObject('SpacingFacet', <String, Object?>{
+              'gap': <String, Object?>{'code': 'const Spacing().small'},
+              'width': catalogueToken('spacing.unknown'),
+            }),
+          }),
+          'macos': catalogueButton(<String, Object?>{}),
+        };
+        variants['quinary'] = <String, Object?>{'all': catalogueObject('SurfaceStyle', <String, Object?>{})};
+        final widgets = catalogueAt(json, <String>['widgets']);
+        widgets['Gap'] = <String, Object?>{
+          'variants': <String, Object?>{'small': <String, Object?>{}},
+        };
+        widgets['Pressable'] = <String, Object?>{
+          'variants': <String, Object?>{'card': <String, Object?>{}},
+        };
+        widgets['Card'] = <String, Object?>{};
+      });
+
+      // Act
+      final problems = mobile.problemsAgainst(Spec.current);
+
+      // Assert
+      expect(_codes(problems), <String>[
+        'unknownMember theme[spacing][enormous]',
+        'unknownMember theme[spacing][icon.unknown]',
+        'missingValue theme[spacing]',
+        'unknownThemePart theme[buttons]',
+        'unknownThemePart theme[paddings]',
+        'unknownVariant widgets[Button].variants[tertiary].extends',
+        'unknownToken widgets[Button].variants[tertiary].all',
+        'unknownMember widgets[Button].variants[tertiary].all',
+        'partInstance widgets[Button].variants[tertiary].all',
+        'literalMotion widgets[Button].variants[tertiary].all',
+        'literalMotion widgets[Button].variants[tertiary].all',
+        'familyOutsideOwner widgets[Button].variants[tertiary].macos',
+        'unknownType widgets[Button].variants[quinary].all',
+        'unknownVariant widgets[Gap].variants',
+        'unknownVariant widgets[Pressable].variants',
+        'unknownWidget widgets[Card]',
+      ]);
     });
 
     test('finds each facet a widget cannot list, and each value on a facet it does not list', () {
@@ -285,188 +359,6 @@ void main() {
         'unknownThemePart theme[unknown]',
         'familyOutsideOwner widgets[Button].facets',
         'familyOutsideOwner widgets[Button].variants[primary]',
-      ]);
-    });
-  });
-
-  group('Catalogue.fromFamilies', () {
-    test('puts the files together, each family under its own key, a variant in every family of its parent', () {
-      // Arrange
-      final files = <FamilyCatalogue>[_mobile(), _web()];
-
-      // Act
-      final catalogue = Catalogue.fromFamilies(files);
-
-      // Assert
-      expect(catalogue.version, '2026.12.2');
-      expect(catalogue.theme['spacing']!.valueOf('small', PlatformFamily.mobile), const NumberStandard(8));
-      final button = catalogue.widgets['Button']!;
-      expect(button.doc, 'The buttons of the app.');
-      expect(button.editableFacets.keys, <PlatformFamily>[PlatformFamily.mobile, PlatformFamily.web]);
-      expect(button.variantsOf(PlatformFamily.web), <String>['primary', 'secondary']);
-      expect(
-        button.valuesOf(variant: 'secondary', platform: HostPlatform.ios),
-        files.first.widgets['Button']!.valuesOf(variant: 'secondary', platform: HostPlatform.ios),
-      );
-      expect(catalogue.widgets.keys, <String>['Button', 'Switch', 'Text']);
-    });
-
-    test('gives back each file from the catalogue it makes', () {
-      // Arrange
-      final files = <FamilyCatalogue>[
-        _mobile(),
-        _web((json) {
-          json['version'] = '2026.12.1';
-          catalogueAt(json, <String>['widgets', 'Button'])['doc'] = 'The buttons of the app.';
-          catalogueAt(json, <String>['widgets', 'Button', 'variants', 'primary'])['doc'] =
-              'The button of the main action of a screen.';
-          catalogueAt(json, <String>['widgets', 'Button', 'variants'])['secondary'] = <String, Object?>{
-            'doc': 'The button of a second action.',
-            'extends': 'primary',
-          };
-        }),
-      ];
-      final catalogue = Catalogue.fromFamilies(files);
-
-      // Act
-      final mobile = catalogue.toFamily(PlatformFamily.mobile);
-      final web = catalogue.toFamily(PlatformFamily.web);
-      final text = Catalogue.parse(catalogue.toJsonText());
-
-      // Assert
-      expect(mobile.toJsonText(), files.first.toJsonText());
-      expect(web.toJsonText(), files.last.toJsonText());
-      expect(text, catalogue);
-      expect(catalogue.problemsAgainst(Spec.current), isEmpty);
-    });
-
-    test('refuses no file, two files of a family, and a variant that extends another one in each file', () {
-      // Arrange
-      final changes = <List<FamilyCatalogue> Function()>[
-        () => <FamilyCatalogue>[],
-        () => <FamilyCatalogue>[_mobile(), _mobile()],
-        () => <FamilyCatalogue>[
-          _mobile(),
-          _web(
-            (json) => catalogueAt(json, <String>['widgets', 'Button', 'variants'])['secondary'] = <String, Object?>{},
-          ),
-        ],
-      ];
-
-      // Act
-      final calls = <Catalogue Function()>[for (final change in changes) () => Catalogue.fromFamilies(change())];
-
-      // Assert
-      for (final call in calls) {
-        expect(call, throwsArgumentError);
-      }
-    });
-  });
-
-  group('Catalogue.toFamily', () {
-    test('lists the facets the values set when the catalogue lists none', () {
-      // Arrange
-      final catalogue = Catalogue.fromJson(catalogueJson());
-
-      // Act
-      final files = catalogue.toFamilies();
-
-      // Assert
-      expect(files.map((file) => file.family), PlatformFamily.values);
-      final mobile = files.first;
-      expect(mobile.theme['spacing']!['small'], const NumberStandard(8));
-      expect(mobile.widgets['Button']!.facetNames, <String>['background', 'foreground', 'spacing', 'motion']);
-      expect(mobile.widgets['Text']!.facetNames, <String>['color']);
-      expect(mobile.problemsAgainst(Spec.current), isEmpty);
-      expect(files[1].widgets, isEmpty);
-      expect(files[1].theme, isEmpty);
-      expect(files[2].widgets.keys, <String>['Button']);
-    });
-
-    test('lists the facets set inside a part, as the part and the facet', () {
-      // Arrange
-      final background = catalogueObject('BackgroundFacet', <String, Object?>{
-        'fill': catalogueObject('States', <String, Object?>{
-          'normal': catalogueObject(
-            'Fill',
-            <String, Object?>{},
-            constructor: 'color',
-            positional: <Object?>[catalogueToken('colors.action.primary')],
-          ),
-        }),
-      });
-      final catalogue = Catalogue.fromJson(<String, Object?>{
-        'version': '2026.12.1',
-        'widgets': <String, Object?>{
-          'Switch': <String, Object?>{
-            'variants': <String, Object?>{
-              'standard': <String, Object?>{
-                'mobile': <String, Object?>{
-                  'all': catalogueObject('SwitchStyle', <String, Object?>{
-                    'track': catalogueObject('ControlPartStyle', <String, Object?>{'background': background}),
-                  }),
-                },
-              },
-            },
-          },
-        },
-      });
-
-      // Act
-      final mobile = catalogue.toFamily(PlatformFamily.mobile);
-
-      // Assert
-      expect(mobile.widgets['Switch']!.facetNames, <String>['track.background']);
-      expect(mobile.problemsAgainst(Spec.current), isEmpty);
-    });
-
-    test('keeps a widget that gives nothing in every family', () {
-      // Arrange
-      final catalogue = Catalogue.fromJson(<String, Object?>{
-        'version': '2026.12.1',
-        'widgets': <String, Object?>{
-          'Gap': <String, Object?>{'doc': 'A gap.'},
-        },
-      });
-
-      // Act
-      final files = catalogue.toFamilies();
-
-      // Assert
-      expect(files.map((file) => file.widgets['Gap']!.doc), <String>['A gap.', 'A gap.', 'A gap.']);
-      expect(Catalogue.fromFamilies(files), catalogue);
-    });
-  });
-
-  group('Catalogue with the facets of a family', () {
-    test('reads, writes and checks the facets a widget lists for a family', () {
-      // Arrange
-      final json = catalogueJson();
-      final widgets = catalogueAt(json, <String>['widgets']);
-      final button = catalogueAt(json, <String>['widgets', 'Button']);
-      widgets['Button'] = <String, Object?>{
-        'doc': button['doc'],
-        'facets': <String, Object?>{
-          'mobile': <Object?>[familyFacet('background', group: 'Fill'), familyFacet('gaps')],
-        },
-        'variants': button['variants'],
-      };
-      final text = '${const JsonEncoder.withIndent('  ').convert(json)}\n';
-
-      // Act
-      final catalogue = Catalogue.parse(text);
-      final problems = catalogue.problemsAgainst(Spec.current);
-
-      // Assert
-      expect(catalogue.toJsonText(), text);
-      expect(catalogue.widgets['Button']!.editableFacets[PlatformFamily.mobile]!.first.group, 'Fill');
-      expect(_codes(problems), <String>[
-        'unknownFacet widgets[Button].facets.mobile[1]',
-        'unlistedFacet widgets[Button].variants[primary].mobile.all',
-        'unlistedFacet widgets[Button].variants[primary].mobile.all',
-        'unlistedFacet widgets[Button].variants[primary].mobile.all',
-        'unlistedFacet widgets[Button].variants[primary].mobile.ios',
-        'unlistedFacet widgets[Button].variants[secondary].mobile.all',
       ]);
     });
   });

@@ -34,7 +34,6 @@
     "type": { "type": "string", "minLength": 1 },
     "doc": { "type": "string" },
     "file": { "type": "string", "pattern": "^[a-z0-9_/]+\\.dart$" },
-    "renamedFrom": { "$ref": "#/$defs/names" },
     "deprecated": { "type": "string", "minLength": 1 },
     "families": {
       "type": "array",
@@ -101,7 +100,6 @@
         "families": { "$ref": "#/$defs/families" },
         "doc": { "$ref": "#/$defs/doc" },
         "fields": { "$ref": "#/$defs/fields" },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -462,16 +460,6 @@
         "families": { "$ref": "#/$defs/families" },
         "tokens": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" } },
         "standard": { "$ref": "#/$defs/standard" },
-        "standards": {
-          "type": "object",
-          "minProperties": 1,
-          "properties": {
-            "mobile": { "$ref": "#/$defs/standard" },
-            "desktop": { "$ref": "#/$defs/standard" },
-            "web": { "$ref": "#/$defs/standard" }
-          },
-          "additionalProperties": { "$ref": "#/$defs/standard" }
-        },
         "rendering": { "$ref": "#/$defs/rendering" },
         "availability": { "$ref": "#/$defs/availability" },
         "fallback": { "$ref": "#/$defs/perPlatformText" },
@@ -480,11 +468,14 @@
         "targets": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "scope": { "enum": ["app", "window", "screen"] },
         "image": { "$ref": "#/$defs/imageConstraints" },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+    "themeFields": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/field" }, { "not": { "required": ["standard"] } }] }
+    },
     "facet": {
       "type": "object",
       "required": ["name", "className", "mixin", "families", "fields"],
@@ -496,7 +487,6 @@
         "doc": { "$ref": "#/$defs/doc" },
         "file": { "$ref": "#/$defs/file" },
         "fields": { "$ref": "#/$defs/fields" },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -520,7 +510,6 @@
             }
           }
         },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -533,19 +522,16 @@
         "isRequired": { "type": "boolean" },
         "isMultiple": { "type": "boolean" },
         "accepts": { "$ref": "#/$defs/names" },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
     "variants": {
       "type": "object",
       "properties": {
-        "source": { "enum": ["themePart", "catalogue", "tokens", "icons"] },
+        "source": { "enum": ["catalogue", "tokens", "icons"] },
         "tokens": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" },
         "parameter": { "$ref": "#/$defs/identifier" },
-        "themePart": { "$ref": "#/$defs/identifier" },
         "unnamed": { "$ref": "#/$defs/identifier" },
-        "excluded": { "$ref": "#/$defs/names" },
         "axes": {
           "type": "array",
           "items": {
@@ -577,7 +563,6 @@
         "parameters": { "$ref": "#/$defs/fields" },
         "states": { "$ref": "#/$defs/names" },
         "variants": { "$ref": "#/$defs/variants" },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -616,7 +601,6 @@
         "slots": { "type": "array", "items": { "$ref": "#/$defs/slot" } },
         "variants": { "$ref": "#/$defs/variants" },
         "tree": { "$ref": "#/$defs/node" },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -631,8 +615,7 @@
         "doc": { "$ref": "#/$defs/doc" },
         "entryType": { "$ref": "#/$defs/type" },
         "unit": { "$ref": "#/$defs/unit" },
-        "fields": { "$ref": "#/$defs/fields" },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
+        "fields": { "$ref": "#/$defs/themeFields" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -645,13 +628,11 @@
         "baseClass": { "$ref": "#/$defs/identifier" },
         "file": { "type": "string", "pattern": "^lib/[a-z0-9_/]+(\\.g)?\\.dart$" },
         "families": { "$ref": "#/$defs/families" },
-        "isGivenToTheme": { "type": "boolean" },
         "doc": { "$ref": "#/$defs/doc" },
         "entryType": { "$ref": "#/$defs/type" },
         "unit": { "$ref": "#/$defs/unit" },
-        "fields": { "$ref": "#/$defs/fields" },
+        "fields": { "$ref": "#/$defs/themeFields" },
         "groups": { "type": "array", "items": { "$ref": "#/$defs/themeGroup" } },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -707,12 +688,10 @@
               "doc": { "$ref": "#/$defs/doc" },
               "fields": { "$ref": "#/$defs/fields" },
               "rendering": { "$ref": "#/$defs/rendering" },
-              "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
               "deprecated": { "$ref": "#/$defs/deprecated" }
             }
           }
         },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -735,12 +714,10 @@
               "doc": { "$ref": "#/$defs/doc" },
               "availability": { "$ref": "#/$defs/availability" },
               "fallback": { "$ref": "#/$defs/perPlatformText" },
-              "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
               "deprecated": { "$ref": "#/$defs/deprecated" }
             }
           }
         },
-        "renamedFrom": { "$ref": "#/$defs/renamedFrom" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     }

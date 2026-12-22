@@ -34,7 +34,7 @@
 /// description:
 ///
 /// ```dart
-/// final pressable = Spec.current.themePartNamed('surfaces')!.fieldNamed('pressable')!;
-/// pressable.standard!.dartSource(tokens: Spec.current.tokenClassOf);
+/// final background = Spec.current.app.sectionNamed('launch')!.fieldNamed('background')!;
+/// background.standard!.dartSource(tokens: Spec.current.tokenClassOf); // 'const BackgroundColors().primary'
 /// ```
 typedef TokenResolver = String? Function(String path);

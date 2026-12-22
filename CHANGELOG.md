@@ -1,3 +1,25 @@
+## 2.0.0
+
+The widget catalogue, one file per family, is the only source of the values of the theme and of the looks of the
+widgets. What served fiber_app 6 and the catalogue in one file is removed.
+
+### Breaking changes
+
+* `Catalogue`, `CatalogueWidget`, `CatalogueVariant` and `CatalogueThemePart` are removed, with
+  `Catalogue.fromFamilies`, `toFamily` and `toFamilies` and `lib/spec/catalogue.schema.json`. `FamilyCatalogue` reads
+  and checks the file of each family, `mobile.json`, `desktop.json` or `web.json`, and `FamilyWidget` gives the values
+  of its variants with `valuesOf`, `ancestorsOf` and `isCircular`.
+* The parts of styles of the theme, `surfaces`, `buttons`, `switches`, `checkboxes`, `radios` and `segmentedControls`,
+  are removed from the description.
+* The getters of the theme carry no `standard` or `standards`: the catalogue of each family gives their values.
+  `FieldSpec.standards` and `FieldSpec.standardFor` are removed; `standard` stays for the settings of `app`.
+* `renamedFrom` is removed from the format and from every entry: `FacetSpec`, `StyleSpec`, `WidgetSpec`, `SlotSpec`,
+  `ComponentSpec`, `ThemePartSpec`, `ThemeGroupSpec`, `ValueSpec`, `VariantSpec`, `EnumSpec`, `EnumValueSpec`,
+  `FieldSpec` and `AppSectionSpec`.
+* `VariantSource.themePart`, `WidgetVariantsSpec.themePart` and `WidgetVariantsSpec.excluded` are removed, and
+  `WidgetVariantsSpec.constructorOf` returns a `String`.
+* `ThemePartSpec.isGivenToTheme` is removed: `Theme` gives every part to `BaseTheme`.
+
 ## 1.7.1
 
 * `Catalogue.toFamily` lists the facets set inside a part of a style, such as `track.background` for a switch, in

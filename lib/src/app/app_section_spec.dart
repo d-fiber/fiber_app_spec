@@ -54,9 +54,6 @@ final class AppSectionSpec with Parity {
   /// Its settings.
   final List<FieldSpec> fields;
 
-  /// The names the entry had before, the latest last, such as `WindowFacet` for the window.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -66,7 +63,6 @@ final class AppSectionSpec with Parity {
     required this.families,
     this.doc = '',
     this.fields = const <FieldSpec>[],
-    this.renamedFrom = const <String>[],
     this.deprecated,
   });
 
@@ -77,7 +73,6 @@ final class AppSectionSpec with Parity {
     families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     fields: json.objects('fields', FieldSpec.read),
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
   );
 
@@ -93,7 +88,6 @@ final class AppSectionSpec with Parity {
     'families': <String>[for (final family in families) family.name],
     if (doc.isNotEmpty) 'doc': doc,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
   };
 
@@ -103,6 +97,5 @@ final class AppSectionSpec with Parity {
     ..value('doc', doc)
     ..value('families', families)
     ..value('fields', fields)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated);
 }
