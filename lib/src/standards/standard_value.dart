@@ -32,21 +32,23 @@ import 'dart:convert';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/format/spec_error_code.dart';
 import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
+import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_app_spec/src/standards/token_resolver.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// A value a new app starts with, such as the 8 of the `small` spacing in `mobile.json`.
+/// A value a new app starts with, such as the 8 of the `small` spacing in the catalogue of mobile.
 ///
 /// The widget catalogue writes its values as standard values. `fiber create` writes one with [dartSource], and Fiber
 /// Forge shows it as the starting point of an editor. A value that names a token of the theme, such as
 /// `colors.shadow.primary`, is written through the class that holds it:
 ///
 /// ```dart
-/// final mobile = FamilyCatalogue.parse(File('mobile.json').readAsStringSync());
-/// mobile.theme['spacing']!['small']!.dartSource(tokens: Spec.current.tokenClassOf); // '8'
+/// final mobile = FamilyCatalogue.parse(mobileText);
+/// final ios = mobile.resolvedFor(HostPlatform.ios);
+/// ios.theme['spacing']!['small']!.dartSource(tokens: Spec.current.tokenClassOf); // '8'
 /// ```
 sealed class StandardValue with Parity {
   /// A value of a subclass.
@@ -65,6 +67,7 @@ sealed class StandardValue with Parity {
         for (final MapEntry(:key, value: read) in _readers.entries) {
           if (reader.has(key)) return read(reader);
         }
+        if (PlatformMapStandard._isPlatformMap(map)) return PlatformMapStandard._read(reader);
         if (map.isNotEmpty) return UnknownStandard(map);
     }
     throw SpecFormatException(
@@ -132,6 +135,42 @@ sealed class StandardValue with Parity {
 
   /// The values the value holds, such as the fields of an object or the items of a list, in the order they come.
   List<StandardValue> get children => const <StandardValue>[];
+
+  /// The value [platform] takes: each [PlatformMapStandard] replaced by its value for [platform], the objects and the
+  /// lists rebuilt around them, and every other value kept as it is.
+  ///
+  /// The catalogue of a family writes each value once per platform; this gives the plain value of one of them:
+  ///
+  /// ```dart
+  /// const PlatformMapStandard(<String, StandardValue>{'android': NumberStandard(0.96), 'ios': NumberStandard(0.98)})
+  ///     .resolvedFor(HostPlatform.ios); // NumberStandard(0.98)
+  /// ```
+  ///
+  /// Throws a [StateError] when a platform map gives no value for [platform]: `FamilyCatalogue.problemsAgainst` finds
+  /// it first.
+  StandardValue resolvedFor(HostPlatform platform) => switch (this) {
+    final PlatformMapStandard map =>
+      map.valueOn(platform) ??
+          (throw StateError('The value ${jsonEncode(map.toJson())} gives nothing for ${platform.name}.')),
+    final value => value,
+  };
+
+  /// The value written for [family]: each value that is not an object, a list or already a platform map put in a
+  /// [PlatformMapStandard] that gives it to every platform of [HostPlatform.keysOf] the family; on the web, the value
+  /// as it is.
+  ///
+  /// A value already written per platform is kept, so that writing a value twice changes nothing:
+  ///
+  /// ```dart
+  /// const NumberStandard(0.96).wrappedFor(PlatformFamily.mobile); // {"android": 0.96, "ios": 0.96}
+  /// ```
+  StandardValue wrappedFor(PlatformFamily family) => switch (this) {
+    final PlatformMapStandard map => map,
+    final value when HostPlatform.keysOf(family).isEmpty => value,
+    final value => PlatformMapStandard(<String, StandardValue>{
+      for (final platform in HostPlatform.keysOf(family)) platform.name: value,
+    }),
+  };
 
   static String _const(StandardValue value, {required bool isInConstant}) =>
       value.isConstant && !isInConstant ? 'const ' : '';
@@ -806,6 +845,24 @@ final class ObjectStandard extends StandardValue {
   List<ObjectStandard> get objects => <ObjectStandard>[this, ...super.objects];
 
   @override
+  ObjectStandard resolvedFor(HostPlatform platform) => ObjectStandard(
+    type: type,
+    constructor: constructor,
+    positional: <StandardValue>[for (final value in positional) value.resolvedFor(platform)],
+    fields: <String, StandardValue>{
+      for (final MapEntry(:key, :value) in fields.entries) key: value.resolvedFor(platform),
+    },
+  );
+
+  @override
+  ObjectStandard wrappedFor(PlatformFamily family) => ObjectStandard(
+    type: type,
+    constructor: constructor,
+    positional: <StandardValue>[for (final value in positional) value.wrappedFor(family)],
+    fields: <String, StandardValue>{for (final MapEntry(:key, :value) in fields.entries) key: value.wrappedFor(family)},
+  );
+
+  @override
   void props(ParityProps props) => props
     ..value('type', type)
     ..value('constructor', constructor)
@@ -861,6 +918,14 @@ final class ListStandard extends StandardValue {
 
   @override
   List<StandardValue> get children => items;
+
+  @override
+  ListStandard resolvedFor(HostPlatform platform) =>
+      ListStandard(type: type, items: <StandardValue>[for (final item in items) item.resolvedFor(platform)]);
+
+  @override
+  ListStandard wrappedFor(PlatformFamily family) =>
+      ListStandard(type: type, items: <StandardValue>[for (final item in items) item.wrappedFor(family)]);
 
   @override
   void props(ParityProps props) => props
@@ -1589,6 +1654,54 @@ final class FileStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props.value('path', path);
+}
+
+/// A value written once per platform of a family in its widget catalogue, such as the scale of a pressed button,
+/// written `{"android": 0.96, "ios": 0.96}` in `mobile` and `{"macos": 1, "windows": 1, "linux": 1}` in `desktop`.
+///
+/// Each value the user can set is written for every platform of the family, even when they are the same, so that
+/// each platform can change it on its own. The map is put around each value that is not an object nor a list: a
+/// number, a token, a color, a font and the others. `{"all": ...}` is not a platform map: it names no platform, and
+/// `FamilyCatalogue.problemsAgainst` finds it:
+///
+/// ```json
+/// "scale": {"android": 0.96, "ios": 0.96},
+/// "radius": {"android": {"token": "radii.medium"}, "ios": {"token": "radii.large"}}
+/// ```
+///
+/// [resolvedFor] gives the value of one platform, and [wrappedFor] writes a value for every platform of a family.
+final class PlatformMapStandard extends StandardValue {
+  /// The value of each platform, by the name of the platform, such as `android`, in the order they are written.
+  ///
+  /// A key that is not the name of a platform, such as `all`, is kept as it is read so that it can be found and named.
+  final Map<String, StandardValue> values;
+
+  /// The values [values], by platform.
+  const PlatformMapStandard(this.values);
+
+  factory PlatformMapStandard._read(JsonReader json) => PlatformMapStandard(StandardValue._map(json));
+
+  static bool _isPlatformMap(Map<String, Object?> map) =>
+      map.keys.any((key) => key == 'all' || JsonReader.enumNamed(key, HostPlatform.values) != null);
+
+  /// The value of [platform], or null when the map gives none.
+  StandardValue? valueOn(HostPlatform platform) => values[platform.name];
+
+  @override
+  bool get isConstant => false;
+
+  @override
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      throw UnsupportedError('A value per platform is written as Dart once resolvedFor one platform.');
+
+  @override
+  Object toJson() => StandardValue._mapJson(values);
+
+  @override
+  List<StandardValue> get children => values.values.toList();
+
+  @override
+  void props(ParityProps props) => props.value('values', values);
 }
 
 /// A value of a kind a newer version of the format added, kept as it was read so that it is written back unchanged.

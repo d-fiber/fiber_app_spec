@@ -717,4 +717,110 @@ void main() {
       ]);
     });
   });
+
+  group('PlatformMapStandard', () {
+    test('reads a value per platform, a key that names no platform included, and writes it back', () {
+      // Arrange
+      final json = <String, Object?>{
+        'all': 1,
+        'android': <String, Object?>{'token': 'interaction.pressed'},
+        'ios': 0.96,
+      };
+
+      // Act
+      final value = _read(json);
+
+      // Assert
+      expect(value, isA<PlatformMapStandard>());
+      final map = value as PlatformMapStandard;
+      expect(map.valueOn(HostPlatform.android), const TokenStandard('interaction.pressed'));
+      expect(map.valueOn(HostPlatform.ios), const NumberStandard(0.96));
+      expect(map.valueOn(HostPlatform.macos), isNull);
+      expect(map.toJson(), json);
+      expect(map.tokens, <String>['interaction.pressed']);
+      expect(map.isConstant, isFalse);
+    });
+
+    test('keeps a map that names no platform as a value of a newer format', () {
+      // Arrange
+      final json = <String, Object?>{'newKind': 1};
+
+      // Act
+      final value = _read(json);
+
+      // Assert
+      expect(value, isA<UnknownStandard>());
+    });
+
+    test('is written as Dart only once resolved for one platform', () {
+      // Arrange
+      const value = PlatformMapStandard(<String, StandardValue>{
+        'android': NumberStandard(0.96),
+        'ios': NumberStandard(0.98),
+      });
+
+      // Act
+      String write() => value.dartSource(tokens: _tokens);
+      final ios = value.resolvedFor(HostPlatform.ios).dartSource(tokens: _tokens);
+
+      // Assert
+      expect(write, throwsUnsupportedError);
+      expect(ios, '0.98');
+    });
+  });
+
+  group('StandardValue.resolvedFor and wrappedFor', () {
+    const object = ObjectStandard(
+      type: 'Fill',
+      constructor: 'color',
+      positional: <StandardValue>[TokenStandard('colors.shadow.primary')],
+      fields: <String, StandardValue>{
+        'effects': ListStandard(type: 'double', items: <StandardValue>[NumberStandard(1), BoolStandard(true)]),
+      },
+    );
+
+    test('wraps each value inside the objects and the lists, and keeps them', () {
+      // Arrange
+      const value = object;
+
+      // Act
+      final wrapped = value.wrappedFor(PlatformFamily.desktop);
+
+      // Assert
+      expect(wrapped.positional.single, isA<PlatformMapStandard>());
+      expect((wrapped.positional.single as PlatformMapStandard).values.keys, <String>['macos', 'windows', 'linux']);
+      final list = wrapped.fields['effects']! as ListStandard;
+      expect(list.items, <StandardValue>[
+        const NumberStandard(1).wrappedFor(PlatformFamily.desktop),
+        const BoolStandard(true).wrappedFor(PlatformFamily.desktop),
+      ]);
+      expect(wrapped.wrappedFor(PlatformFamily.desktop), wrapped);
+    });
+
+    test('resolves a wrapped value to the plain one on each platform, and keeps a plain value', () {
+      // Arrange
+      final wrapped = object.wrappedFor(PlatformFamily.mobile);
+
+      // Act
+      final resolved = <StandardValue>[
+        for (final platform in HostPlatform.keysOf(PlatformFamily.mobile)) wrapped.resolvedFor(platform),
+      ];
+
+      // Assert
+      expect(resolved, <StandardValue>[object, object]);
+      expect(object.resolvedFor(HostPlatform.chromium), object);
+      expect(object.wrappedFor(PlatformFamily.web), object);
+    });
+
+    test('fails on a platform the value gives nothing for', () {
+      // Arrange
+      const value = PlatformMapStandard(<String, StandardValue>{'android': NumberStandard(1)});
+
+      // Act
+      StandardValue resolve() => value.resolvedFor(HostPlatform.ios);
+
+      // Assert
+      expect(resolve, throwsStateError);
+    });
+  });
 }
