@@ -1,3 +1,8 @@
+## 1.7.1
+
+* `Catalogue.toFamily` lists the facets set inside a part of a style, such as `track.background` for a switch, in
+  place of the name of the part, which no style takes as a facet. It takes an optional `spec`, as does `toFamilies`.
+
 ## 1.7.0
 
 * The Fiber CLI ships the catalogue as three files, one per family: `mobile.json`, `desktop.json` and `web.json`, each
