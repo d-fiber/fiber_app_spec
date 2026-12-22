@@ -66,9 +66,6 @@ final class ThemeGroupSpec with Parity {
   /// The getters of the group a new app starts with, those fiber_app requires marked [FieldSpec.isRequired].
   final List<FieldSpec> fields;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The group [name] written as [className].
   const ThemeGroupSpec({
     required this.name,
@@ -79,7 +76,6 @@ final class ThemeGroupSpec with Parity {
     this.doc = '',
     this.entryType,
     this.unit,
-    this.deprecated,
   });
 
   /// Reads a group from the JSON of a description.
@@ -96,7 +92,6 @@ final class ThemeGroupSpec with Parity {
     },
     unit: json.optionalEnum('unit', FieldUnit.values),
     fields: json.objects('fields', FieldSpec.read),
-    deprecated: json.optionalString('deprecated'),
   );
 
   /// The getter named [name], or null when the group has none.
@@ -112,7 +107,6 @@ final class ThemeGroupSpec with Parity {
     if (entryType case final value?) 'entryType': value.source,
     if (unit case final value?) 'unit': value.name,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -124,6 +118,5 @@ final class ThemeGroupSpec with Parity {
     ..value('doc', doc)
     ..value('entryType', entryType)
     ..value('unit', unit)
-    ..value('fields', fields)
-    ..value('deprecated', deprecated);
+    ..value('fields', fields);
 }

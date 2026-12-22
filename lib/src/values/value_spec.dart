@@ -70,9 +70,6 @@ final class ValueSpec with Parity {
   /// The editor that changes a value of an `external` type, or null when the description opens its fields.
   final ValueEditor? editor;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The value [name] of [kind].
   const ValueSpec({
     required this.name,
@@ -82,7 +79,6 @@ final class ValueSpec with Parity {
     this.file = '',
     this.fields = const <FieldSpec>[],
     this.variants = const <VariantSpec>[],
-    this.deprecated,
     this.editor,
   });
 
@@ -98,7 +94,6 @@ final class ValueSpec with Parity {
     file: json.optionalString('file') ?? '',
     fields: json.objects('fields', FieldSpec.read),
     variants: json.objects('variants', VariantSpec.read),
-    deprecated: json.optionalString('deprecated'),
     editor: json.optionalEnum('editor', ValueEditor.values),
   );
 
@@ -122,7 +117,6 @@ final class ValueSpec with Parity {
     if (file.isNotEmpty) 'file': file,
     if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
     if (variants.isNotEmpty) 'variants': <Map<String, Object?>>[for (final variant in variants) variant.toJson()],
-    if (deprecated case final value?) 'deprecated': value,
     if (editor case final value?) 'editor': value.name,
   };
 
@@ -135,6 +129,5 @@ final class ValueSpec with Parity {
     ..value('file', file)
     ..value('fields', fields)
     ..value('variants', variants)
-    ..value('deprecated', deprecated)
     ..value('editor', editor);
 }

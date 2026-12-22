@@ -156,7 +156,6 @@ final class SpecBuilder {
       doc: facet.doc,
       file: facet.file,
       fields: _curatedFields(facet.fields, known?.fields),
-      deprecated: known?.deprecated,
     );
   }
 
@@ -168,7 +167,6 @@ final class SpecBuilder {
       file: style.file,
       facets: style.facets,
       parts: known?.parts ?? const <PartSpec>[],
-      deprecated: known?.deprecated,
     );
   }
 
@@ -195,7 +193,6 @@ final class SpecBuilder {
             isRequired: slot.isRequired,
             isMultiple: slot.isMultiple,
             accepts: known?.slotNamed(slot.name)?.accepts ?? const <String>[],
-            deprecated: known?.slotNamed(slot.name)?.deprecated,
           ),
       ],
       content: <FieldSpec>[
@@ -217,7 +214,6 @@ final class SpecBuilder {
         ),
         null => known?.variants,
       },
-      deprecated: known?.deprecated,
     );
   }
 
@@ -235,10 +231,8 @@ final class SpecBuilder {
             doc: item.doc,
             availability: _enumValueNamed(known, item.name)?.availability ?? const <HostPlatform, Availability>{},
             fallback: _enumValueNamed(known, item.name)?.fallback ?? const <HostPlatform, String>{},
-            deprecated: _enumValueNamed(known, item.name)?.deprecated,
           ),
       ],
-      deprecated: known?.deprecated,
     );
   }
 
@@ -266,11 +260,9 @@ final class SpecBuilder {
             doc: variant.doc,
             fields: _curatedFields(variant.fields, _variantNamed(known, variant.name)?.fields),
             rendering: _variantNamed(known, variant.name)?.rendering,
-            deprecated: _variantNamed(known, variant.name)?.deprecated,
           ),
       ],
       editor: known?.editor,
-      deprecated: known?.deprecated,
     );
   }
 
@@ -314,6 +306,5 @@ final class SpecBuilder {
     targets: known?.targets ?? const <String>[],
     scope: known?.scope,
     image: known?.image,
-    deprecated: known?.deprecated,
   );
 }

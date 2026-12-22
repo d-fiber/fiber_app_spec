@@ -149,7 +149,6 @@ Map<String, Object?> specFixture() => <String, Object?>{
       'kind': 'raw',
       'rawWidget': 'Gap',
       'families': <String>['mobile', 'desktop', 'web'],
-      'deprecated': 'Use the spacing of a frame.',
     },
   ],
   'components': <Object?>[

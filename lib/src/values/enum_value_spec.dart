@@ -48,14 +48,10 @@ final class EnumValueSpec with Parity {
   /// What happens instead on each platform whose availability is a fallback or none.
   final Map<HostPlatform, String> fallback;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The value [name].
   const EnumValueSpec({
     required this.name,
     this.doc = '',
-    this.deprecated,
     this.availability = const <HostPlatform, Availability>{},
     this.fallback = const <HostPlatform, String>{},
   });
@@ -65,7 +61,6 @@ final class EnumValueSpec with Parity {
   factory EnumValueSpec.read(JsonReader json) => EnumValueSpec(
     name: json.string('name'),
     doc: json.optionalString('doc') ?? '',
-    deprecated: json.optionalString('deprecated'),
     availability: readPlatformMap(
       json,
       'availability',
@@ -78,7 +73,6 @@ final class EnumValueSpec with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
     if (doc.isNotEmpty) 'doc': doc,
-    if (deprecated case final value?) 'deprecated': value,
     if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
     if (fallback.isNotEmpty) 'fallback': platformMapJson(fallback, (value) => value),
   };
@@ -87,7 +81,6 @@ final class EnumValueSpec with Parity {
   void props(ParityProps props) => props
     ..value('name', name)
     ..value('doc', doc)
-    ..value('deprecated', deprecated)
     ..value('availability', availability)
     ..value('fallback', fallback);
 }
