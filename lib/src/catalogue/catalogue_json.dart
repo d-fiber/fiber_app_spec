@@ -32,6 +32,8 @@ import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/format/spec_error_code.dart';
 import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:meta/meta.dart';
 
 /// The family named [name], read at [path].
@@ -66,4 +68,39 @@ Object? decodeCatalogue(String text) {
   } on FormatException catch (error) {
     throw SpecFormatException(code: SpecErrorCode.wrongType, path: r'$', message: 'not JSON: ${error.message}.');
   }
+}
+
+/// The platforms of the catalogue [json] of [family], which must be those [HostPlatform.keysOf] gives, in their order.
+@internal
+List<HostPlatform> readCataloguePlatforms(JsonReader json, PlatformFamily family) {
+  final expected = HostPlatform.keysOf(family);
+  if (!json.has('platforms')) throw json.missing('platforms');
+  final names = json.strings('platforms');
+  if (names.join(',') != expected.map((platform) => platform.name).join(',')) {
+    final list = expected.map((platform) => '"${platform.name}"').join(', ');
+    throw SpecFormatException(
+      code: SpecErrorCode.wrongType,
+      path: json.pathOf('platforms'),
+      message: 'expected the platforms of ${family.name}, [$list].',
+    );
+  }
+  return expected;
+}
+
+/// The object [json] holds at `object`, a style or a raw widget written `{"object": {"type": ...}}`, beside the keys
+/// of [skipped] and nothing else.
+@internal
+ObjectStandard readCatalogueObject(JsonReader json, {List<String> skipped = const <String>[]}) {
+  for (final key in json.keys) {
+    if (key != 'object' && !skipped.contains(key)) {
+      final keys = <String>[...skipped, 'object'].map((name) => '"$name"').join(', ');
+      throw SpecFormatException(
+        code: SpecErrorCode.wrongType,
+        path: json.pathOf(key),
+        message: 'expected only $keys: the values of every platform are written inside the object.',
+      );
+    }
+  }
+  if (!json.has('object')) throw json.missing('object');
+  return StandardValue.read(<String, Object?>{'object': json.raw('object')}, path: json.path) as ObjectStandard;
 }

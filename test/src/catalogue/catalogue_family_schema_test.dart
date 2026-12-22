@@ -38,15 +38,24 @@ import 'package:test/test.dart';
 import '../../support/catalogue_family_fixture.dart';
 import '../../support/catalogue_fixture.dart';
 
+Map<String, Object?> _fields(Map<String, Object?> object) =>
+    (object['object']! as Map<String, Object?>)['fields']! as Map<String, Object?>;
+
+Map<String, Object?> _changed(void Function(Map<String, Object?> json) change) {
+  final json = mobileJson();
+  change(json);
+  return json;
+}
+
 void main() {
   group('The schema of the file of a family', () {
     final schema = JsonSchema.create(
       jsonDecode(File('lib/spec/catalogue_family.schema.json').readAsStringSync()) as Object,
     );
 
-    test('takes the files the reader takes', () {
+    test('takes the catalogues the reader takes', () {
       // Arrange
-      final files = <Map<String, Object?>>[mobileJson(), webJson()];
+      final files = <Map<String, Object?>>[mobileJson(), desktopJson(), webJson()];
 
       // Act
       final errors = <Object?>[for (final file in files) ...schema.validate(file).errors];
@@ -55,44 +64,67 @@ void main() {
       expect(errors, isEmpty);
     });
 
-    test('refuses a platform of another family, and a platform of the web', () {
+    test('refuses each value not written once per platform of its family', () {
       // Arrange
-      final mobile = mobileJson();
-      catalogueAt(mobile, <String>['widgets', 'Button', 'variants', 'primary'])['macos'] = catalogueButton(
-        <String, Object?>{},
+      Map<String, Object?> spacing(Map<String, Object?> json) => catalogueAt(json, <String>['theme', 'spacing']);
+      Map<String, Object?> gap(Map<String, Object?> json) => _fields(
+        _fields(catalogueAt(json, <String>['widgets', 'Button', 'variants', 'primary']))['spacing']!
+            as Map<String, Object?>,
       );
-      final desktop = mobileJson()..['family'] = 'desktop';
+      final changes = <void Function(Map<String, Object?> json)>[
+        (json) => spacing(json)['small'] = 8,
+        (json) => spacing(json)['small'] = <String, Object?>{'android': 8},
+        (json) => spacing(json)['small'] = <String, Object?>{'all': 8, 'android': 8, 'ios': 8},
+        (json) => spacing(json)['small'] = <String, Object?>{'android': 8, 'ios': 8, 'macos': 8},
+        (json) => spacing(json)['small'] = onMobile(onMobile(8)),
+        (json) => gap(json)['gap'] = onMobile(catalogueObject('Gap', <String, Object?>{})),
+        (json) => json['platforms'] = <Object?>['ios', 'android'],
+        (json) => json.remove('platforms'),
+      ];
+
+      // Act
+      final results = <bool>[for (final change in changes) schema.validate(_changed(change)).isValid];
+
+      // Assert
+      expect(results, everyElement(isFalse));
+    });
+
+    test('refuses a platform map on the web, and a platform of mobile on desktop', () {
+      // Arrange
       final web = webJson();
-      catalogueAt(web, <String>['widgets', 'Button'])['defaults'] = <String, Object?>{
-        'ios': catalogueButton(<String, Object?>{}),
-      };
+      final background = _fields(catalogueAt(web, <String>['widgets', 'Button', 'variants', 'primary']));
+      background['background'] = familyFill(onMobile(catalogueToken('colors.action.primary')));
+      final desktop = desktopJson();
+      final fill = _fields(catalogueAt(desktop, <String>['widgets', 'Button', 'variants', 'primary']));
+      fill['background'] = familyFill(onMobile(catalogueToken('colors.action.primary')));
 
       // Act
       final results = <bool>[
-        for (final file in <Object>[mobile, desktop, web]) schema.validate(file).isValid,
+        for (final file in <Object>[web, desktop]) schema.validate(file).isValid,
       ];
 
       // Assert
-      expect(results, <bool>[false, false, false]);
+      expect(results, <bool>[false, false]);
     });
 
-    test('refuses a file without a family, a facet without a name and a key a variant does not have', () {
+    test('refuses a facet without a name and the former all of a variant', () {
       // Arrange
-      final family = mobileJson()..remove('family');
       final facet = mobileJson();
       catalogueAt(facet, <String>['widgets', 'Button'])['facets'] = <Object?>[
         <String, Object?>{'group': 'Fill'},
       ];
-      final key = mobileJson();
-      catalogueAt(key, <String>['widgets', 'Button', 'variants', 'primary'])['mobile'] = <String, Object?>{};
+      final all = mobileJson();
+      catalogueAt(all, <String>['widgets', 'Button', 'variants'])['primary'] = <String, Object?>{
+        'all': catalogueButton(<String, Object?>{}),
+      };
 
       // Act
       final results = <bool>[
-        for (final file in <Object>[family, facet, key]) schema.validate(file).isValid,
+        for (final file in <Object>[facet, all]) schema.validate(file).isValid,
       ];
 
       // Assert
-      expect(results, <bool>[false, false, false]);
+      expect(results, <bool>[false, false]);
     });
   });
 }

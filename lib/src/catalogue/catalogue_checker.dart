@@ -26,13 +26,13 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
 import 'package:fiber_app_spec/src/catalogue/editable_facet.dart';
 import 'package:fiber_app_spec/src/catalogue/family_catalogue.dart';
 import 'package:fiber_app_spec/src/catalogue/family_widget.dart';
 import 'package:fiber_app_spec/src/facets/facet_spec.dart';
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/spec/spec.dart';
 import 'package:fiber_app_spec/src/spec/spec_checker.dart';
 import 'package:fiber_app_spec/src/spec/spec_problem.dart';
@@ -90,6 +90,7 @@ final class CatalogueChecker {
         _add(SpecProblemCode.unknownMember, '$path[$key]', 'names a token $name does not have.');
         continue;
       }
+      _platformMaps('$path[$key]', value);
       _standard('$path[$key]', value);
     }
     for (final MapEntry(key: key, value: field) in fields.entries) {
@@ -113,8 +114,8 @@ final class CatalogueChecker {
       return;
     }
     _facets(path, spec, widget.editableFacets);
-    if (!widget.defaults.isEmpty) {
-      _values('$path.defaults', spec, widget.defaults, type: spec.rawWidget, facets: widget.editableFacets);
+    if (widget.defaults case final defaults?) {
+      _values('$path.defaults', spec, defaults, type: spec.rawWidget, facets: widget.editableFacets);
     }
     final source = spec.variants?.source ?? VariantSource.catalogue;
     if (widget.variants.isNotEmpty && source != VariantSource.catalogue) {
@@ -147,8 +148,8 @@ final class CatalogueChecker {
           _add(SpecProblemCode.unknownVariant, '$variantPath.extends', 'comes back to $variantName.');
         }
       }
-      if (!variant.values.isEmpty) {
-        _values(variantPath, spec, variant.values, type: spec.style ?? spec.rawWidget, facets: widget.editableFacets);
+      if (variant.values case final values?) {
+        _values(variantPath, spec, values, type: spec.style ?? spec.rawWidget, facets: widget.editableFacets);
       }
     }
   }
@@ -222,7 +223,7 @@ final class CatalogueChecker {
   void _values(
     String path,
     WidgetSpec widget,
-    CatalogueValues values, {
+    ObjectStandard values, {
     required String type,
     required List<EditableFacet> facets,
   }) {
@@ -230,24 +231,80 @@ final class CatalogueChecker {
       _add(SpecProblemCode.familyOutsideOwner, path, 'names ${_family.name}, which ${widget.name} is not written for.');
       return;
     }
-    if (values.all case final all?) _listed('$path.all', widget, all, facets);
-    for (final MapEntry(key: platform, value: object) in values.platforms.entries) {
-      _listed('$path.${platform.name}', widget, object, facets);
+    _listed(path, widget, values, facets);
+    _platformMaps(path, values);
+    _object(path, values, type: type);
+  }
+
+  /// Finds each value under [path] not written once per platform of the family, around a value that is neither an
+  /// object nor a list.
+  void _platformMaps(String path, StandardValue value) {
+    switch (value) {
+      case ObjectStandard(:final positional, :final fields):
+        for (var index = 0; index < positional.length; index++) {
+          _platformMaps('$path.positional[$index]', positional[index]);
+        }
+        for (final MapEntry(:key, :value) in fields.entries) {
+          _platformMaps('$path.$key', value);
+        }
+      case ListStandard(:final items):
+        for (var index = 0; index < items.length; index++) {
+          _platformMaps('$path[$index]', items[index]);
+        }
+      case PlatformMapStandard() when _family == PlatformFamily.web:
+        _add(SpecProblemCode.platformMapOnWeb, path, 'is written per platform, where the web takes one value.');
+      case PlatformMapStandard(:final values):
+        _platformMap(path, values);
+      default:
+        if (_platforms.isNotEmpty) {
+          final names = _platforms.map((platform) => platform.name).join(', ');
+          _add(SpecProblemCode.missingPlatformMap, path, 'is written once, where ${_family.name} takes it for $names.');
+        }
+        _nestedMaps(path, value);
     }
-    if (values.all case final all?) _object('$path.all', all, type: type);
-    for (final MapEntry(key: platform, value: object) in values.platforms.entries) {
-      final platformPath = '$path.${platform.name}';
-      if (platform.family != _family || _family == PlatformFamily.web) {
+  }
+
+  List<HostPlatform> get _platforms => HostPlatform.keysOf(_family);
+
+  void _platformMap(String path, Map<String, StandardValue> values) {
+    for (final platform in _platforms) {
+      if (!values.containsKey(platform.name)) {
+        _add(SpecProblemCode.missingPlatform, path, 'gives no value for ${platform.name}.');
+      }
+    }
+    for (final MapEntry(:key, :value) in values.entries) {
+      final platformPath = '$path.$key';
+      if (!_platforms.any((platform) => platform.name == key)) {
         _add(
-          SpecProblemCode.familyOutsideOwner,
+          SpecProblemCode.unknownPlatform,
           platformPath,
-          _family == PlatformFamily.web
-              ? 'gives a platform of the web, which takes only "all".'
-              : 'names ${platform.name}, which is not a platform of ${_family.name}.',
+          'names "$key", which is not a platform of ${_family.name}.',
         );
         continue;
       }
-      _object(platformPath, object, type: type);
+      if (value is ObjectStandard || value is ListStandard) {
+        _add(
+          SpecProblemCode.platformMapOnStructure,
+          platformPath,
+          'is an object or a list: write each of its values per platform instead.',
+        );
+        continue;
+      }
+      _nestedMaps(platformPath, value);
+    }
+  }
+
+  void _nestedMaps(String path, StandardValue value) {
+    if (value is PlatformMapStandard) {
+      if (_family == PlatformFamily.web) {
+        _add(SpecProblemCode.platformMapOnWeb, path, 'is written per platform, where the web takes one value.');
+      } else {
+        _add(SpecProblemCode.nestedPlatformMap, path, 'is written per platform inside a value: write it around it.');
+      }
+      return;
+    }
+    for (final child in value.children) {
+      _nestedMaps(path, child);
     }
   }
 
@@ -260,7 +317,7 @@ final class CatalogueChecker {
   }
 
   void _standard(String path, StandardValue value) {
-    _problems.addAll(_checker.standardProblems(path, value, families: <PlatformFamily>[_family]));
+    _checker.standardProblems(path, value, families: <PlatformFamily>[_family]).forEach(_addOnce);
     for (final code in _codesOf(value)) {
       for (final match in _partInstance.allMatches(code)) {
         final className = match.group(1)!;
@@ -303,5 +360,10 @@ final class CatalogueChecker {
   }
 
   void _add(SpecProblemCode code, String path, String message) =>
-      _problems.add(SpecProblem(code: code, path: path, message: message));
+      _addOnce(SpecProblem(code: code, path: path, message: message));
+
+  /// Adds [problem] unless it is already found, as a value written the same for each platform finds it once each.
+  void _addOnce(SpecProblem problem) {
+    if (!_problems.contains(problem)) _problems.add(problem);
+  }
 }
