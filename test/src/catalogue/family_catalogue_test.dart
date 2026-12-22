@@ -383,6 +383,43 @@ void main() {
       expect(files[2].widgets.keys, <String>['Button']);
     });
 
+    test('lists the facets set inside a part, as the part and the facet', () {
+      // Arrange
+      final background = catalogueObject('BackgroundFacet', <String, Object?>{
+        'fill': catalogueObject('States', <String, Object?>{
+          'normal': catalogueObject(
+            'Fill',
+            <String, Object?>{},
+            constructor: 'color',
+            positional: <Object?>[catalogueToken('colors.action.primary')],
+          ),
+        }),
+      });
+      final catalogue = Catalogue.fromJson(<String, Object?>{
+        'version': '2026.12.1',
+        'widgets': <String, Object?>{
+          'Switch': <String, Object?>{
+            'variants': <String, Object?>{
+              'standard': <String, Object?>{
+                'mobile': <String, Object?>{
+                  'all': catalogueObject('SwitchStyle', <String, Object?>{
+                    'track': catalogueObject('ControlPartStyle', <String, Object?>{'background': background}),
+                  }),
+                },
+              },
+            },
+          },
+        },
+      });
+
+      // Act
+      final mobile = catalogue.toFamily(PlatformFamily.mobile);
+
+      // Assert
+      expect(mobile.widgets['Switch']!.facetNames, <String>['track.background']);
+      expect(mobile.problemsAgainst(Spec.current), isEmpty);
+    });
+
     test('keeps a widget that gives nothing in every family', () {
       // Arrange
       final catalogue = Catalogue.fromJson(<String, Object?>{

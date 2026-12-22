@@ -199,12 +199,14 @@ final class Catalogue with Parity {
   /// each with the variants written for [family].
   ///
   /// A widget that lists no facets for [family] lists every facet its values set, in the order they are first
-  /// written, so that the file holds together the way the catalogue does:
+  /// written, so that the file holds together the way the catalogue does. A part of a style, such as the track of a
+  /// switch, lists the facets set inside it, as `track.background`. [spec] tells the styles of the parts apart, and
+  /// is the description of this version of the package unless given:
   ///
   /// ```dart
   /// File('mobile.json').writeAsStringSync(catalogue.toFamily(PlatformFamily.mobile).toJsonText());
   /// ```
-  FamilyCatalogue toFamily(PlatformFamily family) => FamilyCatalogue(
+  FamilyCatalogue toFamily(PlatformFamily family, {Spec? spec}) => FamilyCatalogue(
     version: version,
     family: family,
     theme: <String, Map<String, StandardValue>>{
@@ -213,12 +215,14 @@ final class Catalogue with Parity {
     },
     widgets: <String, FamilyWidget>{
       for (final MapEntry(key: name, value: widget) in widgets.entries)
-        if (_isWrittenFor(widget, family)) name: _familyWidget(widget, family),
+        if (_isWrittenFor(widget, family)) name: _familyWidget(widget, family, spec ?? Spec.current),
     },
   );
 
-  /// The files of the three families, `mobile`, `desktop` and `web`, as [toFamily] writes each.
-  List<FamilyCatalogue> toFamilies() => <FamilyCatalogue>[for (final family in PlatformFamily.values) toFamily(family)];
+  /// The files of the three families, `mobile`, `desktop` and `web`, as [toFamily] writes each with [spec].
+  List<FamilyCatalogue> toFamilies({Spec? spec}) => <FamilyCatalogue>[
+    for (final family in PlatformFamily.values) toFamily(family, spec: spec),
+  ];
 
   static bool _isWrittenFor(CatalogueWidget widget, PlatformFamily family) =>
       widget.defaults.containsKey(family) ||
@@ -226,7 +230,7 @@ final class Catalogue with Parity {
       widget.variantsOf(family).isNotEmpty ||
       (widget.defaults.isEmpty && widget.variants.isEmpty && widget.editableFacets.isEmpty);
 
-  static FamilyWidget _familyWidget(CatalogueWidget widget, PlatformFamily family) {
+  static FamilyWidget _familyWidget(CatalogueWidget widget, PlatformFamily family, Spec spec) {
     final defaults = widget.defaults[family] ?? const CatalogueValues();
     final variants = <String, FamilyVariant>{
       for (final name in widget.variantsOf(family))
@@ -238,7 +242,8 @@ final class Catalogue with Parity {
     };
     final written = _distinct(<String>[
       for (final values in <CatalogueValues>[defaults, for (final variant in variants.values) variant.values])
-        for (final object in values.objects) ...object.fields.keys,
+        for (final object in values.objects)
+          for (final MapEntry(key: field, value: value) in object.fields.entries) ..._writtenNames(field, value, spec),
     ]);
     return FamilyWidget(
       doc: widget.doc,
@@ -247,6 +252,13 @@ final class Catalogue with Parity {
       defaults: defaults,
       variants: variants,
     );
+  }
+
+  static List<String> _writtenNames(String field, StandardValue value, Spec spec) {
+    if (value is ObjectStandard && spec.styleNamed(value.type) != null) {
+      return <String>[for (final facet in value.fields.keys) '$field.$facet'];
+    }
+    return <String>[field];
   }
 
   /// The catalogue as JSON, ready for `jsonEncode`.
