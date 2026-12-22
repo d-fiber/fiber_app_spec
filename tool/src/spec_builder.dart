@@ -36,7 +36,7 @@ import 'flutter_enums.dart';
 import 'source_index.dart';
 
 /// Builds, from a checkout of fiber_app, the description of what it exposes, keeping from a [curated] description
-/// what fiber_app does not say: the bounds, units, families, standards, tokens and rendering of the fields, the
+/// what fiber_app does not say: the bounds, units, families, tokens and rendering of the fields, the
 /// editors of external values, the content, states, accepted widgets and axes of the widgets, the
 /// parts of the theme and of the styles, and the components.
 final class SpecBuilder {
@@ -293,7 +293,7 @@ final class SpecBuilder {
   }
 
   /// [field] as fiber_app gives it, with what [known] says on its own: the bounds, the unit, the families, the
-  /// standard, the tokens and the rendering.
+  /// tokens and the rendering.
   static FieldSpec curatedField(FieldSpec field, FieldSpec? known) => FieldSpec(
     name: field.name,
     type: field.type,
@@ -305,7 +305,6 @@ final class SpecBuilder {
     max: known?.max,
     unit: known?.unit,
     families: known?.families,
-    standard: known?.standard,
     tokens: known?.tokens ?? const <String>[],
     rendering: known?.rendering,
     availability: known?.availability ?? const <HostPlatform, Availability>{},

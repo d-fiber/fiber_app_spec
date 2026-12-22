@@ -419,7 +419,6 @@ void main() {
                     HostPlatform.ios: Availability.full,
                   },
                   targets: const <String>['ios.infoPlist.orientations', 'android.manifest.orientation'],
-                  standard: const EnumSetStandard(type: 'Orientation', values: <String>['portrait', 'upsideDown']),
                 ),
               ],
             ),
@@ -444,7 +443,6 @@ void main() {
       expect(problems, <String>[
         'missingFallback enums[Orientation].values[landscape].fallback',
         'duplicateName app.sections',
-        'unknownMember app.sections[orientation].fields[phone].standard',
         'missingFallback app.sections[orientation].fields[phone].fallback',
         'unknownTarget app.sections[orientation].fields[phone].targets',
       ]);

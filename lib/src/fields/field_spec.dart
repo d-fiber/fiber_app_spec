@@ -38,7 +38,6 @@ import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
-import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
@@ -85,10 +84,6 @@ final class FieldSpec with Parity {
   /// The families the field is written for, or null when it follows the facet, widget or part it belongs to.
   final List<PlatformFamily>? families;
 
-  /// The value a new app starts with, for a field of a section of `app`, such as the size of the window at the
-  /// start; null for the other fields, whose values the widget catalogue gives.
-  final StandardValue? standard;
-
   /// The parts and groups of the theme whose tokens the field takes, such as `spacing` or `colors.action`, empty
   /// when it takes none.
   final List<String> tokens;
@@ -132,7 +127,6 @@ final class FieldSpec with Parity {
     this.max,
     this.unit,
     this.families,
-    this.standard,
     this.deprecated,
     this.tokens = const <String>[],
     this.rendering,
@@ -160,7 +154,6 @@ final class FieldSpec with Parity {
       max: json.optionalNumber('max'),
       unit: json.optionalEnum('unit', FieldUnit.values),
       families: json.optionalEnums('families', PlatformFamily.values),
-      standard: json.has('standard') ? StandardValue.read(json.raw('standard'), path: json.pathOf('standard')) : null,
       deprecated: json.optionalString('deprecated'),
       tokens: json.strings('tokens'),
       rendering: switch (json.optionalObject('rendering')) {
@@ -202,7 +195,6 @@ final class FieldSpec with Parity {
     if (max case final value?) 'max': value,
     if (unit case final value?) 'unit': value.name,
     if (families case final value?) 'families': <String>[for (final family in value) family.name],
-    if (standard case final value?) 'standard': value.toJson(),
     if (deprecated case final value?) 'deprecated': value,
     if (tokens.isNotEmpty) 'tokens': tokens,
     if (rendering case final value?) 'rendering': value.toJson(),
@@ -239,7 +231,6 @@ final class FieldSpec with Parity {
     ..value('max', max)
     ..value('unit', unit)
     ..value('families', families)
-    ..value('standard', standard)
     ..value('deprecated', deprecated)
     ..value('tokens', tokens)
     ..value('rendering', rendering)

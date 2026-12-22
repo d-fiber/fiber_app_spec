@@ -88,9 +88,8 @@ void main() {
       final initialSize = window.fieldNamed('initialSize')!;
 
       // Assert
-      final standard = initialSize.standard! as SizeStandard;
       expect(window.isReserved, isFalse);
-      expect(<num>[standard.width, standard.height], <num>[1024, 640]);
+      expect(initialSize.type.source, 'Size');
       expect(initialSize.targets.map((id) => Spec.current.app.targetNamed(id)?.platform).toList(), <HostPlatform>[
         HostPlatform.macos,
         HostPlatform.macos,

@@ -387,9 +387,6 @@ final class SpecChecker {
         if (!_isTokenGroup(token))
           _add(SpecProblemCode.unknownToken, '$fieldPath.tokens', 'names an unknown part or group, "$token".');
       }
-      if (field.standard case final standard?) {
-        _standard('$fieldPath.standard', standard, families: field.families ?? owner);
-      }
       for (final family in field.families ?? const <PlatformFamily>[]) {
         if (!owner.contains(family)) {
           _add(

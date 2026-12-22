@@ -59,7 +59,6 @@ A field of a facet, of a value, a parameter of a widget and a getter of a theme 
 | `default` | `true`, a number, a text, the name of a value of an enum, or `{"code": "Duration.zero"}` |
 | `min`, `max`, `unit` | the bounds of a number and what it counts |
 | `families` | the families it is written for, when they are fewer than those of its owner |
-| `standard` | for a setting of the app, the value a new app starts with |
 | `tokens` | the parts and groups of the theme whose tokens it takes, such as `["spacing", "colors.action"]` |
 | `rendering` | how fiber_app draws it, when it does not draw it fully, or for a setting of the app, whether the native files are written yet: `status` `fallback` or `planned`, the `reason` and the `issue` that tracks it |
 | `availability` | by platform, `full`, `fallback` or `none`, for the platforms where it does not fully work; a platform left out works fully |
@@ -88,15 +87,9 @@ Fiber or the system decide.
 ## Standard values
 
 A standard value is a value a new app starts with: `fiber create` writes it, and Fiber Forge shows it as the starting
-point of its editor. The [widget catalogue](/catalogue) writes the values of the theme and of the widgets of each
-family as standard values, and a setting of the app gives its own as `standard`:
-
-```json
-{ "name": "imageSize", "type": "double", "standard": 120 }
-```
-
-The getters of a theme part carry no `standard`: their values differ by family, and the catalogue of each family gives
-them. A standard is typed, so that an editor reads it without reading Dart, and `StandardValue.dartSource` writes it:
+point of its editor. The description holds none: the [widget catalogue](/catalogue) writes the values of the theme and
+of the widgets of each family as standard values, and the tree of a component writes its values the same way. A
+standard is typed, so that an editor reads it without reading Dart, and `StandardValue.dartSource` writes it:
 
 | JSON | What it is | Dart |
 | --- | --- | --- |

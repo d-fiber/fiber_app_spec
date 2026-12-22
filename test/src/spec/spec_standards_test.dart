@@ -52,16 +52,6 @@ const ThemePartSpec _shapes = ThemePartSpec(
   ],
 );
 
-AppSpec _app(StandardValue standard) => AppSpec(
-  sections: <AppSectionSpec>[
-    AppSectionSpec(
-      name: 'launch',
-      families: _all,
-      fields: <FieldSpec>[FieldSpec(name: 'pressable', type: TypeSpec.parse('Object'), standard: standard)],
-    ),
-  ],
-);
-
 const List<ValueSpec> _values = <ValueSpec>[
   ValueSpec(
     name: 'Point',
@@ -110,16 +100,15 @@ const List<StyleSpec> _styles = <StyleSpec>[
   ),
 ];
 
-List<SpecProblem> _problemsOf(StandardValue standard) => Spec(
+List<SpecProblem> _problemsOf(StandardValue standard) => const Spec(
   fiberApp: '2.0.0',
   states: _states,
   facets: _facets,
   styles: _styles,
-  themeParts: const <ThemePartSpec>[_shapes],
+  themeParts: <ThemePartSpec>[_shapes],
   values: _values,
   enums: _enums,
-  app: _app(standard),
-).problems;
+).checker.standardProblems('value', standard, families: _all);
 
 void main() {
   group('Spec.tokenClassOf', () {
@@ -144,10 +133,10 @@ void main() {
     test('writes a standard through the description', () {
       // Arrange
       final spec = Spec.fromJson(specFixture());
-      final highlight = spec.app.sectionNamed('launch')!.fieldNamed('highlight')!;
+      const highlight = TokenStandard('colors.action.primary', alpha: TokenStandard('spacing.small'));
 
       // Act
-      final source = highlight.standard!.dartSource(tokens: spec.tokenClassOf);
+      final source = highlight.dartSource(tokens: spec.tokenClassOf);
 
       // Assert
       expect(source, 'const ActionColors().primary.withValues(alpha: const Spacing().small)');
@@ -224,12 +213,12 @@ void main() {
 
       // Assert
       expect(problems.map((problem) => '${problem.code.name} ${problem.path}'), <String>[
-        'unknownToken app.sections[launch].fields[pressable].standard',
-        'unknownMember app.sections[launch].fields[pressable].standard',
-        'unknownMember app.sections[launch].fields[pressable].standard',
-        'unknownType app.sections[launch].fields[pressable].standard',
-        'unknownMember app.sections[launch].fields[pressable].standard',
-        'unknownMember app.sections[launch].fields[pressable].standard',
+        'unknownToken value',
+        'unknownMember value',
+        'unknownMember value',
+        'unknownType value',
+        'unknownMember value',
+        'unknownMember value',
       ]);
     });
 
@@ -273,32 +262,23 @@ void main() {
             ],
           ),
         ],
-        app: AppSpec(
-          sections: <AppSectionSpec>[
-            AppSectionSpec(
-              name: 'launch',
-              families: _all,
-              fields: <FieldSpec>[
-                FieldSpec(
-                  name: 'label',
-                  type: NamedTypeSpec('double'),
-                  families: <PlatformFamily>[PlatformFamily.mobile],
-                  standard: TokenStandard('fonts.body2'),
-                ),
-                FieldSpec(name: 'caption', type: NamedTypeSpec('double'), standard: TokenStandard('fonts.body2')),
-              ],
-            ),
-          ],
-        ),
       );
+      const body2 = TokenStandard('fonts.body2');
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.path} ${problem.message}'];
+      final problems = <String>[
+        for (final families in <List<PlatformFamily>>[
+          <PlatformFamily>[PlatformFamily.mobile],
+          _all,
+        ])
+          for (final problem in spec.checker.standardProblems('caption', body2, families: families))
+            '${problem.path} ${problem.message}',
+      ];
 
       // Assert
       expect(problems, <String>[
-        'app.sections[launch].fields[caption].standard names "fonts.body2", which the desktop family does not have.',
-        'app.sections[launch].fields[caption].standard names "fonts.body2", which the web family does not have.',
+        'caption names "fonts.body2", which the desktop family does not have.',
+        'caption names "fonts.body2", which the web family does not have.',
       ]);
     });
   });

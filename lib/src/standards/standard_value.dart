@@ -38,12 +38,11 @@ import 'package:fiber_app_spec/src/standards/token_resolver.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// A value a new app starts with, such as the 8 of the `small` spacing in `mobile.json` or the size of the window at
-/// the start.
+/// A value a new app starts with, such as the 8 of the `small` spacing in `mobile.json`.
 ///
-/// The widget catalogue writes its values as standard values, and so does a field of a section of `app`. `fiber
-/// create` writes one with [dartSource], and Fiber Forge shows it as the starting point of an editor. A value that
-/// names a token of the theme, such as `colors.shadow.primary`, is written through the class that holds it:
+/// The widget catalogue writes its values as standard values. `fiber create` writes one with [dartSource], and Fiber
+/// Forge shows it as the starting point of an editor. A value that names a token of the theme, such as
+/// `colors.shadow.primary`, is written through the class that holds it:
 ///
 /// ```dart
 /// final mobile = FamilyCatalogue.parse(File('mobile.json').readAsStringSync());

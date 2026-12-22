@@ -15135,11 +15135,6 @@ const String specJson = r'''
             "families": [
               "mobile"
             ],
-            "standard": {
-              "colorRef": {
-                "token": "colors.background.primary"
-              }
-            },
             "availability": {
               "ios": "none"
             },
@@ -15266,11 +15261,6 @@ const String specJson = r'''
             "name": "background",
             "type": "ColorRef",
             "doc": "The color of the launch screen, in light and dark mode.",
-            "standard": {
-              "colorRef": {
-                "token": "colors.background.primary"
-              }
-            },
             "appliedBy": [
               "cli"
             ],
@@ -15335,7 +15325,6 @@ const String specJson = r'''
               "mobile",
               "web"
             ],
-            "standard": 120,
             "availability": {
               "android": "none"
             },
@@ -15410,7 +15399,6 @@ const String specJson = r'''
             "name": "isHeldUntilReady",
             "type": "bool",
             "doc": "Whether the launch screen stays until the app has started and its first screen is ready.",
-            "standard": true,
             "appliedBy": [
               "app"
             ],
@@ -15420,9 +15408,6 @@ const String specJson = r'''
             "name": "maxHold",
             "type": "Duration",
             "doc": "The longest the launch screen waits for the app.",
-            "standard": {
-              "milliseconds": 2000
-            },
             "tokens": [
               "durations"
             ],
@@ -15435,9 +15420,6 @@ const String specJson = r'''
             "name": "handoff",
             "type": "LaunchHandoff",
             "doc": "How the launch screen gives way to the first screen.",
-            "standard": {
-              "enum": "LaunchHandoff.fade"
-            },
             "appliedBy": [
               "app"
             ],
@@ -15450,9 +15432,6 @@ const String specJson = r'''
             "families": [
               "web"
             ],
-            "standard": {
-              "enum": "LaunchIndicator.spinner"
-            },
             "rendering": {
               "status": "planned",
               "reason": "fiber forge writes no loader yet: the page stays empty until Flutter draws."
@@ -15478,14 +15457,6 @@ const String specJson = r'''
             "name": "phone",
             "type": "List<AppOrientation>",
             "doc": "The orientations of a phone, from the first frame on.",
-            "standard": {
-              "enumSet": {
-                "type": "AppOrientation",
-                "values": [
-                  "portraitUp"
-                ]
-              }
-            },
             "appliedBy": [
               "cli",
               "app"
@@ -15509,11 +15480,6 @@ const String specJson = r'''
             "name": "themeColor",
             "type": "ColorRef",
             "doc": "The color of the address bar and of the title bar of an installed app.",
-            "standard": {
-              "colorRef": {
-                "token": "colors.background.primary"
-              }
-            },
             "availability": {
               "firefox": "fallback"
             },
@@ -15533,9 +15499,6 @@ const String specJson = r'''
             "name": "display",
             "type": "WebDisplay",
             "doc": "How an installed app opens.",
-            "standard": {
-              "enum": "WebDisplay.standalone"
-            },
             "appliedBy": [
               "cli"
             ],
@@ -15548,9 +15511,6 @@ const String specJson = r'''
             "name": "urlStrategy",
             "type": "UrlStrategy",
             "doc": "How a route shows in the address bar; path needs a server that sends every route to the app.",
-            "standard": {
-              "enum": "UrlStrategy.path"
-            },
             "appliedBy": [
               "app"
             ],
@@ -15641,12 +15601,6 @@ const String specJson = r'''
             "name": "initialSize",
             "type": "Size",
             "doc": "The size of the window at the start, its title bar apart, in logical pixels: the largest 16:10 window that fits whole on a screen of 1366 by 768 and on one of 1920 by 1080 shown at 150 %.",
-            "standard": {
-              "size": {
-                "width": 1024,
-                "height": 640
-              }
-            },
             "appliedBy": [
               "cli"
             ],

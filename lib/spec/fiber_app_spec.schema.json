@@ -459,7 +459,6 @@
         "unit": { "$ref": "#/$defs/unit" },
         "families": { "$ref": "#/$defs/families" },
         "tokens": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" } },
-        "standard": { "$ref": "#/$defs/standard" },
         "rendering": { "$ref": "#/$defs/rendering" },
         "availability": { "$ref": "#/$defs/availability" },
         "fallback": { "$ref": "#/$defs/perPlatformText" },
@@ -472,10 +471,6 @@
       }
     },
     "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
-    "themeFields": {
-      "type": "array",
-      "items": { "allOf": [{ "$ref": "#/$defs/field" }, { "not": { "required": ["standard"] } }] }
-    },
     "facet": {
       "type": "object",
       "required": ["name", "className", "mixin", "families", "fields"],
@@ -615,7 +610,7 @@
         "doc": { "$ref": "#/$defs/doc" },
         "entryType": { "$ref": "#/$defs/type" },
         "unit": { "$ref": "#/$defs/unit" },
-        "fields": { "$ref": "#/$defs/themeFields" },
+        "fields": { "$ref": "#/$defs/fields" },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }
     },
@@ -631,7 +626,7 @@
         "doc": { "$ref": "#/$defs/doc" },
         "entryType": { "$ref": "#/$defs/type" },
         "unit": { "$ref": "#/$defs/unit" },
-        "fields": { "$ref": "#/$defs/themeFields" },
+        "fields": { "$ref": "#/$defs/fields" },
         "groups": { "type": "array", "items": { "$ref": "#/$defs/themeGroup" } },
         "deprecated": { "$ref": "#/$defs/deprecated" }
       }

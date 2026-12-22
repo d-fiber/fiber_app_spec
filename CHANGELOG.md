@@ -11,8 +11,10 @@ widgets. What served fiber_app 6 and the catalogue in one file is removed.
   of its variants with `valuesOf`, `ancestorsOf` and `isCircular`.
 * The parts of styles of the theme, `surfaces`, `buttons`, `switches`, `checkboxes`, `radios` and `segmentedControls`,
   are removed from the description.
-* The getters of the theme carry no `standard` or `standards`: the catalogue of each family gives their values.
-  `FieldSpec.standards` and `FieldSpec.standardFor` are removed; `standard` stays for the settings of `app`.
+* No field carries a `standard` or `standards` any more, neither the getters of the theme, whose values the catalogue
+  of each family gives, nor the settings of `app`: `FieldSpec.standard`, `FieldSpec.standards` and
+  `FieldSpec.standardFor` are removed. `StandardValue` stays, for the values of the catalogue and of the tree of a
+  component.
 * `renamedFrom` is removed from the format and from every entry: `FacetSpec`, `StyleSpec`, `WidgetSpec`, `SlotSpec`,
   `ComponentSpec`, `ThemePartSpec`, `ThemeGroupSpec`, `ValueSpec`, `VariantSpec`, `EnumSpec`, `EnumValueSpec`,
   `FieldSpec` and `AppSectionSpec`.
