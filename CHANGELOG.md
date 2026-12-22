@@ -1,3 +1,44 @@
+## 4.0.0
+
+Each value of the widget catalogue is written for every platform of its family, so that each platform can change it on
+its own.
+
+### Breaking changes
+
+* A catalogue carries `platforms`, those of its family: `["android", "ios"]` for mobile, `["macos", "windows",
+  "linux"]` for desktop and `[]` for the web. `FamilyCatalogue.fromJson` refuses a catalogue without them or with
+  others. `FamilyCatalogue.platforms` and `HostPlatform.keysOf` give them.
+* On mobile and desktop, each value that is neither an object nor a list is written once per platform, every time,
+  even when the platforms give the same value: `{"android": 0.96, "ios": 0.96}`, or `{"macos": 1, "windows": 1,
+  "linux": 1}`. The web writes each value once. `PlatformMapStandard` reads such a value.
+* The `all` key and the split of a variant and of the defaults of a widget by platform are removed: a variant writes
+  its style at `object`, beside `doc` and `extends`, and `defaults` is `{"object": ...}`. `CatalogueValues` is removed;
+  `FamilyVariant.values` and `FamilyWidget.defaults` are an `ObjectStandard?`.
+* `FamilyWidget.valuesOf` takes the name of the variant alone, `valuesOf('primary')`, and `FamilyWidget.defaultsOf`
+  is removed: read the widget of `FamilyCatalogue.resolvedFor` to get the values of one platform.
+* `lib/spec/catalogue_family.schema.json` requires `platforms` and a platform map around each value of mobile and
+  desktop, and refuses one on the web.
+
+### Added
+
+* `FamilyCatalogue.resolvedFor` gives a `PlatformCatalogue`, the theme and the widgets with the plain values of one
+  platform, which a generator compares to write one piece of code for the platforms whose values are equal.
+* `FamilyCatalogue.wrapped`, `FamilyWidget.wrappedFor`, `FamilyVariant.wrappedFor` and `StandardValue.wrappedFor`
+  write each plain value for every platform of a family, and keep a value already written per platform;
+  `FamilyWidget.resolvedFor`, `FamilyVariant.resolvedFor` and `StandardValue.resolvedFor` give the values of one
+  platform.
+* `problemsAgainst` finds, with its path, a platform left out (`missingPlatform`), a key that is not a platform of the
+  family such as `all` (`unknownPlatform`), a platform map around an object or a list (`platformMapOnStructure`), a
+  platform map inside a value (`nestedPlatformMap`), a value written once on mobile or desktop
+  (`missingPlatformMap`), and a platform map on the web (`platformMapOnWeb`). A problem found the same on several
+  platforms is given once.
+
+### Migration
+
+Wrap every value that is neither an object nor a list with every platform of its family, the same value for each,
+and move the content of `all` up into its variant, or into `defaults`. `fiber migrate` of the Fiber CLI does it; in
+Dart, `FamilyCatalogue.wrapped` writes a catalogue whose values are written once for every platform.
+
 ## 3.0.0
 
 No entry of the description is deprecated any more: the key that said so is removed.
