@@ -118,6 +118,7 @@ standard is typed, so that an editor reads it without reading Dart, and `Standar
 | `{"point": {"x": 0, "y": 28}}` | a point in logical pixels | `const Offset(0, 28)` |
 | `{"enumSet": {"type": "Orientation", "values": ["portrait"]}}` | several values of an enum | `const <Orientation>[...]` |
 | `{"file": "assets/app/AppIcon.icon"}` | a file copied as it is | `'assets/app/AppIcon.icon'` |
+| `{"android": 0.96, "ios": 0.96}` | a value per platform of a family, only in the [widget catalogue](/catalogue) | the value of each platform, once resolved |
 | `{"object": {"type": "...", "constructor": "...", "positional": [...], "fields": {...}}}` | an object built field by field | `Type.constructor(...)` |
 | `{"list": {"type": "FeedbackEffect", "items": [...]}}` | a list | `<FeedbackEffect>[...]` |
 | `{"code": "..."}` | Dart, for what nothing else says | as written |

@@ -9,9 +9,11 @@ The description says what can be set: the facets, the fields, the raw widgets an
 catalogue says what is set: the values a new app starts with, the look of each variant of each generated widget, and
 the facets of each widget the user can edit in fiber forge.
 
-The Fiber CLI ships the catalogue as three files, one per family of devices: `mobile.json`, `desktop.json` and
-`web.json`. When it creates an app, it seeds the design of the project, `<name>.forge`, with every widget, every
-variant and every value of the files of the families the app targets. From then on that file is the only source of
+The Fiber CLI ships one catalogue per family of devices: mobile, desktop and web. Each lives in its own folder,
+`catalogues/<family>/`, with the theme in `theme.json` and one file per widget under `widgets/`, and the CLI
+assembles them into the one document `FamilyCatalogue` reads. When it creates an app, it seeds the design of the
+project, `<name>.forge`, with every widget, every variant and every value of the catalogues of the families the app
+targets. From then on that file is the only source of
 generation: the project changes what it wants there, and fiber forge writes `lib/gen/theme` and `lib/gen/widgets` from
 it, never from the catalogue. A new version of the CLI adds the new widgets, variants and facets to the design on its
 own, and proposes each changed value, widget by widget, without ever changing a value on its own. Each generated
@@ -26,29 +28,78 @@ final class Button extends StatelessWidget {
 }
 ```
 
-`lib/spec/catalogue_family.schema.json` is the JSON schema of a file, and `FamilyCatalogue` reads it:
+`lib/spec/catalogue_family.schema.json` is the JSON schema of the document, and `FamilyCatalogue` reads it:
 
 ```dart
-final mobile = FamilyCatalogue.parse(File('mobile.json').readAsStringSync());
+final mobile = FamilyCatalogue.parse(mobileText);
 for (final problem in mobile.problemsAgainst(Spec.current)) {
-  print(problem); // widgets[Button].variants[primary].all: sets shadow, which Button does not list in its facets.
+  print(problem); // widgets[Button].variants[primary]: sets shadow, which Button does not list in its facets.
 }
 ```
 
-Each file stands on its own: the CLI reads, checks and writes the file of each family apart, and never puts the
-three together.
+Each catalogue stands on its own: the CLI reads, checks and writes the catalogue of each family apart, and never
+puts the three together.
 
-## The root of a file
+## The root of a catalogue
 
 | Key | What it holds |
 | --- | --- |
-| `version` | a year, a month and a number, such as `2026.12.1`, written in the header of each file generated from it; each file has its own |
-| `family` | the family the file is written for: `mobile`, `desktop` or `web` |
+| `version` | a year, a month and a number, such as `2026.12.1`, written in the header of each file generated from it; each family has its own |
+| `family` | the family the catalogue is written for: `mobile`, `desktop` or `web` |
+| `platforms` | the platforms each value is written for: `["android", "ios"]` for mobile, `["macos", "windows", "linux"]` for desktop, and `[]` for the web |
 | `theme` | the values of the parts of the theme for the family, by part |
 | `widgets` | the generated widgets, by name, in the order their files are written |
 
 Every value is a standard value, written as the description writes them: `{"token": "spacing.small"}`,
 `{"object": {"type": "SpacingFacet", "fields": {...}}}`, `{"enum": "FontFamily.inter"}` and the others.
+
+## A value per platform
+
+Each value the user can set is written once per platform of the family, every time, even when the platforms give the
+same value, so that each platform can change it on its own in fiber forge:
+
+| Family | A value |
+| --- | --- |
+| mobile | `{"android": 0.96, "ios": 0.96}` |
+| desktop | `{"macos": 1, "windows": 1, "linux": 1}` |
+| web | `0.96`, written once |
+
+The platform map goes around each value that is neither an object nor a list: a number, a flag, a token, an enum, a
+duration, a curve, a color, insets, a font and the other standard values. An object and a list are not written per
+platform: their own values are. On every path from the root to a value there is exactly one platform map, right
+around the value:
+
+```json
+"effects": {"object": {"type": "EffectsFacet", "fields": {
+  "scale": {"android": 0.96, "ios": 0.96},
+  "radius": {"android": {"token": "radii.medium"}, "ios": {"token": "radii.large"}}
+}}},
+"theme": {"colors": {"action.primary": {
+  "android": {"color": {"light": "0xFFFA062B", "dark": "0xFFFA062B"}},
+  "ios": {"color": {"light": "0xFFFA062B", "dark": "0xFFFA062B"}}
+}}}
+```
+
+A list has the same items on every platform: a platform that wants no effect gives it a neutral value, such as an
+opacity of 0. A token names the theme of the same platform.
+
+`problemsAgainst` finds a platform left out, a key that is not a platform of the family such as `all`, a platform
+map around an object or a list, a platform map inside a value, a value written once on mobile or desktop, and a
+platform map on the web, each with its path.
+
+`FamilyCatalogue.resolvedFor` gives the plain values of one platform, ready to be written as Dart. A generator
+resolves the catalogue once per platform and writes one piece of code for the platforms whose values are equal:
+
+```dart
+final android = mobile.resolvedFor(HostPlatform.android);
+final ios = mobile.resolvedFor(HostPlatform.ios);
+if (android.widgets['Button'] == ios.widgets['Button']) {
+  // One style for both platforms.
+}
+```
+
+`FamilyCatalogue.wrapped` does the reverse: it writes each plain value for every platform of the family, and keeps
+the values already written per platform. A migration and a test build a catalogue with it.
 
 ## The theme
 
@@ -57,13 +108,17 @@ dot:
 
 ```json
 "theme": {
-  "spacing": { "none": 0, "small": 8, "medium": 12, "large": 16 },
-  "colors": { "action.primary": { "color": { "light": "#FF007AFF", "dark": "#FF0A84FF" } } }
+  "spacing": { "none": { "android": 0, "ios": 0 }, "small": { "android": 8, "ios": 8 } },
+  "colors": {
+    "action.primary": {
+      "android": { "color": { "light": "0xFF007AFF", "dark": "0xFF0A84FF" } },
+      "ios": { "color": { "light": "0xFF007AFF", "dark": "0xFF0A84FF" } }
+    }
+  }
 }
 ```
 
-A part holds every token it has on the family: a token left out is a problem. A font that differs between Android and
-iOS is the one value given per platform, written `{"perPlatform": ...}` as in the description.
+A part holds every token it has on the family: a token left out is a problem.
 
 ## A widget
 
@@ -88,7 +143,7 @@ iOS is the one value given per platform, written `{"perPlatform": ...}` as in th
 | `doc` | what the widget is for, written as the doc of the generated class |
 | `constructorDoc` | the doc of the constructor without a name |
 | `facets` | the facets the user can edit in fiber forge, in the order the inspector shows them |
-| `defaults` | the values the raw widget takes when a screen gives none, such as the color of a text: `all`, and the platforms of the family |
+| `defaults` | the values the raw widget takes when a screen gives none, such as the color of a text, written `{"object": {"type": "RawText", ...}}` |
 | `variants` | the variants, by name, in the order their constructors are written |
 
 Only a widget whose variants come from the catalogue, such as `Button` or `Pressable`, takes `variants`. A widget
@@ -127,12 +182,11 @@ for (final facet in mobile.widgets['Button']!.editableFacets) {
 "variants": {
   "primary": {
     "doc": "The button of the main action of a screen.",
-    "all": { "object": { "type": "ButtonStyle", "fields": { "spacing": { "...": "..." } } } },
-    "ios": { "object": { "type": "ButtonStyle", "fields": { "shape": { "...": "..." } } } }
+    "object": { "type": "ButtonStyle", "fields": { "spacing": { "...": "..." } } }
   },
   "secondary": {
     "extends": "primary",
-    "all": { "object": { "type": "ButtonStyle", "fields": { "background": { "...": "..." } } } }
+    "object": { "type": "ButtonStyle", "fields": { "background": { "...": "..." } } }
   }
 }
 ```
@@ -141,8 +195,7 @@ for (final facet in mobile.widgets['Button']!.editableFacets) {
 | --- | --- |
 | `doc` | what the variant is for, written as the doc of its constructor |
 | `extends` | the variant it starts from; it changes only the values it gives |
-| `all` | its values for every platform of the family |
-| a platform | what one platform changes: `ios` and `android` in `mobile.json`, `macos`, `windows` and `linux` in `desktop.json`; the web takes only `all` |
+| `object` | its style, each value written for every platform of the family |
 
 A variant is an object of the style of its widget, such as `ButtonStyle`, or of its raw widget when the widget has no
 style, such as `RawSpinner`. A widget or a variant left out of a file is not generated for its family: a mobile app
@@ -150,15 +203,14 @@ holds no desktop look.
 
 ## How the values merge
 
-A platform takes the values of the variants its variant extends first, then those of the variant for every platform
-of the family, then those for the platform. Each step writes its fields over the step before, and an object both give
-with the same type and constructor merges the same way, field by field. Values given without a name and lists are
-taken as a whole.
+A variant takes the values of the variants it extends first, then its own. Each step writes its fields over the step
+before, and an object both give with the same type and constructor merges the same way, field by field. Values given
+without a name and lists are taken as a whole.
 
-`FamilyWidget.valuesOf` gives the result for one platform:
+`FamilyWidget.valuesOf` gives the result; on the widget of a resolved catalogue, it holds the values of one platform:
 
 ```dart
-final primary = mobile.widgets['Button']!.valuesOf(variant: 'primary', platform: HostPlatform.ios);
+final primary = mobile.resolvedFor(HostPlatform.ios).widgets['Button']!.valuesOf('primary');
 primary!.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true);
 ```
 
