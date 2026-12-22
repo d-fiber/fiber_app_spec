@@ -4340,8 +4340,7 @@ const String specJson = r'''
             "issue": "https://github.com/d-fiber/fiber_app/issues/57"
           }
         }
-      ],
-      "deprecated": "The window is a setting of the app: set it in the window section of app. fiber_app will remove this facet in a later major version."
+      ]
     },
     {
       "name": "systemBars",
@@ -4402,8 +4401,7 @@ const String specJson = r'''
             "reason": "No widget takes this facet yet."
           }
         }
-      ],
-      "deprecated": "The system bars of the whole app are settings of the app, in the systemBars section of app; what a screen changes moves to the document of its view. fiber_app will remove this facet in a later major version."
+      ]
     }
   ],
   "styles": [
