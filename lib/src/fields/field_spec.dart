@@ -112,9 +112,6 @@ final class FieldSpec with Parity {
   /// What an image the field takes must be, or null when it takes none.
   final ImageConstraintsSpec? image;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// A field named [name] of [type].
   const FieldSpec({
     required this.name,
@@ -127,7 +124,6 @@ final class FieldSpec with Parity {
     this.max,
     this.unit,
     this.families,
-    this.deprecated,
     this.tokens = const <String>[],
     this.rendering,
     this.availability = const <HostPlatform, Availability>{},
@@ -154,7 +150,6 @@ final class FieldSpec with Parity {
       max: json.optionalNumber('max'),
       unit: json.optionalEnum('unit', FieldUnit.values),
       families: json.optionalEnums('families', PlatformFamily.values),
-      deprecated: json.optionalString('deprecated'),
       tokens: json.strings('tokens'),
       rendering: switch (json.optionalObject('rendering')) {
         final JsonReader rendering => RenderingSpec.read(rendering),
@@ -195,7 +190,6 @@ final class FieldSpec with Parity {
     if (max case final value?) 'max': value,
     if (unit case final value?) 'unit': value.name,
     if (families case final value?) 'families': <String>[for (final family in value) family.name],
-    if (deprecated case final value?) 'deprecated': value,
     if (tokens.isNotEmpty) 'tokens': tokens,
     if (rendering case final value?) 'rendering': value.toJson(),
     if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
@@ -231,7 +225,6 @@ final class FieldSpec with Parity {
     ..value('max', max)
     ..value('unit', unit)
     ..value('families', families)
-    ..value('deprecated', deprecated)
     ..value('tokens', tokens)
     ..value('rendering', rendering)
     ..value('availability', availability)

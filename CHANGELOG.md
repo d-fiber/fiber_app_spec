@@ -1,3 +1,14 @@
+## 3.0.0
+
+No entry of the description is deprecated any more: the key that said so is removed.
+
+### Breaking changes
+
+* `deprecated` is removed from the format, from `lib/spec/fiber_app_spec.schema.json` and from every entry:
+  `FacetSpec`, `StyleSpec`, `WidgetSpec`, `SlotSpec`, `ComponentSpec`, `ThemePartSpec`, `ThemeGroupSpec`, `ValueSpec`,
+  `VariantSpec`, `EnumSpec`, `EnumValueSpec`, `FieldSpec` and `AppSectionSpec` lose the getter, its parameter, its
+  reading and its writing in `toJson`.
+
 ## 2.0.1
 
 * The facets `window` and `systemBars` are no longer deprecated: they hold the window and system bar settings a style sets, which the `window` and `systemBars` sections of `app` do not cover.

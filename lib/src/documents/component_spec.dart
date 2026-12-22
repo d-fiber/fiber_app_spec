@@ -71,9 +71,6 @@ final class ComponentSpec with Parity {
   /// The tree it draws.
   final NodeSpec tree;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The component [name] that draws [tree].
   const ComponentSpec({
     required this.name,
@@ -84,7 +81,6 @@ final class ComponentSpec with Parity {
     this.parameters = const <FieldSpec>[],
     this.slots = const <SlotSpec>[],
     this.variants,
-    this.deprecated,
   });
 
   /// Reads a component from the JSON of a description.
@@ -101,7 +97,6 @@ final class ComponentSpec with Parity {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
       null => null,
     },
-    deprecated: json.optionalString('deprecated'),
   );
 
   /// The component as the JSON of a description writes it.
@@ -114,7 +109,6 @@ final class ComponentSpec with Parity {
     if (slots.isNotEmpty) 'slots': <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
     if (variants case final value?) 'variants': value.toJson(),
     'tree': tree.toJson(),
-    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -126,6 +120,5 @@ final class ComponentSpec with Parity {
     ..value('parameters', parameters)
     ..value('slots', slots)
     ..value('variants', variants)
-    ..value('tree', tree)
-    ..value('deprecated', deprecated);
+    ..value('tree', tree);
 }

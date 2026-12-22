@@ -55,18 +55,8 @@ final class EnumSpec with Parity {
   /// The values, in the order of the enum.
   final List<EnumValueSpec> values;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The enum [name] with [values].
-  const EnumSpec({
-    required this.name,
-    required this.origin,
-    required this.values,
-    this.doc = '',
-    this.file = '',
-    this.deprecated,
-  });
+  const EnumSpec({required this.name, required this.origin, required this.values, this.doc = '', this.file = ''});
 
   /// Reads an enum from the JSON of a description.
   @internal
@@ -78,7 +68,6 @@ final class EnumSpec with Parity {
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
     values: json.objects('values', EnumValueSpec.read),
-    deprecated: json.optionalString('deprecated'),
   );
 
   /// The names of the values, in the order of the enum.
@@ -91,7 +80,6 @@ final class EnumSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
     'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
-    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -100,6 +88,5 @@ final class EnumSpec with Parity {
     ..value('origin', origin)
     ..value('doc', doc)
     ..value('file', file)
-    ..value('values', values)
-    ..value('deprecated', deprecated);
+    ..value('values', values);
 }

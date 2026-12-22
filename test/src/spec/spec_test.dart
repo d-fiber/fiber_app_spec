@@ -251,7 +251,6 @@ void main() {
       expect(pressable.states, <String>['pressed', 'disabled']);
       expect(pressable.variants?.axes.single.defaultValue, 'medium');
       expect(spec.widgetNamed('Gap')?.style, isNull);
-      expect(spec.widgetNamed('Gap')?.deprecated, isNotNull);
       expect(spec.facetsOf(spec.widgetNamed('Gap')!), isEmpty);
     });
 

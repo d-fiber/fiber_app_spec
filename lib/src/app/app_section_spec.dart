@@ -54,17 +54,8 @@ final class AppSectionSpec with Parity {
   /// Its settings.
   final List<FieldSpec> fields;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The section [name].
-  const AppSectionSpec({
-    required this.name,
-    required this.families,
-    this.doc = '',
-    this.fields = const <FieldSpec>[],
-    this.deprecated,
-  });
+  const AppSectionSpec({required this.name, required this.families, this.doc = '', this.fields = const <FieldSpec>[]});
 
   /// Reads a section from the JSON of a description.
   @internal
@@ -73,7 +64,6 @@ final class AppSectionSpec with Parity {
     families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     fields: json.objects('fields', FieldSpec.read),
-    deprecated: json.optionalString('deprecated'),
   );
 
   /// Whether the section only keeps its name for a later version.
@@ -88,7 +78,6 @@ final class AppSectionSpec with Parity {
     'families': <String>[for (final family in families) family.name],
     if (doc.isNotEmpty) 'doc': doc,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -96,6 +85,5 @@ final class AppSectionSpec with Parity {
     ..value('name', name)
     ..value('doc', doc)
     ..value('families', families)
-    ..value('fields', fields)
-    ..value('deprecated', deprecated);
+    ..value('fields', fields);
 }

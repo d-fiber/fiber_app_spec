@@ -57,18 +57,8 @@ final class VariantSpec with Parity {
   /// How fiber_app draws the variant, or null when it draws it.
   final RenderingSpec? rendering;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The variant [name].
-  const VariantSpec({
-    required this.name,
-    required this.fields,
-    this.constructor,
-    this.doc = '',
-    this.deprecated,
-    this.rendering,
-  });
+  const VariantSpec({required this.name, required this.fields, this.constructor, this.doc = '', this.rendering});
 
   /// Reads a variant from the JSON of a description.
   @internal
@@ -77,7 +67,6 @@ final class VariantSpec with Parity {
     constructor: json.optionalString('constructor'),
     doc: json.optionalString('doc') ?? '',
     fields: json.objects('fields', FieldSpec.read),
-    deprecated: json.optionalString('deprecated'),
     rendering: switch (json.optionalObject('rendering')) {
       final JsonReader rendering => RenderingSpec.read(rendering),
       null => null,
@@ -93,7 +82,6 @@ final class VariantSpec with Parity {
     if (constructor case final value?) 'constructor': value,
     if (doc.isNotEmpty) 'doc': doc,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (deprecated case final value?) 'deprecated': value,
     if (rendering case final value?) 'rendering': value.toJson(),
   };
 
@@ -103,6 +91,5 @@ final class VariantSpec with Parity {
     ..value('constructor', constructor)
     ..value('doc', doc)
     ..value('fields', fields)
-    ..value('deprecated', deprecated)
     ..value('rendering', rendering);
 }

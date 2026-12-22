@@ -85,7 +85,7 @@ base mixin HasWrong on Style {
   WrongFacet? get wrong;
 }
 
-@Deprecated('x')
+@Marker('x')
 base mixin Plain on Style {}
 ''');
   write('lib/src/border/border_facet.dart', '''

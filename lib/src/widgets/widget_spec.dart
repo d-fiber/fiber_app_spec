@@ -84,9 +84,6 @@ final class WidgetSpec with Parity {
   /// Where the variants of the widget come from, or null when it has none.
   final WidgetVariantsSpec? variants;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The widget [name].
   const WidgetSpec({
     required this.name,
@@ -101,7 +98,6 @@ final class WidgetSpec with Parity {
     this.parameters = const <FieldSpec>[],
     this.states = const <String>[],
     this.variants,
-    this.deprecated,
   });
 
   /// Reads a widget from the JSON of a description; a kind this version does not know reads as raw.
@@ -122,7 +118,6 @@ final class WidgetSpec with Parity {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
       null => null,
     },
-    deprecated: json.optionalString('deprecated'),
   );
 
   /// Whether the app gets the widget from the build, one constructor per variant.
@@ -154,7 +149,6 @@ final class WidgetSpec with Parity {
       'parameters': <Map<String, Object?>>[for (final parameter in parameters) parameter.toJson()],
     if (states.isNotEmpty) 'states': states,
     if (variants case final value?) 'variants': value.toJson(),
-    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -170,6 +164,5 @@ final class WidgetSpec with Parity {
     ..value('content', content)
     ..value('parameters', parameters)
     ..value('states', states)
-    ..value('variants', variants)
-    ..value('deprecated', deprecated);
+    ..value('variants', variants);
 }

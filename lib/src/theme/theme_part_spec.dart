@@ -80,9 +80,6 @@ final class ThemePartSpec with Parity {
   /// The groups of the part, each a class of its own given by a getter, such as the `action` colors.
   final List<ThemeGroupSpec> groups;
 
-  /// Why the entry is deprecated and what replaces it, or null when it is not.
-  final String? deprecated;
-
   /// The part [name] written as [className].
   const ThemePartSpec({
     required this.name,
@@ -95,7 +92,6 @@ final class ThemePartSpec with Parity {
     this.unit,
     this.fields = const <FieldSpec>[],
     this.groups = const <ThemeGroupSpec>[],
-    this.deprecated,
   });
 
   /// Reads a part from the JSON of a description.
@@ -114,7 +110,6 @@ final class ThemePartSpec with Parity {
     unit: json.optionalEnum('unit', FieldUnit.values),
     fields: json.objects('fields', FieldSpec.read),
     groups: json.objects('groups', ThemeGroupSpec.read),
-    deprecated: json.optionalString('deprecated'),
   );
 
   /// The getter named [name], or null when the part has none.
@@ -140,7 +135,6 @@ final class ThemePartSpec with Parity {
     if (unit case final value?) 'unit': value.name,
     if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
     if (groups.isNotEmpty) 'groups': <Map<String, Object?>>[for (final group in groups) group.toJson()],
-    if (deprecated case final value?) 'deprecated': value,
   };
 
   @override
@@ -154,6 +148,5 @@ final class ThemePartSpec with Parity {
     ..value('entryType', entryType)
     ..value('unit', unit)
     ..value('fields', fields)
-    ..value('groups', groups)
-    ..value('deprecated', deprecated);
+    ..value('groups', groups);
 }
