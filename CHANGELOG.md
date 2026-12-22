@@ -1,3 +1,7 @@
+## 2.0.1
+
+* The facets `window` and `systemBars` are no longer deprecated: they hold the window and system bar settings a style sets, which the `window` and `systemBars` sections of `app` do not cover.
+
 ## 2.0.0
 
 The widget catalogue, one file per family, is the only source of the values of the theme and of the looks of the
