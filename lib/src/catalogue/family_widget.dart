@@ -26,39 +26,40 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
+import 'package:fiber_app_spec/src/catalogue/catalogue_json.dart';
 import 'package:fiber_app_spec/src/catalogue/editable_facet.dart';
 import 'package:fiber_app_spec/src/catalogue/family_variant.dart';
 import 'package:fiber_app_spec/src/catalogue/standard_merge.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// What the file of a family sets for one generated widget: the facets the user can edit in fiber forge, the values
-/// its raw widget takes by default, and its variants.
+/// What the catalogue of a family sets for one generated widget: the facets the user can edit in fiber forge, the
+/// values its raw widget takes by default, and its variants.
 ///
 /// [editableFacets] is what the inspector of fiber forge shows when an element of the widget is selected, in that
 /// order, and the values may set only those facets. The variants of a widget with a style, such as `Button`, are
 /// objects of its style; those of a widget without one, such as `Spinner`, and the [defaults], are objects of its raw
-/// widget, field by parameter:
+/// widget, field by parameter. Each value is written for every platform of the family:
 ///
 /// ```json
 /// "Button": {
 ///   "doc": "The buttons of the app.",
 ///   "facets": [{"name": "spacing"}, {"name": "background", "group": "Fill"}, {"name": "foreground", "group": "Fill"}],
 ///   "variants": {
-///     "primary": {"all": {"object": {"type": "ButtonStyle", "fields": {"spacing": ..., "background": ...}}}}
+///     "primary": {"object": {"type": "ButtonStyle", "fields": {"spacing": ..., "background": ...}}}
 ///   }
 /// }
 /// ```
 ///
 /// ```dart
-/// final button = FamilyCatalogue.parse(File('mobile.json').readAsStringSync()).widgets['Button']!;
+/// final mobile = FamilyCatalogue.parse(mobileText);
+/// final button = mobile.resolvedFor(HostPlatform.ios).widgets['Button']!;
 /// button.editableFacets.map((facet) => facet.name); // (spacing, background, foreground)
-/// final primary = button.valuesOf(variant: 'primary', platform: HostPlatform.ios)!;
-/// primary.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'ButtonStyle(...)'
+/// button.valuesOf('primary')!.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'ButtonStyle(...)'
 /// ```
 final class FamilyWidget with Parity {
   /// What the widget is for, written as the doc of the generated class.
@@ -70,8 +71,9 @@ final class FamilyWidget with Parity {
   /// The facets the user can edit, in the order the inspector shows them.
   final List<EditableFacet> editableFacets;
 
-  /// The values the raw widget takes when a screen gives none, such as the color of a text.
-  final CatalogueValues defaults;
+  /// The values the raw widget takes when a screen gives none, such as the color of a text, or null when the catalogue
+  /// gives none.
+  final ObjectStandard? defaults;
 
   /// The variants, in the order their constructors are written.
   final Map<String, FamilyVariant> variants;
@@ -81,11 +83,11 @@ final class FamilyWidget with Parity {
     this.doc = '',
     this.constructorDoc = '',
     this.editableFacets = const <EditableFacet>[],
-    this.defaults = const CatalogueValues(),
+    this.defaults,
     this.variants = const <String, FamilyVariant>{},
   });
 
-  /// Reads a widget from the JSON of the file of a family.
+  /// Reads a widget from the JSON of the catalogue of a family.
   @internal
   factory FamilyWidget.read(JsonReader json) {
     final defaults = json.optionalObject('defaults');
@@ -94,7 +96,7 @@ final class FamilyWidget with Parity {
       doc: json.optionalString('doc') ?? '',
       constructorDoc: json.optionalString('constructorDoc') ?? '',
       editableFacets: json.objects('facets', EditableFacet.read),
-      defaults: defaults == null ? const CatalogueValues() : CatalogueValues.read(defaults),
+      defaults: defaults == null ? null : readCatalogueObject(defaults),
       variants: <String, FamilyVariant>{
         if (variants != null)
           for (final name in variants.keys) name: FamilyVariant.read(variants.object(name)),
@@ -105,15 +107,37 @@ final class FamilyWidget with Parity {
   /// The names of [editableFacets], in their order, such as `spacing` and `track.shape`.
   List<String> get facetNames => <String>[for (final facet in editableFacets) facet.name];
 
-  /// The values of the variant [variant] on [platform], a platform of the family of the file: those of the variants
-  /// it extends first, each with its values for every platform, then those for [platform]; null when neither it nor
-  /// a variant it extends gives values, or when it extends itself.
-  ObjectStandard? valuesOf({required String variant, required HostPlatform platform}) =>
-      isCircular(variant) ? null : _valuesOf(variant, platform);
+  /// The values of the variant [variant]: those of the variants it extends first, then its own, field by field; null
+  /// when neither it nor a variant it extends gives values, or when it extends itself.
+  ///
+  /// Each value is written per platform in the catalogue of a family: read the widget of
+  /// `FamilyCatalogue.resolvedFor` to get the values of one platform.
+  ObjectStandard? valuesOf(String variant) => isCircular(variant) ? null : _valuesOf(variant);
 
-  /// The values the raw widget takes by default on [platform], a platform of the family of the file, or null when the
-  /// file gives none.
-  ObjectStandard? defaultsOf(HostPlatform platform) => defaults.valuesOf(platform);
+  /// The widget as [platform] takes it: each value of [defaults] and of its variants the one of [platform].
+  ///
+  /// Throws a [StateError] when a value gives nothing for [platform].
+  FamilyWidget resolvedFor(HostPlatform platform) => FamilyWidget(
+    doc: doc,
+    constructorDoc: constructorDoc,
+    editableFacets: editableFacets,
+    defaults: defaults?.resolvedFor(platform),
+    variants: <String, FamilyVariant>{
+      for (final MapEntry(:key, :value) in variants.entries) key: value.resolvedFor(platform),
+    },
+  );
+
+  /// The widget with each value of [defaults] and of its variants written for every platform of [family], as
+  /// [StandardValue.wrappedFor] writes it.
+  FamilyWidget wrappedFor(PlatformFamily family) => FamilyWidget(
+    doc: doc,
+    constructorDoc: constructorDoc,
+    editableFacets: editableFacets,
+    defaults: defaults?.wrappedFor(family),
+    variants: <String, FamilyVariant>{
+      for (final MapEntry(:key, :value) in variants.entries) key: value.wrappedFor(family),
+    },
+  );
 
   /// The variants [variant] extends, nearest first, stopping before one that comes back.
   List<String> ancestorsOf(String variant) {
@@ -134,20 +158,20 @@ final class FamilyWidget with Parity {
     return next != null && (next == variant || ancestors.contains(next));
   }
 
-  ObjectStandard? _valuesOf(String name, HostPlatform platform) {
+  ObjectStandard? _valuesOf(String name) {
     final variant = variants[name];
     if (variant == null) return null;
     final parent = variant.extendsVariant;
-    final inherited = parent == null ? null : _valuesOf(parent, platform);
-    return mergeObjects(inherited, variant.values.valuesOf(platform));
+    final inherited = parent == null ? null : _valuesOf(parent);
+    return mergeObjects(inherited, variant.values);
   }
 
-  /// The widget as the JSON of the file of a family writes it.
+  /// The widget as the JSON of the catalogue of a family writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     if (doc.isNotEmpty) 'doc': doc,
     if (constructorDoc.isNotEmpty) 'constructorDoc': constructorDoc,
     if (editableFacets.isNotEmpty) 'facets': <Map<String, Object?>>[for (final facet in editableFacets) facet.toJson()],
-    if (!defaults.isEmpty) 'defaults': defaults.toJson(),
+    if (defaults case final value?) 'defaults': value.toJson(),
     if (variants.isNotEmpty)
       'variants': <String, Object?>{for (final MapEntry(:key, :value) in variants.entries) key: value.toJson()},
   };

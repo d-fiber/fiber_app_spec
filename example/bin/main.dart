@@ -40,4 +40,16 @@ void main() {
       stdout.writeln('${widget.name} on ${family.name}: ${facets.join(', ')}');
     }
   }
+  final mobile = const FamilyCatalogue(
+    version: '2026.12.1',
+    family: PlatformFamily.mobile,
+    theme: <String, Map<String, StandardValue>>{
+      'spacing': <String, StandardValue>{'small': NumberStandard(8)},
+    },
+  ).wrapped();
+  stdout.writeln('mobile: ${mobile.toJson()['theme']}');
+  for (final platform in mobile.platforms) {
+    final small = mobile.resolvedFor(platform).theme['spacing']!['small']!;
+    stdout.writeln('${platform.name}: spacing.small = ${small.toJson()}');
+  }
 }

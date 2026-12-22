@@ -54,4 +54,21 @@ void main() {
       expect(family, isNull);
     });
   });
+
+  group('HostPlatform.keysOf', () {
+    test('gives the platforms a catalogue writes each value for, none on the web', () {
+      // Arrange
+      const families = PlatformFamily.values;
+
+      // Act
+      final keys = <List<HostPlatform>>[for (final family in families) HostPlatform.keysOf(family)];
+
+      // Assert
+      expect(keys, <List<HostPlatform>>[
+        <HostPlatform>[HostPlatform.android, HostPlatform.ios],
+        <HostPlatform>[HostPlatform.macos, HostPlatform.windows, HostPlatform.linux],
+        <HostPlatform>[],
+      ]);
+    });
+  });
 }

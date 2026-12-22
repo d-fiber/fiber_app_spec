@@ -29,10 +29,10 @@
 
 import 'package:fiber_app_spec/src/platform_family.dart';
 
-/// A system a Fiber app runs on, named only to say where a setting works and what happens elsewhere.
+/// A system a Fiber app runs on, named to say where a setting works and what each platform of a family is given.
 ///
-/// An app never holds a value per platform, except the design choices of a family such as the launch screen of
-/// Android; the description uses platforms for availability, fallbacks, minimum versions and native targets:
+/// The description uses platforms for availability, fallbacks, minimum versions and native targets, and the widget
+/// catalogue of a family writes each of its values once per platform of the family:
 ///
 /// ```dart
 /// HostPlatform.android.family; // PlatformFamily.mobile
@@ -73,4 +73,16 @@ enum HostPlatform {
     for (final platform in values)
       if (platform.family == family) platform,
   ];
+
+  /// The platforms a widget catalogue of [family] writes each value for, in the order it writes them: `android` and
+  /// `ios` for mobile, `macos`, `windows` and `linux` for desktop, and none for the web, whose values are written once.
+  ///
+  /// ```dart
+  /// HostPlatform.keysOf(PlatformFamily.mobile); // [android, ios]
+  /// ```
+  static List<HostPlatform> keysOf(PlatformFamily family) => switch (family) {
+    PlatformFamily.mobile => const <HostPlatform>[android, ios],
+    PlatformFamily.desktop => const <HostPlatform>[macos, windows, linux],
+    PlatformFamily.web => const <HostPlatform>[],
+  };
 }

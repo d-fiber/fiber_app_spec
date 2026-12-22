@@ -34,17 +34,16 @@ import 'package:test/test.dart';
 import '../../support/catalogue_family_fixture.dart';
 import '../../support/catalogue_fixture.dart';
 
-FamilyCatalogue _mobile([void Function(Map<String, Object?> json)? change]) {
-  final json = mobileJson();
+FamilyCatalogue _read(Map<String, Object?> json, [void Function(Map<String, Object?> json)? change]) {
   change?.call(json);
   return FamilyCatalogue.fromJson(json);
 }
 
-FamilyCatalogue _web([void Function(Map<String, Object?> json)? change]) {
-  final json = webJson();
-  change?.call(json);
-  return FamilyCatalogue.fromJson(json);
-}
+FamilyCatalogue _mobile([void Function(Map<String, Object?> json)? change]) => _read(mobileJson(), change);
+
+FamilyCatalogue _desktop([void Function(Map<String, Object?> json)? change]) => _read(desktopJson(), change);
+
+FamilyCatalogue _web([void Function(Map<String, Object?> json)? change]) => _read(webJson(), change);
 
 SpecErrorCode? _errorOf(void Function(Map<String, Object?> json) change) {
   try {
@@ -61,9 +60,42 @@ List<String> _codes(List<SpecProblem> problems) => <String>[
 
 String _source(ObjectStandard? values) => values!.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true);
 
+Map<String, Object?> _variant(Map<String, Object?> json, String widget, String variant) =>
+    catalogueAt(json, <String>['widgets', widget, 'variants', variant]);
+
+Map<String, Object?> _fields(Map<String, Object?> object) =>
+    (object['object']! as Map<String, Object?>)['fields']! as Map<String, Object?>;
+
+const FamilyCatalogue _plainMobile = FamilyCatalogue(
+  version: '2026.12.1',
+  family: PlatformFamily.mobile,
+  theme: <String, Map<String, StandardValue>>{
+    'spacing': <String, StandardValue>{'small': NumberStandard(8)},
+  },
+  widgets: <String, FamilyWidget>{
+    'Text': FamilyWidget(
+      defaults: ObjectStandard(
+        type: 'RawText',
+        fields: <String, StandardValue>{'color': TokenStandard('colors.text.primary')},
+      ),
+      variants: <String, FamilyVariant>{
+        'title': FamilyVariant(
+          doc: 'A title.',
+          values: ObjectStandard(
+            type: 'RawText',
+            fields: <String, StandardValue>{
+              'shadows': ListStandard(type: 'Shadow', items: <StandardValue>[NumberStandard(2)]),
+            },
+          ),
+        ),
+      },
+    ),
+  },
+);
+
 void main() {
   group('FamilyCatalogue reading and writing', () {
-    test('reads the family, the theme, the widgets, their facets, variants and defaults', () {
+    test('reads the family, its platforms, the theme, the widgets, their facets, variants and defaults', () {
       // Arrange
       final text = jsonEncode(mobileJson());
 
@@ -73,21 +105,25 @@ void main() {
       // Assert
       expect(mobile.version, '2026.12.1');
       expect(mobile.family, PlatformFamily.mobile);
-      expect(mobile.theme['spacing']!['small'], const NumberStandard(8));
+      expect(mobile.platforms, <HostPlatform>[HostPlatform.android, HostPlatform.ios]);
+      expect(
+        mobile.theme['spacing']!['small'],
+        const PlatformMapStandard(<String, StandardValue>{'android': NumberStandard(8), 'ios': NumberStandard(8)}),
+      );
       final button = mobile.widgets['Button']!;
       expect(button.doc, 'The buttons of the app.');
       expect(button.facetNames, <String>['spacing', 'background', 'motion']);
       expect(button.editableFacets[1], const EditableFacet('background', group: 'Fill'));
       expect(button.variants.keys, <String>['primary', 'secondary']);
       expect(button.variants['secondary']!.extendsVariant, 'primary');
-      expect(button.variants['primary']!.values.platforms.keys, <HostPlatform>[HostPlatform.ios]);
-      expect(mobile.widgets['Text']!.defaultsOf(HostPlatform.android)!.type, 'RawText');
+      expect(button.variants['primary']!.values!.type, 'ButtonStyle');
+      expect(mobile.widgets['Text']!.defaults!.type, 'RawText');
     });
 
-    test('writes back the JSON it read', () {
+    test('writes back the JSON it read, on each family', () {
       // Arrange
       final texts = <String>[
-        for (final json in <Map<String, Object?>>[mobileJson(), webJson()])
+        for (final json in <Map<String, Object?>>[mobileJson(), desktopJson(), webJson()])
           '${const JsonEncoder.withIndent('  ').convert(json)}\n',
       ];
 
@@ -104,12 +140,16 @@ void main() {
         (json) => json['version'] = '1.0.0',
         (json) => json['family'] = 'tablet',
         (json) => json.remove('family'),
+        (json) => json.remove('platforms'),
+        (json) => json['platforms'] = <Object?>['ios', 'android'],
+        (json) => json['platforms'] = <Object?>['android', 'ios', 'macos'],
         (json) => catalogueAt(json, <String>['widgets', 'Button'])['facets'] = <String, Object?>{},
         (json) => catalogueAt(json, <String>['widgets', 'Button'])['facets'] = <Object?>[<String, Object?>{}],
-        (json) => catalogueAt(json, <String>['widgets', 'Button', 'variants', 'primary'])['all'] = 1,
-        (json) => catalogueAt(json, <String>['widgets', 'Button', 'variants', 'primary'])['tablet'] = catalogueButton(
-          <String, Object?>{},
-        ),
+        (json) => _variant(json, 'Button', 'primary')['all'] = 1,
+        (json) => _variant(json, 'Button', 'primary')['object'] = 1,
+        (json) => catalogueAt(json, <String>['widgets', 'Text'])['defaults'] = <String, Object?>{
+          'all': catalogueObject('RawText', <String, Object?>{}),
+        },
       ];
 
       // Act
@@ -120,14 +160,32 @@ void main() {
         SpecErrorCode.wrongType,
         SpecErrorCode.wrongType,
         SpecErrorCode.missingKey,
+        SpecErrorCode.missingKey,
+        SpecErrorCode.wrongType,
+        SpecErrorCode.wrongType,
         SpecErrorCode.notAList,
         SpecErrorCode.missingKey,
         SpecErrorCode.wrongType,
+        SpecErrorCode.notAnObject,
         SpecErrorCode.wrongType,
       ]);
     });
 
-    test('equals a file read from the same JSON, and differs from another one', () {
+    test('reads a variant with only its doc and the variant it extends as one without values', () {
+      // Arrange
+      final json = mobileJson();
+      _variant(json, 'Button', 'secondary').remove('object');
+      _variant(json, 'Button', 'secondary').remove('doc');
+
+      // Act
+      final secondary = FamilyCatalogue.fromJson(json).widgets['Button']!.variants['secondary']!;
+
+      // Assert
+      expect(secondary.values, isNull);
+      expect(secondary.toJson(), <String, Object?>{'extends': 'primary'});
+    });
+
+    test('equals a catalogue read from the same JSON, and differs from another one', () {
       // Arrange
       final text = jsonEncode(mobileJson());
 
@@ -161,13 +219,32 @@ void main() {
   });
 
   group('FamilyWidget.valuesOf', () {
-    test('merges the variants it extends, then the values of the platform, field by field', () {
+    test('merges the variants it extends, field by field, each value written per platform', () {
       // Arrange
       final button = _mobile().widgets['Button']!;
 
       // Act
-      final ios = button.valuesOf(variant: 'secondary', platform: HostPlatform.ios);
-      final android = button.valuesOf(variant: 'secondary', platform: HostPlatform.android);
+      final values = button.valuesOf('secondary')!;
+
+      // Assert
+      final spacing = values.fields['spacing']! as ObjectStandard;
+      expect(
+        spacing.fields['gap'],
+        const PlatformMapStandard(<String, StandardValue>{
+          'android': TokenStandard('spacing.small'),
+          'ios': TokenStandard('spacing.medium'),
+        }),
+      );
+      expect(values.fields.keys, <String>['background', 'spacing', 'motion']);
+    });
+
+    test('gives the values of one platform on the widget of a resolved catalogue', () {
+      // Arrange
+      final mobile = _mobile();
+
+      // Act
+      final ios = mobile.resolvedFor(HostPlatform.ios).widgets['Button']!.valuesOf('secondary');
+      final android = mobile.resolvedFor(HostPlatform.android).widgets['Button']!.valuesOf('secondary');
 
       // Assert
       expect(_source(ios), contains('gap: Theme.spacing.medium'));
@@ -181,7 +258,7 @@ void main() {
       final button = _mobile().widgets['Button']!;
 
       // Act
-      final values = button.valuesOf(variant: 'tertiary', platform: HostPlatform.ios);
+      final values = button.valuesOf('tertiary');
 
       // Assert
       expect(values, isNull);
@@ -189,12 +266,10 @@ void main() {
 
     test('gives nothing for a variant that comes back to itself', () {
       // Arrange
-      final button = _mobile(
-        (json) => catalogueAt(json, <String>['widgets', 'Button', 'variants', 'primary'])['extends'] = 'secondary',
-      ).widgets['Button']!;
+      final button = _mobile((json) => _variant(json, 'Button', 'primary')['extends'] = 'secondary').widgets['Button']!;
 
       // Act
-      final values = button.valuesOf(variant: 'secondary', platform: HostPlatform.ios);
+      final values = button.valuesOf('secondary');
 
       // Assert
       expect(button.isCircular('secondary'), isTrue);
@@ -203,24 +278,267 @@ void main() {
     });
   });
 
-  group('FamilyCatalogue.problemsAgainst', () {
-    test('finds nothing in files that fit the description', () {
+  group('FamilyCatalogue.resolvedFor', () {
+    test('gives the plain values of the theme and of the widgets of one platform', () {
       // Arrange
-      final files = <FamilyCatalogue>[
-        _mobile(),
-        _web(
-          (json) => catalogueAt(json, <String>['widgets', 'Button'])['facets'] = <Object?>[
-            familyFacet('background'),
-            familyFacet('pointer'),
-          ],
+      final mobile = _mobile();
+
+      // Act
+      final ios = mobile.resolvedFor(HostPlatform.ios);
+
+      // Assert
+      expect(ios.version, '2026.12.1');
+      expect(ios.platform, HostPlatform.ios);
+      expect(ios.theme['spacing']!['small'], const NumberStandard(8));
+      expect(ios.widgets['Text']!.defaults, isNot(isNull));
+      expect(
+        ios.widgets['Text']!.defaults,
+        const ObjectStandard(
+          type: 'RawText',
+          fields: <String, StandardValue>{'color': TokenStandard('colors.text.primary')},
         ),
-      ];
+      );
+      expect(ios.widgets['Button']!.facetNames, <String>['spacing', 'background', 'motion']);
+      expect(ios.widgets['Button']!.variants['secondary']!.extendsVariant, 'primary');
+    });
+
+    test('gives equal widgets for the platforms whose values are equal, and different ones otherwise', () {
+      // Arrange
+      final mobile = _mobile();
+
+      // Act
+      final android = mobile.resolvedFor(HostPlatform.android);
+      final ios = mobile.resolvedFor(HostPlatform.ios);
+
+      // Assert
+      expect(android.theme, ios.theme);
+      expect(android.widgets['Switch'], ios.widgets['Switch']);
+      expect(android.widgets['Text'], ios.widgets['Text']);
+      expect(android.widgets['Button'], isNot(ios.widgets['Button']));
+      expect(android, isNot(ios));
+    });
+
+    test('resolves each platform of desktop, and keeps the values of the web as they are', () {
+      // Arrange
+      final desktop = _desktop();
+      final web = _web();
+
+      // Act
+      final platforms = <PlatformCatalogue>[for (final platform in desktop.platforms) desktop.resolvedFor(platform)];
+      final chromium = web.resolvedFor(HostPlatform.chromium);
+
+      // Assert
+      expect(desktop.platforms, <HostPlatform>[HostPlatform.macos, HostPlatform.windows, HostPlatform.linux]);
+      expect(platforms.map((catalogue) => catalogue.widgets['Button']).toSet(), hasLength(1));
+      expect(chromium.widgets, web.widgets);
+      expect(web.platforms, isEmpty);
+    });
+
+    test('refuses a platform of another family', () {
+      // Arrange
+      final mobile = _mobile();
+
+      // Act
+      PlatformCatalogue resolve() => mobile.resolvedFor(HostPlatform.macos);
+
+      // Assert
+      expect(resolve, throwsArgumentError);
+    });
+
+    test('fails on a value that gives nothing for the platform', () {
+      // Arrange
+      final mobile = _mobile(
+        (json) => catalogueAt(json, <String>['theme', 'spacing'])['small'] = <String, Object?>{'android': 8},
+      );
+
+      // Act
+      PlatformCatalogue resolve() => mobile.resolvedFor(HostPlatform.ios);
+
+      // Assert
+      expect(resolve, throwsStateError);
+    });
+  });
+
+  group('FamilyCatalogue.wrapped', () {
+    test('writes each value that is not an object nor a list for every platform of mobile', () {
+      // Arrange
+      const plain = _plainMobile;
+
+      // Act
+      final json = plain.wrapped().toJson();
+
+      // Assert
+      expect(json['platforms'], <String>['android', 'ios']);
+      expect(catalogueAt(json, <String>['theme', 'spacing'])['small'], onMobile(8));
+      final text = catalogueAt(json, <String>['widgets', 'Text']);
+      expect(
+        _fields(text['defaults']! as Map<String, Object?>)['color'],
+        onMobile(catalogueToken('colors.text.primary')),
+      );
+      expect(_fields(_variant(json, 'Text', 'title'))['shadows'], <String, Object?>{
+        'list': <String, Object?>{
+          'type': 'Shadow',
+          'items': <Object?>[onMobile(2)],
+        },
+      });
+      expect(_variant(json, 'Text', 'title')['doc'], 'A title.');
+    });
+
+    test('gives a catalogue that fits the format, reads back and resolves to the plain values on each platform', () {
+      // Arrange
+      final wrapped = _plainMobile.wrapped();
+
+      // Act
+      final read = FamilyCatalogue.parse(wrapped.toJsonText());
+      final android = read.resolvedFor(HostPlatform.android);
+      final ios = read.resolvedFor(HostPlatform.ios);
+
+      // Assert
+      expect(read, wrapped);
+      expect(android.theme, _plainMobile.theme);
+      expect(android.widgets, _plainMobile.widgets);
+      expect(ios.widgets, _plainMobile.widgets);
+    });
+
+    test('changes nothing on a catalogue already written per platform, nor on the web', () {
+      // Arrange
+      final mobile = _mobile();
+      final web = _web();
+
+      // Act
+      final mobileWrapped = mobile.wrapped();
+      final webWrapped = web.wrapped();
+
+      // Assert
+      expect(mobileWrapped, mobile);
+      expect(webWrapped, web);
+    });
+
+    test('writes each value for macOS, Windows and Linux on desktop', () {
+      // Arrange
+      const plain = FamilyCatalogue(
+        version: '2026.12.3',
+        family: PlatformFamily.desktop,
+        theme: <String, Map<String, StandardValue>>{
+          'spacing': <String, StandardValue>{'small': NumberStandard(8)},
+        },
+      );
+
+      // Act
+      final json = plain.wrapped().toJson();
+
+      // Assert
+      expect(json['platforms'], <String>['macos', 'windows', 'linux']);
+      expect(catalogueAt(json, <String>['theme', 'spacing'])['small'], onDesktop(8));
+    });
+  });
+
+  group('FamilyCatalogue.problemsAgainst', () {
+    test('finds nothing in catalogues that fit the description', () {
+      // Arrange
+      final files = <FamilyCatalogue>[_mobile(), _desktop(), _web()];
 
       // Act
       final problems = <List<SpecProblem>>[for (final file in files) file.problemsAgainst(Spec.current)];
 
       // Assert
-      expect(problems, <List<SpecProblem>>[<SpecProblem>[], <SpecProblem>[]]);
+      expect(problems, <List<SpecProblem>>[<SpecProblem>[], <SpecProblem>[], <SpecProblem>[]]);
+    });
+
+    test('finds each value not written once per platform of mobile', () {
+      // Arrange
+      final mobile = _mobile((json) {
+        final spacing = catalogueAt(json, <String>['theme', 'spacing']);
+        spacing['none'] = <String, Object?>{'android': 0};
+        spacing['tiny'] = <String, Object?>{'all': 2, 'android': 2, 'ios': 2};
+        spacing['extraSmall'] = <String, Object?>{...onMobile(4), 'macos': 4};
+        spacing['small'] = 8;
+        spacing['medium'] = <String, Object?>{'all': 12};
+        final primary = _fields(_variant(json, 'Button', 'primary'));
+        primary['spacing'] = onMobile(
+          catalogueObject('SpacingFacet', <String, Object?>{'gap': catalogueToken('spacing.small')}),
+        );
+        final motion = _fields(primary['motion']! as Map<String, Object?>);
+        _fields(motion['effects']! as Map<String, Object?>)['duration'] = onMobile(<String, Object?>{
+          'list': <String, Object?>{'type': 'Duration', 'items': <Object?>[]},
+        });
+        _fields(_variant(json, 'Button', 'secondary'))['background'] = familyFill(<String, Object?>{
+          'token': 'colors.action.onPrimary',
+          'alpha': onMobile(0.5),
+        });
+        final text = catalogueAt(json, <String>['widgets', 'Text', 'defaults']);
+        _fields(text)['color'] = onMobile(onMobile(catalogueToken('colors.text.primary')));
+      });
+
+      // Act
+      final problems = mobile.problemsAgainst(Spec.current);
+
+      // Assert
+      expect(_codes(problems), <String>[
+        'missingPlatform theme[spacing][none]',
+        'unknownPlatform theme[spacing][tiny].all',
+        'unknownPlatform theme[spacing][extraSmall].macos',
+        'missingPlatformMap theme[spacing][small]',
+        'missingPlatform theme[spacing][medium]',
+        'missingPlatform theme[spacing][medium]',
+        'unknownPlatform theme[spacing][medium].all',
+        'platformMapOnStructure widgets[Button].variants[primary].spacing.android',
+        'platformMapOnStructure widgets[Button].variants[primary].spacing.ios',
+        'platformMapOnStructure widgets[Button].variants[primary].motion.effects.duration.android',
+        'platformMapOnStructure widgets[Button].variants[primary].motion.effects.duration.ios',
+        'missingPlatformMap widgets[Button].variants[secondary].background.fill.normal.positional[0]',
+        'nestedPlatformMap widgets[Button].variants[secondary].background.fill.normal.positional[0]',
+        'nestedPlatformMap widgets[Text].defaults.color.android',
+        'nestedPlatformMap widgets[Text].defaults.color.ios',
+      ]);
+      expect(problems.first.message, 'gives no value for ios.');
+      expect(problems[3].message, 'is written once, where mobile takes it for android, ios.');
+    });
+
+    test('finds each value written per platform on the web, and each platform of desktop left out', () {
+      // Arrange
+      final web = _web((json) {
+        json['theme'] = <String, Object?>{
+          'spacing': <String, Object?>{...familySpacing((value) => value), 'small': onMobile(8)},
+        };
+        _fields(_variant(json, 'Button', 'primary'))['background'] = familyFill(<String, Object?>{
+          'token': 'colors.action.primary',
+          'alpha': onMobile(0.5),
+        });
+        _fields(_variant(json, 'Button', 'primary'))['effects'] = <String, Object?>{
+          'list': <String, Object?>{
+            'type': 'FeedbackEffect',
+            'items': <Object?>[1, onMobile(2)],
+          },
+        };
+      });
+      final desktop = _desktop((json) {
+        final background = _fields(_variant(json, 'Button', 'primary'))['background']! as Map<String, Object?>;
+        final fill = _fields(_fields(background)['fill']! as Map<String, Object?>);
+        final positional = (fill['normal']! as Map<String, Object?>)['object']! as Map<String, Object?>;
+        positional['positional'] = <Object?>[
+          <String, Object?>{
+            'macos': catalogueToken('colors.action.primary'),
+            'ios': catalogueToken('colors.action.primary'),
+          },
+        ];
+      });
+
+      // Act
+      final webCodes = _codes(web.problemsAgainst(Spec.current)).where((code) => code.startsWith('platformMap'));
+      final desktopCodes = _codes(desktop.problemsAgainst(Spec.current));
+
+      // Assert
+      expect(webCodes, <String>[
+        'platformMapOnWeb theme[spacing][small]',
+        'platformMapOnWeb widgets[Button].variants[primary].background.fill.normal.positional[0]',
+        'platformMapOnWeb widgets[Button].variants[primary].effects[1]',
+      ]);
+      expect(desktopCodes, <String>[
+        'missingPlatform widgets[Button].variants[primary].background.fill.normal.positional[0]',
+        'missingPlatform widgets[Button].variants[primary].background.fill.normal.positional[0]',
+        'unknownPlatform widgets[Button].variants[primary].background.fill.normal.positional[0].ios',
+      ]);
     });
 
     test('finds each value that does not fit', () {
@@ -229,28 +547,27 @@ void main() {
         final spacing = catalogueAt(json, <String>['theme', 'spacing']);
         spacing
           ..remove('massive')
-          ..['enormous'] = 64
-          ..['icon.unknown'] = 1;
+          ..['enormous'] = onMobile(64)
+          ..['icon.unknown'] = onMobile(1);
         catalogueAt(json, <String>['theme'])['buttons'] = <String, Object?>{};
         catalogueAt(json, <String>['theme'])['paddings'] = <String, Object?>{};
         final variants = catalogueAt(json, <String>['widgets', 'Button', 'variants']);
         variants['tertiary'] = <String, Object?>{
           'extends': 'quaternary',
-          'all': catalogueButton(<String, Object?>{
+          ...catalogueButton(<String, Object?>{
             'motion': catalogueObject('MotionFacet', <String, Object?>{
               'effects': catalogueObject('MotionSpec', <String, Object?>{
-                'duration': <String, Object?>{'milliseconds': 200},
-                'curve': <String, Object?>{'code': 'Cubic(0.2, 0, 0, 1)'},
+                'duration': onMobile(<String, Object?>{'milliseconds': 200}),
+                'curve': onMobile(<String, Object?>{'code': 'Cubic(0.2, 0, 0, 1)'}),
               }, constructor: 'timing'),
             }),
             'spacing': catalogueObject('SpacingFacet', <String, Object?>{
-              'gap': <String, Object?>{'code': 'const Spacing().small'},
-              'width': catalogueToken('spacing.unknown'),
+              'gap': onMobile(<String, Object?>{'code': 'const Spacing().small'}),
+              'width': onMobile(catalogueToken('spacing.unknown')),
             }),
           }),
-          'macos': catalogueButton(<String, Object?>{}),
         };
-        variants['quinary'] = <String, Object?>{'all': catalogueObject('SurfaceStyle', <String, Object?>{})};
+        variants['quinary'] = catalogueObject('SurfaceStyle', <String, Object?>{});
         final widgets = catalogueAt(json, <String>['widgets']);
         widgets['Gap'] = <String, Object?>{
           'variants': <String, Object?>{'small': <String, Object?>{}},
@@ -272,13 +589,12 @@ void main() {
         'unknownThemePart theme[buttons]',
         'unknownThemePart theme[paddings]',
         'unknownVariant widgets[Button].variants[tertiary].extends',
-        'unknownToken widgets[Button].variants[tertiary].all',
-        'unknownMember widgets[Button].variants[tertiary].all',
-        'partInstance widgets[Button].variants[tertiary].all',
-        'literalMotion widgets[Button].variants[tertiary].all',
-        'literalMotion widgets[Button].variants[tertiary].all',
-        'familyOutsideOwner widgets[Button].variants[tertiary].macos',
-        'unknownType widgets[Button].variants[quinary].all',
+        'unknownToken widgets[Button].variants[tertiary]',
+        'unknownMember widgets[Button].variants[tertiary]',
+        'partInstance widgets[Button].variants[tertiary]',
+        'literalMotion widgets[Button].variants[tertiary]',
+        'literalMotion widgets[Button].variants[tertiary]',
+        'unknownType widgets[Button].variants[quinary]',
         'unknownVariant widgets[Gap].variants',
         'unknownVariant widgets[Pressable].variants',
         'unknownWidget widgets[Card]',
@@ -297,9 +613,6 @@ void main() {
         ];
         catalogueAt(json, <String>['widgets', 'Switch'])['facets'] = <Object?>[familyFacet('track.shape')];
         catalogueAt(json, <String>['widgets', 'Text'])['facets'] = <Object?>[familyFacet('colour')];
-        catalogueAt(json, <String>['widgets', 'Button', 'variants', 'secondary'])['macos'] = catalogueButton(
-          <String, Object?>{},
-        );
       });
 
       // Act
@@ -311,17 +624,16 @@ void main() {
         'unknownFacet widgets[Button].facets[2]',
         'familyOutsideOwner widgets[Button].facets[3]',
         'unknownFacet widgets[Button].facets[4]',
-        'unlistedFacet widgets[Button].variants[primary].all',
-        'unlistedFacet widgets[Button].variants[primary].all',
-        'unlistedFacet widgets[Button].variants[secondary].all',
-        'familyOutsideOwner widgets[Button].variants[secondary].macos',
-        'unlistedFacet widgets[Switch].variants[standard].all',
+        'unlistedFacet widgets[Button].variants[primary]',
+        'unlistedFacet widgets[Button].variants[primary]',
+        'unlistedFacet widgets[Button].variants[secondary]',
+        'unlistedFacet widgets[Switch].variants[standard]',
         'unknownFacet widgets[Text].facets[0]',
-        'unlistedFacet widgets[Text].defaults.all',
+        'unlistedFacet widgets[Text].defaults',
       ]);
       expect(problems[4].message, 'sets background, which Button does not list in its facets.');
-      expect(problems[8].message, 'sets track.background, which Switch does not list in its facets.');
-      expect(problems[9].message, 'lists colour, which is not a parameter of RawText.');
+      expect(problems[7].message, 'sets track.background, which Switch does not list in its facets.');
+      expect(problems[8].message, 'lists colour, which is not a parameter of RawText.');
     });
 
     test('takes a widget without facets as one the user cannot edit', () {
@@ -332,7 +644,7 @@ void main() {
       final problems = web.problemsAgainst(Spec.current);
 
       // Assert
-      expect(_codes(problems), <String>['unlistedFacet widgets[Button].variants[primary].all']);
+      expect(_codes(problems), <String>['unlistedFacet widgets[Button].variants[primary]']);
     });
 
     test('finds a widget and a theme part the description does not write for the family', () {
@@ -343,10 +655,7 @@ void main() {
         if (map['name'] == 'Button') map['families'] = <Object?>['mobile'];
       }
       final spec = Spec.fromJson(json);
-      final spacing = <String, Object?>{
-        ...catalogueAt(mobileJson(), <String>['theme', 'spacing']),
-        'enormous': 1,
-      }..remove('massive');
+      final spacing = <String, Object?>{...familySpacing((value) => value), 'enormous': 1}..remove('massive');
       final web = _web((json) => json['theme'] = <String, Object?>{'spacing': spacing, 'unknown': <String, Object?>{}});
 
       // Act

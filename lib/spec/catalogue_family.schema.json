@@ -2,62 +2,60 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/d-fiber/fiber_app_spec/blob/main/lib/spec/catalogue_family.schema.json",
   "title": "Fiber widget catalogue of one family",
-  "description": "The catalogue of one family of devices, mobile.json, desktop.json or web.json, as the Fiber CLI ships it: the values of the theme of the family and, for each generated widget, the facets the user can edit in fiber forge, in the order the inspector shows them, and their default values by variant. Every value is a standard value of fiber_app_spec.schema.json. In mobile.json a value can differ on ios and android, in desktop.json on macos, windows and linux, and the web takes only all. A key this schema does not name is allowed at the top and in a widget, where a newer minor version of the format may add it.",
+  "description": "The catalogue of one family of devices, mobile, desktop or web, as the Fiber CLI assembles it from catalogues/<family>/theme.json and the files of its widgets: the values of the theme of the family and, for each generated widget, the facets the user can edit in fiber forge, in the order the inspector shows them, and its values by variant. Every value is a standard value of fiber_app_spec.schema.json. On mobile and desktop, each value that is neither an object nor a list is written once per platform of the family, even when they are the same: {\"android\": x, \"ios\": y} on mobile, {\"macos\": x, \"windows\": y, \"linux\": z} on desktop. The web writes each value once. A key this schema does not name is allowed at the top and in a widget, where a newer minor version of the format may add it.",
   "type": "object",
-  "required": ["version", "family"],
+  "required": ["version", "family", "platforms"],
   "properties": {
     "$schema": { "type": "string" },
     "version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{1,2}\\.[0-9]+$" },
     "family": { "enum": ["mobile", "desktop", "web"] },
+    "platforms": { "type": "array", "items": { "enum": ["android", "ios", "macos", "windows", "linux"] } },
     "theme": {
       "type": "object",
       "propertyNames": { "$ref": "#/$defs/identifier" },
       "additionalProperties": {
         "type": "object",
-        "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" },
-        "additionalProperties": { "$ref": "#/$defs/standard" }
+        "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" }
       }
     },
     "widgets": {
       "type": "object",
       "propertyNames": { "pattern": "^[A-Z][A-Za-z0-9]*$" },
-      "additionalProperties": { "$ref": "#/$defs/widget" }
+      "additionalProperties": { "type": "object" }
     }
   },
   "allOf": [
-    {
-      "if": { "properties": { "family": { "const": "mobile" } } },
-      "then": { "$ref": "#/$defs/mobileFile" }
-    },
-    {
-      "if": { "properties": { "family": { "const": "desktop" } } },
-      "then": { "$ref": "#/$defs/desktopFile" }
-    },
-    {
-      "if": { "properties": { "family": { "const": "web" } } },
-      "then": { "$ref": "#/$defs/webFile" }
-    }
+    { "if": { "properties": { "family": { "const": "mobile" } } }, "then": { "$ref": "#/$defs/mobileFile" } },
+    { "if": { "properties": { "family": { "const": "desktop" } } }, "then": { "$ref": "#/$defs/desktopFile" } },
+    { "if": { "properties": { "family": { "const": "web" } } }, "then": { "$ref": "#/$defs/webFile" } }
   ],
   "$defs": {
     "identifier": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
-    "standard": {
-      "anyOf": [{ "type": "boolean" }, { "type": "number" }, { "type": "object", "minProperties": 1 }]
-    },
-    "object": {
-      "type": "object",
-      "required": ["object"],
-      "properties": {
-        "object": {
+    "atom": {
+      "description": "A value that is neither an object nor a list nor a platform map: a number, true or false, or a standard value such as a token, an enum, a duration, a curve, a color, insets or a font.",
+      "anyOf": [
+        { "type": "boolean" },
+        { "type": "number" },
+        {
           "type": "object",
-          "required": ["type"],
-          "properties": {
-            "type": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
-            "constructor": { "type": "string" },
-            "positional": { "type": "array", "items": { "$ref": "#/$defs/standard" } },
-            "fields": { "type": "object", "additionalProperties": { "$ref": "#/$defs/standard" } }
+          "minProperties": 1,
+          "not": {
+            "anyOf": [
+              { "required": ["object"] },
+              { "required": ["list"] },
+              { "required": ["all"] },
+              { "required": ["ios"] },
+              { "required": ["android"] },
+              { "required": ["macos"] },
+              { "required": ["windows"] },
+              { "required": ["linux"] },
+              { "required": ["chromium"] },
+              { "required": ["firefox"] },
+              { "required": ["safari"] }
+            ]
           }
         }
-      }
+      ]
     },
     "facet": {
       "type": "object",
@@ -67,86 +65,228 @@
         "group": { "type": "string", "minLength": 1 }
       }
     },
-    "values": {
+    "mobileObjectBody": {
       "type": "object",
+      "required": ["type"],
       "properties": {
-        "all": { "$ref": "#/$defs/object" },
-        "ios": { "$ref": "#/$defs/object" },
-        "android": { "$ref": "#/$defs/object" },
-        "macos": { "$ref": "#/$defs/object" },
-        "windows": { "$ref": "#/$defs/object" },
-        "linux": { "$ref": "#/$defs/object" }
+        "type": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "constructor": { "type": "string" },
+        "positional": { "type": "array", "items": { "$ref": "#/$defs/mobileValue" } },
+        "fields": { "type": "object", "additionalProperties": { "$ref": "#/$defs/mobileValue" } }
       },
       "additionalProperties": false
     },
-    "variant": {
+    "mobileObject": {
+      "type": "object",
+      "required": ["object"],
+      "properties": { "object": { "$ref": "#/$defs/mobileObjectBody" } },
+      "additionalProperties": false
+    },
+    "mobileList": {
+      "type": "object",
+      "required": ["list"],
+      "properties": {
+        "list": {
+          "type": "object",
+          "required": ["type", "items"],
+          "properties": {
+            "type": { "type": "string" },
+            "items": { "type": "array", "items": { "$ref": "#/$defs/mobileValue" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "mobilePlatforms": {
+      "description": "A value of mobile, written for each of its platforms, even when they are the same.",
+      "type": "object",
+      "required": ["android", "ios"],
+      "properties": { "android": { "$ref": "#/$defs/atom" }, "ios": { "$ref": "#/$defs/atom" } },
+      "additionalProperties": false
+    },
+    "mobileValue": {
+      "anyOf": [
+        { "$ref": "#/$defs/mobileObject" },
+        { "$ref": "#/$defs/mobileList" },
+        { "$ref": "#/$defs/mobilePlatforms" }
+      ]
+    },
+    "mobileVariant": {
       "type": "object",
       "properties": {
         "doc": { "type": "string" },
         "extends": { "$ref": "#/$defs/identifier" },
-        "all": { "$ref": "#/$defs/object" },
-        "ios": { "$ref": "#/$defs/object" },
-        "android": { "$ref": "#/$defs/object" },
-        "macos": { "$ref": "#/$defs/object" },
-        "windows": { "$ref": "#/$defs/object" },
-        "linux": { "$ref": "#/$defs/object" }
+        "object": { "$ref": "#/$defs/mobileObjectBody" }
       },
       "additionalProperties": false
     },
-    "widget": {
+    "mobileWidget": {
       "type": "object",
       "properties": {
         "doc": { "type": "string" },
         "constructorDoc": { "type": "string" },
         "facets": { "type": "array", "items": { "$ref": "#/$defs/facet" } },
-        "defaults": { "$ref": "#/$defs/values" },
+        "defaults": { "$ref": "#/$defs/mobileObject" },
         "variants": {
           "type": "object",
           "propertyNames": { "$ref": "#/$defs/identifier" },
-          "additionalProperties": { "$ref": "#/$defs/variant" }
+          "additionalProperties": { "$ref": "#/$defs/mobileVariant" }
         }
       }
     },
     "mobileFile": {
       "properties": {
-        "widgets": {
-          "additionalProperties": {
-            "properties": {
-              "defaults": { "propertyNames": { "enum": ["all", "ios", "android"] } },
-              "variants": {
-                "additionalProperties": { "propertyNames": { "enum": ["doc", "extends", "all", "ios", "android"] } }
-              }
-            }
-          }
+        "platforms": { "const": ["android", "ios"] },
+        "theme": { "additionalProperties": { "additionalProperties": { "$ref": "#/$defs/mobileValue" } } },
+        "widgets": { "additionalProperties": { "$ref": "#/$defs/mobileWidget" } }
+      }
+    },
+    "desktopObjectBody": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "constructor": { "type": "string" },
+        "positional": { "type": "array", "items": { "$ref": "#/$defs/desktopValue" } },
+        "fields": { "type": "object", "additionalProperties": { "$ref": "#/$defs/desktopValue" } }
+      },
+      "additionalProperties": false
+    },
+    "desktopObject": {
+      "type": "object",
+      "required": ["object"],
+      "properties": { "object": { "$ref": "#/$defs/desktopObjectBody" } },
+      "additionalProperties": false
+    },
+    "desktopList": {
+      "type": "object",
+      "required": ["list"],
+      "properties": {
+        "list": {
+          "type": "object",
+          "required": ["type", "items"],
+          "properties": {
+            "type": { "type": "string" },
+            "items": { "type": "array", "items": { "$ref": "#/$defs/desktopValue" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "desktopPlatforms": {
+      "description": "A value of desktop, written for each of its platforms, even when they are the same.",
+      "type": "object",
+      "required": ["macos", "windows", "linux"],
+      "properties": {
+        "macos": { "$ref": "#/$defs/atom" },
+        "windows": { "$ref": "#/$defs/atom" },
+        "linux": { "$ref": "#/$defs/atom" }
+      },
+      "additionalProperties": false
+    },
+    "desktopValue": {
+      "anyOf": [
+        { "$ref": "#/$defs/desktopObject" },
+        { "$ref": "#/$defs/desktopList" },
+        { "$ref": "#/$defs/desktopPlatforms" }
+      ]
+    },
+    "desktopVariant": {
+      "type": "object",
+      "properties": {
+        "doc": { "type": "string" },
+        "extends": { "$ref": "#/$defs/identifier" },
+        "object": { "$ref": "#/$defs/desktopObjectBody" }
+      },
+      "additionalProperties": false
+    },
+    "desktopWidget": {
+      "type": "object",
+      "properties": {
+        "doc": { "type": "string" },
+        "constructorDoc": { "type": "string" },
+        "facets": { "type": "array", "items": { "$ref": "#/$defs/facet" } },
+        "defaults": { "$ref": "#/$defs/desktopObject" },
+        "variants": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/desktopVariant" }
         }
       }
     },
     "desktopFile": {
       "properties": {
-        "widgets": {
-          "additionalProperties": {
-            "properties": {
-              "defaults": { "propertyNames": { "enum": ["all", "macos", "windows", "linux"] } },
-              "variants": {
-                "additionalProperties": {
-                  "propertyNames": { "enum": ["doc", "extends", "all", "macos", "windows", "linux"] }
-                }
-              }
-            }
-          }
+        "platforms": { "const": ["macos", "windows", "linux"] },
+        "theme": { "additionalProperties": { "additionalProperties": { "$ref": "#/$defs/desktopValue" } } },
+        "widgets": { "additionalProperties": { "$ref": "#/$defs/desktopWidget" } }
+      }
+    },
+    "webObjectBody": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "constructor": { "type": "string" },
+        "positional": { "type": "array", "items": { "$ref": "#/$defs/webValue" } },
+        "fields": { "type": "object", "additionalProperties": { "$ref": "#/$defs/webValue" } }
+      },
+      "additionalProperties": false
+    },
+    "webObject": {
+      "type": "object",
+      "required": ["object"],
+      "properties": { "object": { "$ref": "#/$defs/webObjectBody" } },
+      "additionalProperties": false
+    },
+    "webList": {
+      "type": "object",
+      "required": ["list"],
+      "properties": {
+        "list": {
+          "type": "object",
+          "required": ["type", "items"],
+          "properties": {
+            "type": { "type": "string" },
+            "items": { "type": "array", "items": { "$ref": "#/$defs/webValue" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "webValue": {
+      "anyOf": [{ "$ref": "#/$defs/webObject" }, { "$ref": "#/$defs/webList" }, { "$ref": "#/$defs/atom" }]
+    },
+    "webVariant": {
+      "type": "object",
+      "properties": {
+        "doc": { "type": "string" },
+        "extends": { "$ref": "#/$defs/identifier" },
+        "object": { "$ref": "#/$defs/webObjectBody" }
+      },
+      "additionalProperties": false
+    },
+    "webWidget": {
+      "type": "object",
+      "properties": {
+        "doc": { "type": "string" },
+        "constructorDoc": { "type": "string" },
+        "facets": { "type": "array", "items": { "$ref": "#/$defs/facet" } },
+        "defaults": { "$ref": "#/$defs/webObject" },
+        "variants": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/webVariant" }
         }
       }
     },
     "webFile": {
       "properties": {
-        "widgets": {
-          "additionalProperties": {
-            "properties": {
-              "defaults": { "propertyNames": { "enum": ["all"] } },
-              "variants": { "additionalProperties": { "propertyNames": { "enum": ["doc", "extends", "all"] } } }
-            }
-          }
-        }
+        "platforms": { "const": [] },
+        "theme": { "additionalProperties": { "additionalProperties": { "$ref": "#/$defs/webValue" } } },
+        "widgets": { "additionalProperties": { "$ref": "#/$defs/webWidget" } }
       }
     }
   }

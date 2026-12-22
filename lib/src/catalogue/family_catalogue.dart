@@ -31,27 +31,45 @@ import 'dart:convert';
 import 'package:fiber_app_spec/src/catalogue/catalogue_checker.dart';
 import 'package:fiber_app_spec/src/catalogue/catalogue_json.dart';
 import 'package:fiber_app_spec/src/catalogue/family_widget.dart';
+import 'package:fiber_app_spec/src/catalogue/platform_catalogue.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/spec/spec.dart';
 import 'package:fiber_app_spec/src/spec/spec_problem.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
-/// The widget catalogue of one family of devices: `mobile.json`, `desktop.json` or `web.json`, the three files the
-/// Fiber CLI ships.
+/// The widget catalogue of one family of devices, mobile, desktop or web, as the Fiber CLI assembles it from
+/// `catalogues/<family>/theme.json` and the files of its widgets.
 ///
 /// The description of fiber_app says what can be set; the catalogue says what is set: what a new app starts with, the
 /// values of its theme and the looks of its generated widgets. The Fiber CLI seeds the design of a new project,
-/// `<name>.forge`, from the files of its families. Each file carries its own [version], the values of the theme of its [family], and its widgets, each with the facets
-/// the user can edit in fiber forge and their default values by variant. In `mobile.json` a value can differ on `ios`
-/// and `android`, in `desktop.json` on `macos`, `windows` and `linux`; the web takes only `all`:
+/// `<name>.forge`, from the catalogues of its families. Each carries its own [version], the [platforms] of its
+/// [family], the values of its theme, and its widgets, each with the facets the user can edit in fiber forge and their
+/// values by variant.
+///
+/// Each value is written once per platform of the family, every time, even when they are the same: `{"android": x,
+/// "ios": y}` in mobile, `{"macos": x, "windows": y, "linux": z}` in desktop, and the value alone on the web. The
+/// platform map goes around each value that is not an object nor a list, once on every path from the root:
+///
+/// ```json
+/// {
+///   "version": "2026.12.1",
+///   "family": "mobile",
+///   "platforms": ["android", "ios"],
+///   "theme": {"spacing": {"small": {"android": 8, "ios": 8}}},
+///   "widgets": {"Button": {"variants": {"primary": {"object": {"type": "ButtonStyle", "fields": {...}}}}}}
+/// }
+/// ```
+///
+/// [resolvedFor] gives the plain values of one platform:
 ///
 /// ```dart
-/// final mobile = FamilyCatalogue.parse(File('mobile.json').readAsStringSync());
+/// final mobile = FamilyCatalogue.parse(mobileText); // the document the Fiber CLI assembles for mobile
 /// print(mobile.problemsAgainst(Spec.current)); // []
-/// mobile.theme['spacing']!['small']; // NumberStandard(8)
+/// mobile.resolvedFor(HostPlatform.ios).theme['spacing']!['small']; // NumberStandard(8)
 /// mobile.widgets['Button']!.editableFacets.first.name; // 'spacing'
 /// ```
 final class FamilyCatalogue with Parity {
@@ -59,17 +77,17 @@ final class FamilyCatalogue with Parity {
   /// from it.
   final String version;
 
-  /// The family of devices the file is written for.
+  /// The family of devices the catalogue is written for.
   final PlatformFamily family;
 
   /// The values of the parts of the theme, by the name of their part, such as `colors`, then by their path in the
-  /// part: `small` for a field of the part, `action.primary` for a field of a group.
+  /// part: `small` for a field of the part, `action.primary` for a field of a group. Each is written per platform.
   final Map<String, Map<String, StandardValue>> theme;
 
   /// The generated widgets, by their name, such as `Button`, in the order their files are written.
   final Map<String, FamilyWidget> widgets;
 
-  /// The file of [family] at [version].
+  /// The catalogue of [family] at [version].
   const FamilyCatalogue({
     required this.version,
     required this.family,
@@ -77,13 +95,15 @@ final class FamilyCatalogue with Parity {
     this.widgets = const <String, FamilyWidget>{},
   });
 
-  /// Reads the file of a family from its decoded JSON.
+  /// Reads the catalogue of a family from its decoded JSON.
   ///
-  /// Throws a [SpecFormatException] naming the path of the first value that does not fit the format.
+  /// Throws a [SpecFormatException] naming the path of the first value that does not fit the format, such as
+  /// `platforms` when it does not list the platforms of the family.
   factory FamilyCatalogue.fromJson(Object? json) {
     final reader = JsonReader.root(json);
     final version = readCatalogueVersion(reader);
     final family = familyNamed(reader.string('family'), path: reader.pathOf('family'));
+    readCataloguePlatforms(reader, family);
     final theme = reader.optionalObject('theme');
     final widgets = reader.optionalObject('widgets');
     return FamilyCatalogue(
@@ -100,7 +120,7 @@ final class FamilyCatalogue with Parity {
     );
   }
 
-  /// Reads the file of a family from its JSON text.
+  /// Reads the catalogue of a family from its JSON text.
   ///
   /// Throws a [SpecFormatException] when the text is not JSON or does not fit the format.
   factory FamilyCatalogue.parse(String text) => FamilyCatalogue.fromJson(decodeCatalogue(text));
@@ -109,21 +129,79 @@ final class FamilyCatalogue with Parity {
     for (final key in json.keys) key: StandardValue.read(json.raw(key), path: json.pathOf(key)),
   };
 
+  /// The platforms each value is written for, in their order: those [HostPlatform.keysOf] gives for [family], and
+  /// none on the web.
+  List<HostPlatform> get platforms => HostPlatform.keysOf(family);
+
   /// Every value that does not fit [spec], such as a token the theme does not have, a field a style does not take or
-  /// a duration written by hand, every facet a widget lists that its style does not take or lists twice, and every
-  /// facet its values set without listing it; empty when the file holds together.
+  /// a duration written by hand, every facet a widget lists that its style does not take or lists twice, every facet
+  /// its values set without listing it, and every value not written once per platform: a platform left out, a key
+  /// that names none such as `all`, a platform map around an object or a list, a value without one on mobile and
+  /// desktop, and a platform map on the web. Empty when the catalogue holds together.
   ///
   /// ```dart
   /// for (final problem in mobile.problemsAgainst(Spec.current)) {
-  ///   print(problem); // widgets[Button].variants[primary].all: sets shadow, which Button does not list in its facets.
+  ///   print(problem); // theme[spacing][small]: gives no value for ios.
   /// }
   /// ```
   List<SpecProblem> problemsAgainst(Spec spec) => CatalogueChecker(spec, this).check();
 
-  /// The file as JSON, ready for `jsonEncode`.
+  /// The catalogue as [platform], a platform of [family], takes it: each value written per platform replaced by the
+  /// one of [platform]. On the web, whose values are written once, each platform takes them as they are.
+  ///
+  /// Throws an [ArgumentError] when [platform] is not of [family], and a [StateError] when a value gives nothing for
+  /// [platform], which [problemsAgainst] finds first.
+  PlatformCatalogue resolvedFor(HostPlatform platform) {
+    if (platform.family != family) {
+      throw ArgumentError.value(platform, 'platform', 'is not a platform of ${family.name}');
+    }
+    return PlatformCatalogue(
+      version: version,
+      platform: platform,
+      theme: <String, Map<String, StandardValue>>{
+        for (final MapEntry(key: name, value: values) in theme.entries)
+          name: <String, StandardValue>{
+            for (final MapEntry(:key, :value) in values.entries) key: value.resolvedFor(platform),
+          },
+      },
+      widgets: <String, FamilyWidget>{
+        for (final MapEntry(:key, :value) in widgets.entries) key: value.resolvedFor(platform),
+      },
+    );
+  }
+
+  /// The catalogue with each value written for every platform of [family], as [StandardValue.wrappedFor] writes it:
+  /// a value written once is given to each platform, and a value already written per platform is kept.
+  ///
+  /// It turns a catalogue whose values are written once into one that fits the format, each platform with the same
+  /// values:
+  ///
+  /// ```dart
+  /// const FamilyCatalogue(
+  ///   version: '2026.12.1',
+  ///   family: PlatformFamily.mobile,
+  ///   theme: <String, Map<String, StandardValue>>{'spacing': <String, StandardValue>{'small': NumberStandard(8)}},
+  /// ).wrapped().toJson()['theme']; // {spacing: {small: {android: 8, ios: 8}}}
+  /// ```
+  FamilyCatalogue wrapped() => FamilyCatalogue(
+    version: version,
+    family: family,
+    theme: <String, Map<String, StandardValue>>{
+      for (final MapEntry(key: name, value: values) in theme.entries)
+        name: <String, StandardValue>{
+          for (final MapEntry(:key, :value) in values.entries) key: value.wrappedFor(family),
+        },
+    },
+    widgets: <String, FamilyWidget>{
+      for (final MapEntry(:key, :value) in widgets.entries) key: value.wrappedFor(family),
+    },
+  );
+
+  /// The catalogue as JSON, ready for `jsonEncode`.
   Map<String, Object?> toJson() => <String, Object?>{
     'version': version,
     'family': family.name,
+    'platforms': <String>[for (final platform in platforms) platform.name],
     if (theme.isNotEmpty)
       'theme': <String, Object?>{
         for (final MapEntry(key: name, value: values) in theme.entries)
@@ -133,7 +211,7 @@ final class FamilyCatalogue with Parity {
       'widgets': <String, Object?>{for (final MapEntry(:key, :value) in widgets.entries) key: value.toJson()},
   };
 
-  /// The file as its JSON text, two spaces deep, ending with a line break.
+  /// The catalogue as its JSON text, two spaces deep, ending with a line break.
   String toJsonText() => '${const JsonEncoder.withIndent('  ').convert(toJson())}\n';
 
   @override

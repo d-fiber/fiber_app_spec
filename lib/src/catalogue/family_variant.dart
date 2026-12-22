@@ -26,22 +26,25 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
+import 'package:fiber_app_spec/src/catalogue/catalogue_json.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
+import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// One look of a widget in the file of a family, such as the `primary` button of `mobile.json`.
+/// One look of a widget in the catalogue of a family, such as the `primary` button of `mobile`.
 ///
-/// Its values sit beside its `doc` and its `extends`: `all` for every platform of the family, and a key per platform
-/// for what that platform changes on top of them:
+/// Its style sits beside its `doc` and its `extends`, each value written for every platform of the family:
 ///
 /// ```json
 /// "secondary": {
 ///   "doc": "The button of a second action.",
 ///   "extends": "primary",
-///   "all": {"object": {"type": "ButtonStyle", "fields": {"background": ...}}},
-///   "ios": {"object": {"type": "ButtonStyle", "fields": {"shape": ...}}}
+///   "object": {"type": "ButtonStyle", "fields": {"effects": {"object": {"type": "EffectsFacet", "fields": {
+///     "scale": {"android": 0.96, "ios": 0.98}
+///   }}}}}
 /// }
 /// ```
 final class FamilyVariant with Parity {
@@ -51,25 +54,38 @@ final class FamilyVariant with Parity {
   /// The variant this one starts from, or null when it starts from nothing.
   final String? extendsVariant;
 
-  /// The values of the variant, for every platform of the family and for each one.
-  final CatalogueValues values;
+  /// The style of the variant, or of the raw widget for a widget without a style, or null when it gives no value.
+  final ObjectStandard? values;
+
+  static const List<String> _skipped = <String>['doc', 'extends'];
 
   /// A variant with [values].
-  const FamilyVariant({this.doc = '', this.extendsVariant, this.values = const CatalogueValues()});
+  const FamilyVariant({this.doc = '', this.extendsVariant, this.values});
 
-  /// Reads a variant from the JSON of the file of a family.
+  /// Reads a variant from the JSON of the catalogue of a family.
   @internal
   factory FamilyVariant.read(JsonReader json) => FamilyVariant(
     doc: json.optionalString('doc') ?? '',
     extendsVariant: json.optionalString('extends'),
-    values: CatalogueValues.read(json, skipped: const <String>['doc', 'extends']),
+    values: json.keys.every(_skipped.contains) ? null : readCatalogueObject(json, skipped: _skipped),
   );
 
-  /// The variant as the JSON of the file of a family writes it.
+  /// The variant as [platform] takes it: each value of [values] the one of [platform].
+  ///
+  /// Throws a [StateError] when a value gives nothing for [platform].
+  FamilyVariant resolvedFor(HostPlatform platform) =>
+      FamilyVariant(doc: doc, extendsVariant: extendsVariant, values: values?.resolvedFor(platform));
+
+  /// The variant with each value of [values] written for every platform of [family], as
+  /// [StandardValue.wrappedFor] writes it.
+  FamilyVariant wrappedFor(PlatformFamily family) =>
+      FamilyVariant(doc: doc, extendsVariant: extendsVariant, values: values?.wrappedFor(family));
+
+  /// The variant as the JSON of the catalogue of a family writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     if (doc.isNotEmpty) 'doc': doc,
     if (extendsVariant case final value?) 'extends': value,
-    ...values.toJson(),
+    if (values case final value?) ...value.toJson() as Map<String, Object?>,
   };
 
   @override

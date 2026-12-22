@@ -89,4 +89,25 @@ enum SpecProblemCode {
   /// The catalogue sets a facet, or a parameter, that its widget does not list among the facets the user can edit in
   /// fiber forge, so that the inspector could not show the value.
   unlistedFacet,
+
+  /// A value of the catalogue of mobile or desktop gives no value for a platform of its family, such as `ios`.
+  missingPlatform,
+
+  /// A value of the catalogue names a key that is not a platform of its family, such as `all` or `macos` on mobile.
+  unknownPlatform,
+
+  /// The catalogue writes a value per platform around an object or a list, whose own values are the ones written per
+  /// platform.
+  platformMapOnStructure,
+
+  /// The catalogue writes a value per platform inside a value, such as the alpha of a token, rather than around the
+  /// whole value.
+  nestedPlatformMap,
+
+  /// A value of the catalogue of mobile or desktop is written once, where it must be written for every platform of
+  /// its family, even when they are the same.
+  missingPlatformMap,
+
+  /// A value of the catalogue of the web is written per platform, where the web takes each value once.
+  platformMapOnWeb,
 }
