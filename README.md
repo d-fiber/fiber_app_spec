@@ -37,6 +37,14 @@ void main() {
 An app on fiber_app has every field described here when `Spec.current.isCompatibleWith(version)` is true for the
 version in its `pubspec.lock`.
 
+The widget catalogue of the Fiber CLI gives the values of the theme and the looks of the generated widgets, one file per
+family of devices. `FamilyCatalogue` reads one and checks it against the description:
+
+```dart
+final mobile = FamilyCatalogue.parse(File('mobile.json').readAsStringSync());
+print(mobile.problemsAgainst(Spec.current)); // []
+```
+
 The [documentation](https://docs.page/d-fiber/fiber_app_spec) explains the format, and how to add a widget or a field.
 
 ## License

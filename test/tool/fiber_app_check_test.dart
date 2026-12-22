@@ -180,7 +180,6 @@ void main() {
                       max: 4,
                       unit: FieldUnit.logicalPixels,
                       families: const <PlatformFamily>[PlatformFamily.web],
-                      standard: const NumberStandard(1),
                     ),
                   ),
               ],
@@ -205,13 +204,12 @@ void main() {
       // Assert
       final width = spec.facetNamed('border')!.fieldNamed('width')!;
       expect(
-        <Object?>[width.min, width.max, width.unit, width.families, width.standard],
+        <Object?>[width.min, width.max, width.unit, width.families],
         <Object?>[
           0,
           4,
           FieldUnit.logicalPixels,
           <PlatformFamily>[PlatformFamily.web],
-          const NumberStandard(1),
         ],
       );
       expect(spec.styleNamed('SurfaceStyle')!.isComposed, isTrue);

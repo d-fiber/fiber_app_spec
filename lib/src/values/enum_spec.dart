@@ -55,10 +55,6 @@ final class EnumSpec with Parity {
   /// The values, in the order of the enum.
   final List<EnumValueSpec> values;
 
-  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
-  /// an older name can be read.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -69,7 +65,6 @@ final class EnumSpec with Parity {
     required this.values,
     this.doc = '',
     this.file = '',
-    this.renamedFrom = const <String>[],
     this.deprecated,
   });
 
@@ -83,7 +78,6 @@ final class EnumSpec with Parity {
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
     values: json.objects('values', EnumValueSpec.read),
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
   );
 
@@ -97,7 +91,6 @@ final class EnumSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
     'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
   };
 
@@ -108,6 +101,5 @@ final class EnumSpec with Parity {
     ..value('doc', doc)
     ..value('file', file)
     ..value('values', values)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated);
 }

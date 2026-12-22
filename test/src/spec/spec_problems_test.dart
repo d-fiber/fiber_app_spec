@@ -144,15 +144,7 @@ void main() {
             parts: <PartSpec>[PartSpec(name: 'label', style: 'LabelStyle')],
           ),
         ],
-        widgets: const <WidgetSpec>[
-          WidgetSpec(
-            name: 'W',
-            rawWidget: 'W',
-            style: 'Missing',
-            families: _all,
-            variants: WidgetVariantsSpec(themePart: 'buttons'),
-          ),
-        ],
+        widgets: const <WidgetSpec>[WidgetSpec(name: 'W', rawWidget: 'W', style: 'Missing', families: _all)],
         themeParts: <ThemePartSpec>[
           ThemePartSpec(
             name: 'sizes',
@@ -185,7 +177,6 @@ void main() {
         SpecProblemCode.unknownFacet,
         SpecProblemCode.unknownStyle,
         SpecProblemCode.unknownStyle,
-        SpecProblemCode.unknownThemePart,
         SpecProblemCode.unknownType,
         SpecProblemCode.unknownType,
       ]);
@@ -355,7 +346,7 @@ void main() {
           ComponentSpec(
             name: 'C',
             families: _all,
-            variants: WidgetVariantsSpec(themePart: 'buttons'),
+            variants: WidgetVariantsSpec(source: VariantSource.icons),
             tree: NodeSpec(
               id: 'root',
               widget: 'W',
@@ -384,7 +375,7 @@ void main() {
         'unknownWidget widgets[W].slots[child]',
         'unknownToken widgets[W].content.fields[gap].tokens',
         'unknownState widgets[W].states',
-        'unknownThemePart components[C].variants',
+        'unknownMember components[C].variants',
         'unknownMember components[C].tree[root]',
         'unknownMember components[C].tree[root]',
         'unknownFacet components[C].tree[root]',
@@ -428,7 +419,6 @@ void main() {
                     HostPlatform.ios: Availability.full,
                   },
                   targets: const <String>['ios.infoPlist.orientations', 'android.manifest.orientation'],
-                  standard: const EnumSetStandard(type: 'Orientation', values: <String>['portrait', 'upsideDown']),
                 ),
               ],
             ),
@@ -453,7 +443,6 @@ void main() {
       expect(problems, <String>[
         'missingFallback enums[Orientation].values[landscape].fallback',
         'duplicateName app.sections',
-        'unknownMember app.sections[orientation].fields[phone].standard',
         'missingFallback app.sections[orientation].fields[phone].fallback',
         'unknownTarget app.sections[orientation].fields[phone].targets',
       ]);

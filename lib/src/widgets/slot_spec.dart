@@ -55,9 +55,6 @@ final class SlotSpec with Parity {
   /// The widgets and components it takes, by name, or empty when it takes any.
   final List<String> accepts;
 
-  /// The names the entry had before, the latest last, so that a document written with an older name can be read.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -68,7 +65,6 @@ final class SlotSpec with Parity {
     this.isRequired = false,
     this.isMultiple = false,
     this.accepts = const <String>[],
-    this.renamedFrom = const <String>[],
     this.deprecated,
   });
 
@@ -80,7 +76,6 @@ final class SlotSpec with Parity {
     isRequired: json.flag('isRequired'),
     isMultiple: json.flag('isMultiple'),
     accepts: json.strings('accepts'),
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
   );
 
@@ -91,7 +86,6 @@ final class SlotSpec with Parity {
     if (isRequired) 'isRequired': true,
     if (isMultiple) 'isMultiple': true,
     if (accepts.isNotEmpty) 'accepts': accepts,
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
   };
 
@@ -102,6 +96,5 @@ final class SlotSpec with Parity {
     ..value('isRequired', isRequired)
     ..value('isMultiple', isMultiple)
     ..value('accepts', accepts)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated);
 }

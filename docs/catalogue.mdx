@@ -35,6 +35,9 @@ for (final problem in mobile.problemsAgainst(Spec.current)) {
 }
 ```
 
+Each file stands on its own: the CLI reads, checks and writes the file of each family apart, and never puts the
+three together.
+
 ## The root of a file
 
 | Key | What it holds |
@@ -165,21 +168,3 @@ A widget moves in the time and along the curves of the theme, so that a change o
 The catalogue names the tokens, `{"token": "durations.fast"}` and `{"token": "easings.standard"}`, and never writes a
 duration or a curve by hand. It reads the theme through `Theme`, never by building a part such as `const Spacing()`.
 `problemsAgainst` finds both.
-
-## The three files in one catalogue
-
-`Catalogue` holds every family in one place, in the format of `lib/spec/catalogue.schema.json`, where each part of the
-theme and each variant is written by family: `"spacing": {"mobile": {...}}`, `"primary": {"mobile": {"all": ...}}`,
-and the facets of a widget by family, `"facets": {"mobile": [...]}`. `Catalogue.fromFamilies` reads the three files as
-one catalogue, and `Catalogue.toFamily` writes the file of one family back:
-
-```dart
-final catalogue = Catalogue.fromFamilies(<FamilyCatalogue>[mobile, desktop, web]);
-catalogue.widgets['Button']!.valuesOf(variant: 'primary', platform: HostPlatform.macos);
-File('web.json').writeAsStringSync(catalogue.toFamily(PlatformFamily.web).toJsonText());
-```
-
-One catalogue has one version, the latest of the files, one doc per widget and per variant, the first a file gives,
-and a variant extends the same variant in every family: two files where it extends different ones cannot be put
-together. A variant that extends another one is written in every family its parent is. A catalogue written before the
-lists of facets keeps working as before; `toFamily` lists, for a widget without them, every facet its values set.

@@ -28,9 +28,6 @@
 // in legal action.
 /// Where the constructors of a generated widget come from, carried by a `WidgetVariantsSpec`.
 enum VariantSource {
-  /// The getters of a part of styles of the theme, such as `buttons`, as fiber_app 6 generated them.
-  themePart,
-
   /// The variants the widget catalogue of the Fiber CLI gives the widget, such as `primary` for `Button`, each with
   /// the values of its style on each family and platform.
   catalogue,

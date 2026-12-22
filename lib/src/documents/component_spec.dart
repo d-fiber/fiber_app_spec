@@ -71,9 +71,6 @@ final class ComponentSpec with Parity {
   /// The tree it draws.
   final NodeSpec tree;
 
-  /// The names the entry had before, the latest last, so that a document written with an older name can be read.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -87,7 +84,6 @@ final class ComponentSpec with Parity {
     this.parameters = const <FieldSpec>[],
     this.slots = const <SlotSpec>[],
     this.variants,
-    this.renamedFrom = const <String>[],
     this.deprecated,
   });
 
@@ -105,7 +101,6 @@ final class ComponentSpec with Parity {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
       null => null,
     },
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
   );
 
@@ -119,7 +114,6 @@ final class ComponentSpec with Parity {
     if (slots.isNotEmpty) 'slots': <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
     if (variants case final value?) 'variants': value.toJson(),
     'tree': tree.toJson(),
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
   };
 
@@ -133,6 +127,5 @@ final class ComponentSpec with Parity {
     ..value('slots', slots)
     ..value('variants', variants)
     ..value('tree', tree)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated);
 }

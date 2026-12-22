@@ -84,10 +84,6 @@ final class WidgetSpec with Parity {
   /// Where the variants of the widget come from, or null when it has none.
   final WidgetVariantsSpec? variants;
 
-  /// The names the entry had before, the latest last, such as `FiberSurface`, so that a document written with an
-  /// older name can be read.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -105,7 +101,6 @@ final class WidgetSpec with Parity {
     this.parameters = const <FieldSpec>[],
     this.states = const <String>[],
     this.variants,
-    this.renamedFrom = const <String>[],
     this.deprecated,
   });
 
@@ -127,7 +122,6 @@ final class WidgetSpec with Parity {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
       null => null,
     },
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
   );
 
@@ -160,7 +154,6 @@ final class WidgetSpec with Parity {
       'parameters': <Map<String, Object?>>[for (final parameter in parameters) parameter.toJson()],
     if (states.isNotEmpty) 'states': states,
     if (variants case final value?) 'variants': value.toJson(),
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
   };
 
@@ -178,6 +171,5 @@ final class WidgetSpec with Parity {
     ..value('parameters', parameters)
     ..value('states', states)
     ..value('variants', variants)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated);
 }

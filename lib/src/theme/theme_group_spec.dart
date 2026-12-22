@@ -66,10 +66,6 @@ final class ThemeGroupSpec with Parity {
   /// The getters of the group a new app starts with, those fiber_app requires marked [FieldSpec.isRequired].
   final List<FieldSpec> fields;
 
-  /// The names the entry had before, the latest last, such as `FiberBorderFacet`, so that a document written with
-  /// an older name can be read.
-  final List<String> renamedFrom;
-
   /// Why the entry is deprecated and what replaces it, or null when it is not.
   final String? deprecated;
 
@@ -83,7 +79,6 @@ final class ThemeGroupSpec with Parity {
     this.doc = '',
     this.entryType,
     this.unit,
-    this.renamedFrom = const <String>[],
     this.deprecated,
   });
 
@@ -101,7 +96,6 @@ final class ThemeGroupSpec with Parity {
     },
     unit: json.optionalEnum('unit', FieldUnit.values),
     fields: json.objects('fields', FieldSpec.read),
-    renamedFrom: json.strings('renamedFrom'),
     deprecated: json.optionalString('deprecated'),
   );
 
@@ -118,7 +112,6 @@ final class ThemeGroupSpec with Parity {
     if (entryType case final value?) 'entryType': value.source,
     if (unit case final value?) 'unit': value.name,
     'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (renamedFrom.isNotEmpty) 'renamedFrom': renamedFrom,
     if (deprecated case final value?) 'deprecated': value,
   };
 
@@ -132,6 +125,5 @@ final class ThemeGroupSpec with Parity {
     ..value('entryType', entryType)
     ..value('unit', unit)
     ..value('fields', fields)
-    ..value('renamedFrom', renamedFrom)
     ..value('deprecated', deprecated);
 }

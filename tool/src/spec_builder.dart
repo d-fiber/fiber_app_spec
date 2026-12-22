@@ -36,8 +36,8 @@ import 'flutter_enums.dart';
 import 'source_index.dart';
 
 /// Builds, from a checkout of fiber_app, the description of what it exposes, keeping from a [curated] description
-/// what fiber_app does not say: the bounds, units, families, standards, tokens and rendering of the fields, the
-/// former names, the editors of external values, the content, states, accepted widgets and axes of the widgets, the
+/// what fiber_app does not say: the bounds, units, families, tokens and rendering of the fields, the
+/// editors of external values, the content, states, accepted widgets and axes of the widgets, the
 /// parts of the theme and of the styles, and the components.
 final class SpecBuilder {
   /// The widgets a description starts with when it has none.
@@ -156,7 +156,6 @@ final class SpecBuilder {
       doc: facet.doc,
       file: facet.file,
       fields: _curatedFields(facet.fields, known?.fields),
-      renamedFrom: known?.renamedFrom ?? const <String>[],
       deprecated: known?.deprecated,
     );
   }
@@ -169,7 +168,6 @@ final class SpecBuilder {
       file: style.file,
       facets: style.facets,
       parts: known?.parts ?? const <PartSpec>[],
-      renamedFrom: known?.renamedFrom ?? const <String>[],
       deprecated: known?.deprecated,
     );
   }
@@ -197,7 +195,6 @@ final class SpecBuilder {
             isRequired: slot.isRequired,
             isMultiple: slot.isMultiple,
             accepts: known?.slotNamed(slot.name)?.accepts ?? const <String>[],
-            renamedFrom: known?.slotNamed(slot.name)?.renamedFrom ?? const <String>[],
             deprecated: known?.slotNamed(slot.name)?.deprecated,
           ),
       ],
@@ -215,14 +212,11 @@ final class SpecBuilder {
           source: variants.source,
           tokens: variants.tokens,
           parameter: variants.parameter,
-          themePart: variants.themePart,
           unnamed: variants.unnamed,
-          excluded: variants.excluded,
           axes: known?.variants?.axes ?? const <VariantAxisSpec>[],
         ),
         null => known?.variants,
       },
-      renamedFrom: known?.renamedFrom ?? const <String>[],
       deprecated: known?.deprecated,
     );
   }
@@ -241,11 +235,9 @@ final class SpecBuilder {
             doc: item.doc,
             availability: _enumValueNamed(known, item.name)?.availability ?? const <HostPlatform, Availability>{},
             fallback: _enumValueNamed(known, item.name)?.fallback ?? const <HostPlatform, String>{},
-            renamedFrom: _enumValueNamed(known, item.name)?.renamedFrom ?? const <String>[],
             deprecated: _enumValueNamed(known, item.name)?.deprecated,
           ),
       ],
-      renamedFrom: known?.renamedFrom ?? const <String>[],
       deprecated: known?.deprecated,
     );
   }
@@ -274,12 +266,10 @@ final class SpecBuilder {
             doc: variant.doc,
             fields: _curatedFields(variant.fields, _variantNamed(known, variant.name)?.fields),
             rendering: _variantNamed(known, variant.name)?.rendering,
-            renamedFrom: _variantNamed(known, variant.name)?.renamedFrom ?? const <String>[],
             deprecated: _variantNamed(known, variant.name)?.deprecated,
           ),
       ],
       editor: known?.editor,
-      renamedFrom: known?.renamedFrom ?? const <String>[],
       deprecated: known?.deprecated,
     );
   }
@@ -303,7 +293,7 @@ final class SpecBuilder {
   }
 
   /// [field] as fiber_app gives it, with what [known] says on its own: the bounds, the unit, the families, the
-  /// standards, the tokens, the rendering and the former names.
+  /// tokens and the rendering.
   static FieldSpec curatedField(FieldSpec field, FieldSpec? known) => FieldSpec(
     name: field.name,
     type: field.type,
@@ -315,8 +305,6 @@ final class SpecBuilder {
     max: known?.max,
     unit: known?.unit,
     families: known?.families,
-    standard: known?.standard,
-    standards: known?.standards ?? const <PlatformFamily, StandardValue>{},
     tokens: known?.tokens ?? const <String>[],
     rendering: known?.rendering,
     availability: known?.availability ?? const <HostPlatform, Availability>{},
@@ -326,7 +314,6 @@ final class SpecBuilder {
     targets: known?.targets ?? const <String>[],
     scope: known?.scope,
     image: known?.image,
-    renamedFrom: known?.renamedFrom ?? const <String>[],
     deprecated: known?.deprecated,
   );
 }

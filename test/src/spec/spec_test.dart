@@ -227,14 +227,10 @@ void main() {
       final variants = spec.widgetNamed('Pressable')!.variants!;
 
       // Act
-      final constructors = <String?>[
-        variants.constructorOf('pressable'),
-        variants.constructorOf('card'),
-        variants.constructorOf('bounceable'),
-      ];
+      final constructors = <String>[variants.constructorOf('pressable'), variants.constructorOf('card')];
 
       // Assert
-      expect(constructors, <String?>['', 'card', null]);
+      expect(constructors, <String>['', 'card']);
     });
 
     test('read the model of a widget', () {
@@ -254,7 +250,6 @@ void main() {
       expect(pressable.content.map((field) => field.name), <String>['label']);
       expect(pressable.states, <String>['pressed', 'disabled']);
       expect(pressable.variants?.axes.single.defaultValue, 'medium');
-      expect(pressable.renamedFrom, <String>['FiberPressable']);
       expect(spec.widgetNamed('Gap')?.style, isNull);
       expect(spec.widgetNamed('Gap')?.deprecated, isNotNull);
       expect(spec.facetsOf(spec.widgetNamed('Gap')!), isEmpty);
@@ -273,7 +268,6 @@ void main() {
       expect(button.tree.content['label'], const StringStandard('task.save'));
       expect(button.tree.parameters['onTap'], const ActionStandard('save', isContextPassed: true));
       expect(button.tree.values, hasLength(4));
-      expect(button.variants?.themePart, isNull);
       expect(spec.componentNamed('Missing'), isNull);
     });
 
@@ -290,9 +284,7 @@ void main() {
       expect(rendering.isDrawn, isFalse);
       expect(rendering.issue, 'https://github.com/d-fiber/fiber_app/issues/50');
       expect(noFill.rendering, const RenderingSpec(status: RenderStatus.planned));
-      expect(noFill.renamedFrom, <String>['FiberNoFill']);
       expect(spec.valueNamed('Color')?.editor, ValueEditor.color);
-      expect(spec.facetNamed('border')?.renamedFrom, <String>['FiberBorderFacet']);
       expect(spec.widgetNamed('Pressable')?.parameterNamed('duration')?.tokens, <String>['spacing', 'colors.action']);
     });
 
@@ -322,7 +314,6 @@ void main() {
       expect(spec.app.targetNamed(background.targets.first)?.kind, NativeTargetKind.assetSet);
       expect(spec.app.targetNamed('missing'), isNull);
       expect(spec.app.sectionNamed('window')?.isReserved, isTrue);
-      expect(spec.app.sectionNamed('window')?.renamedFrom, <String>['WindowFacet']);
       expect(spec.app.sectionNamed('menus'), isNull);
       expect(spec.enumNamed('StrokeStyle')?.values.last.availability[HostPlatform.safari], Availability.fallback);
     });

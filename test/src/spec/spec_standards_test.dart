@@ -36,24 +36,17 @@ const StatesSpec _states = StatesSpec(inLayer: <String>['pressed'], layers: <Str
 
 const List<PlatformFamily> _all = PlatformFamily.values;
 
-ThemePartSpec _part(StandardValue standard, {String type = 'Object'}) => ThemePartSpec(
-  name: 'surfaces',
-  className: 'Surfaces',
-  baseClass: 'BaseSurfaces',
-  file: 'lib/gen/widgets/styles/surfaces.g.dart',
+const ThemePartSpec _shapes = ThemePartSpec(
+  name: 'shapes',
+  className: 'Shapes',
+  baseClass: 'BaseShapes',
+  file: 'lib/gen/theme/shapes.g.dart',
   families: _all,
-  fields: <FieldSpec>[
-    FieldSpec(name: 'pressable', type: TypeSpec.parse(type), standard: standard),
-    FieldSpec(
-      name: 'pressed',
-      type: TypeSpec.parse('double'),
-      standards: const <PlatformFamily, StandardValue>{PlatformFamily.web: NumberStandard(1)},
-    ),
-  ],
-  groups: const <ThemeGroupSpec>[
+  fields: <FieldSpec>[FieldSpec(name: 'pressed', type: NamedTypeSpec('double'))],
+  groups: <ThemeGroupSpec>[
     ThemeGroupSpec(
       name: 'action',
-      className: 'ActionColors',
+      className: 'ActionShapes',
       fields: <FieldSpec>[FieldSpec(name: 'primary', type: NamedTypeSpec('double'))],
     ),
   ],
@@ -107,47 +100,17 @@ const List<StyleSpec> _styles = <StyleSpec>[
   ),
 ];
 
-List<SpecProblem> _problemsOf(StandardValue standard) => Spec(
+List<SpecProblem> _problemsOf(StandardValue standard) => const Spec(
   fiberApp: '2.0.0',
   states: _states,
   facets: _facets,
   styles: _styles,
-  themeParts: <ThemePartSpec>[_part(standard)],
+  themeParts: <ThemePartSpec>[_shapes],
   values: _values,
   enums: _enums,
-).problems;
+).checker.standardProblems('value', standard, families: _all);
 
 void main() {
-  group('FieldSpec standards', () {
-    test('gives the standard of a family, or the one of every family', () {
-      // Arrange
-      final spec = Spec.fromJson(specFixture());
-      final small = spec.themePartNamed('spacing')!.fieldNamed('small')!;
-
-      // Act
-      final standards = <StandardValue?>[for (final family in _all) small.standardFor(family)];
-
-      // Assert
-      expect(standards, const <StandardValue>[NumberStandard(12), NumberStandard(8), NumberStandard(12)]);
-    });
-
-    test('skips a standard for a family a newer description may add', () {
-      // Arrange
-      final json = specFixture();
-      final spacing = (json['themeParts']! as List<Object?>)[2]! as Map<String, Object?>;
-      ((spacing['fields']! as List<Object?>).first! as Map<String, Object?>)['standards'] = <String, Object?>{
-        'watch': 1,
-        'web': 2,
-      };
-
-      // Act
-      final small = Spec.fromJson(json).themePartNamed('spacing')!.fieldNamed('small')!;
-
-      // Assert
-      expect(small.standards, const <PlatformFamily, StandardValue>{PlatformFamily.web: NumberStandard(2)});
-    });
-  });
-
   group('Spec.tokenClassOf', () {
     test('finds the class that holds a token of a part or of a group', () {
       // Arrange
@@ -170,10 +133,10 @@ void main() {
     test('writes a standard through the description', () {
       // Arrange
       final spec = Spec.fromJson(specFixture());
-      final highlight = spec.themePartNamed('colors')!.groupNamed('action')!.fieldNamed('highlight')!;
+      const highlight = TokenStandard('colors.action.primary', alpha: TokenStandard('spacing.small'));
 
       // Act
-      final source = highlight.standard!.dartSource(tokens: spec.tokenClassOf);
+      final source = highlight.dartSource(tokens: spec.tokenClassOf);
 
       // Assert
       expect(source, 'const ActionColors().primary.withValues(alpha: const Spacing().small)');
@@ -191,11 +154,11 @@ void main() {
             fields: <String, StandardValue>{
               'border': ObjectStandard(
                 type: 'BorderFacet',
-                fields: <String, StandardValue>{'width': TokenStandard('surfaces.pressed')},
+                fields: <String, StandardValue>{'width': TokenStandard('shapes.pressed')},
               ),
             },
           ),
-          ObjectStandard(type: 'Point', fields: <String, StandardValue>{'x': TokenStandard('surfaces.action.primary')}),
+          ObjectStandard(type: 'Point', fields: <String, StandardValue>{'x': TokenStandard('shapes.action.primary')}),
           ObjectStandard(
             type: 'Fill',
             constructor: 'color',
@@ -230,7 +193,7 @@ void main() {
             type: 'BorderFacet',
             fields: <String, StandardValue>{
               'width': TokenStandard(
-                'surfaces.unknown',
+                'shapes.unknown',
                 alpha: EnumStandard(type: 'Axis', value: 'diagonal'),
               ),
             },
@@ -250,12 +213,12 @@ void main() {
 
       // Assert
       expect(problems.map((problem) => '${problem.code.name} ${problem.path}'), <String>[
-        'unknownToken themeParts[surfaces].fields[pressable].standard',
-        'unknownMember themeParts[surfaces].fields[pressable].standard',
-        'unknownMember themeParts[surfaces].fields[pressable].standard',
-        'unknownType themeParts[surfaces].fields[pressable].standard',
-        'unknownMember themeParts[surfaces].fields[pressable].standard',
-        'unknownMember themeParts[surfaces].fields[pressable].standard',
+        'unknownToken value',
+        'unknownMember value',
+        'unknownMember value',
+        'unknownType value',
+        'unknownMember value',
+        'unknownMember value',
       ]);
     });
 
@@ -277,35 +240,6 @@ void main() {
       expect(problems.map((problem) => problem.message), <String>['gives "thumb", which SwitchStyle does not have.']);
     });
 
-    test('checks the standards of every family', () {
-      // Arrange
-      const spec = Spec(
-        fiberApp: '2.0.0',
-        states: _states,
-        themeParts: <ThemePartSpec>[
-          ThemePartSpec(
-            name: 'spacing',
-            className: 'Spacing',
-            baseClass: 'BaseSpacing',
-            file: 'lib/src/common/theme/spacing.dart',
-            families: _all,
-            fields: <FieldSpec>[
-              FieldSpec(
-                name: 'small',
-                type: NamedTypeSpec('double'),
-                standards: <PlatformFamily, StandardValue>{PlatformFamily.desktop: TokenStandard('spacing.large')},
-              ),
-            ],
-          ),
-        ],
-      );
-
-      // Act
-      final paths = <String>[for (final problem in spec.problems) problem.path];
-
-      // Assert
-      expect(paths, <String>['themeParts[spacing].fields[small].standards.desktop']);
-    });
     test('finds a token the family of a standard does not have', () {
       // Arrange
       const spec = Spec(
@@ -316,7 +250,7 @@ void main() {
             name: 'fonts',
             className: 'Fonts',
             baseClass: 'BaseFonts',
-            file: 'lib/src/common/theme/fonts.dart',
+            file: 'lib/gen/theme/fonts.g.dart',
             families: _all,
             fields: <FieldSpec>[
               FieldSpec(name: 'body1', type: NamedTypeSpec('double')),
@@ -325,35 +259,26 @@ void main() {
                 type: NamedTypeSpec('double'),
                 families: <PlatformFamily>[PlatformFamily.mobile],
               ),
-              FieldSpec(
-                name: 'label',
-                type: NamedTypeSpec('double'),
-                standard: TokenStandard('fonts.body2'),
-                standards: <PlatformFamily, StandardValue>{
-                  PlatformFamily.mobile: TokenStandard('fonts.body2'),
-                  PlatformFamily.desktop: TokenStandard('fonts.body2'),
-                  PlatformFamily.web: TokenStandard('fonts.body1'),
-                },
-              ),
-              FieldSpec(
-                name: 'caption',
-                type: NamedTypeSpec('double'),
-                standard: TokenStandard('fonts.body2'),
-                standards: <PlatformFamily, StandardValue>{PlatformFamily.mobile: TokenStandard('fonts.body2')},
-              ),
             ],
           ),
         ],
       );
+      const body2 = TokenStandard('fonts.body2');
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.path} ${problem.message}'];
+      final problems = <String>[
+        for (final families in <List<PlatformFamily>>[
+          <PlatformFamily>[PlatformFamily.mobile],
+          _all,
+        ])
+          for (final problem in spec.checker.standardProblems('caption', body2, families: families))
+            '${problem.path} ${problem.message}',
+      ];
 
       // Assert
       expect(problems, <String>[
-        'themeParts[fonts].fields[label].standards.desktop names "fonts.body2", which the desktop family does not have.',
-        'themeParts[fonts].fields[caption].standard names "fonts.body2", which the desktop family does not have.',
-        'themeParts[fonts].fields[caption].standard names "fonts.body2", which the web family does not have.',
+        'caption names "fonts.body2", which the desktop family does not have.',
+        'caption names "fonts.body2", which the web family does not have.',
       ]);
     });
   });

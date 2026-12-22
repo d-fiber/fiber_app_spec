@@ -27,12 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
-import 'package:fiber_app_spec/src/catalogue/catalogue_variant.dart';
-import 'package:fiber_app_spec/src/catalogue/catalogue_widget.dart';
 import 'package:fiber_app_spec/src/catalogue/editable_facet.dart';
 import 'package:fiber_app_spec/src/catalogue/family_variant.dart';
+import 'package:fiber_app_spec/src/catalogue/standard_merge.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
@@ -42,7 +40,9 @@ import 'package:meta/meta.dart';
 /// its raw widget takes by default, and its variants.
 ///
 /// [editableFacets] is what the inspector of fiber forge shows when an element of the widget is selected, in that
-/// order, and the values may set only those facets:
+/// order, and the values may set only those facets. The variants of a widget with a style, such as `Button`, are
+/// objects of its style; those of a widget without one, such as `Spinner`, and the [defaults], are objects of its raw
+/// widget, field by parameter:
 ///
 /// ```json
 /// "Button": {
@@ -57,7 +57,8 @@ import 'package:meta/meta.dart';
 /// ```dart
 /// final button = FamilyCatalogue.parse(File('mobile.json').readAsStringSync()).widgets['Button']!;
 /// button.editableFacets.map((facet) => facet.name); // (spacing, background, foreground)
-/// button.valuesOf(variant: 'primary', platform: HostPlatform.ios); // ObjectStandard(ButtonStyle ...)
+/// final primary = button.valuesOf(variant: 'primary', platform: HostPlatform.ios)!;
+/// primary.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'ButtonStyle(...)'
 /// ```
 final class FamilyWidget with Parity {
   /// What the widget is for, written as the doc of the generated class.
@@ -108,27 +109,38 @@ final class FamilyWidget with Parity {
   /// it extends first, each with its values for every platform, then those for [platform]; null when neither it nor
   /// a variant it extends gives values, or when it extends itself.
   ObjectStandard? valuesOf({required String variant, required HostPlatform platform}) =>
-      toCatalogueWidget(platform.family).valuesOf(variant: variant, platform: platform);
+      isCircular(variant) ? null : _valuesOf(variant, platform);
 
   /// The values the raw widget takes by default on [platform], a platform of the family of the file, or null when the
   /// file gives none.
   ObjectStandard? defaultsOf(HostPlatform platform) => defaults.valuesOf(platform);
 
-  /// The widget as a catalogue of every family holds it, with its values under [family].
-  CatalogueWidget toCatalogueWidget(PlatformFamily family) => CatalogueWidget(
-    doc: doc,
-    constructorDoc: constructorDoc,
-    defaults: <PlatformFamily, CatalogueValues>{if (!defaults.isEmpty) family: defaults},
-    variants: <String, CatalogueVariant>{
-      for (final MapEntry(key: name, value: variant) in variants.entries)
-        name: CatalogueVariant(
-          doc: variant.doc,
-          extendsVariant: variant.extendsVariant,
-          families: <PlatformFamily, CatalogueValues>{if (!variant.values.isEmpty) family: variant.values},
-        ),
-    },
-    editableFacets: <PlatformFamily, List<EditableFacet>>{if (editableFacets.isNotEmpty) family: editableFacets},
-  );
+  /// The variants [variant] extends, nearest first, stopping before one that comes back.
+  List<String> ancestorsOf(String variant) {
+    final ancestors = <String>[];
+    var parent = variants[variant]?.extendsVariant;
+    while (parent != null && parent != variant && !ancestors.contains(parent)) {
+      ancestors.add(parent);
+      parent = variants[parent]?.extendsVariant;
+    }
+    return ancestors;
+  }
+
+  /// Whether [variant] comes back to a variant it already extends, such as one that extends itself.
+  bool isCircular(String variant) {
+    final ancestors = ancestorsOf(variant);
+    final last = ancestors.isEmpty ? variant : ancestors.last;
+    final next = variants[last]?.extendsVariant;
+    return next != null && (next == variant || ancestors.contains(next));
+  }
+
+  ObjectStandard? _valuesOf(String name, HostPlatform platform) {
+    final variant = variants[name];
+    if (variant == null) return null;
+    final parent = variant.extendsVariant;
+    final inherited = parent == null ? null : _valuesOf(parent, platform);
+    return mergeObjects(inherited, variant.values.valuesOf(platform));
+  }
 
   /// The widget as the JSON of the file of a family writes it.
   Map<String, Object?> toJson() => <String, Object?>{

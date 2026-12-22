@@ -29,13 +29,13 @@
 
 import 'package:fiber_app_spec/fiber_app_spec.dart';
 
-const List<String> _ownFieldKeys = <String>['doc', 'min', 'max', 'unit', 'families', 'standard', 'standards'];
+const List<String> _ownFieldKeys = <String>['doc', 'min', 'max', 'unit', 'families'];
 
 /// The differences of [described] from [exposed], what fiber_app exposes, one line each by path, such as
 /// `facets[border].fields[width].type: "double?" in the description, "States<double>?" in fiber_app`.
 ///
-/// Only what fiber_app says is compared: the docs, the bounds, the units, the families and the standards of the
-/// fields, and the parts of the theme, are the description's own.
+/// Only what fiber_app says is compared: the docs, the bounds, the units and the families of the fields, and the
+/// parts of the theme, are the description's own.
 List<String> specDifferences({required Spec described, required Spec exposed}) {
   final lines = <String>[];
   if (described.fiberApp != exposed.fiberApp) {

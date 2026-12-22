@@ -29,9 +29,7 @@
 import 'dart:convert';
 
 import 'package:fiber_app_spec/src/catalogue/catalogue_checker.dart';
-import 'package:fiber_app_spec/src/catalogue/catalogue_families.dart';
-import 'package:fiber_app_spec/src/catalogue/catalogue_theme_part.dart';
-import 'package:fiber_app_spec/src/catalogue/catalogue_widget.dart';
+import 'package:fiber_app_spec/src/catalogue/catalogue_json.dart';
 import 'package:fiber_app_spec/src/catalogue/family_widget.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
@@ -41,10 +39,12 @@ import 'package:fiber_app_spec/src/spec/spec_problem.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
-/// The catalogue of one family of devices: `mobile.json`, `desktop.json` or `web.json`, the three files the Fiber CLI
-/// ships.
+/// The widget catalogue of one family of devices: `mobile.json`, `desktop.json` or `web.json`, the three files the
+/// Fiber CLI ships.
 ///
-/// Each file carries its own [version], the values of the theme of its [family], and its widgets, each with the facets
+/// The description of fiber_app says what can be set; the catalogue says what is set: what a new app starts with, the
+/// values of its theme and the looks of its generated widgets. The Fiber CLI seeds the design of a new project,
+/// `<name>.forge`, from the files of its families. Each file carries its own [version], the values of the theme of its [family], and its widgets, each with the facets
 /// the user can edit in fiber forge and their default values by variant. In `mobile.json` a value can differ on `ios`
 /// and `android`, in `desktop.json` on `macos`, `windows` and `linux`; the web takes only `all`:
 ///
@@ -54,9 +54,6 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// mobile.theme['spacing']!['small']; // NumberStandard(8)
 /// mobile.widgets['Button']!.editableFacets.first.name; // 'spacing'
 /// ```
-///
-/// `Catalogue.fromFamilies` puts the three files together into one `Catalogue`, and `Catalogue.toFamily` takes the
-/// file of one family out of it.
 final class FamilyCatalogue with Parity {
   /// The version of the file, a date and a number, such as `2026.12.1`, written in the header of each file generated
   /// from it.
@@ -112,26 +109,16 @@ final class FamilyCatalogue with Parity {
     for (final key in json.keys) key: StandardValue.read(json.raw(key), path: json.pathOf(key)),
   };
 
-  /// Every value that does not fit [spec], as `Catalogue.problemsAgainst` finds them, every facet a widget lists that
-  /// its style does not take or lists twice, and every facet its values set without listing it; empty when the file
-  /// holds together.
+  /// Every value that does not fit [spec], such as a token the theme does not have, a field a style does not take or
+  /// a duration written by hand, every facet a widget lists that its style does not take or lists twice, and every
+  /// facet its values set without listing it; empty when the file holds together.
   ///
   /// ```dart
   /// for (final problem in mobile.problemsAgainst(Spec.current)) {
   ///   print(problem); // widgets[Button].variants[primary].all: sets shadow, which Button does not list in its facets.
   /// }
   /// ```
-  List<SpecProblem> problemsAgainst(Spec spec) => CatalogueChecker(
-    spec,
-    theme: <String, CatalogueThemePart>{
-      for (final MapEntry(key: name, value: values) in theme.entries)
-        name: CatalogueThemePart(<PlatformFamily, Map<String, StandardValue>>{family: values}),
-    },
-    widgets: <String, CatalogueWidget>{
-      for (final MapEntry(key: name, value: widget) in widgets.entries) name: widget.toCatalogueWidget(family),
-    },
-    family: family,
-  ).check();
+  List<SpecProblem> problemsAgainst(Spec spec) => CatalogueChecker(spec, this).check();
 
   /// The file as JSON, ready for `jsonEncode`.
   Map<String, Object?> toJson() => <String, Object?>{
