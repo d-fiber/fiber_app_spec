@@ -45,7 +45,7 @@ Map<String, Object?> familyFill(Object? color) => catalogueObject('BackgroundFac
 
 Map<String, Object?> familyFacet(String name, {String? group}) => <String, Object?>{'name': name, 'group': ?group};
 
-Map<String, Object?> familySpacing(Map<String, Object?> Function(Object? value) wrap) => <String, Object?>{
+Map<String, Object?> familySpacing(Object? Function(Object? value) wrap) => <String, Object?>{
   for (final MapEntry(:key, :value) in const <String, int>{
     'none': 0,
     'tiny': 2,

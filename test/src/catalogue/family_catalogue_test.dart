@@ -499,15 +499,18 @@ void main() {
       // Arrange
       final web = _web((json) {
         json['theme'] = <String, Object?>{
-          'spacing': <String, Object?>{
-            ...familySpacing((value) => <String, Object?>{'value': value}),
-            'small': onMobile(8),
-          },
+          'spacing': <String, Object?>{...familySpacing((value) => value), 'small': onMobile(8)},
         };
         _fields(_variant(json, 'Button', 'primary'))['background'] = familyFill(<String, Object?>{
           'token': 'colors.action.primary',
           'alpha': onMobile(0.5),
         });
+        _fields(_variant(json, 'Button', 'primary'))['effects'] = <String, Object?>{
+          'list': <String, Object?>{
+            'type': 'FeedbackEffect',
+            'items': <Object?>[1, onMobile(2)],
+          },
+        };
       });
       final desktop = _desktop((json) {
         final background = _fields(_variant(json, 'Button', 'primary'))['background']! as Map<String, Object?>;
@@ -529,6 +532,7 @@ void main() {
       expect(webCodes, <String>[
         'platformMapOnWeb theme[spacing][small]',
         'platformMapOnWeb widgets[Button].variants[primary].background.fill.normal.positional[0]',
+        'platformMapOnWeb widgets[Button].variants[primary].effects[1]',
       ]);
       expect(desktopCodes, <String>[
         'missingPlatform widgets[Button].variants[primary].background.fill.normal.positional[0]',
@@ -651,19 +655,8 @@ void main() {
         if (map['name'] == 'Button') map['families'] = <Object?>['mobile'];
       }
       final spec = Spec.fromJson(json);
-      final spacing = <String, Object?>{
-        ...familySpacing((value) => <String, Object?>{'n': value}),
-        'enormous': 1,
-      };
-      final web = _web((json) {
-        json['theme'] = <String, Object?>{
-          'spacing': <String, Object?>{
-            for (final key in spacing.keys)
-              if (key != 'massive') key: key == 'enormous' ? 1 : (spacing[key]! as Map<String, Object?>)['n'],
-          },
-          'unknown': <String, Object?>{},
-        };
-      });
+      final spacing = <String, Object?>{...familySpacing((value) => value), 'enormous': 1}..remove('massive');
+      final web = _web((json) => json['theme'] = <String, Object?>{'spacing': spacing, 'unknown': <String, Object?>{}});
 
       // Act
       final problems = web.problemsAgainst(spec);
