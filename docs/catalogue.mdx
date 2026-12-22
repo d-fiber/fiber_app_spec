@@ -1,20 +1,21 @@
 ---
 title: The widget catalogue
-description: The JSON that gives a new app the values of its theme and the looks of its generated widgets.
+description: The JSON files that give a new app the values of its theme, the looks of its generated widgets and the facets fiber forge lets the user edit.
 ---
 
 # The widget catalogue
 
 The description says what can be set: the facets, the fields, the raw widgets and the parts of the theme. The
-catalogue says what is set: the values a new app starts with, and the look of each variant of each generated widget,
-by family of devices and by platform.
+catalogue says what is set: the values a new app starts with, the look of each variant of each generated widget, and
+the facets of each widget the user can edit in fiber forge.
 
-The Fiber CLI ships one catalogue. When it creates an app, it copies every widget, every variant and every value of
-the catalogue into the design of the project, `<name>.forge`. From then on that file is the only source: the project
-changes what it wants there, and fiber forge writes `lib/gen/theme` and `lib/gen/widgets` from it. A new version of
-the CLI adds the new widgets, variants and facets to the design on its own, and proposes each changed value, widget by
-widget, without ever changing a value on its own. Each generated widget holds its look in a private style of its own
-file:
+The Fiber CLI ships the catalogue as three files, one per family of devices: `mobile.json`, `desktop.json` and
+`web.json`. When it creates an app, it seeds the design of the project, `<name>.forge`, with every widget, every
+variant and every value of the files of the families the app targets. From then on that file is the only source of
+generation: the project changes what it wants there, and fiber forge writes `lib/gen/theme` and `lib/gen/widgets` from
+it, never from the catalogue. A new version of the CLI adds the new widgets, variants and facets to the design on its
+own, and proposes each changed value, widget by widget, without ever changing a value on its own. Each generated
+widget holds its look in a private style of its own file:
 
 ```dart
 final class Button extends StatelessWidget {
@@ -25,21 +26,22 @@ final class Button extends StatelessWidget {
 }
 ```
 
-`lib/spec/catalogue.schema.json` is its JSON schema, and `Catalogue` reads it:
+`lib/spec/catalogue_family.schema.json` is the JSON schema of a file, and `FamilyCatalogue` reads it:
 
 ```dart
-final catalogue = Catalogue.parse(File('catalogue.json').readAsStringSync());
-for (final problem in catalogue.problemsAgainst(Spec.current)) {
-  print(problem); // widgets[Button].variants[primary].mobile.all: gives "gaps", which SpacingFacet does not have.
+final mobile = FamilyCatalogue.parse(File('mobile.json').readAsStringSync());
+for (final problem in mobile.problemsAgainst(Spec.current)) {
+  print(problem); // widgets[Button].variants[primary].all: sets shadow, which Button does not list in its facets.
 }
 ```
 
-## The root
+## The root of a file
 
 | Key | What it holds |
 | --- | --- |
-| `version` | a year, a month and a number, such as `2026.12.1`, written in the header of each file generated from it |
-| `theme` | the values of the parts of the theme, by part, then by family |
+| `version` | a year, a month and a number, such as `2026.12.1`, written in the header of each file generated from it; each file has its own |
+| `family` | the family the file is written for: `mobile`, `desktop` or `web` |
+| `theme` | the values of the parts of the theme for the family, by part |
 | `widgets` | the generated widgets, by name, in the order their files are written |
 
 Every value is a standard value, written as the description writes them: `{"token": "spacing.small"}`,
@@ -47,32 +49,74 @@ Every value is a standard value, written as the description writes them: `{"toke
 
 ## The theme
 
-Each part gives a value to each of its tokens, for each family it is written for. A token of a group is named by
-the group and the field, joined by a dot:
+Each part gives a value to each of its tokens. A token of a group is named by the group and the field, joined by a
+dot:
 
 ```json
 "theme": {
-  "spacing": { "mobile": { "none": 0, "small": 8, "medium": 12, "large": 16 } },
-  "colors": {
-    "mobile": { "action.primary": { "color": { "light": "#FF007AFF", "dark": "#FF0A84FF" } } }
-  }
+  "spacing": { "none": 0, "small": 8, "medium": 12, "large": 16 },
+  "colors": { "action.primary": { "color": { "light": "#FF007AFF", "dark": "#FF0A84FF" } } }
 }
 ```
 
-A family of a part holds every token of the part: a token left out is a problem. A font that differs between Android
-and iOS is the one value given per platform, written `{"perPlatform": ...}` as in the description.
+A part holds every token it has on the family: a token left out is a problem. A font that differs between Android and
+iOS is the one value given per platform, written `{"perPlatform": ...}` as in the description.
 
 ## A widget
+
+```json
+"Button": {
+  "doc": "The buttons of the app.",
+  "facets": [
+    { "name": "sizing" },
+    { "name": "spacing" },
+    { "name": "background", "group": "Fill" },
+    { "name": "foreground", "group": "Fill" },
+    { "name": "shape", "group": "Outline" },
+    { "name": "border", "group": "Outline" },
+    { "name": "motion" }
+  ],
+  "variants": { "...": "..." }
+}
+```
 
 | Key | What it says |
 | --- | --- |
 | `doc` | what the widget is for, written as the doc of the generated class |
 | `constructorDoc` | the doc of the constructor without a name |
-| `defaults` | the values the raw widget takes when a screen gives none, such as the color of a text, by family |
+| `facets` | the facets the user can edit in fiber forge, in the order the inspector shows them |
+| `defaults` | the values the raw widget takes when a screen gives none, such as the color of a text: `all`, and the platforms of the family |
 | `variants` | the variants, by name, in the order their constructors are written |
 
 Only a widget whose variants come from the catalogue, such as `Button` or `Pressable`, takes `variants`. A widget
 whose variants are tokens or icons, such as `Text` or `Icon`, takes only `defaults`.
+
+## The facets fiber forge lets the user edit
+
+When the user selects an element of a widget in fiber forge, the inspector shows the facets of `facets`, in their
+order, and nothing else. Each facet gets the editors of the fields of its facet in the description: a color picker
+for a color, a slider for a number with bounds, a list for an enum, a per-state editor for a field that changes with
+the state. Consecutive facets of the same `group` share one heading, such as `Outline` for `shape` and `border`; a
+facet without a group stands on its own.
+
+An entry names:
+
+- a facet of the style of the widget, such as `border` for `ButtonStyle`;
+- a facet of one of its parts, with the part first, such as `track.shape` for the track of a `Switch`;
+- for a widget without a style, such as `Text`, a parameter of its raw widget, such as `color`.
+
+The values of the widget set only the facets it lists: a value on a facet left out of `facets` could not be shown nor
+changed in the inspector, so it is a problem. A widget without `facets` lets the user edit nothing, and sets nothing.
+`problemsAgainst` also finds a facet the style does not take, a facet listed twice, and a facet the family does not
+have, such as `pointer` on mobile.
+
+`FamilyWidget.editableFacets` gives the list:
+
+```dart
+for (final facet in mobile.widgets['Button']!.editableFacets) {
+  print('${facet.group ?? ''} ${facet.name}'); // ' sizing', ' spacing', 'Fill background', ...
+}
+```
 
 ## A variant
 
@@ -80,15 +124,12 @@ whose variants are tokens or icons, such as `Text` or `Icon`, takes only `defaul
 "variants": {
   "primary": {
     "doc": "The button of the main action of a screen.",
-    "mobile": {
-      "all": { "object": { "type": "ButtonStyle", "fields": { "spacing": { "...": "..." } } } },
-      "ios": { "object": { "type": "ButtonStyle", "fields": { "shape": { "...": "..." } } } }
-    },
-    "web": { "all": { "object": { "type": "ButtonStyle", "fields": {} } } }
+    "all": { "object": { "type": "ButtonStyle", "fields": { "spacing": { "...": "..." } } } },
+    "ios": { "object": { "type": "ButtonStyle", "fields": { "shape": { "...": "..." } } } }
   },
   "secondary": {
     "extends": "primary",
-    "mobile": { "all": { "object": { "type": "ButtonStyle", "fields": { "background": { "...": "..." } } } } }
+    "all": { "object": { "type": "ButtonStyle", "fields": { "background": { "...": "..." } } } }
   }
 }
 ```
@@ -97,11 +138,12 @@ whose variants are tokens or icons, such as `Text` or `Icon`, takes only `defaul
 | --- | --- |
 | `doc` | what the variant is for, written as the doc of its constructor |
 | `extends` | the variant it starts from; it changes only the values it gives |
-| `mobile`, `desktop`, `web` | its values for the family: `all` for every platform, and the platforms of the family, `ios` and `android`, or `macos`, `windows` and `linux`, for what one of them changes; the web takes only `all` |
+| `all` | its values for every platform of the family |
+| a platform | what one platform changes: `ios` and `android` in `mobile.json`, `macos`, `windows` and `linux` in `desktop.json`; the web takes only `all` |
 
 A variant is an object of the style of its widget, such as `ButtonStyle`, or of its raw widget when the widget has no
-style, such as `RawSpinner`. A family the variant leaves out, and none of the variants it extends gives, is not
-generated: a mobile app holds no desktop look.
+style, such as `RawSpinner`. A widget or a variant left out of a file is not generated for its family: a mobile app
+holds no desktop look.
 
 ## How the values merge
 
@@ -110,10 +152,10 @@ of the family, then those for the platform. Each step writes its fields over the
 with the same type and constructor merges the same way, field by field. Values given without a name and lists are
 taken as a whole.
 
-`CatalogueWidget.valuesOf` gives the result for one platform:
+`FamilyWidget.valuesOf` gives the result for one platform:
 
 ```dart
-final primary = catalogue.widgets['Button']!.valuesOf(variant: 'primary', platform: HostPlatform.ios);
+final primary = mobile.widgets['Button']!.valuesOf(variant: 'primary', platform: HostPlatform.ios);
 primary!.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true);
 ```
 
@@ -123,3 +165,21 @@ A widget moves in the time and along the curves of the theme, so that a change o
 The catalogue names the tokens, `{"token": "durations.fast"}` and `{"token": "easings.standard"}`, and never writes a
 duration or a curve by hand. It reads the theme through `Theme`, never by building a part such as `const Spacing()`.
 `problemsAgainst` finds both.
+
+## The three files in one catalogue
+
+`Catalogue` holds every family in one place, in the format of `lib/spec/catalogue.schema.json`, where each part of the
+theme and each variant is written by family: `"spacing": {"mobile": {...}}`, `"primary": {"mobile": {"all": ...}}`,
+and the facets of a widget by family, `"facets": {"mobile": [...]}`. `Catalogue.fromFamilies` reads the three files as
+one catalogue, and `Catalogue.toFamily` writes the file of one family back:
+
+```dart
+final catalogue = Catalogue.fromFamilies(<FamilyCatalogue>[mobile, desktop, web]);
+catalogue.widgets['Button']!.valuesOf(variant: 'primary', platform: HostPlatform.macos);
+File('web.json').writeAsStringSync(catalogue.toFamily(PlatformFamily.web).toJsonText());
+```
+
+One catalogue has one version, the latest of the files, one doc per widget and per variant, the first a file gives,
+and a variant extends the same variant in every family: two files where it extends different ones cannot be put
+together. A variant that extends another one is written in every family its parent is. A catalogue written before the
+lists of facets keeps working as before; `toFamily` lists, for a widget without them, every facet its values set.

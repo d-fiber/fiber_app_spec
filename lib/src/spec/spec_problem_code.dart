@@ -29,13 +29,15 @@
 
 /// What is wrong in a description that reads well but does not hold together, carried by a `SpecProblem`.
 enum SpecProblemCode {
-  /// Two facets, values, enums, styles, widgets, parts or fields of one place have the same name.
+  /// Two facets, values, enums, styles, widgets, parts or fields of one place have the same name, or a widget of the
+  /// catalogue lists one of its editable facets twice.
   duplicateName,
 
   /// A type names a type the description does not declare.
   unknownType,
 
-  /// A style names a facet the description does not declare.
+  /// A style names a facet the description does not declare, or a widget of the catalogue lists as editable a facet
+  /// its style and its parts do not take.
   unknownFacet,
 
   /// A widget or a part names a style the description does not declare.
@@ -83,4 +85,8 @@ enum SpecProblemCode {
 
   /// The catalogue gives no value to a token of the theme on a family that has it.
   missingValue,
+
+  /// The catalogue sets a facet, or a parameter, that its widget does not list among the facets the user can edit in
+  /// fiber forge, so that the inspector could not show the value.
+  unlistedFacet,
 }

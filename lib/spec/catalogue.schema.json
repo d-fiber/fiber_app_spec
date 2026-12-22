@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/d-fiber/fiber_app_spec/blob/main/lib/spec/catalogue.schema.json",
   "title": "Fiber widget catalogue",
-  "description": "What a new Fiber app starts with: the values of its theme and the looks of its generated widgets, by family and platform. Every value is a standard value of fiber_app_spec.schema.json. A key this schema does not name is allowed at the top and in a widget, where a newer minor version of the format may add it; a variant and the values of a family take only families and platforms.",
+  "description": "What a new Fiber app starts with: the values of its theme and the looks of its generated widgets, by family and platform. Every value is a standard value of fiber_app_spec.schema.json. A key this schema does not name is allowed at the top and in a widget, where a newer minor version of the format may add it; a variant and the values of a family take only families and platforms. The Fiber CLI ships the catalogue as three files, one per family, described by catalogue_family.schema.json; this format holds them together.",
   "type": "object",
   "required": ["version"],
   "properties": {
@@ -54,6 +54,17 @@
       "propertyNames": { "enum": ["all", "ios", "android", "macos", "windows", "linux"] },
       "additionalProperties": { "$ref": "#/$defs/object" }
     },
+    "facets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" },
+          "group": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "families": {
       "type": "object",
       "properties": {
@@ -87,6 +98,15 @@
       "properties": {
         "doc": { "type": "string" },
         "constructorDoc": { "type": "string" },
+        "facets": {
+          "type": "object",
+          "properties": {
+            "mobile": { "$ref": "#/$defs/facets" },
+            "desktop": { "$ref": "#/$defs/facets" },
+            "web": { "$ref": "#/$defs/facets" }
+          },
+          "additionalProperties": false
+        },
         "defaults": { "$ref": "#/$defs/families" },
         "variants": {
           "type": "object",
