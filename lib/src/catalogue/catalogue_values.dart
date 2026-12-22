@@ -56,12 +56,13 @@ final class CatalogueValues with Parity {
   /// The values of a family.
   const CatalogueValues({this.all, this.platforms = const <HostPlatform, ObjectStandard>{}});
 
-  /// Reads the values of a family from the JSON of a catalogue.
+  /// Reads the values of a family from the JSON of a catalogue, skipping [skipped] keys.
   @internal
-  factory CatalogueValues.read(JsonReader json) {
+  factory CatalogueValues.read(JsonReader json, {List<String> skipped = const <String>[]}) {
     final platforms = <HostPlatform, ObjectStandard>{};
     ObjectStandard? all;
     for (final key in json.keys) {
+      if (skipped.contains(key)) continue;
       final value = readObject(json, key);
       if (key == 'all') {
         all = value;
@@ -93,6 +94,9 @@ final class CatalogueValues with Parity {
 
   /// The values of [platform]: [all], with what [platforms] gives for it merged in.
   ObjectStandard? valuesOf(HostPlatform platform) => mergeObjects(all, platforms[platform]);
+
+  /// Whether these values give nothing, neither [all] nor a platform.
+  bool get isEmpty => all == null && platforms.isEmpty;
 
   /// Every object these values write, [all] first, then each platform.
   List<ObjectStandard> get objects => <ObjectStandard>[?all, ...platforms.values];

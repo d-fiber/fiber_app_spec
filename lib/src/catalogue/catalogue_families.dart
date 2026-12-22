@@ -26,6 +26,8 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+import 'dart:convert';
+
 import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/format/spec_error_code.dart';
@@ -57,3 +59,44 @@ PlatformFamily familyNamed(String name, {required String path}) =>
       path: path,
       message: 'expected the name of a family: mobile, desktop or web.',
     ));
+
+/// The version of the catalogue [json], a year, a month and a number, such as `2026.12.1`.
+@internal
+String readCatalogueVersion(JsonReader json) {
+  final version = json.string('version');
+  if (!RegExp(r'^[0-9]{4}\.[0-9]{1,2}\.[0-9]+$').hasMatch(version)) {
+    throw SpecFormatException(
+      code: SpecErrorCode.wrongType,
+      path: json.pathOf('version'),
+      message: 'expected a year, a month and a number, such as "2026.12.1".',
+    );
+  }
+  return version;
+}
+
+/// The JSON [text] of a catalogue, decoded.
+@internal
+Object? decodeCatalogue(String text) {
+  try {
+    return jsonDecode(text);
+  } on FormatException catch (error) {
+    throw SpecFormatException(code: SpecErrorCode.wrongType, path: r'$', message: 'not JSON: ${error.message}.');
+  }
+}
+
+/// The latest of [versions], such as `2026.12.2` of `2026.12.1` and `2026.12.2`, compared number by number.
+@internal
+String latestVersion(List<String> versions) {
+  var latest = versions.first;
+  for (final version in versions.skip(1)) {
+    final current = version.split('.').map(int.parse).toList();
+    final best = latest.split('.').map(int.parse).toList();
+    for (var index = 0; index < current.length; index++) {
+      if (current[index] != best[index]) {
+        if (current[index] > best[index]) latest = version;
+        break;
+      }
+    }
+  }
+  return latest;
+}

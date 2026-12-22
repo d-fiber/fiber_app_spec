@@ -1,3 +1,20 @@
+## 1.7.0
+
+* The Fiber CLI ships the catalogue as three files, one per family: `mobile.json`, `desktop.json` and `web.json`, each
+  with its own version, the values of the theme of its family and its widgets. `FamilyCatalogue` reads one, checked by
+  `lib/spec/catalogue_family.schema.json`. See [the widget catalogue](https://docs.page/d-fiber/fiber_app_spec/catalogue).
+* Each widget of a file lists, in order, the facets the user can edit in fiber forge, the facets the inspector shows:
+  `FamilyWidget.editableFacets`, each an `EditableFacet` with its `name`, such as `border` or `track.shape`, and the
+  `group` of the inspector that shows it. `FamilyWidget.valuesOf` merges the values of a variant as
+  `CatalogueWidget.valuesOf` does.
+* `FamilyCatalogue.problemsAgainst` finds a facet the style of a widget does not take, a facet listed twice or not
+  written for the family, a value on a facet the widget does not list, and a platform of another family, with every
+  check of `Catalogue.problemsAgainst`.
+* `Catalogue.fromFamilies` puts the three files together into one `Catalogue`, and `Catalogue.toFamily` and
+  `toFamilies` write them back. `CatalogueWidget.editableFacets` keeps the facets of each family, written
+  `"facets": {"mobile": [...]}`. A catalogue in one file reads and checks as before.
+* `SpecProblemCode` adds `unlistedFacet`.
+
 ## 1.6.0
 
 * Describes fiber_app 7.1.0: `fiberApp` is `7.1.0`.

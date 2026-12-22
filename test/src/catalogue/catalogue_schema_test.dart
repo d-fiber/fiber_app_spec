@@ -52,6 +52,25 @@ void main() {
       expect(result.errors, isEmpty);
     });
 
+    test('takes the facets a widget lists by family, and refuses a family it does not know', () {
+      // Arrange
+      final listed = catalogueJson();
+      catalogueAt(listed, <String>['widgets', 'Button'])['facets'] = <String, Object?>{
+        'mobile': <Object?>[
+          <String, Object?>{'name': 'background', 'group': 'Fill'},
+          <String, Object?>{'name': 'track.shape'},
+        ],
+      };
+      final tablet = catalogueJson();
+      catalogueAt(tablet, <String>['widgets', 'Button'])['facets'] = <String, Object?>{'tablet': <Object?>[]};
+
+      // Act
+      final results = <bool>[schema.validate(listed).isValid, schema.validate(tablet).isValid];
+
+      // Assert
+      expect(results, <bool>[true, false]);
+    });
+
     test('refuses a platform of the web and a key a variant does not have', () {
       // Arrange
       final web = catalogueJson();

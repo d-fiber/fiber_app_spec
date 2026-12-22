@@ -29,6 +29,7 @@
 import 'package:fiber_app_spec/src/catalogue/catalogue_families.dart';
 import 'package:fiber_app_spec/src/catalogue/catalogue_values.dart';
 import 'package:fiber_app_spec/src/catalogue/catalogue_variant.dart';
+import 'package:fiber_app_spec/src/catalogue/editable_facet.dart';
 import 'package:fiber_app_spec/src/catalogue/standard_merge.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
@@ -59,12 +60,19 @@ final class CatalogueWidget with Parity {
   /// The variants, in the order their constructors are written.
   final Map<String, CatalogueVariant> variants;
 
+  /// The facets the user can edit in fiber forge, in the order the inspector shows them, by family; a family it does
+  /// not list is not checked against a list, as in a catalogue written before the lists.
+  ///
+  /// The file of a family, a `FamilyCatalogue`, gives the list of its family as `FamilyWidget.editableFacets`.
+  final Map<PlatformFamily, List<EditableFacet>> editableFacets;
+
   /// A widget with [variants].
   const CatalogueWidget({
     this.doc = '',
     this.constructorDoc = '',
     this.defaults = const <PlatformFamily, CatalogueValues>{},
     this.variants = const <String, CatalogueVariant>{},
+    this.editableFacets = const <PlatformFamily, List<EditableFacet>>{},
   });
 
   /// Reads a widget from the JSON of a catalogue.
@@ -72,6 +80,7 @@ final class CatalogueWidget with Parity {
   factory CatalogueWidget.read(JsonReader json) {
     final defaults = json.optionalObject('defaults');
     final variants = json.optionalObject('variants');
+    final facets = json.optionalObject('facets');
     return CatalogueWidget(
       doc: json.optionalString('doc') ?? '',
       constructorDoc: json.optionalString('constructorDoc') ?? '',
@@ -79,6 +88,11 @@ final class CatalogueWidget with Parity {
       variants: <String, CatalogueVariant>{
         if (variants != null)
           for (final name in variants.keys) name: CatalogueVariant.read(variants.object(name)),
+      },
+      editableFacets: <PlatformFamily, List<EditableFacet>>{
+        if (facets != null)
+          for (final name in facets.keys)
+            familyNamed(name, path: facets.pathOf(name)): facets.objects(name, EditableFacet.read),
       },
     );
   }
@@ -129,6 +143,12 @@ final class CatalogueWidget with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     if (doc.isNotEmpty) 'doc': doc,
     if (constructorDoc.isNotEmpty) 'constructorDoc': constructorDoc,
+    if (editableFacets.isNotEmpty)
+      'facets': <String, Object?>{
+        for (final family in PlatformFamily.values)
+          if (editableFacets[family] case final facets?)
+            family.name: <Map<String, Object?>>[for (final facet in facets) facet.toJson()],
+      },
     if (defaults.isNotEmpty) 'defaults': familiesJson(defaults),
     if (variants.isNotEmpty)
       'variants': <String, Object?>{for (final MapEntry(:key, :value) in variants.entries) key: value.toJson()},
@@ -139,5 +159,6 @@ final class CatalogueWidget with Parity {
     ..value('doc', doc)
     ..value('constructorDoc', constructorDoc)
     ..value('defaults', defaults)
-    ..value('variants', variants);
+    ..value('variants', variants)
+    ..value('editableFacets', editableFacets);
 }
