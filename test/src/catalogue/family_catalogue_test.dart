@@ -601,6 +601,24 @@ void main() {
       ]);
     });
 
+    test('finds a read of the theme in code that names no token, such as a size the theme lacks', () {
+      // Arrange
+      final mobile = _mobile((json) {
+        final variants = catalogueAt(json, <String>['widgets', 'Button', 'variants']);
+        variants['tertiary'] = catalogueButton(<String, Object?>{
+          'spacing': catalogueObject('SpacingFacet', <String, Object?>{
+            'gap': onMobile(<String, Object?>{'code': 'Theme.spacing.standard'}),
+          }),
+        });
+      });
+
+      // Act
+      final problems = mobile.problemsAgainst(Spec.current);
+
+      // Assert
+      expect(_codes(problems), <String>['unknownToken widgets[Button].variants[tertiary]']);
+    });
+
     test('finds each facet a widget cannot list, and each value on a facet it does not list', () {
       // Arrange
       final mobile = _mobile((json) {

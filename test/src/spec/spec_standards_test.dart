@@ -144,6 +144,32 @@ void main() {
   });
 
   group('Spec.problems of standards', () {
+    test('reports a read of the theme in code that names no token', () {
+      // Arrange
+      const standard = ListStandard(
+        type: 'double',
+        items: <StandardValue>[
+          CodeStandard('Theme.shapes.pressed * 2'),
+          CodeStandard('Theme.shapes.action.primary.abs()'),
+          CodeStandard('Theme.shapes.action.standard'),
+          CodeStandard('Theme.shapes.unknown'),
+          CodeStandard('Theme.of(context)'),
+        ],
+      );
+
+      // Act
+      final problems = _problemsOf(standard);
+
+      // Assert
+      const missingGroupField =
+          'reads Theme.shapes.action.standard in "Theme.shapes.action.standard", which the theme '
+          'does not have.';
+      expect(problems.map((problem) => '${problem.code.name} ${problem.message}'), <String>[
+        'unknownToken $missingGroupField',
+        'unknownToken reads Theme.shapes.unknown in "Theme.shapes.unknown", which the theme does not have.',
+      ]);
+    });
+
     test('finds no problem in standards that hold together', () {
       // Arrange
       const standard = ListStandard(

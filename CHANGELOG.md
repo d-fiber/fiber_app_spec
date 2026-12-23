@@ -1,3 +1,9 @@
+## 4.1.0
+
+* The problems of a catalogue, and of any standard value, report a read of the theme in a `code` value that names no
+  token, such as `Theme.sizes.icon.standard` where the sizes of icons are `small`, `medium` and `large`, with
+  `unknownToken`. A name after `Theme.` that is not a part of the theme, such as a method, is left to the analyzer.
+
 ## 4.0.0
 
 Each value of the widget catalogue is written for every platform of its family, so that each platform can change it on

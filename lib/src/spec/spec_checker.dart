@@ -453,6 +453,24 @@ final class SpecChecker {
     return _wrapperTypes.contains(type.name) && type.arguments.length == 1 && _isNumber(type.arguments.single);
   }
 
+  /// A read of the theme in Dart code, such as `Theme.sizes.icon.medium`: the part, then the names after it.
+  static final RegExp _themeRead = RegExp(r'\bTheme\.([a-z][A-Za-z0-9]*(?:\.[a-z][A-Za-z0-9]*)+)');
+
+  static List<String> _codesOf(StandardValue value) => <String>[
+    if (value case CodeStandard(:final code)) code,
+    for (final child in value.children) ..._codesOf(child),
+  ];
+
+  /// Whether [names], a read of the theme such as `sizes.icon.medium`, starts with a token the theme holds: a field of
+  /// its part, or a field of a group of its part. A name that is not a part, such as a method, is left to the analyzer.
+  bool _hasThemeToken(List<String> names) {
+    final part = _themeParts.where((candidate) => candidate.name == names.first).firstOrNull;
+    if (part == null) return true;
+    if (part.fieldNamed(names[1]) != null) return true;
+    final group = part.groupNamed(names[1]);
+    return group != null && names.length > 2 && group.fieldNamed(names[2]) != null;
+  }
+
   /// The families that have the token at [path], a known one: those of its field, or else those of its part.
   List<PlatformFamily> _familiesOfToken(String path) {
     final names = path.split('.');
@@ -462,6 +480,18 @@ final class SpecChecker {
   }
 
   void _standard(String path, StandardValue standard, {List<PlatformFamily> families = const <PlatformFamily>[]}) {
+    for (final code in _codesOf(standard)) {
+      for (final match in _themeRead.allMatches(code)) {
+        final names = match.group(1)!.split('.');
+        if (!_hasThemeToken(names)) {
+          _add(
+            SpecProblemCode.unknownToken,
+            path,
+            'reads Theme.${match.group(1)} in "$code", which the theme does not have.',
+          );
+        }
+      }
+    }
     for (final token in standard.tokens) {
       if (tokenClassIn(_themeParts, token) == null) {
         _add(SpecProblemCode.unknownToken, path, 'names an unknown token of the theme, "$token".');
