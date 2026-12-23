@@ -97,13 +97,13 @@ standard is typed, so that an editor reads it without reading Dart, and `Standar
 | `{"token": "interaction.pressed", "alpha": 0}` | a token of the theme, at an opacity when given | `const Interaction().pressed.withValues(alpha: 0)` |
 | `{"milliseconds": 300}` | a duration | `const Duration(milliseconds: 300)` |
 | `{"cubic": [0.2, 0, 0, 1]}` | an easing curve | `const Cubic(0.2, 0, 0, 1)` |
-| `{"font": {"size": 16, "weight": 400, "lineHeight": 24}}` | a style of text | `const ThemeFont.all(Font(...)).style` |
+| `{"font": {"size": 16, "weight": 400, "lineHeight": 24}}` | a style of text | `const Font(...).style` |
 | `{"shadows": [{"color": {"token": "colors.shadow.primary"}, "y": 2, "blur": 6}]}` | the shadows of an elevation | `<BoxShadow>[...]` |
 | `{"insets": {"all": 16}}` | space around the four sides, or `left`, `top`, `right`, `bottom` | `const EdgeInsets.all(16)` |
 | `{"insets": {"start": 16, "end": 8}}` | the same, following the reading | `const EdgeInsetsDirectional.fromSTEB(...)` |
 | `{"gradient": {"kind": "linear", "colors": [...], "stops": [0, 1], "fields": {...}}}` | a `linear`, `radial` or `sweep` gradient | `LinearGradient(...)` |
 | `{"asset": "images.logo"}` | a file of the app | `Assets.images.logo` |
-| `{"icon": "add"}` | an icon of the family of the app | `FamilyIcons.add` |
+| `{"icon": "add"}` | an icon of the family of the app: a `MobileValue<IconGlyph>`, a `DesktopValue<IconGlyph>` or, on the web, an `IconGlyph` | `FamilyIcons.add` |
 | `{"string": "task.count", "arguments": {...}}` | a text the app translates | `Strings.of(context).task.count(...)` |
 | `{"bind": "state.title"}` | a value of the provider of a view, or a parameter of a component | `state.title` |
 | `{"action": {"method": "save", "isContextPassed": true}}` | a call of a method of the provider | `() => provider.save(context)` |
@@ -113,7 +113,6 @@ standard is typed, so that an editor reads it without reading Dart, and `Standar
 | `{"image": {"asset": "images.icon", "dark": "...", "tinted": "..."}}` | an image, with its dark and tinted forms | `Assets.images.icon` |
 | `{"vector": "images.logo"}` | a vector image, an SVG or a vector drawable | `Assets.images.logo` |
 | `{"localized": {"key": "app.name"}}` or `{"localized": {"texts": {"en": "...", "fr": "..."}}}` | a text a native file shows in each language | `Strings.of(context).app.name` |
-| `{"perPlatform": {"type": "ThemeFont", "values": {"android": ..., "ios": ...}}}` | a design choice per platform of a family | `ThemeFont(android: ..., ios: ...)` |
 | `{"size": {"width": 1280, "height": 800}}` | a size in logical pixels | `const Size(1280, 800)` |
 | `{"point": {"x": 0, "y": 28}}` | a point in logical pixels | `const Offset(0, 28)` |
 | `{"enumSet": {"type": "Orientation", "values": ["portrait"]}}` | several values of an enum | `const <Orientation>[...]` |
