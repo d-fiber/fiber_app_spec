@@ -1049,6 +1049,9 @@ final class AssetStandard extends StandardValue {
 }
 
 /// An icon of the family of the app, by name, written `{"icon": "add"}`.
+///
+/// It writes the icon of `FamilyIcons`: a `MobileValue<IconGlyph>` on mobile, a `DesktopValue<IconGlyph>` on desktop
+/// and an `IconGlyph` on the web, so the code that draws it reads its `current` glyph on mobile and desktop.
 final class IconStandard extends StandardValue {
   /// The name of the icon in `FamilyIcons`, such as `add`.
   final String name;

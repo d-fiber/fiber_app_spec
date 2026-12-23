@@ -10179,8 +10179,8 @@ const String specJson = r'''
         },
         {
           "name": "icon",
-          "type": "FamilyIcon?",
-          "doc": "An icon beside the text, at 0.7 of the size of its font, drawn with the glyph of the system the app runs on; none when null."
+          "type": "IconGlyph?",
+          "doc": "The glyph of an icon beside the text, at 0.7 of the size of its font, such as the `current` glyph of an icon of `FamilyIcons`; none when null."
         },
         {
           "name": "iconPosition",
@@ -10889,10 +10889,25 @@ const String specJson = r'''
       ]
     },
     {
-      "name": "FamilyIcon",
-      "kind": "extended",
-      "doc": "An icon with a glyph for each system of a family of devices, which `RawIcon` draws.",
-      "file": "src/widgets/icon/family_icon.dart"
+      "name": "IconGlyph",
+      "kind": "data",
+      "doc": "A glyph of an icon font and the scale that makes it read at the size of the other icons.",
+      "file": "src/widgets/icon/icon_glyph.dart",
+      "fields": [
+        {
+          "name": "data",
+          "type": "IconData",
+          "doc": "The glyph, in its font.",
+          "isRequired": true,
+          "isPositional": true
+        },
+        {
+          "name": "scale",
+          "type": "double",
+          "doc": "How much the glyph grows, 1 for none: its ink then touches the edges of the square it is drawn in.",
+          "isRequired": true
+        }
+      ]
     },
     {
       "name": "ContextCondition",
@@ -11064,6 +11079,10 @@ const String specJson = r'''
       "name": "Gradient",
       "kind": "external",
       "editor": "gradient"
+    },
+    {
+      "name": "IconData",
+      "kind": "external"
     },
     {
       "name": "ImageProvider",

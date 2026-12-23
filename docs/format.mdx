@@ -103,7 +103,7 @@ standard is typed, so that an editor reads it without reading Dart, and `Standar
 | `{"insets": {"start": 16, "end": 8}}` | the same, following the reading | `const EdgeInsetsDirectional.fromSTEB(...)` |
 | `{"gradient": {"kind": "linear", "colors": [...], "stops": [0, 1], "fields": {...}}}` | a `linear`, `radial` or `sweep` gradient | `LinearGradient(...)` |
 | `{"asset": "images.logo"}` | a file of the app | `Assets.images.logo` |
-| `{"icon": "add"}` | an icon of the family of the app | `FamilyIcons.add` |
+| `{"icon": "add"}` | an icon of the family of the app: a `MobileValue<IconGlyph>`, a `DesktopValue<IconGlyph>` or, on the web, an `IconGlyph` | `FamilyIcons.add` |
 | `{"string": "task.count", "arguments": {...}}` | a text the app translates | `Strings.of(context).task.count(...)` |
 | `{"bind": "state.title"}` | a value of the provider of a view, or a parameter of a component | `state.title` |
 | `{"action": {"method": "save", "isContextPassed": true}}` | a call of a method of the provider | `() => provider.save(context)` |

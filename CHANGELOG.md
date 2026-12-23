@@ -10,10 +10,14 @@ platforms of a family is written in a `MobileValue` or a `DesktopValue`.
   description that still holds `perPlatform` reads it as an `UnknownStandard`.
 * `FontStandard.dartSource` writes `const Font(...).style` in place of `const ThemeFont.all(Font(...)).style`, which
   needs fiber_app 9.0.0 or later.
+* The description follows fiber_app 9.0.0, which removes `FamilyIcon` and `ThemeIcon`: the value `FamilyIcon` is
+  removed, `IconGlyph` and `IconData` are described, and `RichTextItem.icon` is an `IconGlyph?`. An icon of
+  `FamilyIcons`, which `IconStandard` writes, is a `MobileValue<IconGlyph>` on mobile, a `DesktopValue<IconGlyph>` on
+  desktop and an `IconGlyph` on the web.
 
 ### Changes
 
-* Describes fiber_app 9.0.0.
+* Describes fiber_app 9.0.0, checked at its commit until its release.
 
 ## 4.1.0
 
