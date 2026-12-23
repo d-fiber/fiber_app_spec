@@ -201,15 +201,6 @@ void main() {
           },
         },
         <String, Object?>{
-          'perPlatform': <String, Object?>{
-            'type': 'ThemeFont',
-            'values': <String, Object?>{
-              'ios': <String, Object?>{'code': 'Font.sf'},
-              'android': <String, Object?>{'code': 'Font.roboto'},
-            },
-          },
-        },
-        <String, Object?>{
           'size': <String, Object?>{'width': 1280, 'height': 800},
         },
         <String, Object?>{
@@ -439,7 +430,7 @@ void main() {
         'const Interaction().pressed.withValues(alpha: 0)',
         'const Duration(milliseconds: 300)',
         'const Cubic(0.2, 0, 0, 1)',
-        'const ThemeFont.all(Font(size: 48, weight: FontWeight.w800, height: 56 / 48, letterSpacing: -0.48)).style',
+        'const Font(size: 48, weight: FontWeight.w800, height: 56 / 48, letterSpacing: -0.48).style',
         _shadows,
         'const EdgeInsets.all(16)',
         'const EdgeInsets.fromLTRB(1, 2, 3, 4)',
@@ -606,17 +597,6 @@ void main() {
         const VectorStandard('images.logo'),
         const LocalizedStandard.key('app.name'),
         const LocalizedStandard.texts(<String, String>{'en': "It's", 'fr': r'a \ b'}),
-        const PerPlatformStandard(
-          type: 'ThemeFont',
-          values: <HostPlatform, StandardValue>{
-            HostPlatform.android: CodeStandard('Font.roboto'),
-            HostPlatform.ios: CodeStandard('Font.sf'),
-          },
-        ),
-        const PerPlatformStandard(
-          type: 'Insets',
-          values: <HostPlatform, StandardValue>{HostPlatform.macos: NumberStandard(8)},
-        ),
         const SizeStandard(width: 1280, height: 800),
         const PointStandard(x: 0, y: 28.5),
         const EnumSetStandard(type: 'Orientation', values: <String>['portrait', 'landscape']),
@@ -634,8 +614,6 @@ void main() {
         'Assets.images.logo',
         'Strings.of(context).app.name',
         r"const <String, String>{'en': 'It\'s', 'fr': 'a \\ b'}",
-        'ThemeFont(android: Font.roboto, ios: Font.sf)',
-        'const Insets(macos: 8)',
         'const Size(1280, 800)',
         'const Offset(0, 28.5)',
         'const <Orientation>[Orientation.portrait, Orientation.landscape]',
@@ -645,15 +623,8 @@ void main() {
       expect((values[1] as ColorRefStandard).tokenPath, isNull);
       expect(values.first.tokens, <String>['colors.shadow.primary']);
       expect(
-        const PerPlatformStandard(
-          type: 'Gap',
-          values: <HostPlatform, StandardValue>{HostPlatform.ios: TokenStandard('spacing.small')},
-        ).tokens,
-        <String>['spacing.small'],
-      );
-      expect(
         <bool>[for (final value in values) value.isConstant],
-        <bool>[false, false, false, false, false, true, false, true, true, true, true, true],
+        <bool>[false, false, false, false, false, true, true, true, true, true],
       );
     });
 

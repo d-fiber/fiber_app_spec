@@ -34,7 +34,6 @@ import 'package:fiber_app_spec/src/format/spec_error_code.dart';
 import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
 import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
-import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_app_spec/src/standards/token_resolver.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
@@ -100,7 +99,6 @@ sealed class StandardValue with Parity {
         'image': ImageStandard._read,
         'vector': VectorStandard._read,
         'localized': LocalizedStandard._read,
-        'perPlatform': PerPlatformStandard._read,
         'size': SizeStandard._read,
         'point': PointStandard._read,
         'enumSet': EnumSetStandard._read,
@@ -578,7 +576,7 @@ final class FontStandard extends StandardValue {
     final font =
         'size: ${number(size)}, weight: FontWeight.w$weight, height: ${number(lineHeight)} / ${number(size)}, '
         'letterSpacing: ${number(letterSpacing)}';
-    return 'const ThemeFont.all(Font($font)).style';
+    return 'const Font($font).style';
   }
 
   @override
@@ -1468,59 +1466,6 @@ final class LocalizedStandard extends StandardValue {
   void props(ParityProps props) => props
     ..value('key', key)
     ..value('texts', texts);
-}
-
-/// A design choice made per platform of a family, as `ThemeFont` gives a font for Android and one for iOS, written
-/// `{"perPlatform": {"type": "LaunchIcon", "values": {"android": ..., "ios": ...}}}`.
-///
-/// The app never holds a value per platform otherwise; this is kept for what each system draws its own way.
-final class PerPlatformStandard extends StandardValue {
-  /// The class that takes the values, such as `ThemeFont`.
-  final String type;
-
-  /// The value of each platform, by platform.
-  final Map<HostPlatform, StandardValue> values;
-
-  /// A [type] built from [values].
-  const PerPlatformStandard({required this.type, required this.values});
-
-  factory PerPlatformStandard._read(JsonReader json) {
-    final perPlatform = json.object('perPlatform');
-    return PerPlatformStandard(
-      type: perPlatform.string('type'),
-      values: readPlatformMap(
-        perPlatform,
-        'values',
-        (map, key) => StandardValue.read(map.raw(key), path: map.pathOf(key)),
-      ),
-    );
-  }
-
-  @override
-  bool get isConstant => values.values.every((value) => value.isConstant);
-
-  @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
-    final isInner = isInConstant || isConstant;
-    final arguments = <String>[
-      for (final MapEntry(:key, :value) in values.entries)
-        '${key.name}: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
-    ];
-    return '${StandardValue._const(this, isInConstant: isInConstant)}$type(${arguments.join(', ')})';
-  }
-
-  @override
-  Object toJson() => <String, Object?>{
-    'perPlatform': <String, Object?>{'type': type, 'values': platformMapJson(values, (value) => value.toJson())},
-  };
-
-  @override
-  List<StandardValue> get children => values.values.toList();
-
-  @override
-  void props(ParityProps props) => props
-    ..value('type', type)
-    ..value('values', values);
 }
 
 /// A width and a height in logical pixels, written `{"size": {"width": 1280, "height": 800}}`.

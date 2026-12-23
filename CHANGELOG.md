@@ -1,3 +1,20 @@
+## 5.0.0
+
+fiber_app 9.0.0 removes `ThemeFont`: a style of text is the `style` of a `Font`, and a value that differs between the
+platforms of a family is written in a `MobileValue` or a `DesktopValue`.
+
+### Breaking changes
+
+* `PerPlatformStandard` and its `{"perPlatform": {"type": ..., "values": ...}}` value are removed, from the reader and
+  from the schema: a value that differs between the platforms is a `PlatformMapStandard` of the widget catalogue. A
+  description that still holds `perPlatform` reads it as an `UnknownStandard`.
+* `FontStandard.dartSource` writes `const Font(...).style` in place of `const ThemeFont.all(Font(...)).style`, which
+  needs fiber_app 9.0.0 or later.
+
+### Changes
+
+* Describes fiber_app 9.0.0.
+
 ## 4.1.0
 
 * The problems of a catalogue, and of any standard value, report a read of the theme in a `code` value that names no

@@ -383,24 +383,6 @@
         },
         {
           "type": "object",
-          "required": ["perPlatform"],
-          "properties": {
-            "perPlatform": {
-              "type": "object",
-              "required": ["type", "values"],
-              "properties": {
-                "type": { "$ref": "#/$defs/identifier" },
-                "values": {
-                  "type": "object",
-                  "propertyNames": { "$ref": "#/$defs/platformName" },
-                  "additionalProperties": { "$ref": "#/$defs/standard" }
-                }
-              }
-            }
-          }
-        },
-        {
-          "type": "object",
           "required": ["size"],
           "properties": {
             "size": {
