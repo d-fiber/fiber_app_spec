@@ -1,3 +1,19 @@
+## 6.0.0
+
+Uses fiber_parity 2.0.0, whose equality is stricter in three edge cases.
+
+### Breaking changes
+
+* The specs compare with the equality of fiber_parity 2.0.0: a `num` of a spec, such as `FieldSpec.min` or
+  `NumberDefault.value`, equals another only when both hold the same number exactly, so on the VM an `int` past 2^53 no
+  longer equals the `double` that rounds it; a map keyed by NaN compares its values; and a set or a map with an
+  equality of its own is matched by the deep equality on both sides. A spec read from JSON or written in Dart with
+  ordinary values compares as before. Code that relied on the rounding should convert the numbers to one type first.
+
+### Changes
+
+* Requires `fiber_parity` 2.0.0 or later, its latest version.
+
 ## 5.0.0
 
 fiber_app 9.0.0 removes `ThemeFont`: a style of text is the `style` of a `Font`, and a value that differs between the
