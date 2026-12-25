@@ -2,7 +2,7 @@ name: fiber_app_spec
 description: >-
   The single description of the Fiber widgets, facets and theme parts, read by fiber_app, Fiber Forge and the Fiber
   CLI so that all three agree on every parameter.
-version: 5.0.0
+version: 6.0.0
 repository: https://github.com/d-fiber/fiber_app_spec
 topics:
   - fiber
@@ -13,7 +13,7 @@ environment:
   sdk: ">=3.13.0 <4.0.0"
 
 dependencies:
-  fiber_parity: ^1.0.1
+  fiber_parity: ^2.0.0
   meta: ^1.19.0
   pub_semver: ^2.2.1
 
