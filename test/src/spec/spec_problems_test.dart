@@ -404,7 +404,6 @@ void main() {
         'unknownWidget widgets[W].slots[child]',
         'unknownToken widgets[W].content.fields[gap].tokens',
         'unknownState widgets[W].states',
-        'unknownMember components[C].variants',
         'unknownMember components[C].tree[root]',
         'unknownMember components[C].tree[root]',
         'unknownFacet components[C].tree[root]',
