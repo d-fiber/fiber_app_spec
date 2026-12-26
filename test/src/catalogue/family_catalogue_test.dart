@@ -688,5 +688,67 @@ void main() {
         'familyOutsideOwner widgets[Button].variants[primary]',
       ]);
     });
+
+    test('finds a theme part the description does not write for the family, and leaves no token of a group out', () {
+      // Arrange
+      final json = jsonDecode(jsonEncode(Spec.current.toJson())) as Map<String, Object?>;
+      for (final part in json['themeParts']! as List<Object?>) {
+        final map = part! as Map<String, Object?>;
+        if (map['name'] == 'spacing') map['families'] = <Object?>['mobile'];
+      }
+      final spec = Spec.fromJson(json);
+      final web = _web((json) => json['theme'] = <String, Object?>{'spacing': familySpacing((value) => value)});
+      final mobile = _mobile(
+        (json) => catalogueAt(json, <String>['theme'])['colors'] = <String, Object?>{
+          'action.primary': onMobile(catalogueToken('colors.action.onPrimary')),
+        },
+      );
+
+      // Act
+      final webProblems = web.problemsAgainst(spec);
+      final mobileProblems = mobile.problemsAgainst(Spec.current);
+
+      // Assert
+      expect(_codes(webProblems).first, 'familyOutsideOwner theme[spacing]');
+      expect(webProblems.first.message, 'names web, which spacing is not written for.');
+      expect(_codes(mobileProblems), everyElement('missingValue theme[colors]'));
+      expect(mobileProblems.map((problem) => problem.message), contains('gives no value to colors.action.onPrimary.'));
+      expect(
+        mobileProblems.map((problem) => problem.message),
+        isNot(contains('gives no value to colors.action.primary.')),
+      );
+    });
+
+    test('finds variants that extend each other and a curve written by hand', () {
+      // Arrange
+      final mobile = _mobile((json) {
+        final variants = catalogueAt(json, <String>['widgets', 'Button', 'variants']);
+        variants['tertiary'] = <String, Object?>{'extends': 'quaternary'};
+        variants['quaternary'] = <String, Object?>{
+          'extends': 'tertiary',
+          ...catalogueButton(<String, Object?>{
+            'motion': catalogueObject('MotionFacet', <String, Object?>{
+              'effects': catalogueObject('MotionSpec', <String, Object?>{
+                'curve': onMobile(<String, Object?>{
+                  'cubic': <Object?>[0.2, 0, 0, 1],
+                }),
+              }, constructor: 'timing'),
+            }),
+          }),
+        };
+      });
+
+      // Act
+      final problems = mobile.problemsAgainst(Spec.current);
+
+      // Assert
+      expect(_codes(problems), <String>[
+        'unknownVariant widgets[Button].variants[tertiary].extends',
+        'unknownVariant widgets[Button].variants[quaternary].extends',
+        'literalMotion widgets[Button].variants[quaternary]',
+      ]);
+      expect(problems.first.message, 'comes back to tertiary.');
+      expect(problems.last.message, 'writes a curve by hand: name a token of easings.');
+    });
   });
 }
