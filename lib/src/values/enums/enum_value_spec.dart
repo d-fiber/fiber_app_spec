@@ -79,8 +79,8 @@ final class EnumValueSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('availability', availability)
-    ..value('fallback', fallback);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'availability', value: availability)
+    ..value(name: 'fallback', value: fallback);
 }

@@ -84,9 +84,9 @@ final class EnumSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('origin', origin)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('values', values);
+    ..value(name: 'name', value: name)
+    ..value(name: 'origin', value: origin)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'values', value: values);
 }

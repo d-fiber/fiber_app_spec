@@ -113,12 +113,12 @@ final class ComponentSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('families', families)
-    ..value('content', content)
-    ..value('parameters', parameters)
-    ..value('slots', slots)
-    ..value('variants', variants)
-    ..value('tree', tree);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'families', value: families)
+    ..value(name: 'content', value: content)
+    ..value(name: 'parameters', value: parameters)
+    ..value(name: 'slots', value: slots)
+    ..value(name: 'variants', value: variants)
+    ..value(name: 'tree', value: tree);
 }

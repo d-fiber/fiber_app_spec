@@ -13,7 +13,7 @@ environment:
   sdk: ">=3.13.0 <4.0.0"
 
 dependencies:
-  fiber_parity: ^2.0.0
+  fiber_parity: ^3.0.0
   meta: ^1.19.0
   pub_semver: ^2.2.1
 

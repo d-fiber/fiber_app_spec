@@ -56,5 +56,5 @@ final class ShadowsStandard extends StandardValue {
   List<StandardValue> get children => <StandardValue>[for (final shadow in shadows) shadow.color];
 
   @override
-  void props(ParityProps props) => props.value('shadows', shadows);
+  void props(ParityProps props) => props.value(name: 'shadows', value: shadows);
 }

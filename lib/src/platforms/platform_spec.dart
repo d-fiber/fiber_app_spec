@@ -73,7 +73,7 @@ final class PlatformSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('platform', platform)
-    ..value('minVersion', minVersion)
-    ..value('doc', doc);
+    ..value(name: 'platform', value: platform)
+    ..value(name: 'minVersion', value: minVersion)
+    ..value(name: 'doc', value: doc);
 }

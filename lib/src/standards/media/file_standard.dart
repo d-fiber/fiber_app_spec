@@ -51,5 +51,5 @@ final class FileStandard extends StandardValue {
   Object toJson() => <String, Object?>{'file': path};
 
   @override
-  void props(ParityProps props) => props.value('path', path);
+  void props(ParityProps props) => props.value(name: 'path', value: path);
 }

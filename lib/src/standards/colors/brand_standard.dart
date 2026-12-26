@@ -52,5 +52,5 @@ final class BrandStandard extends StandardValue {
   Object toJson() => <String, Object?>{'brand': opacity};
 
   @override
-  void props(ParityProps props) => props.value('opacity', opacity);
+  void props(ParityProps props) => props.value(name: 'opacity', value: opacity);
 }

@@ -66,8 +66,8 @@ final class PlatformCatalogue with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('version', version)
-    ..value('platform', platform)
-    ..value('theme', theme)
-    ..value('widgets', widgets);
+    ..value(name: 'version', value: version)
+    ..value(name: 'platform', value: platform)
+    ..value(name: 'theme', value: theme)
+    ..value(name: 'widgets', value: widgets);
 }

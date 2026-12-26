@@ -217,8 +217,8 @@ final class FamilyCatalogue with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('version', version)
-    ..value('family', family)
-    ..value('theme', theme)
-    ..value('widgets', widgets);
+    ..value(name: 'version', value: version)
+    ..value(name: 'family', value: family)
+    ..value(name: 'theme', value: theme)
+    ..value(name: 'widgets', value: widgets);
 }

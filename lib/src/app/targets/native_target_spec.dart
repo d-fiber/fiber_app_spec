@@ -104,10 +104,10 @@ final class NativeTargetSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('id', id)
-    ..value('platform', platform)
-    ..value('file', file)
-    ..value('path', path)
-    ..value('kind', kind)
-    ..value('doc', doc);
+    ..value(name: 'id', value: id)
+    ..value(name: 'platform', value: platform)
+    ..value(name: 'file', value: file)
+    ..value(name: 'path', value: path)
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'doc', value: doc);
 }

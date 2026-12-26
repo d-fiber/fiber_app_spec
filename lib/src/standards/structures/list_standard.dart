@@ -88,6 +88,6 @@ final class ListStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('type', type)
-    ..value('items', items);
+    ..value(name: 'type', value: type)
+    ..value(name: 'items', value: items);
 }

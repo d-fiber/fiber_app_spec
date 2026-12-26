@@ -74,8 +74,8 @@ final class VariantAxisSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('values', values)
-    ..value('defaultValue', defaultValue);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'values', value: values)
+    ..value(name: 'defaultValue', value: defaultValue);
 }

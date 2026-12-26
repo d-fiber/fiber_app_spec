@@ -134,14 +134,14 @@ final class ThemePartSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('className', className)
-    ..value('baseClass', baseClass)
-    ..value('file', file)
-    ..value('families', families)
-    ..value('doc', doc)
-    ..value('entryType', entryType)
-    ..value('unit', unit)
-    ..value('fields', fields)
-    ..value('groups', groups);
+    ..value(name: 'name', value: name)
+    ..value(name: 'className', value: className)
+    ..value(name: 'baseClass', value: baseClass)
+    ..value(name: 'file', value: file)
+    ..value(name: 'families', value: families)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'entryType', value: entryType)
+    ..value(name: 'unit', value: unit)
+    ..value(name: 'fields', value: fields)
+    ..value(name: 'groups', value: groups);
 }

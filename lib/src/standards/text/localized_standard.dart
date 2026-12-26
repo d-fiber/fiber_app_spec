@@ -73,6 +73,6 @@ final class LocalizedStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('key', key)
-    ..value('texts', texts);
+    ..value(name: 'key', value: key)
+    ..value(name: 'texts', value: texts);
 }

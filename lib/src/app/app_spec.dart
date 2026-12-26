@@ -100,8 +100,8 @@ final class AppSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('sections', sections)
-    ..value('targets', targets)
-    ..value('values', values)
-    ..value('enums', enums);
+    ..value(name: 'sections', value: sections)
+    ..value(name: 'targets', value: targets)
+    ..value(name: 'values', value: values)
+    ..value(name: 'enums', value: enums);
 }

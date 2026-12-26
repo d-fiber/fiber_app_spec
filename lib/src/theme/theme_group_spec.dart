@@ -111,12 +111,12 @@ final class ThemeGroupSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('className', className)
-    ..value('baseClass', baseClass)
-    ..value('isRequired', isRequired)
-    ..value('doc', doc)
-    ..value('entryType', entryType)
-    ..value('unit', unit)
-    ..value('fields', fields);
+    ..value(name: 'name', value: name)
+    ..value(name: 'className', value: className)
+    ..value(name: 'baseClass', value: baseClass)
+    ..value(name: 'isRequired', value: isRequired)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'entryType', value: entryType)
+    ..value(name: 'unit', value: unit)
+    ..value(name: 'fields', value: fields);
 }

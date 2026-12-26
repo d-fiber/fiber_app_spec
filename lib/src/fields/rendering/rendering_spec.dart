@@ -74,7 +74,7 @@ final class RenderingSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('status', status)
-    ..value('reason', reason)
-    ..value('issue', issue);
+    ..value(name: 'status', value: status)
+    ..value(name: 'reason', value: reason)
+    ..value(name: 'issue', value: issue);
 }

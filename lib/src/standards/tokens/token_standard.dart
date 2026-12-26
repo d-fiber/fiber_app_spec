@@ -70,6 +70,6 @@ final class TokenStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('path', path)
-    ..value('alpha', alpha);
+    ..value(name: 'path', value: path)
+    ..value(name: 'alpha', value: alpha);
 }

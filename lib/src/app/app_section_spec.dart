@@ -82,8 +82,8 @@ final class AppSectionSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('families', families)
-    ..value('fields', fields);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'families', value: families)
+    ..value(name: 'fields', value: fields);
 }

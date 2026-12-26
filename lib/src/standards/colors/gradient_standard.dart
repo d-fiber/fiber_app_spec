@@ -115,8 +115,8 @@ final class GradientStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('kind', kind)
-    ..value('colors', colors)
-    ..value('stops', stops)
-    ..value('fields', fields);
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'colors', value: colors)
+    ..value(name: 'stops', value: stops)
+    ..value(name: 'fields', value: fields);
 }

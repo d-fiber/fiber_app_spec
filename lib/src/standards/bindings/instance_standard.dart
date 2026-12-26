@@ -85,7 +85,7 @@ final class InstanceStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('component', component)
-    ..value('parameters', parameters)
-    ..value('facets', facets);
+    ..value(name: 'component', value: component)
+    ..value(name: 'parameters', value: parameters)
+    ..value(name: 'facets', value: facets);
 }

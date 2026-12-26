@@ -90,7 +90,7 @@ final class FamilyVariant with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('doc', doc)
-    ..value('extendsVariant', extendsVariant)
-    ..value('values', values);
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'extendsVariant', value: extendsVariant)
+    ..value(name: 'values', value: values);
 }

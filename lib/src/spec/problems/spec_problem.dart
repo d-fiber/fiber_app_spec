@@ -54,9 +54,9 @@ final class SpecProblem with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('code', code)
-    ..value('path', path)
-    ..value('message', message);
+    ..value(name: 'code', value: code)
+    ..value(name: 'path', value: path)
+    ..value(name: 'message', value: message);
 
   @override
   String toString() => '$path: $message';

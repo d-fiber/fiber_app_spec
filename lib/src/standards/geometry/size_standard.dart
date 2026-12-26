@@ -63,6 +63,6 @@ final class SizeStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('width', width)
-    ..value('height', height);
+    ..value(name: 'width', value: width)
+    ..value(name: 'height', value: height);
 }

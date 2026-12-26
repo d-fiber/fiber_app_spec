@@ -71,7 +71,7 @@ final class ImageStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('asset', asset)
-    ..value('dark', dark)
-    ..value('tinted', tinted);
+    ..value(name: 'asset', value: asset)
+    ..value(name: 'dark', value: dark)
+    ..value(name: 'tinted', value: tinted);
 }

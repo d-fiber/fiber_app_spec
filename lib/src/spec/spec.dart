@@ -255,15 +255,15 @@ final class Spec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fiberApp', fiberApp)
-    ..value('states', states)
-    ..value('facets', facets)
-    ..value('styles', styles)
-    ..value('widgets', widgets)
-    ..value('components', components)
-    ..value('platforms', platforms)
-    ..value('app', app)
-    ..value('themeParts', themeParts)
-    ..value('values', values)
-    ..value('enums', enums);
+    ..value(name: 'fiberApp', value: fiberApp)
+    ..value(name: 'states', value: states)
+    ..value(name: 'facets', value: facets)
+    ..value(name: 'styles', value: styles)
+    ..value(name: 'widgets', value: widgets)
+    ..value(name: 'components', value: components)
+    ..value(name: 'platforms', value: platforms)
+    ..value(name: 'app', value: app)
+    ..value(name: 'themeParts', value: themeParts)
+    ..value(name: 'values', value: values)
+    ..value(name: 'enums', value: enums);
 }

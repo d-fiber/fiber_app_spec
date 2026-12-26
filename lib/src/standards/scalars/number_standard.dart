@@ -48,5 +48,5 @@ final class NumberStandard extends StandardValue {
   Object toJson() => value;
 
   @override
-  void props(ParityProps props) => props.value('value', value);
+  void props(ParityProps props) => props.value(name: 'value', value: value);
 }

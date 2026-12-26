@@ -76,6 +76,6 @@ final class ColorRefStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('tokenPath', tokenPath)
-    ..value('ownColor', ownColor);
+    ..value(name: 'tokenPath', value: tokenPath)
+    ..value(name: 'ownColor', value: ownColor);
 }

@@ -68,6 +68,6 @@ final class EditableFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('group', group);
+    ..value(name: 'name', value: name)
+    ..value(name: 'group', value: group);
 }

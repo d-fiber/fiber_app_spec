@@ -87,9 +87,9 @@ final class VariantSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('constructor', constructor)
-    ..value('doc', doc)
-    ..value('fields', fields)
-    ..value('rendering', rendering);
+    ..value(name: 'name', value: name)
+    ..value(name: 'constructor', value: constructor)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'fields', value: fields)
+    ..value(name: 'rendering', value: rendering);
 }

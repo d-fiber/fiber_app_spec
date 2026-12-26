@@ -50,5 +50,5 @@ final class DurationStandard extends StandardValue {
   Object toJson() => <String, Object?>{'milliseconds': milliseconds};
 
   @override
-  void props(ParityProps props) => props.value('milliseconds', milliseconds);
+  void props(ParityProps props) => props.value(name: 'milliseconds', value: milliseconds);
 }

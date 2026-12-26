@@ -88,9 +88,9 @@ final class StyleSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('facets', facets)
-    ..value('parts', parts);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'facets', value: facets)
+    ..value(name: 'parts', value: parts);
 }

@@ -135,8 +135,8 @@ final class ObjectStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('type', type)
-    ..value('constructor', constructor)
-    ..value('positional', positional)
-    ..value('fields', fields);
+    ..value(name: 'type', value: type)
+    ..value(name: 'constructor', value: constructor)
+    ..value(name: 'positional', value: positional)
+    ..value(name: 'fields', value: fields);
 }

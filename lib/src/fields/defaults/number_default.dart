@@ -44,5 +44,5 @@ final class NumberDefault extends SpecDefault {
   Object toJson() => value;
 
   @override
-  void props(ParityProps props) => props.value('value', value);
+  void props(ParityProps props) => props.value(name: 'value', value: value);
 }

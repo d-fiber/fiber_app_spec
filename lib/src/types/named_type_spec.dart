@@ -60,7 +60,7 @@ final class NamedTypeSpec extends TypeSpec {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('arguments', arguments)
-    ..value('isNullable', isNullable);
+    ..value(name: 'name', value: name)
+    ..value(name: 'arguments', value: arguments)
+    ..value(name: 'isNullable', value: isNullable);
 }

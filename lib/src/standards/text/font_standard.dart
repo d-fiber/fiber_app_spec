@@ -75,8 +75,8 @@ final class FontStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('size', size)
-    ..value('weight', weight)
-    ..value('lineHeight', lineHeight)
-    ..value('letterSpacing', letterSpacing);
+    ..value(name: 'size', value: size)
+    ..value(name: 'weight', value: weight)
+    ..value(name: 'lineHeight', value: lineHeight)
+    ..value(name: 'letterSpacing', value: letterSpacing);
 }

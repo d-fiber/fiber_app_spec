@@ -107,11 +107,11 @@ final class FacetSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('className', className)
-    ..value('mixin', mixin)
-    ..value('families', families)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('fields', fields);
+    ..value(name: 'name', value: name)
+    ..value(name: 'className', value: className)
+    ..value(name: 'mixin', value: mixin)
+    ..value(name: 'families', value: families)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'fields', value: fields);
 }

@@ -76,7 +76,7 @@ final class ActionStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('method', method)
-    ..value('isContextPassed', isContextPassed)
-    ..value('isValuePassed', isValuePassed);
+    ..value(name: 'method', value: method)
+    ..value(name: 'isContextPassed', value: isContextPassed)
+    ..value(name: 'isValuePassed', value: isValuePassed);
 }

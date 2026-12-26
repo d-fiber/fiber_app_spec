@@ -117,12 +117,12 @@ final class ValueSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('kind', kind)
-    ..value('typeParameters', typeParameters)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('fields', fields)
-    ..value('variants', variants)
-    ..value('editor', editor);
+    ..value(name: 'name', value: name)
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'typeParameters', value: typeParameters)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'fields', value: fields)
+    ..value(name: 'variants', value: variants)
+    ..value(name: 'editor', value: editor);
 }

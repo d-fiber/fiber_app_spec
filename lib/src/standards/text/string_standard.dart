@@ -69,6 +69,6 @@ final class StringStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('key', key)
-    ..value('arguments', arguments);
+    ..value(name: 'key', value: key)
+    ..value(name: 'arguments', value: arguments);
 }

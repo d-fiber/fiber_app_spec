@@ -108,11 +108,11 @@ final class ImageConstraintsSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('minPixels', minPixels)
-    ..value('sizes', sizes)
-    ..value('isOpaque', isOpaque)
-    ..value('formats', formats)
-    ..value('aspectRatio', aspectRatio)
-    ..value('safeAreaShape', safeAreaShape)
-    ..value('safeAreaFraction', safeAreaFraction);
+    ..value(name: 'minPixels', value: minPixels)
+    ..value(name: 'sizes', value: sizes)
+    ..value(name: 'isOpaque', value: isOpaque)
+    ..value(name: 'formats', value: formats)
+    ..value(name: 'aspectRatio', value: aspectRatio)
+    ..value(name: 'safeAreaShape', value: safeAreaShape)
+    ..value(name: 'safeAreaFraction', value: safeAreaFraction);
 }

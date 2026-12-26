@@ -150,16 +150,16 @@ final class WidgetSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('kind', kind)
-    ..value('rawWidget', rawWidget)
-    ..value('style', style)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('families', families)
-    ..value('slots', slots)
-    ..value('content', content)
-    ..value('parameters', parameters)
-    ..value('states', states)
-    ..value('variants', variants);
+    ..value(name: 'name', value: name)
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'rawWidget', value: rawWidget)
+    ..value(name: 'style', value: style)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'families', value: families)
+    ..value(name: 'slots', value: slots)
+    ..value(name: 'content', value: content)
+    ..value(name: 'parameters', value: parameters)
+    ..value(name: 'states', value: states)
+    ..value(name: 'variants', value: variants);
 }

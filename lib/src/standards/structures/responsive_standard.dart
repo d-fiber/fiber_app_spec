@@ -71,5 +71,5 @@ final class ResponsiveStandard extends StandardValue {
   List<StandardValue> get children => values.values.toList();
 
   @override
-  void props(ParityProps props) => props.value('values', values);
+  void props(ParityProps props) => props.value(name: 'values', value: values);
 }

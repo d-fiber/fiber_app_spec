@@ -178,9 +178,9 @@ final class FamilyWidget with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('doc', doc)
-    ..value('constructorDoc', constructorDoc)
-    ..value('editableFacets', editableFacets)
-    ..value('defaults', defaults)
-    ..value('variants', variants);
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'constructorDoc', value: constructorDoc)
+    ..value(name: 'editableFacets', value: editableFacets)
+    ..value(name: 'defaults', value: defaults)
+    ..value(name: 'variants', value: variants);
 }

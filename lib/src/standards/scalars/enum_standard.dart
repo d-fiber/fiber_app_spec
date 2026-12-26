@@ -65,6 +65,6 @@ final class EnumStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('type', type)
-    ..value('value', value);
+    ..value(name: 'type', value: type)
+    ..value(name: 'value', value: value);
 }

@@ -139,11 +139,11 @@ final class ColorStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('light', light)
-    ..value('dark', dark)
-    ..value('mediumContrast', mediumContrast)
-    ..value('highContrast', highContrast)
-    ..value('elevated', elevated)
-    ..value('isDynamicAccent', isDynamicAccent)
-    ..value('isDisplayP3', isDisplayP3);
+    ..value(name: 'light', value: light)
+    ..value(name: 'dark', value: dark)
+    ..value(name: 'mediumContrast', value: mediumContrast)
+    ..value(name: 'highContrast', value: highContrast)
+    ..value(name: 'elevated', value: elevated)
+    ..value(name: 'isDynamicAccent', value: isDynamicAccent)
+    ..value(name: 'isDisplayP3', value: isDisplayP3);
 }

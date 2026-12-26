@@ -148,13 +148,13 @@ final class NodeSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('id', id)
-    ..value('widget', widget)
-    ..value('component', component)
-    ..value('variant', variant)
-    ..value('axes', axes)
-    ..value('facets', facets)
-    ..value('content', content)
-    ..value('parameters', parameters)
-    ..value('slots', slots);
+    ..value(name: 'id', value: id)
+    ..value(name: 'widget', value: widget)
+    ..value(name: 'component', value: component)
+    ..value(name: 'variant', value: variant)
+    ..value(name: 'axes', value: axes)
+    ..value(name: 'facets', value: facets)
+    ..value(name: 'content', value: content)
+    ..value(name: 'parameters', value: parameters)
+    ..value(name: 'slots', value: slots);
 }

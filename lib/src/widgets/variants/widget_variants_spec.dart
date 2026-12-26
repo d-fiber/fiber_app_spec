@@ -95,9 +95,9 @@ final class WidgetVariantsSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('source', source)
-    ..value('tokens', tokens)
-    ..value('parameter', parameter)
-    ..value('unnamed', unnamed)
-    ..value('axes', axes);
+    ..value(name: 'source', value: source)
+    ..value(name: 'tokens', value: tokens)
+    ..value(name: 'parameter', value: parameter)
+    ..value(name: 'unnamed', value: unnamed)
+    ..value(name: 'axes', value: axes);
 }

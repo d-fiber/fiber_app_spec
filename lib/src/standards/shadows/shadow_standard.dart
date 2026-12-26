@@ -77,9 +77,9 @@ final class ShadowStandard with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('x', x)
-    ..value('y', y)
-    ..value('blur', blur)
-    ..value('spread', spread);
+    ..value(name: 'color', value: color)
+    ..value(name: 'x', value: x)
+    ..value(name: 'y', value: y)
+    ..value(name: 'blur', value: blur)
+    ..value(name: 'spread', value: spread);
 }
