@@ -41,7 +41,7 @@ part 'type_parser.dart';
 /// itself:
 ///
 /// ```dart
-/// final type = TypeSpec.parse('States<Fill>?');
+/// final type = TypeSpec.parse(source: 'States<Fill>?');
 /// type.isNullable; // true
 /// type.isPerState; // true
 /// type.names; // ['States', 'Fill']

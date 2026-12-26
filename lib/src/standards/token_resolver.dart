@@ -34,7 +34,7 @@
 /// description:
 ///
 /// ```dart
-/// const background = TokenStandard('colors.background.primary');
+/// const background = TokenStandard(path: 'colors.background.primary');
 /// background.dartSource(tokens: Spec.current.tokenClassOf); // 'const BackgroundColors().primary'
 /// ```
 typedef TokenResolver = String? Function(String path);

@@ -151,8 +151,8 @@ sealed class StandardValue with Parity {
   /// [isThemeStatic] to read each token through the parts `Theme` holds, as a generated widget does:
   ///
   /// ```dart
-  /// const TokenStandard('spacing.small').dartSource(tokens: Spec.current.tokenClassOf); // 'const Spacing().small'
-  /// const TokenStandard('spacing.small').dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'Theme.spacing.small'
+  /// const TokenStandard(path: 'spacing.small').dartSource(tokens: Spec.current.tokenClassOf); // 'const Spacing().small'
+  /// const TokenStandard(path: 'spacing.small').dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'Theme.spacing.small'
   /// ```
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false});
 
