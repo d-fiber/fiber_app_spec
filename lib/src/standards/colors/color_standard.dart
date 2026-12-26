@@ -76,8 +76,8 @@ final class ColorStandard extends StandardValue {
   factory ColorStandard._modes(JsonReader json) {
     ColorStandard? mode(String key) => json.has(key) ? ColorStandard._modes(json.object(key)) : null;
     return ColorStandard(
-      light: _argb(json, 'light'),
-      dark: _argb(json, 'dark'),
+      light: _argb(json: json, key: 'light'),
+      dark: _argb(json: json, key: 'dark'),
       mediumContrast: mode('mediumContrast'),
       highContrast: mode('highContrast'),
       elevated: mode('elevated'),
@@ -86,7 +86,7 @@ final class ColorStandard extends StandardValue {
     );
   }
 
-  static int _argb(JsonReader json, String key) {
+  static int _argb({required JsonReader json, required String key}) {
     final text = json.string(key);
     final value = RegExp(r'^0x[0-9A-F]{8}$').hasMatch(text) ? int.parse(text.substring(2), radix: 16) : null;
     return value ??
@@ -139,11 +139,11 @@ final class ColorStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('light', light)
-    ..value('dark', dark)
-    ..value('mediumContrast', mediumContrast)
-    ..value('highContrast', highContrast)
-    ..value('elevated', elevated)
-    ..value('isDynamicAccent', isDynamicAccent)
-    ..value('isDisplayP3', isDisplayP3);
+    ..value(name: 'light', value: light)
+    ..value(name: 'dark', value: dark)
+    ..value(name: 'mediumContrast', value: mediumContrast)
+    ..value(name: 'highContrast', value: highContrast)
+    ..value(name: 'elevated', value: elevated)
+    ..value(name: 'isDynamicAccent', value: isDynamicAccent)
+    ..value(name: 'isDisplayP3', value: isDisplayP3);
 }

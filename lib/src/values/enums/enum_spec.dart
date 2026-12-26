@@ -63,15 +63,15 @@ final class EnumSpec with Parity {
   factory EnumSpec.read(JsonReader json) => EnumSpec(
     name: json.string('name'),
     origin: json.has('origin')
-        ? json.optionalEnum('origin', EnumOrigin.values) ?? EnumOrigin.external
+        ? json.optionalEnum(key: 'origin', values: EnumOrigin.values) ?? EnumOrigin.external
         : throw json.missing('origin'),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
-    values: json.objects('values', EnumValueSpec.read),
+    values: json.objects(key: 'values', read: EnumValueSpec.read),
   );
 
   /// The names of the values, in the order of the enum.
-  List<String> get valueNames => <String>[for (final value in values) value.name];
+  List<String> get valueNames => values.map((value) => value.name).toList();
 
   /// The enum as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
@@ -79,14 +79,14 @@ final class EnumSpec with Parity {
     'origin': origin.name,
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
-    'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
+    'values': values.map((value) => value.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('origin', origin)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('values', values);
+    ..value(name: 'name', value: name)
+    ..value(name: 'origin', value: origin)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'values', value: values);
 }

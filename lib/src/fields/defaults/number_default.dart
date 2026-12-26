@@ -38,11 +38,11 @@ final class NumberDefault extends SpecDefault {
   const NumberDefault(this.value);
 
   @override
-  String dartSource({required String typeName}) => '$value';
+  String dartSource(String typeName) => '$value';
 
   @override
   Object toJson() => value;
 
   @override
-  void props(ParityProps props) => props.value('value', value);
+  void props(ParityProps props) => props.value(name: 'value', value: value);
 }

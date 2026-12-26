@@ -41,7 +41,7 @@ part 'type_parser.dart';
 /// itself:
 ///
 /// ```dart
-/// final type = TypeSpec.parse('States<Fill>?');
+/// final type = TypeSpec.parse(source: 'States<Fill>?');
 /// type.isNullable; // true
 /// type.isPerState; // true
 /// type.names; // ['States', 'Fill']
@@ -53,7 +53,8 @@ sealed class TypeSpec with Parity {
   /// The type written as [source], such as `List<Edge>?` or `VoidCallback?`.
   ///
   /// Throws a [SpecFormatException] with [SpecErrorCode.invalidType] at [path] when [source] is not a type.
-  factory TypeSpec.parse(String source, {String path = r'$'}) => _TypeParser(source, path)._parse();
+  factory TypeSpec.parse({required String source, String path = r'$'}) =>
+      _TypeParser(source: source, path: path)._parse();
 
   /// Whether the type accepts null, written with a trailing `?`.
   bool get isNullable;

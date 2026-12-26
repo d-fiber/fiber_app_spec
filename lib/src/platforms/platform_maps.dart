@@ -33,18 +33,25 @@ import 'package:meta/meta.dart';
 
 /// Reads the object at [key] of [json] keyed by platform, skipping a platform this version does not know.
 @internal
-Map<HostPlatform, T> readPlatformMap<T>(JsonReader json, String key, T Function(JsonReader json, String key) read) {
+Map<HostPlatform, T> readPlatformMap<T>({
+  required JsonReader json,
+  required String key,
+  required T Function(JsonReader json, String key) read,
+}) {
   final map = json.optionalObject(key);
   if (map == null) return <HostPlatform, T>{};
   return <HostPlatform, T>{
     for (final name in map.keys)
-      if (JsonReader.enumNamed(name, HostPlatform.values) case final platform?) platform: read(map, name),
+      if (JsonReader.enumNamed(name: name, values: HostPlatform.values) case final platform?) platform: read(map, name),
   };
 }
 
 /// [map] as JSON, keyed by the names of the platforms, in their order.
 @internal
-Map<String, Object?> platformMapJson<T>(Map<HostPlatform, T> map, Object? Function(T value) write) => <String, Object?>{
+Map<String, Object?> platformMapJson<T>({
+  required Map<HostPlatform, T> map,
+  required Object? Function(T value) write,
+}) => <String, Object?>{
   for (final platform in HostPlatform.values)
     if (map.containsKey(platform)) platform.name: write(map[platform] as T),
 };

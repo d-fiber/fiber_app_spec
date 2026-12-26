@@ -38,11 +38,11 @@ final class EnumDefault extends SpecDefault {
   const EnumDefault(this.value);
 
   @override
-  String dartSource({required String typeName}) => '$typeName.$value';
+  String dartSource(String typeName) => '$typeName.$value';
 
   @override
   Object toJson() => value;
 
   @override
-  void props(ParityProps props) => props.value('value', value);
+  void props(ParityProps props) => props.value(name: 'value', value: value);
 }

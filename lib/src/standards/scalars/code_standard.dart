@@ -49,5 +49,5 @@ final class CodeStandard extends StandardValue {
   Object toJson() => <String, Object?>{'code': code};
 
   @override
-  void props(ParityProps props) => props.value('code', code);
+  void props(ParityProps props) => props.value(name: 'code', value: code);
 }

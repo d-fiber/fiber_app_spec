@@ -39,11 +39,11 @@ final class TokenStandard extends StandardValue {
   final StandardValue? alpha;
 
   /// The token at [path].
-  const TokenStandard(this.path, {this.alpha});
+  const TokenStandard({required this.path, this.alpha});
 
   factory TokenStandard._read(JsonReader json) => TokenStandard(
-    json.string('token'),
-    alpha: json.has('alpha') ? StandardValue.read(json.raw('alpha'), path: json.pathOf('alpha')) : null,
+    path: json.string('token'),
+    alpha: json.has('alpha') ? StandardValue.read(json: json.raw('alpha'), path: json.pathOf('alpha')) : null,
   );
 
   @override
@@ -70,6 +70,6 @@ final class TokenStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('path', path)
-    ..value('alpha', alpha);
+    ..value(name: 'path', value: path)
+    ..value(name: 'alpha', value: alpha);
 }

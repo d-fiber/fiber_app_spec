@@ -47,7 +47,7 @@ final class ResponsiveStandard extends StandardValue {
     if (!responsive.has('compact')) throw responsive.missing('compact');
     return ResponsiveStandard(<String, StandardValue>{
       for (final key in sizeClasses)
-        if (responsive.has(key)) key: StandardValue.read(responsive.raw(key), path: responsive.pathOf(key)),
+        if (responsive.has(key)) key: StandardValue.read(json: responsive.raw(key), path: responsive.pathOf(key)),
     });
   }
 
@@ -61,7 +61,7 @@ final class ResponsiveStandard extends StandardValue {
       for (final MapEntry(:key, :value) in values.entries)
         '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
-    return '${StandardValue._const(this, isInConstant: isInConstant)}Responsive(${arguments.join(', ')})';
+    return '${StandardValue._const(value: this, isInConstant: isInConstant)}Responsive(${arguments.join(', ')})';
   }
 
   @override
@@ -71,5 +71,5 @@ final class ResponsiveStandard extends StandardValue {
   List<StandardValue> get children => values.values.toList();
 
   @override
-  void props(ParityProps props) => props.value('values', values);
+  void props(ParityProps props) => props.value(name: 'values', value: values);
 }

@@ -35,7 +35,7 @@ final class _TypeParser {
   final String _path;
   int _index = 0;
 
-  _TypeParser(this._source, this._path);
+  _TypeParser({required this._source, required this._path});
 
   TypeSpec _parse() {
     final type = _type();
@@ -76,7 +76,7 @@ final class _TypeParser {
       if (!_peek('>')) throw _error('expected ">"');
       _index++;
     }
-    return NamedTypeSpec(name, arguments: arguments, isNullable: _question());
+    return NamedTypeSpec(name: name, arguments: arguments, isNullable: _question());
   }
 
   String _parameters() {
@@ -86,9 +86,7 @@ final class _TypeParser {
     while (_index < _source.length) {
       final char = _source[_index];
       if (char == '(') depth++;
-      if (char == ')' && --depth == 0) {
-        return _source.substring(start, _index++).trim();
-      }
+      if (char == ')' && --depth == 0) return _source.substring(start, _index++).trim();
       _index++;
     }
     throw _error('expected ")"');

@@ -59,7 +59,7 @@ final class PartSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('style', style)
-    ..value('doc', doc);
+    ..value(name: 'name', value: name)
+    ..value(name: 'style', value: style)
+    ..value(name: 'doc', value: doc);
 }

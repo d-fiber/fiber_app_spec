@@ -137,14 +137,14 @@ final class Spec with Parity {
     return Spec(
       fiberApp: reader.string('fiberApp'),
       states: StatesSpec.read(reader.object('states')),
-      facets: reader.objects('facets', FacetSpec.read),
-      styles: reader.objects('styles', StyleSpec.read),
-      widgets: reader.objects('widgets', WidgetSpec.read),
-      components: reader.objects('components', ComponentSpec.read),
-      themeParts: reader.objects('themeParts', ThemePartSpec.read),
-      values: reader.objects('values', ValueSpec.read),
-      enums: reader.objects('enums', EnumSpec.read),
-      platforms: <PlatformSpec>[...reader.objects('platforms', PlatformSpec.read).nonNulls],
+      facets: reader.objects(key: 'facets', read: FacetSpec.read),
+      styles: reader.objects(key: 'styles', read: StyleSpec.read),
+      widgets: reader.objects(key: 'widgets', read: WidgetSpec.read),
+      components: reader.objects(key: 'components', read: ComponentSpec.read),
+      themeParts: reader.objects(key: 'themeParts', read: ThemePartSpec.read),
+      values: reader.objects(key: 'values', read: ValueSpec.read),
+      enums: reader.objects(key: 'enums', read: EnumSpec.read),
+      platforms: <PlatformSpec>[...reader.objects(key: 'platforms', read: PlatformSpec.read).nonNulls],
       app: switch (reader.optionalObject('app')) {
         final JsonReader app => AppSpec.read(app),
         null => const AppSpec(),
@@ -214,7 +214,7 @@ final class Spec with Parity {
 
   /// The class the app writes that holds the token of the theme at [path], such as `ShadowColors` for
   /// `colors.shadow.primary`, or null when no part holds it; a [TokenResolver] for [StandardValue.dartSource].
-  String? tokenClassOf(String path) => tokenClassIn(themeParts, path);
+  String? tokenClassOf(String path) => tokenClassIn(parts: themeParts, path: path);
 
   /// The value named [name], such as `StrokeSide`, or null when there is none.
   ValueSpec? valueNamed(String name) => values.where((value) => value.name == name).firstOrNull;
@@ -228,7 +228,7 @@ final class Spec with Parity {
   ];
 
   /// The facets [widget] takes that are written for [family], such as no `pointer` on mobile.
-  List<FacetSpec> facetsFor(WidgetSpec widget, PlatformFamily family) => <FacetSpec>[
+  List<FacetSpec> facetsFor({required WidgetSpec widget, required PlatformFamily family}) => <FacetSpec>[
     for (final facet in facetsOf(widget))
       if (facet.isWrittenFor(family) && widget.families.contains(family)) facet,
   ];
@@ -237,16 +237,15 @@ final class Spec with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     'formatVersion': formatVersion,
     'fiberApp': fiberApp,
-    if (platforms.isNotEmpty) 'platforms': <Map<String, Object?>>[for (final platform in platforms) platform.toJson()],
+    if (platforms.isNotEmpty) 'platforms': platforms.map((platform) => platform.toJson()).toList(),
     'states': states.toJson(),
-    'facets': <Map<String, Object?>>[for (final facet in facets) facet.toJson()],
-    'styles': <Map<String, Object?>>[for (final style in styles) style.toJson()],
-    'widgets': <Map<String, Object?>>[for (final widget in widgets) widget.toJson()],
-    if (components.isNotEmpty)
-      'components': <Map<String, Object?>>[for (final component in components) component.toJson()],
-    'themeParts': <Map<String, Object?>>[for (final part in themeParts) part.toJson()],
-    'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
-    'enums': <Map<String, Object?>>[for (final value in enums) value.toJson()],
+    'facets': facets.map((facet) => facet.toJson()).toList(),
+    'styles': styles.map((style) => style.toJson()).toList(),
+    'widgets': widgets.map((widget) => widget.toJson()).toList(),
+    if (components.isNotEmpty) 'components': components.map((component) => component.toJson()).toList(),
+    'themeParts': themeParts.map((part) => part.toJson()).toList(),
+    'values': values.map((value) => value.toJson()).toList(),
+    'enums': enums.map((value) => value.toJson()).toList(),
     if (!app.isEmpty) 'app': app.toJson(),
   };
 
@@ -255,15 +254,15 @@ final class Spec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fiberApp', fiberApp)
-    ..value('states', states)
-    ..value('facets', facets)
-    ..value('styles', styles)
-    ..value('widgets', widgets)
-    ..value('components', components)
-    ..value('platforms', platforms)
-    ..value('app', app)
-    ..value('themeParts', themeParts)
-    ..value('values', values)
-    ..value('enums', enums);
+    ..value(name: 'fiberApp', value: fiberApp)
+    ..value(name: 'states', value: states)
+    ..value(name: 'facets', value: facets)
+    ..value(name: 'styles', value: styles)
+    ..value(name: 'widgets', value: widgets)
+    ..value(name: 'components', value: components)
+    ..value(name: 'platforms', value: platforms)
+    ..value(name: 'app', value: app)
+    ..value(name: 'themeParts', value: themeParts)
+    ..value(name: 'values', value: values)
+    ..value(name: 'enums', value: enums);
 }

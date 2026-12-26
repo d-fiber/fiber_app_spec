@@ -34,16 +34,18 @@ import 'package:test/test.dart';
 import '../../support/catalogue_family_fixture.dart';
 import '../../support/catalogue_fixture.dart';
 
-FamilyCatalogue _read(Map<String, Object?> json, [void Function(Map<String, Object?> json)? change]) {
+FamilyCatalogue _read({required Map<String, Object?> json, void Function(Map<String, Object?> json)? change}) {
   change?.call(json);
   return FamilyCatalogue.fromJson(json);
 }
 
-FamilyCatalogue _mobile([void Function(Map<String, Object?> json)? change]) => _read(mobileJson(), change);
+FamilyCatalogue _mobile([void Function(Map<String, Object?> json)? change]) =>
+    _read(json: mobileJson(), change: change);
 
-FamilyCatalogue _desktop([void Function(Map<String, Object?> json)? change]) => _read(desktopJson(), change);
+FamilyCatalogue _desktop([void Function(Map<String, Object?> json)? change]) =>
+    _read(json: desktopJson(), change: change);
 
-FamilyCatalogue _web([void Function(Map<String, Object?> json)? change]) => _read(webJson(), change);
+FamilyCatalogue _web([void Function(Map<String, Object?> json)? change]) => _read(json: webJson(), change: change);
 
 SpecErrorCode? _errorOf(void Function(Map<String, Object?> json) change) {
   try {
@@ -54,14 +56,13 @@ SpecErrorCode? _errorOf(void Function(Map<String, Object?> json) change) {
   }
 }
 
-List<String> _codes(List<SpecProblem> problems) => <String>[
-  for (final problem in problems) '${problem.code.name} ${problem.path}',
-];
+List<String> _codes(List<SpecProblem> problems) =>
+    problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
 String _source(ObjectStandard? values) => values!.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true);
 
-Map<String, Object?> _variant(Map<String, Object?> json, String widget, String variant) =>
-    catalogueAt(json, <String>['widgets', widget, 'variants', variant]);
+Map<String, Object?> _variant({required Map<String, Object?> json, required String widget, required String variant}) =>
+    catalogueAt(json: json, keys: <String>['widgets', widget, 'variants', variant]);
 
 Map<String, Object?> _fields(Map<String, Object?> object) =>
     (object['object']! as Map<String, Object?>)['fields']! as Map<String, Object?>;
@@ -76,7 +77,7 @@ const FamilyCatalogue _plainMobile = FamilyCatalogue(
     'Text': FamilyWidget(
       defaults: ObjectStandard(
         type: 'RawText',
-        fields: <String, StandardValue>{'color': TokenStandard('colors.text.primary')},
+        fields: <String, StandardValue>{'color': TokenStandard(path: 'colors.text.primary')},
       ),
       variants: <String, FamilyVariant>{
         'title': FamilyVariant(
@@ -113,7 +114,7 @@ void main() {
       final button = mobile.widgets['Button']!;
       expect(button.doc, 'The buttons of the app.');
       expect(button.facetNames, <String>['spacing', 'background', 'motion']);
-      expect(button.editableFacets[1], const EditableFacet('background', group: 'Fill'));
+      expect(button.editableFacets[1], const EditableFacet(name: 'background', group: 'Fill'));
       expect(button.variants.keys, <String>['primary', 'secondary']);
       expect(button.variants['secondary']!.extendsVariant, 'primary');
       expect(button.variants['primary']!.values!.type, 'ButtonStyle');
@@ -122,13 +123,14 @@ void main() {
 
     test('writes back the JSON it read, on each family', () {
       // Arrange
-      final texts = <String>[
-        for (final json in <Map<String, Object?>>[mobileJson(), desktopJson(), webJson()])
-          '${const JsonEncoder.withIndent('  ').convert(json)}\n',
-      ];
+      final texts = <Map<String, Object?>>[
+        mobileJson(),
+        desktopJson(),
+        webJson(),
+      ].map((json) => '${const JsonEncoder.withIndent('  ').convert(json)}\n').toList();
 
       // Act
-      final written = <String>[for (final text in texts) FamilyCatalogue.parse(text).toJsonText()];
+      final written = texts.map((text) => FamilyCatalogue.parse(text).toJsonText()).toList();
 
       // Assert
       expect(written, texts);
@@ -143,17 +145,18 @@ void main() {
         (json) => json.remove('platforms'),
         (json) => json['platforms'] = <Object?>['ios', 'android'],
         (json) => json['platforms'] = <Object?>['android', 'ios', 'macos'],
-        (json) => catalogueAt(json, <String>['widgets', 'Button'])['facets'] = <String, Object?>{},
-        (json) => catalogueAt(json, <String>['widgets', 'Button'])['facets'] = <Object?>[<String, Object?>{}],
-        (json) => _variant(json, 'Button', 'primary')['all'] = 1,
-        (json) => _variant(json, 'Button', 'primary')['object'] = 1,
-        (json) => catalogueAt(json, <String>['widgets', 'Text'])['defaults'] = <String, Object?>{
-          'all': catalogueObject('RawText', <String, Object?>{}),
+        (json) => catalogueAt(json: json, keys: <String>['widgets', 'Button'])['facets'] = <String, Object?>{},
+        (json) =>
+            catalogueAt(json: json, keys: <String>['widgets', 'Button'])['facets'] = <Object?>[<String, Object?>{}],
+        (json) => _variant(json: json, widget: 'Button', variant: 'primary')['all'] = 1,
+        (json) => _variant(json: json, widget: 'Button', variant: 'primary')['object'] = 1,
+        (json) => catalogueAt(json: json, keys: <String>['widgets', 'Text'])['defaults'] = <String, Object?>{
+          'all': catalogueObject(type: 'RawText', fields: <String, Object?>{}),
         },
       ];
 
       // Act
-      final codes = <SpecErrorCode?>[for (final change in changes) _errorOf(change)];
+      final codes = changes.map(_errorOf).toList();
 
       // Assert
       expect(codes, <SpecErrorCode>[
@@ -174,8 +177,8 @@ void main() {
     test('reads a variant with only its doc and the variant it extends as one without values', () {
       // Arrange
       final json = mobileJson();
-      _variant(json, 'Button', 'secondary').remove('object');
-      _variant(json, 'Button', 'secondary').remove('doc');
+      _variant(json: json, widget: 'Button', variant: 'secondary').remove('object');
+      _variant(json: json, widget: 'Button', variant: 'secondary').remove('doc');
 
       // Act
       final secondary = FamilyCatalogue.fromJson(json).widgets['Button']!.variants['secondary']!;
@@ -231,8 +234,8 @@ void main() {
       expect(
         spacing.fields['gap'],
         const PlatformMapStandard(<String, StandardValue>{
-          'android': TokenStandard('spacing.small'),
-          'ios': TokenStandard('spacing.medium'),
+          'android': TokenStandard(path: 'spacing.small'),
+          'ios': TokenStandard(path: 'spacing.medium'),
         }),
       );
       expect(values.fields.keys, <String>['background', 'spacing', 'motion']);
@@ -266,7 +269,9 @@ void main() {
 
     test('gives nothing for a variant that comes back to itself', () {
       // Arrange
-      final button = _mobile((json) => _variant(json, 'Button', 'primary')['extends'] = 'secondary').widgets['Button']!;
+      final button = _mobile(
+        (json) => _variant(json: json, widget: 'Button', variant: 'primary')['extends'] = 'secondary',
+      ).widgets['Button']!;
 
       // Act
       final values = button.valuesOf('secondary');
@@ -295,7 +300,7 @@ void main() {
         ios.widgets['Text']!.defaults,
         const ObjectStandard(
           type: 'RawText',
-          fields: <String, StandardValue>{'color': TokenStandard('colors.text.primary')},
+          fields: <String, StandardValue>{'color': TokenStandard(path: 'colors.text.primary')},
         ),
       );
       expect(ios.widgets['Button']!.facetNames, <String>['spacing', 'background', 'motion']);
@@ -324,7 +329,7 @@ void main() {
       final web = _web();
 
       // Act
-      final platforms = <PlatformCatalogue>[for (final platform in desktop.platforms) desktop.resolvedFor(platform)];
+      final platforms = desktop.platforms.map(desktop.resolvedFor).toList();
       final chromium = web.resolvedFor(HostPlatform.chromium);
 
       // Assert
@@ -348,7 +353,8 @@ void main() {
     test('fails on a value that gives nothing for the platform', () {
       // Arrange
       final mobile = _mobile(
-        (json) => catalogueAt(json, <String>['theme', 'spacing'])['small'] = <String, Object?>{'android': 8},
+        (json) =>
+            catalogueAt(json: json, keys: <String>['theme', 'spacing'])['small'] = <String, Object?>{'android': 8},
       );
 
       // Act
@@ -369,19 +375,19 @@ void main() {
 
       // Assert
       expect(json['platforms'], <String>['android', 'ios']);
-      expect(catalogueAt(json, <String>['theme', 'spacing'])['small'], onMobile(8));
-      final text = catalogueAt(json, <String>['widgets', 'Text']);
+      expect(catalogueAt(json: json, keys: <String>['theme', 'spacing'])['small'], onMobile(8));
+      final text = catalogueAt(json: json, keys: <String>['widgets', 'Text']);
       expect(
         _fields(text['defaults']! as Map<String, Object?>)['color'],
         onMobile(catalogueToken('colors.text.primary')),
       );
-      expect(_fields(_variant(json, 'Text', 'title'))['shadows'], <String, Object?>{
+      expect(_fields(_variant(json: json, widget: 'Text', variant: 'title'))['shadows'], <String, Object?>{
         'list': <String, Object?>{
           'type': 'Shadow',
           'items': <Object?>[onMobile(2)],
         },
       });
-      expect(_variant(json, 'Text', 'title')['doc'], 'A title.');
+      expect(_variant(json: json, widget: 'Text', variant: 'title')['doc'], 'A title.');
     });
 
     test('gives a catalogue that fits the format, reads back and resolves to the plain values on each platform', () {
@@ -429,7 +435,7 @@ void main() {
 
       // Assert
       expect(json['platforms'], <String>['macos', 'windows', 'linux']);
-      expect(catalogueAt(json, <String>['theme', 'spacing'])['small'], onDesktop(8));
+      expect(catalogueAt(json: json, keys: <String>['theme', 'spacing'])['small'], onDesktop(8));
     });
   });
 
@@ -439,7 +445,7 @@ void main() {
       final files = <FamilyCatalogue>[_mobile(), _desktop(), _web()];
 
       // Act
-      final problems = <List<SpecProblem>>[for (final file in files) file.problemsAgainst(Spec.current)];
+      final problems = files.map((file) => file.problemsAgainst(Spec.current)).toList();
 
       // Assert
       expect(problems, <List<SpecProblem>>[<SpecProblem>[], <SpecProblem>[], <SpecProblem>[]]);
@@ -448,25 +454,24 @@ void main() {
     test('finds each value not written once per platform of mobile', () {
       // Arrange
       final mobile = _mobile((json) {
-        final spacing = catalogueAt(json, <String>['theme', 'spacing']);
+        final spacing = catalogueAt(json: json, keys: <String>['theme', 'spacing']);
         spacing['none'] = <String, Object?>{'android': 0};
         spacing['tiny'] = <String, Object?>{'all': 2, 'android': 2, 'ios': 2};
         spacing['extraSmall'] = <String, Object?>{...onMobile(4), 'macos': 4};
         spacing['small'] = 8;
         spacing['medium'] = <String, Object?>{'all': 12};
-        final primary = _fields(_variant(json, 'Button', 'primary'));
+        final primary = _fields(_variant(json: json, widget: 'Button', variant: 'primary'));
         primary['spacing'] = onMobile(
-          catalogueObject('SpacingFacet', <String, Object?>{'gap': catalogueToken('spacing.small')}),
+          catalogueObject(type: 'SpacingFacet', fields: <String, Object?>{'gap': catalogueToken('spacing.small')}),
         );
         final motion = _fields(primary['motion']! as Map<String, Object?>);
         _fields(motion['effects']! as Map<String, Object?>)['duration'] = onMobile(<String, Object?>{
           'list': <String, Object?>{'type': 'Duration', 'items': <Object?>[]},
         });
-        _fields(_variant(json, 'Button', 'secondary'))['background'] = familyFill(<String, Object?>{
-          'token': 'colors.action.onPrimary',
-          'alpha': onMobile(0.5),
-        });
-        final text = catalogueAt(json, <String>['widgets', 'Text', 'defaults']);
+        _fields(_variant(json: json, widget: 'Button', variant: 'secondary'))['background'] = familyFill(
+          <String, Object?>{'token': 'colors.action.onPrimary', 'alpha': onMobile(0.5)},
+        );
+        final text = catalogueAt(json: json, keys: <String>['widgets', 'Text', 'defaults']);
         _fields(text)['color'] = onMobile(onMobile(catalogueToken('colors.text.primary')));
       });
 
@@ -501,11 +506,10 @@ void main() {
         json['theme'] = <String, Object?>{
           'spacing': <String, Object?>{...familySpacing((value) => value), 'small': onMobile(8)},
         };
-        _fields(_variant(json, 'Button', 'primary'))['background'] = familyFill(<String, Object?>{
-          'token': 'colors.action.primary',
-          'alpha': onMobile(0.5),
-        });
-        _fields(_variant(json, 'Button', 'primary'))['effects'] = <String, Object?>{
+        _fields(_variant(json: json, widget: 'Button', variant: 'primary'))['background'] = familyFill(
+          <String, Object?>{'token': 'colors.action.primary', 'alpha': onMobile(0.5)},
+        );
+        _fields(_variant(json: json, widget: 'Button', variant: 'primary'))['effects'] = <String, Object?>{
           'list': <String, Object?>{
             'type': 'FeedbackEffect',
             'items': <Object?>[1, onMobile(2)],
@@ -513,7 +517,8 @@ void main() {
         };
       });
       final desktop = _desktop((json) {
-        final background = _fields(_variant(json, 'Button', 'primary'))['background']! as Map<String, Object?>;
+        final background =
+            _fields(_variant(json: json, widget: 'Button', variant: 'primary'))['background']! as Map<String, Object?>;
         final fill = _fields(_fields(background)['fill']! as Map<String, Object?>);
         final positional = (fill['normal']! as Map<String, Object?>)['object']! as Map<String, Object?>;
         positional['positional'] = <Object?>[
@@ -544,31 +549,41 @@ void main() {
     test('finds each value that does not fit', () {
       // Arrange
       final mobile = _mobile((json) {
-        final spacing = catalogueAt(json, <String>['theme', 'spacing']);
+        final spacing = catalogueAt(json: json, keys: <String>['theme', 'spacing']);
         spacing
           ..remove('massive')
           ..['enormous'] = onMobile(64)
           ..['icon.unknown'] = onMobile(1);
-        catalogueAt(json, <String>['theme'])['buttons'] = <String, Object?>{};
-        catalogueAt(json, <String>['theme'])['paddings'] = <String, Object?>{};
-        final variants = catalogueAt(json, <String>['widgets', 'Button', 'variants']);
+        catalogueAt(json: json, keys: <String>['theme'])['buttons'] = <String, Object?>{};
+        catalogueAt(json: json, keys: <String>['theme'])['paddings'] = <String, Object?>{};
+        final variants = catalogueAt(json: json, keys: <String>['widgets', 'Button', 'variants']);
         variants['tertiary'] = <String, Object?>{
           'extends': 'quaternary',
           ...catalogueButton(<String, Object?>{
-            'motion': catalogueObject('MotionFacet', <String, Object?>{
-              'effects': catalogueObject('MotionSpec', <String, Object?>{
-                'duration': onMobile(<String, Object?>{'milliseconds': 200}),
-                'curve': onMobile(<String, Object?>{'code': 'Cubic(0.2, 0, 0, 1)'}),
-              }, constructor: 'timing'),
-            }),
-            'spacing': catalogueObject('SpacingFacet', <String, Object?>{
-              'gap': onMobile(<String, Object?>{'code': 'const Spacing().small'}),
-              'width': onMobile(catalogueToken('spacing.unknown')),
-            }),
+            'motion': catalogueObject(
+              type: 'MotionFacet',
+              fields: <String, Object?>{
+                'effects': catalogueObject(
+                  type: 'MotionSpec',
+                  fields: <String, Object?>{
+                    'duration': onMobile(<String, Object?>{'milliseconds': 200}),
+                    'curve': onMobile(<String, Object?>{'code': 'Cubic(0.2, 0, 0, 1)'}),
+                  },
+                  constructor: 'timing',
+                ),
+              },
+            ),
+            'spacing': catalogueObject(
+              type: 'SpacingFacet',
+              fields: <String, Object?>{
+                'gap': onMobile(<String, Object?>{'code': 'const Spacing().small'}),
+                'width': onMobile(catalogueToken('spacing.unknown')),
+              },
+            ),
           }),
         };
-        variants['quinary'] = catalogueObject('SurfaceStyle', <String, Object?>{});
-        final widgets = catalogueAt(json, <String>['widgets']);
+        variants['quinary'] = catalogueObject(type: 'SurfaceStyle', fields: <String, Object?>{});
+        final widgets = catalogueAt(json: json, keys: <String>['widgets']);
         widgets['Gap'] = <String, Object?>{
           'variants': <String, Object?>{'small': <String, Object?>{}},
         };
@@ -604,11 +619,14 @@ void main() {
     test('finds a read of the theme in code that names no token, such as a size the theme lacks', () {
       // Arrange
       final mobile = _mobile((json) {
-        final variants = catalogueAt(json, <String>['widgets', 'Button', 'variants']);
+        final variants = catalogueAt(json: json, keys: <String>['widgets', 'Button', 'variants']);
         variants['tertiary'] = catalogueButton(<String, Object?>{
-          'spacing': catalogueObject('SpacingFacet', <String, Object?>{
-            'gap': onMobile(<String, Object?>{'code': 'Theme.spacing.standard'}),
-          }),
+          'spacing': catalogueObject(
+            type: 'SpacingFacet',
+            fields: <String, Object?>{
+              'gap': onMobile(<String, Object?>{'code': 'Theme.spacing.standard'}),
+            },
+          ),
         });
       });
 
@@ -622,15 +640,17 @@ void main() {
     test('finds each facet a widget cannot list, and each value on a facet it does not list', () {
       // Arrange
       final mobile = _mobile((json) {
-        catalogueAt(json, <String>['widgets', 'Button'])['facets'] = <Object?>[
-          familyFacet('spacing'),
-          familyFacet('spacing'),
-          familyFacet('gaps'),
-          familyFacet('pointer'),
-          familyFacet('thumb.shape'),
+        catalogueAt(json: json, keys: <String>['widgets', 'Button'])['facets'] = <Object?>[
+          familyFacet(name: 'spacing'),
+          familyFacet(name: 'spacing'),
+          familyFacet(name: 'gaps'),
+          familyFacet(name: 'pointer'),
+          familyFacet(name: 'thumb.shape'),
         ];
-        catalogueAt(json, <String>['widgets', 'Switch'])['facets'] = <Object?>[familyFacet('track.shape')];
-        catalogueAt(json, <String>['widgets', 'Text'])['facets'] = <Object?>[familyFacet('colour')];
+        catalogueAt(json: json, keys: <String>['widgets', 'Switch'])['facets'] = <Object?>[
+          familyFacet(name: 'track.shape'),
+        ];
+        catalogueAt(json: json, keys: <String>['widgets', 'Text'])['facets'] = <Object?>[familyFacet(name: 'colour')];
       });
 
       // Act
@@ -656,7 +676,7 @@ void main() {
 
     test('takes a widget without facets as one the user cannot edit', () {
       // Arrange
-      final web = _web((json) => catalogueAt(json, <String>['widgets', 'Button']).remove('facets'));
+      final web = _web((json) => catalogueAt(json: json, keys: <String>['widgets', 'Button']).remove('facets'));
 
       // Act
       final problems = web.problemsAgainst(Spec.current);
@@ -699,7 +719,7 @@ void main() {
       final spec = Spec.fromJson(json);
       final web = _web((json) => json['theme'] = <String, Object?>{'spacing': familySpacing((value) => value)});
       final mobile = _mobile(
-        (json) => catalogueAt(json, <String>['theme'])['colors'] = <String, Object?>{
+        (json) => catalogueAt(json: json, keys: <String>['theme'])['colors'] = <String, Object?>{
           'action.primary': onMobile(catalogueToken('colors.action.onPrimary')),
         },
       );
@@ -722,18 +742,25 @@ void main() {
     test('finds variants that extend each other and a curve written by hand', () {
       // Arrange
       final mobile = _mobile((json) {
-        final variants = catalogueAt(json, <String>['widgets', 'Button', 'variants']);
+        final variants = catalogueAt(json: json, keys: <String>['widgets', 'Button', 'variants']);
         variants['tertiary'] = <String, Object?>{'extends': 'quaternary'};
         variants['quaternary'] = <String, Object?>{
           'extends': 'tertiary',
           ...catalogueButton(<String, Object?>{
-            'motion': catalogueObject('MotionFacet', <String, Object?>{
-              'effects': catalogueObject('MotionSpec', <String, Object?>{
-                'curve': onMobile(<String, Object?>{
-                  'cubic': <Object?>[0.2, 0, 0, 1],
-                }),
-              }, constructor: 'timing'),
-            }),
+            'motion': catalogueObject(
+              type: 'MotionFacet',
+              fields: <String, Object?>{
+                'effects': catalogueObject(
+                  type: 'MotionSpec',
+                  fields: <String, Object?>{
+                    'curve': onMobile(<String, Object?>{
+                      'cubic': <Object?>[0.2, 0, 0, 1],
+                    }),
+                  },
+                  constructor: 'timing',
+                ),
+              },
+            ),
           }),
         };
       });

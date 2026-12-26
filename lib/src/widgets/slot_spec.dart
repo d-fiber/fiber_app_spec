@@ -85,9 +85,9 @@ final class SlotSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('isRequired', isRequired)
-    ..value('isMultiple', isMultiple)
-    ..value('accepts', accepts);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'isRequired', value: isRequired)
+    ..value(name: 'isMultiple', value: isMultiple)
+    ..value(name: 'accepts', value: accepts);
 }

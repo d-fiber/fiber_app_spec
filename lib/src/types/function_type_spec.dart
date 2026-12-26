@@ -36,7 +36,6 @@ final class FunctionTypeSpec extends TypeSpec {
 
   /// The parameters between the parentheses, as written, such as `bool value`.
   final String parameters;
-
   @override
   final bool isNullable;
 
@@ -54,7 +53,7 @@ final class FunctionTypeSpec extends TypeSpec {
 
   @override
   void props(ParityProps props) => props
-    ..value('returnType', returnType)
-    ..value('parameters', parameters)
-    ..value('isNullable', isNullable);
+    ..value(name: 'returnType', value: returnType)
+    ..value(name: 'parameters', value: parameters)
+    ..value(name: 'isNullable', value: isNullable);
 }

@@ -53,5 +53,5 @@ final class IconStandard extends StandardValue {
   Object toJson() => <String, Object?>{'icon': name};
 
   @override
-  void props(ParityProps props) => props.value('name', name);
+  void props(ParityProps props) => props.value(name: 'name', value: name);
 }

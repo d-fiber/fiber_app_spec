@@ -45,9 +45,9 @@ final class CheckContext {
   const CheckContext({required this.index, required this.sink});
 
   /// Collects a problem of [code] at [path].
-  void add(SpecProblemCode code, {required String path, required String message}) =>
-      sink.add(code, path: path, message: message);
+  void add({required SpecProblemCode code, required String path, required String message}) =>
+      sink.add(code: code, path: path, message: message);
 
   /// Collects a [SpecProblemCode.duplicateName] at [path] for each name of [names] written a second time.
-  void unique(Iterable<String> names, {required String path}) => sink.unique(names, path: path);
+  void unique({required Iterable<String> names, required String path}) => sink.unique(names: names, path: path);
 }

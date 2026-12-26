@@ -66,7 +66,7 @@ final class VariantSpec with Parity {
     name: json.string('name'),
     constructor: json.optionalString('constructor'),
     doc: json.optionalString('doc') ?? '',
-    fields: json.objects('fields', FieldSpec.read),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
     rendering: switch (json.optionalObject('rendering')) {
       final JsonReader rendering => RenderingSpec.read(rendering),
       null => null,
@@ -81,15 +81,15 @@ final class VariantSpec with Parity {
     'name': name,
     if (constructor case final value?) 'constructor': value,
     if (doc.isNotEmpty) 'doc': doc,
-    'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    'fields': fields.map((field) => field.toJson()).toList(),
     if (rendering case final value?) 'rendering': value.toJson(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('constructor', constructor)
-    ..value('doc', doc)
-    ..value('fields', fields)
-    ..value('rendering', rendering);
+    ..value(name: 'name', value: name)
+    ..value(name: 'constructor', value: constructor)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'fields', value: fields)
+    ..value(name: 'rendering', value: rendering);
 }

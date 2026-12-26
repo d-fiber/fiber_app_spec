@@ -39,20 +39,29 @@ final class WidgetValuesRule extends CatalogueRule {
   @override
   void check(CatalogueContext context) {
     for (final MapEntry(key: name, value: widget) in context.widgets.entries) {
-      _widget(widget, context: context, path: 'widgets[$name]', name: name);
+      _widget(widget: widget, context: context, path: 'widgets[$name]', name: name);
     }
   }
 
-  void _widget(FamilyWidget widget, {required CatalogueContext context, required String path, required String name}) {
+  void _widget({
+    required FamilyWidget widget,
+    required CatalogueContext context,
+    required String path,
+    required String name,
+  }) {
     final spec = context.spec.widgetNamed(name);
     if (spec == null || !spec.isGenerated) {
-      context.add(SpecProblemCode.unknownWidget, path: path, message: 'names a widget fiber_app does not generate.');
+      context.add(
+        code: SpecProblemCode.unknownWidget,
+        path: path,
+        message: 'names a widget fiber_app does not generate.',
+      );
       return;
     }
-    EditableFacetsChecker(context).check(widget.editableFacets, path: path, widget: spec);
+    EditableFacetsChecker(context).check(facets: widget.editableFacets, path: path, widget: spec);
     if (widget.defaults case final defaults?) {
       _values(
-        defaults,
+        values: defaults,
         context: context,
         path: '$path.defaults',
         widget: spec,
@@ -60,29 +69,30 @@ final class WidgetValuesRule extends CatalogueRule {
         facets: widget.editableFacets,
       );
     }
-    _variants(widget, context: context, path: path, name: name, spec: spec);
+    _variants(widget: widget, context: context, path: path, name: name, spec: spec);
   }
 
-  void _variants(
-    FamilyWidget widget, {
+  void _variants({
+    required FamilyWidget widget,
     required CatalogueContext context,
     required String path,
     required String name,
     required WidgetSpec spec,
   }) {
-    final source = spec.variants?.source ?? VariantSource.catalogue;
-    if (widget.variants.isNotEmpty && source != VariantSource.catalogue) {
+    final variants = spec.variants;
+    final isFromCatalogue = variants == null || variants is CatalogueVariantsSpec;
+    if (widget.variants.isNotEmpty && !isFromCatalogue) {
       context.add(
-        SpecProblemCode.unknownVariant,
+        code: SpecProblemCode.unknownVariant,
         path: '$path.variants',
-        message: 'gives variants to a widget that takes them from ${source.name}.',
+        message: 'gives variants to a widget that takes them from ${variants.sourceName}.',
       );
       return;
     }
-    if (spec.variants?.unnamed case final unnamed? when source == VariantSource.catalogue) {
+    if (variants?.unnamed case final unnamed? when isFromCatalogue) {
       if (!widget.variants.containsKey(unnamed)) {
         context.add(
-          SpecProblemCode.unknownVariant,
+          code: SpecProblemCode.unknownVariant,
           path: '$path.variants',
           message: 'has no "$unnamed", the variant of the unnamed constructor.',
         );
@@ -93,13 +103,13 @@ final class WidgetValuesRule extends CatalogueRule {
       if (variant.extendsVariant case final parent?) {
         if (!widget.variants.containsKey(parent)) {
           context.add(
-            SpecProblemCode.unknownVariant,
+            code: SpecProblemCode.unknownVariant,
             path: '$variantPath.extends',
             message: 'names a variant $name does not have, "$parent".',
           );
         } else if (widget.isCircular(variantName)) {
           context.add(
-            SpecProblemCode.unknownVariant,
+            code: SpecProblemCode.unknownVariant,
             path: '$variantPath.extends',
             message: 'comes back to $variantName.',
           );
@@ -107,7 +117,7 @@ final class WidgetValuesRule extends CatalogueRule {
       }
       if (variant.values case final values?) {
         _values(
-          values,
+          values: values,
           context: context,
           path: variantPath,
           widget: spec,
@@ -118,8 +128,8 @@ final class WidgetValuesRule extends CatalogueRule {
     }
   }
 
-  void _values(
-    ObjectStandard values, {
+  void _values({
+    required ObjectStandard values,
     required CatalogueContext context,
     required String path,
     required WidgetSpec widget,
@@ -129,15 +139,15 @@ final class WidgetValuesRule extends CatalogueRule {
     final family = context.family;
     if (!widget.families.contains(family)) {
       context.add(
-        SpecProblemCode.familyOutsideOwner,
+        code: SpecProblemCode.familyOutsideOwner,
         path: path,
         message: 'names ${family.name}, which ${widget.name} is not written for.',
       );
       return;
     }
-    EditableFacetsChecker(context).listed(values, path: path, widget: widget, facets: facets);
+    EditableFacetsChecker(context).listed(object: values, path: path, widget: widget, facets: facets);
     CatalogueValueChecker(context)
-      ..platformMaps(values, path: path)
-      ..object(values, path: path, type: type);
+      ..platformMaps(value: values, path: path)
+      ..object(object: values, path: path, type: type);
   }
 }

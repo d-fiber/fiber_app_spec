@@ -56,18 +56,18 @@ final class EditableFacet with Parity {
   final String? group;
 
   /// The editable facet [name].
-  const EditableFacet(this.name, {this.group});
+  const EditableFacet({required this.name, this.group});
 
   /// Reads an editable facet from the JSON of a catalogue.
   @internal
   factory EditableFacet.read(JsonReader json) =>
-      EditableFacet(json.string('name'), group: json.optionalString('group'));
+      EditableFacet(name: json.string('name'), group: json.optionalString('group'));
 
   /// The editable facet as the JSON of a catalogue writes it.
   Map<String, Object?> toJson() => <String, Object?>{'name': name, 'group': ?group};
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('group', group);
+    ..value(name: 'name', value: name)
+    ..value(name: 'group', value: group);
 }

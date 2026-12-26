@@ -29,75 +29,69 @@
 
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/widgets/variants/variant_axis_spec.dart';
-import 'package:fiber_app_spec/src/widgets/variants/variant_source.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// Where the constructors of a generated widget come from: the widget catalogue, the tokens of a part of the theme or
-/// the icons of the family, and the axes they change along.
+part 'sources/catalogue_variants_spec.dart';
+part 'sources/icon_variants_spec.dart';
+part 'sources/token_variants_spec.dart';
+
+/// Where the constructors of a generated widget come from, and the axes they change along.
 ///
-/// The catalogue gives the variants of a styled widget, such as `Button.primary`; the tokens give one constructor
-/// each, which sets the raw widget's [parameter] to the token; the icons do the same with each icon of the family.
-/// The variant named [unnamed] gives the constructor without a name:
+/// The family is closed: [CatalogueVariantsSpec] takes the variants of the widget catalogue, such as
+/// `Button.primary`; [TokenVariantsSpec] gives one constructor per token of a part of the theme, and
+/// [IconVariantsSpec] one per icon of the family. The variant named [unnamed] gives the constructor without a name:
 ///
 /// ```dart
-/// const WidgetVariantsSpec(source: VariantSource.catalogue, unnamed: 'pressable'); // Pressable(...)
-/// const WidgetVariantsSpec(source: VariantSource.tokens, tokens: 'fonts', parameter: 'style'); // Text.body1(...)
+/// const CatalogueVariantsSpec(unnamed: 'pressable'); // Pressable(...)
+/// const TokenVariantsSpec(tokens: 'fonts', parameter: 'style'); // Text.body1(...)
 /// ```
-final class WidgetVariantsSpec with Parity {
-  /// Where the constructors come from.
-  final VariantSource source;
-
-  /// The part or the group of the theme whose tokens are the variants, such as `fonts` or `spacing`, when [source] is
-  /// [VariantSource.tokens].
-  final String? tokens;
-
-  /// The parameter of the raw widget each variant sets, such as `style` for `RawText` or `icon` for `RawIcon`, when
-  /// [source] is [VariantSource.tokens] or [VariantSource.icons].
-  final String? parameter;
-
+sealed class WidgetVariantsSpec with Parity {
   /// The variant that gives the constructor without a name, or null when every variant is named.
   final String? unnamed;
 
   /// The axes the variants change along, such as the size, in their order.
   final List<VariantAxisSpec> axes;
 
-  /// The variants from [source].
-  const WidgetVariantsSpec({
-    this.source = VariantSource.catalogue,
-    this.tokens,
-    this.parameter,
-    this.unnamed,
-    this.axes = const <VariantAxisSpec>[],
-  });
+  /// Variants with an [unnamed] one and [axes].
+  const WidgetVariantsSpec({this.unnamed, this.axes = const <VariantAxisSpec>[]});
 
-  /// Reads the variants from the JSON of a description; without a source, they come from the catalogue.
+  /// Reads the variants from the JSON of a description; without a `source`, they come from the catalogue.
   @internal
-  factory WidgetVariantsSpec.read(JsonReader json) => WidgetVariantsSpec(
-    source: json.optionalEnum('source', VariantSource.values) ?? VariantSource.catalogue,
-    tokens: json.optionalString('tokens'),
-    parameter: json.optionalString('parameter'),
-    unnamed: json.optionalString('unnamed'),
-    axes: json.objects('axes', VariantAxisSpec.read),
-  );
+  factory WidgetVariantsSpec.read(JsonReader json) {
+    final unnamed = json.optionalString('unnamed');
+    final axes = json.objects(key: 'axes', read: VariantAxisSpec.read);
+    return switch (json.optionalString('source')) {
+      'tokens' => TokenVariantsSpec(
+        tokens: json.string('tokens'),
+        parameter: json.string('parameter'),
+        unnamed: unnamed,
+        axes: axes,
+      ),
+      'icons' => IconVariantsSpec(parameter: json.string('parameter'), unnamed: unnamed, axes: axes),
+      _ => CatalogueVariantsSpec(unnamed: unnamed, axes: axes),
+    };
+  }
+
+  /// The source as the JSON of a description writes it, such as `tokens`.
+  String get sourceName;
+
+  /// The keys of the source, written after `source`.
+  Map<String, Object?> get _sourceJson;
 
   /// The constructor a variant named [name] gives: empty for the [unnamed] one, else [name].
   String constructorOf(String name) => name == unnamed ? '' : name;
 
   /// The variants as the JSON of a description writes them.
   Map<String, Object?> toJson() => <String, Object?>{
-    'source': source.name,
-    if (tokens case final value?) 'tokens': value,
-    if (parameter case final value?) 'parameter': value,
+    'source': sourceName,
+    ..._sourceJson,
     if (unnamed case final value?) 'unnamed': value,
-    if (axes.isNotEmpty) 'axes': <Map<String, Object?>>[for (final axis in axes) axis.toJson()],
+    if (axes.isNotEmpty) 'axes': axes.map((axis) => axis.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('source', source)
-    ..value('tokens', tokens)
-    ..value('parameter', parameter)
-    ..value('unnamed', unnamed)
-    ..value('axes', axes);
+    ..value(name: 'unnamed', value: unnamed)
+    ..value(name: 'axes', value: axes);
 }

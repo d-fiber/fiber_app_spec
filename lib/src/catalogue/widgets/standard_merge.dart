@@ -39,7 +39,7 @@ import 'package:meta/meta.dart';
 /// mergeObjects(primary, ObjectStandard(type: 'ButtonStyle', fields: <String, StandardValue>{'background': tint}));
 /// ```
 @internal
-ObjectStandard? mergeObjects(ObjectStandard? base, ObjectStandard? over) {
+ObjectStandard? mergeObjects({required ObjectStandard? base, required ObjectStandard? over}) {
   if (base == null) return over;
   if (over == null) return base;
   if (base.type != over.type || base.constructor != over.constructor) return over;
@@ -48,15 +48,15 @@ ObjectStandard? mergeObjects(ObjectStandard? base, ObjectStandard? over) {
     constructor: over.constructor,
     positional: over.positional.isEmpty ? base.positional : over.positional,
     fields: <String, StandardValue>{
-      for (final MapEntry(:key, :value) in base.fields.entries) key: _mergeField(value, over.fields[key]),
+      for (final MapEntry(:key, :value) in base.fields.entries) key: _mergeField(base: value, over: over.fields[key]),
       for (final MapEntry(:key, :value) in over.fields.entries)
         if (!base.fields.containsKey(key)) key: value,
     },
   );
 }
 
-StandardValue _mergeField(StandardValue base, StandardValue? over) {
+StandardValue _mergeField({required StandardValue base, required StandardValue? over}) {
   if (over == null) return base;
-  if (base is ObjectStandard && over is ObjectStandard) return mergeObjects(base, over)!;
+  if (base is ObjectStandard && over is ObjectStandard) return mergeObjects(base: base, over: over)!;
   return over;
 }

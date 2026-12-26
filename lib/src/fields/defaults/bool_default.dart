@@ -31,18 +31,18 @@ part of 'spec_default.dart';
 
 /// A default of `true` or `false`.
 final class BoolDefault extends SpecDefault {
-  /// The value.
-  final bool value;
+  /// Whether the default is `true`, such as `BoolDefault(true).isTrue`.
+  final bool isTrue;
 
-  /// The default [value].
-  const BoolDefault(this.value);
-
-  @override
-  String dartSource({required String typeName}) => '$value';
+  /// The default `true` when [isTrue], else `false`.
+  const BoolDefault(this.isTrue);
 
   @override
-  Object toJson() => value;
+  String dartSource(String typeName) => '$isTrue';
 
   @override
-  void props(ParityProps props) => props.value('value', value);
+  Object toJson() => isTrue;
+
+  @override
+  void props(ParityProps props) => props.value(name: 'isTrue', value: isTrue);
 }

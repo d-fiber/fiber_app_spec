@@ -102,8 +102,8 @@ final class FamilyCatalogue with Parity {
   factory FamilyCatalogue.fromJson(Object? json) {
     final reader = JsonReader.root(json);
     final version = readCatalogueVersion(reader);
-    final family = familyNamed(reader.string('family'), path: reader.pathOf('family'));
-    readCataloguePlatforms(reader, family);
+    final family = familyNamed(name: reader.string('family'), path: reader.pathOf('family'));
+    readCataloguePlatforms(json: reader, family: family);
     final theme = reader.optionalObject('theme');
     final widgets = reader.optionalObject('widgets');
     return FamilyCatalogue(
@@ -126,7 +126,7 @@ final class FamilyCatalogue with Parity {
   factory FamilyCatalogue.parse(String text) => FamilyCatalogue.fromJson(decodeCatalogue(text));
 
   static Map<String, StandardValue> _values(JsonReader json) => <String, StandardValue>{
-    for (final key in json.keys) key: StandardValue.read(json.raw(key), path: json.pathOf(key)),
+    for (final key in json.keys) key: StandardValue.read(json: json.raw(key), path: json.pathOf(key)),
   };
 
   /// The platforms each value is written for, in their order: those [HostPlatform.keysOf] gives for [family], and
@@ -202,7 +202,7 @@ final class FamilyCatalogue with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     'version': version,
     'family': family.name,
-    'platforms': <String>[for (final platform in platforms) platform.name],
+    'platforms': platforms.map((platform) => platform.name).toList(),
     if (theme.isNotEmpty)
       'theme': <String, Object?>{
         for (final MapEntry(key: name, value: values) in theme.entries)
@@ -217,8 +217,8 @@ final class FamilyCatalogue with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('version', version)
-    ..value('family', family)
-    ..value('theme', theme)
-    ..value('widgets', widgets);
+    ..value(name: 'version', value: version)
+    ..value(name: 'family', value: family)
+    ..value(name: 'theme', value: theme)
+    ..value(name: 'widgets', value: widgets);
 }

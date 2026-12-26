@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/fields/images/safe_area_shape.dart';
+import 'package:fiber_app_spec/src/app/settings/images/safe_area_shape.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
@@ -87,7 +87,7 @@ final class ImageConstraintsSpec with Parity {
       isOpaque: json.flag('isOpaque'),
       formats: json.strings('formats'),
       aspectRatio: json.optionalNumber('aspectRatio'),
-      safeAreaShape: safeArea?.optionalEnum('shape', SafeAreaShape.values),
+      safeAreaShape: safeArea?.optionalEnum(key: 'shape', values: SafeAreaShape.values),
       safeAreaFraction: safeArea?.optionalNumber('fraction'),
     );
   }
@@ -108,11 +108,11 @@ final class ImageConstraintsSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('minPixels', minPixels)
-    ..value('sizes', sizes)
-    ..value('isOpaque', isOpaque)
-    ..value('formats', formats)
-    ..value('aspectRatio', aspectRatio)
-    ..value('safeAreaShape', safeAreaShape)
-    ..value('safeAreaFraction', safeAreaFraction);
+    ..value(name: 'minPixels', value: minPixels)
+    ..value(name: 'sizes', value: sizes)
+    ..value(name: 'isOpaque', value: isOpaque)
+    ..value(name: 'formats', value: formats)
+    ..value(name: 'aspectRatio', value: aspectRatio)
+    ..value(name: 'safeAreaShape', value: safeAreaShape)
+    ..value(name: 'safeAreaFraction', value: safeAreaFraction);
 }

@@ -85,11 +85,11 @@ void main() {
       final window = Spec.current.app.sectionNamed('window')!;
 
       // Act
-      final initialSize = window.fieldNamed('initialSize')!;
+      final initialSize = window.settingNamed('initialSize')!;
 
       // Assert
       expect(window.isReserved, isFalse);
-      expect(initialSize.type.source, 'Size');
+      expect(initialSize.field.type.source, 'Size');
       expect(initialSize.targets.map((id) => Spec.current.app.targetNamed(id)?.platform).toList(), <HostPlatform>[
         HostPlatform.macos,
         HostPlatform.macos,
@@ -104,7 +104,7 @@ void main() {
 
       // Act
       final paths = <String>[
-        for (final id in launch.fieldNamed('background')!.targets)
+        for (final id in launch.settingNamed('background')!.targets)
           if (Spec.current.app.targetNamed(id) case final target? when target.platform == HostPlatform.android)
             target.path,
       ];
@@ -112,7 +112,7 @@ void main() {
       // Assert
       expect(paths, contains("resources/style[@name='LaunchTheme']/item[@name='windowSplashScreenBackground']"));
       expect(paths.where((path) => path.contains("@name='android:windowSplash")), isEmpty);
-      expect(launch.fieldNamed('webIndicator')?.rendering?.status, RenderStatus.planned);
+      expect(launch.settingNamed('webIndicator')?.field.rendering?.status, RenderStatus.planned);
     });
 
     test('draws the entry and the exit of a widget, with RawPresence and RawPresenceList', () {

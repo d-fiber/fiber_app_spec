@@ -42,7 +42,7 @@ part 'string_default.dart';
 ///
 /// ```dart
 /// switch (field.defaultValue) {
-///   BoolDefault(:final value) => print(value),
+///   BoolDefault(:final isTrue) => print(isTrue),
 ///   NumberDefault(:final value) => print(value),
 ///   StringDefault(:final value) => print(value),
 ///   EnumDefault(:final value) => print(value),
@@ -55,7 +55,7 @@ sealed class SpecDefault with Parity {
   const SpecDefault();
 
   /// The value as Dart writes it in a constructor, for a field of type [typeName] when it is an enum.
-  String dartSource({required String typeName});
+  String dartSource(String typeName);
 
   /// The value as the JSON of a description writes it.
   Object toJson();

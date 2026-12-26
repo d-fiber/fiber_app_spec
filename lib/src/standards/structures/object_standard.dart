@@ -71,11 +71,11 @@ final class ObjectStandard extends StandardValue {
       constructor: object.optionalString('constructor'),
       positional: <StandardValue>[
         for (var index = 0; index < positional.length; index++)
-          StandardValue.read(positional[index], path: '${object.pathOf('positional')}[$index]'),
+          StandardValue.read(json: positional[index], path: '${object.pathOf('positional')}[$index]'),
       ],
       fields: <String, StandardValue>{
         if (fields != null)
-          for (final key in fields.keys) key: StandardValue.read(fields.raw(key), path: fields.pathOf(key)),
+          for (final key in fields.keys) key: StandardValue.read(json: fields.raw(key), path: fields.pathOf(key)),
       },
     );
   }
@@ -95,7 +95,7 @@ final class ObjectStandard extends StandardValue {
         '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     final name = constructor == null ? type : '$type.$constructor';
-    return '${StandardValue._const(this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
+    return '${StandardValue._const(value: this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
   }
 
   @override
@@ -103,7 +103,7 @@ final class ObjectStandard extends StandardValue {
     'object': <String, Object?>{
       'type': type,
       if (constructor case final constructor?) 'constructor': constructor,
-      if (positional.isNotEmpty) 'positional': <Object>[for (final value in positional) value.toJson()],
+      if (positional.isNotEmpty) 'positional': positional.map((value) => value.toJson()).toList(),
       if (fields.isNotEmpty)
         'fields': <String, Object?>{for (final MapEntry(:key, :value) in fields.entries) key: value.toJson()},
     },
@@ -119,7 +119,7 @@ final class ObjectStandard extends StandardValue {
   ObjectStandard resolvedFor(HostPlatform platform) => ObjectStandard(
     type: type,
     constructor: constructor,
-    positional: <StandardValue>[for (final value in positional) value.resolvedFor(platform)],
+    positional: positional.map((value) => value.resolvedFor(platform)).toList(),
     fields: <String, StandardValue>{
       for (final MapEntry(:key, :value) in fields.entries) key: value.resolvedFor(platform),
     },
@@ -129,14 +129,14 @@ final class ObjectStandard extends StandardValue {
   ObjectStandard wrappedFor(PlatformFamily family) => ObjectStandard(
     type: type,
     constructor: constructor,
-    positional: <StandardValue>[for (final value in positional) value.wrappedFor(family)],
+    positional: positional.map((value) => value.wrappedFor(family)).toList(),
     fields: <String, StandardValue>{for (final MapEntry(:key, :value) in fields.entries) key: value.wrappedFor(family)},
   );
 
   @override
   void props(ParityProps props) => props
-    ..value('type', type)
-    ..value('constructor', constructor)
-    ..value('positional', positional)
-    ..value('fields', fields);
+    ..value(name: 'type', value: type)
+    ..value(name: 'constructor', value: constructor)
+    ..value(name: 'positional', value: positional)
+    ..value(name: 'fields', value: fields);
 }

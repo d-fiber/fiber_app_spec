@@ -51,5 +51,5 @@ final class AssetStandard extends StandardValue {
   Object toJson() => <String, Object?>{'asset': path};
 
   @override
-  void props(ParityProps props) => props.value('path', path);
+  void props(ParityProps props) => props.value(name: 'path', value: path);
 }

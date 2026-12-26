@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/fields/field_spec.dart';
+import 'package:fiber_app_spec/src/app/settings/setting_spec.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_parity/fiber_parity.dart';
@@ -35,11 +35,11 @@ import 'package:meta/meta.dart';
 
 /// One section of the settings of an app, such as its icon or its launch screen, which an editor shows as a panel.
 ///
-/// Its fields are written like those of a facet, with what applies them and the native targets they are written to.
-/// A section without fields is reserved: its name is kept for a later version.
+/// Each setting holds a field written like those of a facet, with what applies it and the native targets it is
+/// written to. A section without settings is reserved: its name is kept for a later version.
 ///
 /// ```dart
-/// Spec.current.app.sectionNamed('launch')?.fieldNamed('background')?.targets;
+/// Spec.current.app.sectionNamed('launch')?.settingNamed('background')?.targets;
 /// ```
 final class AppSectionSpec with Parity {
   /// The name of the section, such as `launch`.
@@ -51,39 +51,44 @@ final class AppSectionSpec with Parity {
   /// The families of devices the section is written for.
   final List<PlatformFamily> families;
 
-  /// Its settings.
-  final List<FieldSpec> fields;
+  /// Its settings, in their order.
+  final List<SettingSpec> settings;
 
   /// The section [name].
-  const AppSectionSpec({required this.name, required this.families, this.doc = '', this.fields = const <FieldSpec>[]});
+  const AppSectionSpec({
+    required this.name,
+    required this.families,
+    this.doc = '',
+    this.settings = const <SettingSpec>[],
+  });
 
   /// Reads a section from the JSON of a description.
   @internal
   factory AppSectionSpec.read(JsonReader json) => AppSectionSpec(
     name: json.string('name'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
-    fields: json.objects('fields', FieldSpec.read),
+    settings: json.objects(key: 'fields', read: SettingSpec.read),
   );
 
   /// Whether the section only keeps its name for a later version.
-  bool get isReserved => fields.isEmpty;
+  bool get isReserved => settings.isEmpty;
 
-  /// The field named [name], or null when the section has none.
-  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
+  /// The setting named [name], or null when the section has none.
+  SettingSpec? settingNamed(String name) => settings.where((setting) => setting.name == name).firstOrNull;
 
   /// The section as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
-    'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    'fields': settings.map((setting) => setting.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('families', families)
-    ..value('fields', fields);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'families', value: families)
+    ..value(name: 'settings', value: settings);
 }

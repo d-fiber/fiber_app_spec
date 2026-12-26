@@ -50,5 +50,5 @@ final class BindStandard extends StandardValue {
   Object toJson() => <String, Object?>{'bind': path};
 
   @override
-  void props(ParityProps props) => props.value('path', path);
+  void props(ParityProps props) => props.value(name: 'path', value: path);
 }

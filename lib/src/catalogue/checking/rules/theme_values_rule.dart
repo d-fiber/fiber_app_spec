@@ -39,25 +39,25 @@ final class ThemeValuesRule extends CatalogueRule {
   @override
   void check(CatalogueContext context) {
     for (final MapEntry(key: name, value: values) in context.theme.entries) {
-      _part(values, context: context, path: 'theme[$name]', name: name);
+      _part(values: values, context: context, path: 'theme[$name]', name: name);
     }
   }
 
-  void _part(
-    Map<String, StandardValue> values, {
+  void _part({
+    required Map<String, StandardValue> values,
     required CatalogueContext context,
     required String path,
     required String name,
   }) {
     final part = context.spec.themePartNamed(name);
     if (part == null) {
-      context.add(SpecProblemCode.unknownThemePart, path: path, message: 'names a part the theme does not have.');
+      context.add(code: SpecProblemCode.unknownThemePart, path: path, message: 'names a part the theme does not have.');
       return;
     }
     final family = context.family;
     if (!part.families.contains(family)) {
       context.add(
-        SpecProblemCode.familyOutsideOwner,
+        code: SpecProblemCode.familyOutsideOwner,
         path: path,
         message: 'names ${family.name}, which $name is not written for.',
       );
@@ -67,17 +67,21 @@ final class ThemeValuesRule extends CatalogueRule {
     final checker = CatalogueValueChecker(context);
     for (final MapEntry(key: key, value: value) in values.entries) {
       if (!fields.containsKey(key)) {
-        context.add(SpecProblemCode.unknownMember, path: '$path[$key]', message: 'names a token $name does not have.');
+        context.add(
+          code: SpecProblemCode.unknownMember,
+          path: '$path[$key]',
+          message: 'names a token $name does not have.',
+        );
         continue;
       }
       checker
-        ..platformMaps(value, path: '$path[$key]')
-        ..standard(value, path: '$path[$key]');
+        ..platformMaps(value: value, path: '$path[$key]')
+        ..standard(value: value, path: '$path[$key]');
     }
     for (final MapEntry(key: key, value: field) in fields.entries) {
       final isWritten = field.families?.contains(family) ?? true;
       if (isWritten && !values.containsKey(key)) {
-        context.add(SpecProblemCode.missingValue, path: path, message: 'gives no value to $name.$key.');
+        context.add(code: SpecProblemCode.missingValue, path: path, message: 'gives no value to $name.$key.');
       }
     }
   }

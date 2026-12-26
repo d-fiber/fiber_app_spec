@@ -50,5 +50,5 @@ final class UnknownStandard extends StandardValue {
   Object toJson() => json;
 
   @override
-  void props(ParityProps props) => props.value('json', json);
+  void props(ParityProps props) => props.value(name: 'json', value: json);
 }

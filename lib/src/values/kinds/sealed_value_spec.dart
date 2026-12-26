@@ -27,17 +27,41 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// What kind of type a value of a description is, which says how a tool builds one.
-enum ValueKind {
-  /// A class of fiber_app built by its constructor from its fields, such as `StrokeSide`.
-  data,
+part of '../value_spec.dart';
 
-  /// A sealed family of fiber_app whose value is one of its variants, such as `Fill` and `Fill.color`.
-  sealed,
+/// A sealed family of fiber_app whose value is one of its [variants], such as `Fill` and `Fill.color`.
+///
+/// ```dart
+/// final fill = Spec.current.valueNamed('Fill')! as SealedValueSpec;
+/// fill.variantNamed('ColorFill')!.constructor; // 'color'
+/// ```
+final class SealedValueSpec extends ValueSpec {
+  /// The variants of the family.
+  final List<VariantSpec> variants;
 
-  /// A base class of fiber_app the app extends with its own class, such as `ShapePath`; an editor leaves it to code.
-  extended,
+  /// The family [name] of [variants].
+  const SealedValueSpec({
+    required super.name,
+    super.typeParameters,
+    super.doc,
+    super.file,
+    this.variants = const <VariantSpec>[],
+  });
 
-  /// A type of Flutter or Dart that fiber_app takes as it is, such as `Color` or `EdgeInsetsGeometry`.
-  external,
+  /// The variant named [name], or null when the family has none.
+  VariantSpec? variantNamed(String name) => variants.where((variant) => variant.name == name).firstOrNull;
+
+  @override
+  String get kindName => 'sealed';
+
+  @override
+  Map<String, Object?> get _kindJson => <String, Object?>{
+    if (variants.isNotEmpty) 'variants': variants.map((variant) => variant.toJson()).toList(),
+  };
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props.value(name: 'variants', value: variants);
+  }
 }

@@ -63,8 +63,16 @@ const ThemePartSpec _colors = ThemePartSpec(
       baseClass: 'BaseActionColors',
       isRequired: true,
       fields: <FieldSpec>[
-        FieldSpec(name: 'primary', type: NamedTypeSpec('Color'), isRequired: true),
-        FieldSpec(name: 'tint', type: NamedTypeSpec('Color'), isRequired: true),
+        FieldSpec(
+          name: 'primary',
+          type: NamedTypeSpec(name: 'Color'),
+          isRequired: true,
+        ),
+        FieldSpec(
+          name: 'tint',
+          type: NamedTypeSpec(name: 'Color'),
+          isRequired: true,
+        ),
       ],
     ),
   ],
@@ -109,9 +117,8 @@ void main() {
       expect(pressable.kind, WidgetKind.themed);
       expect(pressable.doc, 'A surface that answers a tap.');
       expect(pressable.file, 'src/interaction/raw_pressable.dart');
-      expect(pressable.variants, const WidgetVariantsSpec(unnamed: 'pressable'));
-      final fill = spec.valueNamed('Fill')!;
-      expect(fill.kind, ValueKind.sealed);
+      expect(pressable.variants, const CatalogueVariantsSpec(unnamed: 'pressable'));
+      final fill = spec.valueNamed('Fill')! as SealedValueSpec;
       expect(fill.variants.map((variant) => '${variant.name}:${variant.constructor}'), <String>[
         'ColorFill:color',
         'NoFill:none',
@@ -129,10 +136,12 @@ void main() {
         BoolDefault(true),
         CodeDefault('Untyped.x'),
       ]);
-      expect(spec.valueNamed('ShapePath')!.kind, ValueKind.extended);
-      expect(spec.valueNamed('Labels')!.fields.map((field) => field.name), <String>['first']);
+      expect(spec.valueNamed('ShapePath'), isA<ExtendedValueSpec>());
+      expect(spec.valueNamed('Tint'), isA<ExtendedValueSpec>());
+      expect(spec.valueNamed('Tint')!.doc, 'A tint the app gives.');
+      expect((spec.valueNamed('Labels')! as DataValueSpec).fields.map((field) => field.name), <String>['first']);
       expect(spec.valueNamed('States')!.typeParameters, <String>['T']);
-      expect(spec.valueNamed('Color')!.kind, ValueKind.external);
+      expect(spec.valueNamed('Color'), isA<ExternalValueSpec>());
       expect(spec.valueNamed('BorderFacet'), isNull);
       expect(spec.enumNamed('StrokeStyle')!.values.first.doc, 'One line.');
       expect(builder.externalNames, containsAll(<String>['Color', 'MouseCursor', 'Untyped', 'VoidCallback', 'Widget']));
@@ -162,29 +171,31 @@ void main() {
       final described = Spec(
         fiberApp: curated.fiberApp,
         states: curated.states,
-        facets: <FacetSpec>[
-          for (final facet in curated.facets)
-            FacetSpec(
-              name: facet.name,
-              className: facet.className,
-              mixin: facet.mixin,
-              families: facet.families,
-              fields: <FieldSpec>[
-                for (final field in facet.fields)
-                  SpecBuilder.curatedField(
-                    field,
-                    FieldSpec(
-                      name: field.name,
-                      type: field.type,
-                      min: 0,
-                      max: 4,
-                      unit: FieldUnit.logicalPixels,
-                      families: const <PlatformFamily>[PlatformFamily.web],
-                    ),
-                  ),
-              ],
-            ),
-        ],
+        facets: curated.facets
+            .map(
+              (facet) => FacetSpec(
+                name: facet.name,
+                className: facet.className,
+                mixin: facet.mixin,
+                families: facet.families,
+                fields: facet.fields
+                    .map(
+                      (field) => SpecBuilder.curatedField(
+                        field: field,
+                        known: FieldSpec(
+                          name: field.name,
+                          type: field.type,
+                          min: 0,
+                          max: 4,
+                          unit: FieldUnit.logicalPixels,
+                          families: const <PlatformFamily>[PlatformFamily.web],
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+            )
+            .toList(),
         styles: const <StyleSpec>[
           StyleSpec(
             name: 'SurfaceStyle',
@@ -194,7 +205,7 @@ void main() {
         ],
         widgets: SpecBuilder.firstWidgets.take(1).toList(),
         themeParts: const <ThemePartSpec>[_colors],
-        values: const <ValueSpec>[ValueSpec(name: 'Color', kind: ValueKind.external, doc: 'A color.')],
+        values: const <ValueSpec>[ExternalValueSpec(name: 'Color', doc: 'A color.')],
         enums: const <EnumSpec>[EnumSpec(name: 'MouseCursor', origin: EnumOrigin.external, values: <EnumValueSpec>[])],
       );
 
@@ -231,12 +242,25 @@ void main() {
             kind: WidgetKind.themed,
             families: _all,
             slots: <SlotSpec>[SlotSpec(name: 'child', isRequired: true)],
-            content: <FieldSpec>[FieldSpec(name: 'label', type: NamedTypeSpec('String'), isPositional: true)],
-            parameters: <FieldSpec>[
-              FieldSpec(name: 'isEnabled', type: NamedTypeSpec('bool'), defaultValue: BoolDefault(true)),
-              FieldSpec(name: 'mode', type: NamedTypeSpec('StrokeStyle')),
+            content: <FieldSpec>[
+              FieldSpec(
+                name: 'label',
+                type: NamedTypeSpec(name: 'String'),
+                isPositional: true,
+              ),
             ],
-            variants: WidgetVariantsSpec(unnamed: 'pressable'),
+            parameters: <FieldSpec>[
+              FieldSpec(
+                name: 'isEnabled',
+                type: NamedTypeSpec(name: 'bool'),
+                defaultValue: BoolDefault(true),
+              ),
+              FieldSpec(
+                name: 'mode',
+                type: NamedTypeSpec(name: 'StrokeStyle'),
+              ),
+            ],
+            variants: CatalogueVariantsSpec(unnamed: 'pressable'),
           ),
         ],
       );
@@ -250,6 +274,50 @@ void main() {
       expect(pressable.content.single.name, 'label');
       expect(pressable.parameters.map((field) => field.name), <String>['isEnabled', 'mode']);
       expect(builder.faults, contains('The generated widget Pressable takes mode, which RawPressable does not.'));
+    });
+
+    test('checks how a generated widget takes a field against its raw widget', () {
+      // Arrange
+      const curated = Spec(
+        fiberApp: '2.0.0',
+        states: StatesSpec(inLayer: <String>[], layers: <String>[]),
+        widgets: <WidgetSpec>[
+          WidgetSpec(
+            name: 'Pressable',
+            rawWidget: 'RawPressable',
+            kind: WidgetKind.themed,
+            families: _all,
+            slots: <SlotSpec>[SlotSpec(name: 'child', isRequired: true)],
+            content: <FieldSpec>[
+              FieldSpec(
+                name: 'label',
+                type: NamedTypeSpec(name: 'String'),
+              ),
+            ],
+            parameters: <FieldSpec>[
+              FieldSpec(
+                name: 'isEnabled',
+                type: NamedTypeSpec(name: 'bool'),
+                isPositional: true,
+              ),
+            ],
+            variants: CatalogueVariantsSpec(unnamed: 'pressable'),
+          ),
+        ],
+      );
+      final builder = SpecBuilder(fiberApp: root, curated: curated);
+
+      // Act
+      builder.build();
+
+      // Assert
+      expect(
+        builder.faults,
+        containsAll(<String>[
+          'The generated widget Pressable takes label by name, which RawPressable takes by position.',
+          'The generated widget Pressable takes isEnabled by position, which RawPressable takes by name.',
+        ]),
+      );
     });
 
     test('reads the version of fiber_app or says it has none', () {
@@ -286,7 +354,7 @@ void main() {
         ..createSync(recursive: true)
         ..writeAsStringSync('class A {}\n');
       addTearDown(() => empty.deleteSync(recursive: true));
-      final reader = FiberAppReader(SourceIndex.read(empty.path));
+      final reader = FiberAppReader(index: SourceIndex.read(empty.path));
 
       // Act
       final facets = reader.readFacets();
@@ -308,7 +376,7 @@ void main() {
 
     test('finds the getters a class requires and those it gives', () {
       // Arrange
-      final reader = FiberAppReader(SourceIndex.read(root));
+      final reader = FiberAppReader(index: SourceIndex.read(root));
 
       // Act
       final required = reader.requiredGettersOf('BaseActionColors');
@@ -354,9 +422,16 @@ void main() {
             file: border.file,
             fields: <FieldSpec>[
               border.fields[1],
-              FieldSpec(name: 'width', type: TypeSpec.parse('int?'), defaultValue: const NumberDefault(1)),
+              FieldSpec(
+                name: 'width',
+                type: TypeSpec.parse(source: 'int?'),
+                defaultValue: const NumberDefault(1),
+              ),
               border.fields[2],
-              const FieldSpec(name: 'gone', type: NamedTypeSpec('bool')),
+              const FieldSpec(
+                name: 'gone',
+                type: NamedTypeSpec(name: 'bool'),
+              ),
             ],
           ),
           const FacetSpec(
@@ -401,13 +476,24 @@ void main() {
             baseClass: 'BaseColors',
             file: 'lib/src/common/theme/colors.dart',
             families: _all,
-            fields: <FieldSpec>[FieldSpec(name: 'brand', type: NamedTypeSpec('Color'), isRequired: true)],
+            fields: <FieldSpec>[
+              FieldSpec(
+                name: 'brand',
+                type: NamedTypeSpec(name: 'Color'),
+                isRequired: true,
+              ),
+            ],
             groups: <ThemeGroupSpec>[
               ThemeGroupSpec(
                 name: 'action',
                 className: 'ActionColors',
                 baseClass: 'BaseActionColors',
-                fields: <FieldSpec>[FieldSpec(name: 'primary', type: NamedTypeSpec('Color'))],
+                fields: <FieldSpec>[
+                  FieldSpec(
+                    name: 'primary',
+                    type: NamedTypeSpec(name: 'Color'),
+                  ),
+                ],
               ),
               ThemeGroupSpec(
                 name: 'text',
@@ -423,7 +509,10 @@ void main() {
       );
 
       // Act
-      final lines = themeProblems(spec, FiberAppReader(SourceIndex.read(root)));
+      final lines = themeProblems(
+        spec: spec,
+        reader: FiberAppReader(index: SourceIndex.read(root)),
+      );
 
       // Assert
       expect(lines, <String>[

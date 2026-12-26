@@ -39,13 +39,13 @@ final class UniqueNamesRule extends SpecRule {
   void check(CheckContext context) {
     final index = context.index;
     context
-      ..unique(index.facets.map((facet) => facet.name), path: 'facets')
-      ..unique(<String>[
-        for (final value in index.values) value.name,
-        for (final value in index.enums) value.name,
-      ], path: 'types')
-      ..unique(index.styles.map((style) => style.name), path: 'styles')
-      ..unique(index.widgets.map((widget) => widget.name), path: 'widgets')
-      ..unique(index.themeParts.map((part) => part.name), path: 'themeParts');
+      ..unique(names: index.facets.map((facet) => facet.name), path: 'facets')
+      ..unique(
+        names: <String>[for (final value in index.values) value.name, for (final value in index.enums) value.name],
+        path: 'types',
+      )
+      ..unique(names: index.styles.map((style) => style.name), path: 'styles')
+      ..unique(names: index.widgets.map((widget) => widget.name), path: 'widgets')
+      ..unique(names: index.themeParts.map((part) => part.name), path: 'themeParts');
   }
 }

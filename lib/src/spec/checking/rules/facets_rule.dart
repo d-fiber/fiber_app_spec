@@ -39,7 +39,7 @@ final class FacetsRule extends SpecRule {
   void check(CheckContext context) {
     final fields = FieldChecker(context);
     for (final facet in context.index.facets) {
-      fields.check(facet.fields, path: 'facets[${facet.name}]', owner: facet.families);
+      fields.check(fields: facet.fields, path: 'facets[${facet.name}]', owner: facet.families);
     }
   }
 }

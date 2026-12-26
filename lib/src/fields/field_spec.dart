@@ -30,15 +30,9 @@
 import 'package:fiber_app_spec/src/fields/defaults/default_reader.dart';
 import 'package:fiber_app_spec/src/fields/defaults/spec_default.dart';
 import 'package:fiber_app_spec/src/fields/field_unit.dart';
-import 'package:fiber_app_spec/src/fields/images/image_constraints_spec.dart';
 import 'package:fiber_app_spec/src/fields/rendering/rendering_spec.dart';
-import 'package:fiber_app_spec/src/fields/settings/applier.dart';
-import 'package:fiber_app_spec/src/fields/settings/field_scope.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/platforms/availability.dart';
-import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/platforms/platform_family.dart';
-import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
@@ -92,27 +86,6 @@ final class FieldSpec with Parity {
   /// How fiber_app draws the field, or null when it draws it.
   final RenderingSpec? rendering;
 
-  /// How the field works on each platform, for those where it does not fully; a platform left out works fully.
-  final Map<HostPlatform, Availability> availability;
-
-  /// What happens instead on each platform whose availability is a fallback or none.
-  final Map<HostPlatform, String> fallback;
-
-  /// The oldest version of each platform the field works on, such as `31` for Android; below it, the fallback.
-  final Map<HostPlatform, String> minOs;
-
-  /// What applies the field, empty for a field of a facet, which fiber_app draws.
-  final List<Applier> appliedBy;
-
-  /// The native targets the field is written to, by the id of each in `AppSpec.targets`.
-  final List<String> targets;
-
-  /// Where the field holds, or null for a field of a widget, which holds where the widget is.
-  final FieldScope? scope;
-
-  /// What an image the field takes must be, or null when it takes none.
-  final ImageConstraintsSpec? image;
-
   /// A field named [name] of [type].
   const FieldSpec({
     required this.name,
@@ -127,47 +100,26 @@ final class FieldSpec with Parity {
     this.families,
     this.tokens = const <String>[],
     this.rendering,
-    this.availability = const <HostPlatform, Availability>{},
-    this.fallback = const <HostPlatform, String>{},
-    this.minOs = const <HostPlatform, String>{},
-    this.appliedBy = const <Applier>[],
-    this.targets = const <String>[],
-    this.scope,
-    this.image,
   });
 
   /// Reads a field from the JSON of a description.
   @internal
   factory FieldSpec.read(JsonReader json) {
-    final type = TypeSpec.parse(json.string('type'), path: json.pathOf('type'));
+    final type = TypeSpec.parse(source: json.string('type'), path: json.pathOf('type'));
     return FieldSpec(
       name: json.string('name'),
       type: type,
       doc: json.optionalString('doc') ?? '',
       isRequired: json.flag('isRequired'),
       isPositional: json.flag('isPositional'),
-      defaultValue: readDefault(json, type),
+      defaultValue: readDefault(json: json, type: type),
       min: json.optionalNumber('min'),
       max: json.optionalNumber('max'),
-      unit: json.optionalEnum('unit', FieldUnit.values),
-      families: json.optionalEnums('families', PlatformFamily.values),
+      unit: json.optionalEnum(key: 'unit', values: FieldUnit.values),
+      families: json.optionalEnums(key: 'families', values: PlatformFamily.values),
       tokens: json.strings('tokens'),
       rendering: switch (json.optionalObject('rendering')) {
         final JsonReader rendering => RenderingSpec.read(rendering),
-        null => null,
-      },
-      availability: readPlatformMap(
-        json,
-        'availability',
-        (map, key) => map.optionalEnum(key, Availability.values) ?? Availability.none,
-      ),
-      fallback: readPlatformMap(json, 'fallback', (map, key) => map.string(key)),
-      minOs: readPlatformMap(json, 'minOs', (map, key) => map.string(key)),
-      appliedBy: json.optionalEnums('appliedBy', Applier.values) ?? const <Applier>[],
-      targets: json.strings('targets'),
-      scope: json.optionalEnum('scope', FieldScope.values),
-      image: switch (json.optionalObject('image')) {
-        final JsonReader image => ImageConstraintsSpec.read(image),
         null => null,
       },
     );
@@ -190,37 +142,23 @@ final class FieldSpec with Parity {
     if (min case final value?) 'min': value,
     if (max case final value?) 'max': value,
     if (unit case final value?) 'unit': value.name,
-    if (families case final value?) 'families': <String>[for (final family in value) family.name],
+    if (families case final value?) 'families': value.map((family) => family.name).toList(),
     if (tokens.isNotEmpty) 'tokens': tokens,
     if (rendering case final value?) 'rendering': value.toJson(),
-    if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
-    if (fallback.isNotEmpty) 'fallback': platformMapJson(fallback, (value) => value),
-    if (minOs.isNotEmpty) 'minOs': platformMapJson(minOs, (value) => value),
-    if (appliedBy.isNotEmpty) 'appliedBy': <String>[for (final applier in appliedBy) applier.name],
-    if (targets.isNotEmpty) 'targets': targets,
-    if (scope case final value?) 'scope': value.name,
-    if (image case final value?) 'image': value.toJson(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('type', type)
-    ..value('doc', doc)
-    ..value('isRequired', isRequired)
-    ..value('isPositional', isPositional)
-    ..value('defaultValue', defaultValue)
-    ..value('min', min)
-    ..value('max', max)
-    ..value('unit', unit)
-    ..value('families', families)
-    ..value('tokens', tokens)
-    ..value('rendering', rendering)
-    ..value('availability', availability)
-    ..value('fallback', fallback)
-    ..value('minOs', minOs)
-    ..value('appliedBy', appliedBy)
-    ..value('targets', targets)
-    ..value('scope', scope)
-    ..value('image', image);
+    ..value(name: 'name', value: name)
+    ..value(name: 'type', value: type)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'isRequired', value: isRequired)
+    ..value(name: 'isPositional', value: isPositional)
+    ..value(name: 'defaultValue', value: defaultValue)
+    ..value(name: 'min', value: min)
+    ..value(name: 'max', value: max)
+    ..value(name: 'unit', value: unit)
+    ..value(name: 'families', value: families)
+    ..value(name: 'tokens', value: tokens)
+    ..value(name: 'rendering', value: rendering);
 }

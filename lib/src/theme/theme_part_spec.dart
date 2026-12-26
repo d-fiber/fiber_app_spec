@@ -101,15 +101,15 @@ final class ThemePartSpec with Parity {
     className: json.string('className'),
     baseClass: json.string('baseClass'),
     file: json.string('file'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     entryType: switch (json.optionalString('entryType')) {
-      final String type => TypeSpec.parse(type, path: json.pathOf('entryType')),
+      final String type => TypeSpec.parse(source: type, path: json.pathOf('entryType')),
       null => null,
     },
-    unit: json.optionalEnum('unit', FieldUnit.values),
-    fields: json.objects('fields', FieldSpec.read),
-    groups: json.objects('groups', ThemeGroupSpec.read),
+    unit: json.optionalEnum(key: 'unit', values: FieldUnit.values),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
+    groups: json.objects(key: 'groups', read: ThemeGroupSpec.read),
   );
 
   /// The getter named [name], or null when the part has none.
@@ -124,24 +124,24 @@ final class ThemePartSpec with Parity {
     'className': className,
     'baseClass': baseClass,
     'file': file,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
     if (entryType case final value?) 'entryType': value.source,
     if (unit case final value?) 'unit': value.name,
-    if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (groups.isNotEmpty) 'groups': <Map<String, Object?>>[for (final group in groups) group.toJson()],
+    if (fields.isNotEmpty) 'fields': fields.map((field) => field.toJson()).toList(),
+    if (groups.isNotEmpty) 'groups': groups.map((group) => group.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('className', className)
-    ..value('baseClass', baseClass)
-    ..value('file', file)
-    ..value('families', families)
-    ..value('doc', doc)
-    ..value('entryType', entryType)
-    ..value('unit', unit)
-    ..value('fields', fields)
-    ..value('groups', groups);
+    ..value(name: 'name', value: name)
+    ..value(name: 'className', value: className)
+    ..value(name: 'baseClass', value: baseClass)
+    ..value(name: 'file', value: file)
+    ..value(name: 'families', value: families)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'entryType', value: entryType)
+    ..value(name: 'unit', value: unit)
+    ..value(name: 'fields', value: fields)
+    ..value(name: 'groups', value: groups);
 }

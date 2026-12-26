@@ -32,7 +32,7 @@
 /// A facet such as `pointer` is only written for the families that have a mouse:
 ///
 /// ```dart
-/// PlatformFamily.byName('desktop'); // PlatformFamily.desktop
+/// PlatformFamily.values.asNameMap()['desktop']; // PlatformFamily.desktop
 /// ```
 enum PlatformFamily {
   /// Phones and tablets: Android and iOS.
@@ -42,8 +42,5 @@ enum PlatformFamily {
   desktop,
 
   /// Browsers: Chromium, Firefox and Safari.
-  web;
-
-  /// The family named [name], or null when no family has that name.
-  static PlatformFamily? byName(String name) => values.where((family) => family.name == name).firstOrNull;
+  web,
 }

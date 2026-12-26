@@ -78,8 +78,8 @@ final class GradientStandard extends StandardValue {
     }
     return GradientStandard(
       kind: kind,
-      colors: StandardValue._list(gradient, 'colors'),
-      stops: <num>[for (final stop in stops) stop! as num],
+      colors: StandardValue._list(json: gradient, key: 'colors'),
+      stops: stops.map((stop) => stop! as num).toList(),
       fields: StandardValue._map(gradient.optionalObject('fields')),
     );
   }
@@ -97,14 +97,14 @@ final class GradientStandard extends StandardValue {
         '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     final name = '${kind[0].toUpperCase()}${kind.substring(1)}Gradient';
-    return '${StandardValue._const(this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
+    return '${StandardValue._const(value: this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
   }
 
   @override
   Object toJson() => <String, Object?>{
     'gradient': <String, Object?>{
       'kind': kind,
-      'colors': <Object>[for (final color in colors) color.toJson()],
+      'colors': colors.map((color) => color.toJson()).toList(),
       if (stops.isNotEmpty) 'stops': stops,
       if (fields.isNotEmpty) 'fields': StandardValue._mapJson(fields),
     },
@@ -115,8 +115,8 @@ final class GradientStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('kind', kind)
-    ..value('colors', colors)
-    ..value('stops', stops)
-    ..value('fields', fields);
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'colors', value: colors)
+    ..value(name: 'stops', value: stops)
+    ..value(name: 'fields', value: fields);
 }

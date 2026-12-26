@@ -87,11 +87,11 @@ final class ThemeGroupSpec with Parity {
     isRequired: json.flag('isRequired'),
     doc: json.optionalString('doc') ?? '',
     entryType: switch (json.optionalString('entryType')) {
-      final String type => TypeSpec.parse(type, path: json.pathOf('entryType')),
+      final String type => TypeSpec.parse(source: type, path: json.pathOf('entryType')),
       null => null,
     },
-    unit: json.optionalEnum('unit', FieldUnit.values),
-    fields: json.objects('fields', FieldSpec.read),
+    unit: json.optionalEnum(key: 'unit', values: FieldUnit.values),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
   );
 
   /// The getter named [name], or null when the group has none.
@@ -106,17 +106,17 @@ final class ThemeGroupSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (entryType case final value?) 'entryType': value.source,
     if (unit case final value?) 'unit': value.name,
-    'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    'fields': fields.map((field) => field.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('className', className)
-    ..value('baseClass', baseClass)
-    ..value('isRequired', isRequired)
-    ..value('doc', doc)
-    ..value('entryType', entryType)
-    ..value('unit', unit)
-    ..value('fields', fields);
+    ..value(name: 'name', value: name)
+    ..value(name: 'className', value: className)
+    ..value(name: 'baseClass', value: baseClass)
+    ..value(name: 'isRequired', value: isRequired)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'entryType', value: entryType)
+    ..value(name: 'unit', value: unit)
+    ..value(name: 'fields', value: fields);
 }

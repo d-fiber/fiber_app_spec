@@ -39,34 +39,36 @@ import 'package:meta/meta.dart';
 @internal
 final class CatalogueValueChecker {
   static final RegExp _partInstance = RegExp(r'\bconst\s+([A-Z][A-Za-z0-9]*)\s*\(\s*\)');
-
   static final RegExp _literalMotion = RegExp(r'\b(Duration|Cubic|SpringDescription)\s*\(');
-
   final CatalogueContext _context;
 
   /// A checker that collects into [_context].
   const CatalogueValueChecker(this._context);
 
   /// Checks [object], written at [path] where a [type] is expected.
-  void object(ObjectStandard object, {required String path, required String type}) {
+  void object({required ObjectStandard object, required String path, required String type}) {
     if (object.type != type) {
-      _context.add(SpecProblemCode.unknownType, path: path, message: 'builds ${object.type}, where $type is expected.');
+      _context.add(
+        code: SpecProblemCode.unknownType,
+        path: path,
+        message: 'builds ${object.type}, where $type is expected.',
+      );
     }
-    standard(object, path: path);
-    _motion(object, path: path);
+    standard(value: object, path: path);
+    _motion(value: object, path: path);
   }
 
   /// Checks [value], written at [path], as a value of the description, and finds the parts of the theme it builds.
-  void standard(StandardValue value, {required String path}) {
+  void standard({required StandardValue value, required String path}) {
     _context.specChecker
-        .standardProblems(path, value, families: <PlatformFamily>[_context.family])
+        .standardProblems(path: path, standard: value, families: <PlatformFamily>[_context.family])
         .forEach(_context.sink.addProblem);
     for (final code in codesOf(value)) {
       for (final match in _partInstance.allMatches(code)) {
         final className = match.group(1)!;
         if (_isPartClass(className)) {
           _context.add(
-            SpecProblemCode.partInstance,
+            code: SpecProblemCode.partInstance,
             path: path,
             message: 'builds $className in "$code": read the token through Theme.',
           );
@@ -77,48 +79,52 @@ final class CatalogueValueChecker {
 
   /// Finds each value under [path] not written once per platform of the family, around a value that is neither an
   /// object nor a list.
-  void platformMaps(StandardValue value, {required String path}) {
+  void platformMaps({required StandardValue value, required String path}) {
     switch (value) {
       case ObjectStandard(:final positional, :final fields):
         for (var index = 0; index < positional.length; index++) {
-          platformMaps(positional[index], path: '$path.positional[$index]');
+          platformMaps(value: positional[index], path: '$path.positional[$index]');
         }
         for (final MapEntry(:key, :value) in fields.entries) {
-          platformMaps(value, path: '$path.$key');
+          platformMaps(value: value, path: '$path.$key');
         }
       case ListStandard(:final items):
         for (var index = 0; index < items.length; index++) {
-          platformMaps(items[index], path: '$path[$index]');
+          platformMaps(value: items[index], path: '$path[$index]');
         }
       case PlatformMapStandard() when _context.family == PlatformFamily.web:
         _onWeb(path);
       case PlatformMapStandard(:final values):
-        _platformMap(values, path: path);
+        _platformMap(values: values, path: path);
       default:
         if (_context.platforms.isNotEmpty) {
           final names = _context.platforms.map((platform) => platform.name).join(', ');
           _context.add(
-            SpecProblemCode.missingPlatformMap,
+            code: SpecProblemCode.missingPlatformMap,
             path: path,
             message: 'is written once, where ${_context.family.name} takes it for $names.',
           );
         }
-        _nestedMaps(value, path: path);
+        _nestedMaps(value: value, path: path);
     }
   }
 
-  void _platformMap(Map<String, StandardValue> values, {required String path}) {
+  void _platformMap({required Map<String, StandardValue> values, required String path}) {
     final platforms = _context.platforms;
     for (final platform in platforms) {
       if (!values.containsKey(platform.name)) {
-        _context.add(SpecProblemCode.missingPlatform, path: path, message: 'gives no value for ${platform.name}.');
+        _context.add(
+          code: SpecProblemCode.missingPlatform,
+          path: path,
+          message: 'gives no value for ${platform.name}.',
+        );
       }
     }
     for (final MapEntry(:key, :value) in values.entries) {
       final platformPath = '$path.$key';
       if (!platforms.any((platform) => platform.name == key)) {
         _context.add(
-          SpecProblemCode.unknownPlatform,
+          code: SpecProblemCode.unknownPlatform,
           path: platformPath,
           message: 'names "$key", which is not a platform of ${_context.family.name}.',
         );
@@ -126,23 +132,23 @@ final class CatalogueValueChecker {
       }
       if (value is ObjectStandard || value is ListStandard) {
         _context.add(
-          SpecProblemCode.platformMapOnStructure,
+          code: SpecProblemCode.platformMapOnStructure,
           path: platformPath,
           message: 'is an object or a list: write each of its values per platform instead.',
         );
         continue;
       }
-      _nestedMaps(value, path: platformPath);
+      _nestedMaps(value: value, path: platformPath);
     }
   }
 
-  void _nestedMaps(StandardValue value, {required String path}) {
+  void _nestedMaps({required StandardValue value, required String path}) {
     if (value is PlatformMapStandard) {
       if (_context.family == PlatformFamily.web) {
         _onWeb(path);
       } else {
         _context.add(
-          SpecProblemCode.nestedPlatformMap,
+          code: SpecProblemCode.nestedPlatformMap,
           path: path,
           message: 'is written per platform inside a value: write it around it.',
         );
@@ -150,33 +156,33 @@ final class CatalogueValueChecker {
       return;
     }
     for (final child in value.children) {
-      _nestedMaps(child, path: path);
+      _nestedMaps(value: child, path: path);
     }
   }
 
   void _onWeb(String path) => _context.add(
-    SpecProblemCode.platformMapOnWeb,
+    code: SpecProblemCode.platformMapOnWeb,
     path: path,
     message: 'is written per platform, where the web takes one value.',
   );
 
-  void _motion(StandardValue value, {required String path}) {
+  void _motion({required StandardValue value, required String path}) {
     switch (value) {
       case DurationStandard():
         _context.add(
-          SpecProblemCode.literalMotion,
+          code: SpecProblemCode.literalMotion,
           path: path,
           message: 'writes a duration by hand: name a token of durations.',
         );
       case CubicStandard():
         _context.add(
-          SpecProblemCode.literalMotion,
+          code: SpecProblemCode.literalMotion,
           path: path,
           message: 'writes a curve by hand: name a token of easings.',
         );
       case CodeStandard(:final code) when _literalMotion.hasMatch(code):
         _context.add(
-          SpecProblemCode.literalMotion,
+          code: SpecProblemCode.literalMotion,
           path: path,
           message: 'writes a motion by hand in "$code": name a token of the theme.',
         );
@@ -184,7 +190,7 @@ final class CatalogueValueChecker {
         break;
     }
     for (final child in value.children) {
-      _motion(child, path: path);
+      _motion(value: child, path: path);
     }
   }
 

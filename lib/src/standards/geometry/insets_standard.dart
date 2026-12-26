@@ -83,7 +83,7 @@ final class InsetsStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
-    final prefix = StandardValue._const(this, isInConstant: isInConstant);
+    final prefix = StandardValue._const(value: this, isInConstant: isInConstant);
     const number = StandardValue._number;
     if (_isEven) return '${prefix}EdgeInsets.all(${number(left)})';
     final sides = <num>[left, top, right, bottom].map(number).join(', ');
@@ -101,9 +101,9 @@ final class InsetsStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('left', left)
-    ..value('top', top)
-    ..value('right', right)
-    ..value('bottom', bottom)
-    ..value('isDirectional', isDirectional);
+    ..value(name: 'left', value: left)
+    ..value(name: 'top', value: top)
+    ..value(name: 'right', value: right)
+    ..value(name: 'bottom', value: bottom)
+    ..value(name: 'isDirectional', value: isDirectional);
 }

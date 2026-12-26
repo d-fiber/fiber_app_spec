@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "10.0.0",
+  "fiberApp": "11.0.0",
   "platforms": [
     {
       "name": "ios",
@@ -1814,7 +1814,7 @@ const String specJson = r'''
           "doc": "Whether the Escape key closes the widget, such as a menu."
         },
         {
-          "name": "areDescendantsFocusable",
+          "name": "isDescendantFocusable",
           "type": "bool?",
           "doc": "Whether the widgets inside this one can take the focus."
         },
@@ -5036,8 +5036,7 @@ const String specJson = r'''
           "name": "label",
           "type": "String",
           "doc": "The text of the button, which a screen reader reads even when the layout hides it.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         },
         {
           "name": "tooltip",
@@ -5626,8 +5625,7 @@ const String specJson = r'''
           "name": "data",
           "type": "String",
           "doc": "The text to show.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         }
       ],
       "parameters": [
@@ -5741,8 +5739,7 @@ const String specJson = r'''
           "name": "data",
           "type": "String",
           "doc": "The text to show.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         }
       ],
       "parameters": [
@@ -6672,6 +6669,7 @@ const String specJson = r'''
               "type": "BorderRadiusGeometry",
               "doc": "How far each cut reaches along the two sides of its corner.",
               "isRequired": true,
+              "isPositional": true,
               "tokens": [
                 "radii"
               ]
@@ -6762,6 +6760,7 @@ const String specJson = r'''
               "type": "double",
               "doc": "The smallest radius of a corner, kept when the parent is too tight.",
               "isRequired": true,
+              "isPositional": true,
               "min": 0,
               "unit": "logicalPixels",
               "tokens": [
@@ -6828,6 +6827,7 @@ const String specJson = r'''
               "type": "BorderRadiusGeometry",
               "doc": "The radius of the arc of each corner.",
               "isRequired": true,
+              "isPositional": true,
               "tokens": [
                 "radii"
               ]
@@ -6929,7 +6929,8 @@ const String specJson = r'''
               "name": "path",
               "type": "ShapePath",
               "doc": "The outline.",
-              "isRequired": true
+              "isRequired": true,
+              "isPositional": true
             }
           ]
         },
@@ -7004,6 +7005,7 @@ const String specJson = r'''
               "type": "BorderRadiusGeometry",
               "doc": "The radius of each corner; `BorderRadiusDirectional` follows the reading direction.",
               "isRequired": true,
+              "isPositional": true,
               "tokens": [
                 "radii"
               ]
@@ -7391,8 +7393,7 @@ const String specJson = r'''
               "name": "gradient",
               "type": "Gradient",
               "doc": "The gradient: a `LinearGradient`, a `RadialGradient` or a `SweepGradient`.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "space",
@@ -7569,8 +7570,7 @@ const String specJson = r'''
               "name": "shader",
               "type": "ShaderRef",
               "doc": "The shader and its values.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "fallback",
@@ -8088,8 +8088,7 @@ const String specJson = r'''
               "name": "shader",
               "type": "ShaderRef",
               "doc": "The shader and its values.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "fallback",
@@ -8943,7 +8942,8 @@ const String specJson = r'''
           "name": "events",
           "type": "List<HapticEvent>",
           "doc": "The beats, in the order of their time.",
-          "isRequired": true
+          "isRequired": true,
+          "isPositional": true
         }
       ]
     },
@@ -10146,9 +10146,54 @@ const String specJson = r'''
               }
             },
             {
-              "name": "button",
-              "type": "ReadMoreButton?",
-              "doc": "The widget shown instead of the words of [more], `null` for the words."
+              "name": "trigger",
+              "type": "ReadMoreTrigger",
+              "doc": "What opens the text: the words of [more], an icon or a widget of the app.",
+              "default": {
+                "code": "const ReadMoreTrigger.text()"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReadMoreTrigger",
+      "kind": "sealed",
+      "doc": "What a [ReadMore.fade] shows under the text to open it: the words of `more`, an icon, or a widget of the app.",
+      "file": "src/widgets/raw/text/read_more_trigger.dart",
+      "variants": [
+        {
+          "name": "TextReadMoreTrigger",
+          "constructor": "text",
+          "doc": "A [ReadMoreTrigger.text]: the words of `more`.",
+          "fields": []
+        },
+        {
+          "name": "IconReadMoreTrigger",
+          "constructor": "icon",
+          "doc": "A [ReadMoreTrigger.icon]: an icon in place of the words of `more`.",
+          "fields": [
+            {
+              "name": "glyph",
+              "type": "IconGlyph",
+              "doc": "The glyph drawn.",
+              "isRequired": true,
+              "isPositional": true
+            }
+          ]
+        },
+        {
+          "name": "CustomReadMoreTrigger",
+          "constructor": "custom",
+          "doc": "A [ReadMoreTrigger.custom]: a widget of the app.",
+          "fields": [
+            {
+              "name": "builder",
+              "type": "ReadMoreTriggerBuilder",
+              "doc": "Builds the widget, told whether the text is open and how to open or close it.",
+              "isRequired": true,
+              "isPositional": true
             }
           ]
         }
@@ -10158,14 +10203,13 @@ const String specJson = r'''
       "name": "RichTextItem",
       "kind": "data",
       "doc": "One piece of a [RawRichText]: a text, and, when it needs them, its own style, color, icon or action.",
-      "file": "src/widgets/raw/text/raw_rich_text.dart",
+      "file": "src/widgets/raw/text/rich_text_item.dart",
       "fields": [
         {
           "name": "text",
           "type": "String",
           "doc": "The text of the piece.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         },
         {
           "name": "style",
@@ -10703,7 +10747,6 @@ const String specJson = r'''
               "type": "int",
               "doc": "The number of steps, 1 or more.",
               "isRequired": true,
-              "isPositional": true,
               "min": 1,
               "unit": "count"
             },
@@ -10898,8 +10941,7 @@ const String specJson = r'''
           "name": "data",
           "type": "IconData",
           "doc": "The glyph, in its font.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         },
         {
           "name": "scale",
@@ -11110,7 +11152,7 @@ const String specJson = r'''
       "editor": "radius"
     },
     {
-      "name": "ReadMoreButton",
+      "name": "ReadMoreTriggerBuilder",
       "kind": "external"
     },
     {
@@ -14155,7 +14197,7 @@ const String specJson = r'''
       "name": "IconMotion",
       "origin": "fiber",
       "doc": "The ways an icon can move, one per constructor of [IconAnimation].",
-      "file": "src/widgets/raw/icon/icon_animation.dart",
+      "file": "src/widgets/raw/icon/icon_motion.dart",
       "values": [
         {
           "name": "pop",
@@ -14179,7 +14221,7 @@ const String specJson = r'''
       "name": "ReadMoreAlignment",
       "origin": "fiber",
       "doc": "Where the button of a [ReadMore.fade] sits under the text, at the start or at the end of the line as the language reads.",
-      "file": "src/widgets/raw/text/read_more.dart",
+      "file": "src/widgets/raw/text/read_more_alignment.dart",
       "values": [
         {
           "name": "start",
@@ -14199,7 +14241,7 @@ const String specJson = r'''
       "name": "RichTextIconPosition",
       "origin": "fiber",
       "doc": "Which side of its text the icon of a [RichTextItem] sits on.",
-      "file": "src/widgets/raw/text/raw_rich_text.dart",
+      "file": "src/widgets/raw/text/rich_text_icon_position.dart",
       "values": [
         {
           "name": "left",

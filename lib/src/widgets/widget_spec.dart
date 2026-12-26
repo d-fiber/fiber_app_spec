@@ -104,15 +104,15 @@ final class WidgetSpec with Parity {
   @internal
   factory WidgetSpec.read(JsonReader json) => WidgetSpec(
     name: json.string('name'),
-    kind: json.optionalEnum('kind', WidgetKind.values) ?? WidgetKind.raw,
+    kind: json.optionalEnum(key: 'kind', values: WidgetKind.values) ?? WidgetKind.raw,
     rawWidget: json.string('rawWidget'),
     style: json.optionalString('style'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
-    slots: json.objects('slots', SlotSpec.read),
-    content: json.objects('content', FieldSpec.read),
-    parameters: json.objects('parameters', FieldSpec.read),
+    slots: json.objects(key: 'slots', read: SlotSpec.read),
+    content: json.objects(key: 'content', read: FieldSpec.read),
+    parameters: json.objects(key: 'parameters', read: FieldSpec.read),
     states: json.strings('states'),
     variants: switch (json.optionalObject('variants')) {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
@@ -137,29 +137,28 @@ final class WidgetSpec with Parity {
     'kind': kind.name,
     'rawWidget': rawWidget,
     if (style case final value?) 'style': value,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
-    if (slots.isNotEmpty) 'slots': <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
-    if (content.isNotEmpty) 'content': <Map<String, Object?>>[for (final field in content) field.toJson()],
-    if (parameters.isNotEmpty)
-      'parameters': <Map<String, Object?>>[for (final parameter in parameters) parameter.toJson()],
+    if (slots.isNotEmpty) 'slots': slots.map((slot) => slot.toJson()).toList(),
+    if (content.isNotEmpty) 'content': content.map((field) => field.toJson()).toList(),
+    if (parameters.isNotEmpty) 'parameters': parameters.map((parameter) => parameter.toJson()).toList(),
     if (states.isNotEmpty) 'states': states,
     if (variants case final value?) 'variants': value.toJson(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('kind', kind)
-    ..value('rawWidget', rawWidget)
-    ..value('style', style)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('families', families)
-    ..value('slots', slots)
-    ..value('content', content)
-    ..value('parameters', parameters)
-    ..value('states', states)
-    ..value('variants', variants);
+    ..value(name: 'name', value: name)
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'rawWidget', value: rawWidget)
+    ..value(name: 'style', value: style)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'families', value: families)
+    ..value(name: 'slots', value: slots)
+    ..value(name: 'content', value: content)
+    ..value(name: 'parameters', value: parameters)
+    ..value(name: 'states', value: states)
+    ..value(name: 'variants', value: variants);
 }

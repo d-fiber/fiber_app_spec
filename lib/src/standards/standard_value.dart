@@ -84,32 +84,6 @@ part 'tokens/token_standard.dart';
 /// ios.theme['spacing']!['small']!.dartSource(tokens: Spec.current.tokenClassOf); // '8'
 /// ```
 sealed class StandardValue with Parity {
-  /// A value of a subclass.
-  const StandardValue();
-
-  /// Reads the value [json], found at [path] of a description.
-  @internal
-  factory StandardValue.read(Object? json, {required String path}) {
-    switch (json) {
-      case final bool value:
-        return BoolStandard(value);
-      case final num value:
-        return NumberStandard(value);
-      case final Map<String, Object?> map:
-        final reader = JsonReader.at(map, path: path);
-        for (final MapEntry(:key, value: read) in _readers.entries) {
-          if (reader.has(key)) return read(reader);
-        }
-        if (PlatformMapStandard._isPlatformMap(map)) return PlatformMapStandard._read(reader);
-        if (map.isNotEmpty) return UnknownStandard(map);
-    }
-    throw SpecFormatException(
-      code: SpecErrorCode.wrongType,
-      path: path,
-      message: 'expected a number, true or false, or an object with one of ${_readers.keys.join(', ')}.',
-    );
-  }
-
   static final Map<String, StandardValue Function(JsonReader json)> _readers =
       <String, StandardValue Function(JsonReader json)>{
         'enum': EnumStandard._read,
@@ -142,6 +116,32 @@ sealed class StandardValue with Parity {
         'code': CodeStandard._read,
       };
 
+  /// A value of a subclass.
+  const StandardValue();
+
+  /// Reads the value [json], found at [path] of a description.
+  @internal
+  factory StandardValue.read({required Object? json, required String path}) {
+    switch (json) {
+      case final bool isTrue:
+        return BoolStandard(isTrue);
+      case final num value:
+        return NumberStandard(value);
+      case final Map<String, Object?> map:
+        final reader = JsonReader.at(json: map, path: path);
+        for (final MapEntry(:key, value: read) in _readers.entries) {
+          if (reader.has(key)) return read(reader);
+        }
+        if (PlatformMapStandard._isPlatformMap(map)) return PlatformMapStandard._read(reader);
+        if (map.isNotEmpty) return UnknownStandard(map);
+    }
+    throw SpecFormatException(
+      code: SpecErrorCode.wrongType,
+      path: path,
+      message: 'expected a number, true or false, or an object with one of ${_readers.keys.join(', ')}.',
+    );
+  }
+
   /// Whether the value is a constant of Dart, so that `const` can be written before it.
   bool get isConstant;
 
@@ -151,8 +151,8 @@ sealed class StandardValue with Parity {
   /// [isThemeStatic] to read each token through the parts `Theme` holds, as a generated widget does:
   ///
   /// ```dart
-  /// const TokenStandard('spacing.small').dartSource(tokens: Spec.current.tokenClassOf); // 'const Spacing().small'
-  /// const TokenStandard('spacing.small').dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'Theme.spacing.small'
+  /// const TokenStandard(path: 'spacing.small').dartSource(tokens: Spec.current.tokenClassOf); // 'const Spacing().small'
+  /// const TokenStandard(path: 'spacing.small').dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true); // 'Theme.spacing.small'
   /// ```
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false});
 
@@ -204,23 +204,23 @@ sealed class StandardValue with Parity {
     }),
   };
 
-  static String _const(StandardValue value, {required bool isInConstant}) =>
+  static String _const({required StandardValue value, required bool isInConstant}) =>
       value.isConstant && !isInConstant ? 'const ' : '';
 
-  static List<StandardValue> _list(JsonReader json, String key) {
+  static List<StandardValue> _list({required JsonReader json, required String key}) {
     final items = json.raw(key);
     if (items is! List<Object?>) {
       throw SpecFormatException(code: SpecErrorCode.notAList, path: json.pathOf(key), message: 'expected a list.');
     }
     return <StandardValue>[
       for (var index = 0; index < items.length; index++)
-        StandardValue.read(items[index], path: '${json.pathOf(key)}[$index]'),
+        StandardValue.read(json: items[index], path: '${json.pathOf(key)}[$index]'),
     ];
   }
 
   static Map<String, StandardValue> _map(JsonReader? json) => <String, StandardValue>{
     if (json != null)
-      for (final key in json.keys) key: StandardValue.read(json.raw(key), path: json.pathOf(key)),
+      for (final key in json.keys) key: StandardValue.read(json: json.raw(key), path: json.pathOf(key)),
   };
 
   static Map<String, Object?> _mapJson(Map<String, StandardValue> values) => <String, Object?>{

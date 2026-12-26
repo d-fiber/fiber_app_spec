@@ -43,32 +43,30 @@ final class NodeChecker {
   const NodeChecker(this._context);
 
   /// Checks [node] and its children, the root of a tree written at [path].
-  void check(NodeSpec node, {required String path}) {
+  void check({required NodeSpec node, required String path}) {
     final nodePath = node.id.isEmpty ? path : '$path[${node.id}]';
-    _built(node, path: nodePath);
+    _built(node: node, path: nodePath);
     final standards = StandardChecker(_context);
     for (final value in node.values) {
-      standards.check(value, path: nodePath);
+      standards.check(standard: value, path: nodePath);
     }
     for (final MapEntry(:key, value: children) in node.slots.entries) {
       for (var index = 0; index < children.length; index++) {
-        check(children[index], path: '$nodePath.slots[$key][$index]');
+        check(node: children[index], path: '$nodePath.slots[$key][$index]');
       }
     }
   }
 
-  void _built(NodeSpec node, {required String path}) {
-    final name = node.widget ?? node.component;
-    if ((node.widget == null) == (node.component == null)) {
-      _context.add(SpecProblemCode.unknownWidget, path: path, message: 'builds a widget or a component, and only one.');
-    } else if (!_context.index.isBuildable(name!)) {
-      _context.add(SpecProblemCode.unknownWidget, path: path, message: 'builds an unknown widget, "$name".');
+  void _built({required NodeSpec node, required String path}) {
+    final name = node.buildable;
+    if (!_context.index.isBuildable(name)) {
+      _context.add(code: SpecProblemCode.unknownWidget, path: path, message: 'builds an unknown widget, "$name".');
     } else {
-      _members(node, path: path, name: name);
+      _members(node: node, path: path, name: name);
     }
   }
 
-  void _members(NodeSpec node, {required String path, required String name}) {
+  void _members({required NodeSpec node, required String path, required String name}) {
     final index = _context.index;
     final widget = index.widgetNamed(name);
     final component = index.componentNamed(name);
@@ -85,17 +83,29 @@ final class NodeChecker {
     ];
     for (final key in node.slots.keys) {
       if (!slots.any((slot) => slot.name == key)) {
-        _context.add(SpecProblemCode.unknownMember, path: path, message: 'fills "$key", which $name does not have.');
+        _context.add(
+          code: SpecProblemCode.unknownMember,
+          path: path,
+          message: 'fills "$key", which $name does not have.',
+        );
       }
     }
     for (final key in <String>[...node.content.keys, ...node.parameters.keys]) {
       if (!fields.any((field) => field.name == key)) {
-        _context.add(SpecProblemCode.unknownMember, path: path, message: 'sets "$key", which $name does not have.');
+        _context.add(
+          code: SpecProblemCode.unknownMember,
+          path: path,
+          message: 'sets "$key", which $name does not have.',
+        );
       }
     }
     for (final key in node.facets.keys) {
       if (!facets.contains(key)) {
-        _context.add(SpecProblemCode.unknownFacet, path: path, message: 'sets "$key", which $name does not take.');
+        _context.add(
+          code: SpecProblemCode.unknownFacet,
+          path: path,
+          message: 'sets "$key", which $name does not take.',
+        );
       }
     }
   }

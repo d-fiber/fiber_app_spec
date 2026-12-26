@@ -56,7 +56,6 @@ final class FamilyVariant with Parity {
 
   /// The style of the variant, or of the raw widget for a widget without a style, or null when it gives no value.
   final ObjectStandard? values;
-
   static const List<String> _skipped = <String>['doc', 'extends'];
 
   /// A variant with [values].
@@ -67,7 +66,7 @@ final class FamilyVariant with Parity {
   factory FamilyVariant.read(JsonReader json) => FamilyVariant(
     doc: json.optionalString('doc') ?? '',
     extendsVariant: json.optionalString('extends'),
-    values: json.keys.every(_skipped.contains) ? null : readCatalogueObject(json, skipped: _skipped),
+    values: json.keys.every(_skipped.contains) ? null : readCatalogueObject(json: json, skipped: _skipped),
   );
 
   /// The variant as [platform] takes it: each value of [values] the one of [platform].
@@ -90,7 +89,7 @@ final class FamilyVariant with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('doc', doc)
-    ..value('extendsVariant', extendsVariant)
-    ..value('values', values);
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'extendsVariant', value: extendsVariant)
+    ..value(name: 'values', value: values);
 }

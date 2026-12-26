@@ -1,3 +1,103 @@
+## 8.0.0
+
+Describes fiber_app 11.0.0, uses fiber_parity 3.0.0, types the closed families of the description as sealed classes,
+keeps the settings of the app apart from the fields, and follows the fiber_lint rules of the Fiber naming guide.
+
+### Breaking changes
+
+* `Spec.current.fiberApp` is `11.0.0`, so `isCompatibleWith` no longer accepts fiber_app 10.
+* The `file` of four values and enums names its own file in fiber_app 11, and the raw widgets keep their folders:
+  * `RichTextItem`: `src/widgets/raw/text/rich_text_item.dart`;
+  * `RichTextIconPosition`: `src/widgets/raw/text/rich_text_icon_position.dart`;
+  * `ReadMoreAlignment`: `src/widgets/raw/text/read_more_alignment.dart`;
+  * `IconMotion`: `src/widgets/raw/icon/icon_motion.dart`.
+* `FadeReadMore.button` (`ReadMoreButton?`) is `trigger`, a `ReadMoreTrigger` that defaults to
+  `const ReadMoreTrigger.text()`: the new sealed value `ReadMoreTrigger` has the variants `TextReadMoreTrigger`,
+  `IconReadMoreTrigger` (its `glyph`) and `CustomReadMoreTrigger` (its `builder`, a `ReadMoreTriggerBuilder`, which
+  replaces the external `ReadMoreButton`).
+* The fields fiber_app 11 takes by position or by name follow it: `BeveledShape.cut`, `ConcentricShape.minRadius`,
+  `CutShape.cut`, `PathShape.path`, `RoundedShape.radius` and `HapticPattern.events` are positional, while
+  `RichTextItem.text` and `IconGlyph.data` are named, as are the `label` of `Button` and the `data` of `Text` and
+  `LinkText`, which their raw widgets now take by name.
+* The `gradient` of `GradientFill`, the `shader` of `ShaderFill` and `ShaderFilter`, and the `count` of `StepsEasing`
+  are named, as fiber_app 11 takes them.
+* `KeyboardFacet.areDescendantsFocusable` is `isDescendantFocusable`, as in fiber_app 11.
+* Requires `fiber_parity` 3.0.0 or later. Every spec mixes in its `Parity`, so `props` takes named arguments, and
+  `toString` escapes the texts it quotes: a doc with a quote, a backslash or a line break prints `\'`, `\\` or `\n`
+  instead of the raw character.
+* `ValueSpec` is a sealed family, one class per kind: `DataValueSpec` has the `fields`, `SealedValueSpec` the
+  `variants`, `ExtendedValueSpec` nothing more, `ExternalValueSpec` the `editor`. `ValueKind` is removed: switch on
+  the class. The JSON keeps its `kind`.
+* `NodeSpec` is a sealed family: a `WidgetNodeSpec` builds a `widget`, with its `variant` and `axes`; a
+  `ComponentNodeSpec` builds a `component`. `NodeSpec.buildable` names either. A node that names both is refused
+  with the new `SpecErrorCode.conflictingKeys`, a node that names neither with `missingKey` on `widget`; neither is a
+  problem of `Spec.problems` any more.
+* `WidgetVariantsSpec` is a sealed family, one class per source: `CatalogueVariantsSpec`, `TokenVariantsSpec` (with
+  `tokens` and `parameter`) and `IconVariantsSpec` (with `parameter`). `VariantSource` is removed; `sourceName` gives
+  the name the JSON writes. Variants from `tokens` without `tokens` or `parameter`, or from `icons` without
+  `parameter`, are refused with `missingKey`, no longer reported by `Spec.problems`.
+* A section of the app holds `SettingSpec`s: each one holds its `field` and has the `availability`, `fallback`,
+  `minOs`, `appliedBy`, `targets`, `scope` and `image` that `FieldSpec` no longer has. The JSON is unchanged.
+* A constructor or a method with two parameters or more takes them all by name, and a method with one parameter
+  takes it by position, as the table says.
+* `BoolDefault.value` and `BoolStandard.value` are `isTrue`.
+* `CubicStandard` compares and prints its four control points by name, `CubicStandard(x1: 0.2, y1: 0, x2: 0, y2: 1)`,
+  instead of one `points` list.
+
+| Removed | Replacement |
+|---|---|
+| `ValueKind` | the class of the value: `DataValueSpec`, `SealedValueSpec`, `ExtendedValueSpec`, `ExternalValueSpec` |
+| `ValueSpec.kind` | `value is DataValueSpec` (and the others); `ValueSpec.kindName` for the name the JSON writes |
+| `ValueSpec(kind: ValueKind.data, fields: f)` | `DataValueSpec(fields: f)` |
+| `ValueSpec(kind: ValueKind.sealed, variants: v)` | `SealedValueSpec(variants: v)` |
+| `ValueSpec(kind: ValueKind.extended)` | `ExtendedValueSpec()` |
+| `ValueSpec(kind: ValueKind.external, editor: e)` | `ExternalValueSpec(editor: e)` |
+| `ValueSpec.fields`, `ValueSpec.fieldNamed` | `DataValueSpec.fields`, `DataValueSpec.fieldNamed` |
+| `ValueSpec.variants`, `ValueSpec.variantNamed` | `SealedValueSpec.variants`, `SealedValueSpec.variantNamed` |
+| `ValueSpec.editor` | `ExternalValueSpec.editor` |
+| `NodeSpec(widget: w, variant: v, axes: a)` | `WidgetNodeSpec(widget: w, variant: v, axes: a)` |
+| `NodeSpec(component: c)` | `ComponentNodeSpec(component: c)` |
+| `NodeSpec.widget`, `NodeSpec.variant`, `NodeSpec.axes` | `WidgetNodeSpec.widget`, `.variant`, `.axes` |
+| `NodeSpec.component` | `ComponentNodeSpec.component` |
+| `node.widget ?? node.component` | `node.buildable` |
+| `VariantSource` | the class of the variants: `CatalogueVariantsSpec`, `TokenVariantsSpec`, `IconVariantsSpec` |
+| `WidgetVariantsSpec.source` | `variants is TokenVariantsSpec` (and the others); `WidgetVariantsSpec.sourceName` for the JSON name |
+| `WidgetVariantsSpec(unnamed: u)` | `CatalogueVariantsSpec(unnamed: u)` |
+| `WidgetVariantsSpec(source: VariantSource.tokens, tokens: t, parameter: p)` | `TokenVariantsSpec(tokens: t, parameter: p)` |
+| `WidgetVariantsSpec(source: VariantSource.icons, parameter: p)` | `IconVariantsSpec(parameter: p)` |
+| `WidgetVariantsSpec.tokens` | `TokenVariantsSpec.tokens` |
+| `WidgetVariantsSpec.parameter` | `TokenVariantsSpec.parameter`, `IconVariantsSpec.parameter` |
+| `AppSectionSpec.fields` | `AppSectionSpec.settings` |
+| `AppSectionSpec(fields: f)` | `AppSectionSpec(settings: s)` |
+| `AppSectionSpec.fieldNamed(name)` | `AppSectionSpec.settingNamed(name)` |
+| `FieldSpec.availability`, `.fallback`, `.minOs`, `.appliedBy`, `.targets`, `.scope`, `.image` | the same on `SettingSpec`; `SettingSpec.field` holds the rest |
+| `PlatformFamily.byName(name)` | `PlatformFamily.values.asNameMap()[name]` |
+| `BoolDefault.value` | `BoolDefault.isTrue` |
+| `BoolStandard.value` | `BoolStandard.isTrue` |
+| `SpecDefault.dartSource(typeName: t)` | `SpecDefault.dartSource(t)` |
+| `Spec.facetsFor(widget, family)` | `Spec.facetsFor(widget: widget, family: family)` |
+| `TypeSpec.parse(source, path: p)` | `TypeSpec.parse(source: source, path: p)` |
+| `NamedTypeSpec(name, ...)` | `NamedTypeSpec(name: name, ...)` |
+| `ActionStandard(method, ...)` | `ActionStandard(method: method, ...)` |
+| `InstanceStandard(component, ...)` | `InstanceStandard(component: component, ...)` |
+| `ImageStandard(asset, ...)` | `ImageStandard(asset: asset, ...)` |
+| `StringStandard(key, ...)` | `StringStandard(key: key, ...)` |
+| `TokenStandard(path, ...)` | `TokenStandard(path: path, ...)` |
+| `EditableFacet(name, ...)` | `EditableFacet(name: name, ...)` |
+| value `ReadMoreButton` in the description | `ReadMoreTriggerBuilder` |
+| field `FadeReadMore.button` in the description | `FadeReadMore.trigger` |
+| field `KeyboardFacet.areDescendantsFocusable` in the description | `KeyboardFacet.isDescendantFocusable` |
+
+### Changes
+
+* The JSON schema describes a setting apart from a field, and requires `tokens` and `parameter` of variants from
+  `tokens`, `parameter` of variants from `icons`.
+* The package turns on the naming rules of the fiber_lint plugin, and its generated file is analyzed.
+* The description is checked against the fiber_app commit of the 11.0.0 release, until its tag exists.
+* The check of fiber_app also compares how a generated widget takes each field, by position or by name, with its raw
+  widget.
+* The check of fiber_app reads a mixin, such as `ThemeFontFamily`, as an extended value.
+
 ## 7.0.0
 
 fiber_app groups `lib/src` by family: the description names the new file of each class.

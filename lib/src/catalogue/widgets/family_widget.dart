@@ -95,8 +95,8 @@ final class FamilyWidget with Parity {
     return FamilyWidget(
       doc: json.optionalString('doc') ?? '',
       constructorDoc: json.optionalString('constructorDoc') ?? '',
-      editableFacets: json.objects('facets', EditableFacet.read),
-      defaults: defaults == null ? null : readCatalogueObject(defaults),
+      editableFacets: json.objects(key: 'facets', read: EditableFacet.read),
+      defaults: defaults == null ? null : readCatalogueObject(json: defaults),
       variants: <String, FamilyVariant>{
         if (variants != null)
           for (final name in variants.keys) name: FamilyVariant.read(variants.object(name)),
@@ -105,7 +105,7 @@ final class FamilyWidget with Parity {
   }
 
   /// The names of [editableFacets], in their order, such as `spacing` and `track.shape`.
-  List<String> get facetNames => <String>[for (final facet in editableFacets) facet.name];
+  List<String> get facetNames => editableFacets.map((facet) => facet.name).toList();
 
   /// The values of the variant [variant]: those of the variants it extends first, then its own, field by field; null
   /// when neither it nor a variant it extends gives values, or when it extends itself.
@@ -163,14 +163,14 @@ final class FamilyWidget with Parity {
     if (variant == null) return null;
     final parent = variant.extendsVariant;
     final inherited = parent == null ? null : _valuesOf(parent);
-    return mergeObjects(inherited, variant.values);
+    return mergeObjects(base: inherited, over: variant.values);
   }
 
   /// The widget as the JSON of the catalogue of a family writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     if (doc.isNotEmpty) 'doc': doc,
     if (constructorDoc.isNotEmpty) 'constructorDoc': constructorDoc,
-    if (editableFacets.isNotEmpty) 'facets': <Map<String, Object?>>[for (final facet in editableFacets) facet.toJson()],
+    if (editableFacets.isNotEmpty) 'facets': editableFacets.map((facet) => facet.toJson()).toList(),
     if (defaults case final value?) 'defaults': value.toJson(),
     if (variants.isNotEmpty)
       'variants': <String, Object?>{for (final MapEntry(:key, :value) in variants.entries) key: value.toJson()},
@@ -178,9 +178,9 @@ final class FamilyWidget with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('doc', doc)
-    ..value('constructorDoc', constructorDoc)
-    ..value('editableFacets', editableFacets)
-    ..value('defaults', defaults)
-    ..value('variants', variants);
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'constructorDoc', value: constructorDoc)
+    ..value(name: 'editableFacets', value: editableFacets)
+    ..value(name: 'defaults', value: defaults)
+    ..value(name: 'variants', value: variants);
 }

@@ -50,5 +50,5 @@ final class VectorStandard extends StandardValue {
   Object toJson() => <String, Object?>{'vector': asset};
 
   @override
-  void props(ParityProps props) => props.value('asset', asset);
+  void props(ParityProps props) => props.value(name: 'asset', value: asset);
 }

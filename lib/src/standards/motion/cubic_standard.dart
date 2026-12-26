@@ -65,11 +65,15 @@ final class CubicStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
-      '${StandardValue._const(this, isInConstant: isInConstant)}Cubic(${_points.map(StandardValue._number).join(', ')})';
+      '${StandardValue._const(value: this, isInConstant: isInConstant)}Cubic(${_points.map(StandardValue._number).join(', ')})';
 
   @override
   Object toJson() => <String, Object?>{'cubic': _points};
 
   @override
-  void props(ParityProps props) => props.value('points', _points);
+  void props(ParityProps props) => props
+    ..value(name: 'x1', value: x1)
+    ..value(name: 'y1', value: y1)
+    ..value(name: 'x2', value: x2)
+    ..value(name: 'y2', value: y2);
 }

@@ -98,7 +98,7 @@
         "name": { "$ref": "#/$defs/identifier" },
         "families": { "$ref": "#/$defs/families" },
         "doc": { "$ref": "#/$defs/doc" },
-        "fields": { "$ref": "#/$defs/fields" }
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/setting" } }
       }
     },
     "app": {
@@ -439,7 +439,13 @@
         "unit": { "$ref": "#/$defs/unit" },
         "families": { "$ref": "#/$defs/families" },
         "tokens": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" } },
-        "rendering": { "$ref": "#/$defs/rendering" },
+        "rendering": { "$ref": "#/$defs/rendering" }
+      }
+    },
+    "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+    "setting": {
+      "allOf": [{ "$ref": "#/$defs/field" }],
+      "properties": {
         "availability": { "$ref": "#/$defs/availability" },
         "fallback": { "$ref": "#/$defs/perPlatformText" },
         "minOs": { "$ref": "#/$defs/perPlatformText" },
@@ -449,7 +455,6 @@
         "image": { "$ref": "#/$defs/imageConstraints" }
       }
     },
-    "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
     "facet": {
       "type": "object",
       "required": ["name", "className", "mixin", "families", "fields"],
@@ -516,7 +521,17 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["source"], "properties": { "source": { "const": "tokens" } } },
+          "then": { "required": ["tokens", "parameter"] }
+        },
+        {
+          "if": { "required": ["source"], "properties": { "source": { "const": "icons" } } },
+          "then": { "required": ["parameter"] }
+        }
+      ]
     },
     "widget": {
       "type": "object",

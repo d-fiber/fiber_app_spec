@@ -29,9 +29,9 @@
 /// The pieces of a catalogue the tests build on.
 library;
 
-Map<String, Object?> catalogueObject(
-  String type,
-  Map<String, Object?> fields, {
+Map<String, Object?> catalogueObject({
+  required String type,
+  required Map<String, Object?> fields,
   String? constructor,
   List<Object?> positional = const <Object?>[],
 }) => <String, Object?>{
@@ -45,9 +45,10 @@ Map<String, Object?> catalogueObject(
 
 Map<String, Object?> catalogueToken(String path) => <String, Object?>{'token': path};
 
-Map<String, Object?> catalogueButton(Map<String, Object?> fields) => catalogueObject('ButtonStyle', fields);
+Map<String, Object?> catalogueButton(Map<String, Object?> fields) =>
+    catalogueObject(type: 'ButtonStyle', fields: fields);
 
-Map<String, Object?> catalogueAt(Map<String, Object?> json, List<String> keys) {
+Map<String, Object?> catalogueAt({required Map<String, Object?> json, required List<String> keys}) {
   var node = json;
   for (final key in keys) {
     node = node[key]! as Map<String, Object?>;

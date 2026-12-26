@@ -38,11 +38,11 @@ final class StringDefault extends SpecDefault {
   const StringDefault(this.value);
 
   @override
-  String dartSource({required String typeName}) => "'${value.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";
+  String dartSource(String typeName) => "'${value.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";
 
   @override
   Object toJson() => value;
 
   @override
-  void props(ParityProps props) => props.value('value', value);
+  void props(ParityProps props) => props.value(name: 'value', value: value);
 }

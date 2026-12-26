@@ -33,7 +33,7 @@ import 'package:meta/meta.dart';
 /// The class among [parts] that holds the token at [path], such as `ShadowColors` for `colors.shadow.primary`, or
 /// null when none holds it.
 @internal
-String? tokenClassIn(List<ThemePartSpec> parts, String path) {
+String? tokenClassIn({required List<ThemePartSpec> parts, required String path}) {
   final names = path.split('.');
   for (final part in parts) {
     if (part.name != names.first) continue;

@@ -54,7 +54,7 @@ final class ColorRefStandard extends StandardValue {
   }
 
   /// The token or the color, as a value of its own.
-  StandardValue get color => ownColor ?? TokenStandard(tokenPath!);
+  StandardValue get color => ownColor ?? TokenStandard(path: tokenPath!);
 
   @override
   bool get isConstant => false;
@@ -76,6 +76,6 @@ final class ColorRefStandard extends StandardValue {
 
   @override
   void props(ParityProps props) => props
-    ..value('tokenPath', tokenPath)
-    ..value('ownColor', ownColor);
+    ..value(name: 'tokenPath', value: tokenPath)
+    ..value(name: 'ownColor', value: ownColor);
 }

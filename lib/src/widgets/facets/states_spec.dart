@@ -61,6 +61,6 @@ final class StatesSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('inLayer', inLayer)
-    ..value('layers', layers);
+    ..value(name: 'inLayer', value: inLayer)
+    ..value(name: 'layers', value: layers);
 }

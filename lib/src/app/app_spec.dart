@@ -70,10 +70,10 @@ final class AppSpec with Parity {
   /// Reads the settings from the JSON of a description.
   @internal
   factory AppSpec.read(JsonReader json) => AppSpec(
-    sections: json.objects('sections', AppSectionSpec.read),
-    targets: <NativeTargetSpec>[...json.objects('targets', NativeTargetSpec.read).nonNulls],
-    values: json.objects('values', ValueSpec.read),
-    enums: json.objects('enums', EnumSpec.read),
+    sections: json.objects(key: 'sections', read: AppSectionSpec.read),
+    targets: <NativeTargetSpec>[...json.objects(key: 'targets', read: NativeTargetSpec.read).nonNulls],
+    values: json.objects(key: 'values', read: ValueSpec.read),
+    enums: json.objects(key: 'enums', read: EnumSpec.read),
   );
 
   /// Whether the description has no setting of the app yet.
@@ -92,16 +92,16 @@ final class AppSpec with Parity {
 
   /// The settings as the JSON of a description writes them.
   Map<String, Object?> toJson() => <String, Object?>{
-    'sections': <Map<String, Object?>>[for (final section in sections) section.toJson()],
-    'targets': <Map<String, Object?>>[for (final target in targets) target.toJson()],
-    if (values.isNotEmpty) 'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
-    if (enums.isNotEmpty) 'enums': <Map<String, Object?>>[for (final value in enums) value.toJson()],
+    'sections': sections.map((section) => section.toJson()).toList(),
+    'targets': targets.map((target) => target.toJson()).toList(),
+    if (values.isNotEmpty) 'values': values.map((value) => value.toJson()).toList(),
+    if (enums.isNotEmpty) 'enums': enums.map((value) => value.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('sections', sections)
-    ..value('targets', targets)
-    ..value('values', values)
-    ..value('enums', enums);
+    ..value(name: 'sections', value: sections)
+    ..value(name: 'targets', value: targets)
+    ..value(name: 'values', value: values)
+    ..value(name: 'enums', value: enums);
 }

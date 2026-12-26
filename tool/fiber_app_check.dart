@@ -73,7 +73,10 @@ Future<void> main(List<String> arguments) async {
   }
   final lines = <String>[
     ...specDifferences(described: described, exposed: exposed),
-    ...themeProblems(described, FiberAppReader(SourceIndex.read(options.fiberApp))),
+    ...themeProblems(
+      spec: described,
+      reader: FiberAppReader(index: SourceIndex.read(options.fiberApp)),
+    ),
     for (final problem in described.problems) '$problem',
   ];
   lines.forEach(stdout.writeln);
@@ -98,10 +101,10 @@ final class _Options {
     var isWritten = false;
     for (var index = 0; index < arguments.length; index++) {
       final argument = arguments[index];
-      final hasValue = index + 1 < arguments.length;
-      if (argument == '--fiber-app' && hasValue) {
+      final isValueGiven = index + 1 < arguments.length;
+      if (argument == '--fiber-app' && isValueGiven) {
         fiberApp = arguments[++index];
-      } else if (argument == '--flutter' && hasValue) {
+      } else if (argument == '--flutter' && isValueGiven) {
         flutter = arguments[++index];
       } else if (argument == '--write') {
         isWritten = true;

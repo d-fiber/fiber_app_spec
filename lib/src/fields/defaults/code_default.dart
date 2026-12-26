@@ -38,11 +38,11 @@ final class CodeDefault extends SpecDefault {
   const CodeDefault(this.code);
 
   @override
-  String dartSource({required String typeName}) => code;
+  String dartSource(String typeName) => code;
 
   @override
   Object toJson() => <String, Object?>{'code': code};
 
   @override
-  void props(ParityProps props) => props.value('code', code);
+  void props(ParityProps props) => props.value(name: 'code', value: code);
 }

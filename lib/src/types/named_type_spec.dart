@@ -36,12 +36,11 @@ final class NamedTypeSpec extends TypeSpec {
 
   /// The type arguments between angle brackets, empty when there are none.
   final List<TypeSpec> arguments;
-
   @override
   final bool isNullable;
 
   /// The type [name] with [arguments].
-  const NamedTypeSpec(this.name, {this.arguments = const <TypeSpec>[], this.isNullable = false});
+  const NamedTypeSpec({required this.name, this.arguments = const <TypeSpec>[], this.isNullable = false});
 
   @override
   String get source =>
@@ -60,7 +59,7 @@ final class NamedTypeSpec extends TypeSpec {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('arguments', arguments)
-    ..value('isNullable', isNullable);
+    ..value(name: 'name', value: name)
+    ..value(name: 'arguments', value: arguments)
+    ..value(name: 'isNullable', value: isNullable);
 }

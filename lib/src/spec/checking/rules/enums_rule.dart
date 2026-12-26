@@ -39,7 +39,7 @@ final class EnumsRule extends SpecRule {
   void check(CheckContext context) {
     final fields = FieldChecker(context);
     for (final value in context.index.enums) {
-      context.unique(value.valueNames, path: 'enums[${value.name}].values');
+      context.unique(names: value.valueNames, path: 'enums[${value.name}].values');
       for (final item in value.values) {
         fields.availability(
           path: 'enums[${value.name}].values[${item.name}]',

@@ -82,10 +82,10 @@ final class FacetSpec with Parity {
     name: json.string('name'),
     className: json.string('className'),
     mixin: json.string('mixin'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
-    fields: json.objects('fields', FieldSpec.read),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
   );
 
   /// Whether the facet is written for [family].
@@ -99,19 +99,19 @@ final class FacetSpec with Parity {
     'name': name,
     'className': className,
     'mixin': mixin,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
-    'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    'fields': fields.map((field) => field.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('className', className)
-    ..value('mixin', mixin)
-    ..value('families', families)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('fields', fields);
+    ..value(name: 'name', value: name)
+    ..value(name: 'className', value: className)
+    ..value(name: 'mixin', value: mixin)
+    ..value(name: 'families', value: families)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'fields', value: fields);
 }

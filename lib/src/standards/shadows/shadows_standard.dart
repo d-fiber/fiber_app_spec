@@ -38,23 +38,22 @@ final class ShadowsStandard extends StandardValue {
   /// The elevation made of [shadows].
   const ShadowsStandard(this.shadows);
 
-  factory ShadowsStandard._read(JsonReader json) => ShadowsStandard(json.objects('shadows', ShadowStandard._read));
+  factory ShadowsStandard._read(JsonReader json) =>
+      ShadowsStandard(json.objects(key: 'shadows', read: ShadowStandard._read));
 
   @override
   bool get isConstant => false;
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
-      '<BoxShadow>[${shadows.map((shadow) => 'BoxShadow(${shadow._dartSource(tokens, isThemeStatic: isThemeStatic)})').join(', ')}]';
+      '<BoxShadow>[${shadows.map((shadow) => 'BoxShadow(${shadow._dartSource(tokens: tokens, isThemeStatic: isThemeStatic)})').join(', ')}]';
 
   @override
-  Object toJson() => <String, Object?>{
-    'shadows': <Map<String, Object?>>[for (final shadow in shadows) shadow._toJson()],
-  };
+  Object toJson() => <String, Object?>{'shadows': shadows.map((shadow) => shadow._toJson()).toList()};
 
   @override
-  List<StandardValue> get children => <StandardValue>[for (final shadow in shadows) shadow.color];
+  List<StandardValue> get children => shadows.map((shadow) => shadow.color).toList();
 
   @override
-  void props(ParityProps props) => props.value('shadows', shadows);
+  void props(ParityProps props) => props.value(name: 'shadows', value: shadows);
 }

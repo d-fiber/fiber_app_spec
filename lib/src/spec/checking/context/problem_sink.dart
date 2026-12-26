@@ -37,7 +37,6 @@ final class ProblemSink {
   /// Whether a problem already collected is skipped, as a catalogue value written the same for each platform finds
   /// the same problem once per platform.
   final bool isEachOnce;
-
   final List<SpecProblem> _problems = <SpecProblem>[];
 
   /// A sink that keeps every problem, or each problem once when [isEachOnce].
@@ -47,7 +46,7 @@ final class ProblemSink {
   List<SpecProblem> get problems => List<SpecProblem>.unmodifiable(_problems);
 
   /// Collects a problem of [code] at [path].
-  void add(SpecProblemCode code, {required String path, required String message}) =>
+  void add({required SpecProblemCode code, required String path, required String message}) =>
       addProblem(SpecProblem(code: code, path: path, message: message));
 
   /// Collects [problem].
@@ -57,11 +56,11 @@ final class ProblemSink {
   }
 
   /// Collects a [SpecProblemCode.duplicateName] at [path] for each name of [names] written a second time.
-  void unique(Iterable<String> names, {required String path}) {
+  void unique({required Iterable<String> names, required String path}) {
     final seen = <String>[];
     for (final name in names) {
       if (seen.contains(name)) {
-        add(SpecProblemCode.duplicateName, path: path, message: '"$name" is written twice.');
+        add(code: SpecProblemCode.duplicateName, path: path, message: '"$name" is written twice.');
       } else {
         seen.add(name);
       }

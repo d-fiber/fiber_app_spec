@@ -38,22 +38,26 @@ final class StylesRule extends SpecRule {
   @override
   void check(CheckContext context) {
     final index = context.index;
-    final facetNames = <String>[for (final facet in index.facets) facet.name];
-    final styleNames = <String>[for (final style in index.styles) style.name];
+    final facetNames = index.facets.map((facet) => facet.name).toList();
+    final styleNames = index.styles.map((style) => style.name).toList();
     for (final style in index.styles) {
       final path = 'styles[${style.name}]';
       context
-        ..unique(style.facets, path: '$path.facets')
-        ..unique(style.parts.map((part) => part.name), path: '$path.parts');
+        ..unique(names: style.facets, path: '$path.facets')
+        ..unique(names: style.parts.map((part) => part.name), path: '$path.parts');
       for (final facet in style.facets) {
         if (!facetNames.contains(facet)) {
-          context.add(SpecProblemCode.unknownFacet, path: '$path.facets', message: 'names an unknown facet, "$facet".');
+          context.add(
+            code: SpecProblemCode.unknownFacet,
+            path: '$path.facets',
+            message: 'names an unknown facet, "$facet".',
+          );
         }
       }
       for (final part in style.parts) {
         if (!styleNames.contains(part.style)) {
           context.add(
-            SpecProblemCode.unknownStyle,
+            code: SpecProblemCode.unknownStyle,
             path: '$path.parts[${part.name}]',
             message: 'names an unknown style, "${part.style}".',
           );

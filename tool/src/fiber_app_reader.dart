@@ -74,7 +74,7 @@ final class FiberAppReader {
   final List<String> faults = <String>[];
 
   /// A reader of [index].
-  FiberAppReader(this.index, {this.externalEnums = const <String>[]});
+  FiberAppReader({required this.index, this.externalEnums = const <String>[]});
 
   /// The states of `StyleState`, in their order, split into the states of a layer and the layers.
   StatesSpec readStates() {
@@ -101,7 +101,7 @@ final class FiberAppReader {
         }
       }
     }
-    final names = <String>[for (final constant in state.body.constants) constant.name.lexeme];
+    final names = state.body.constants.map((constant) => constant.name.lexeme).toList();
     return StatesSpec(
       inLayer: <String>[
         for (final name in names)
@@ -144,8 +144,8 @@ final class FiberAppReader {
         faults.add('The class ${mixin.className} of the facet $name is not found once.');
         continue;
       }
-      final fields = _constructorFields(node, className: mixin.className);
-      final fieldNames = <String>[for (final field in fields) field.name];
+      final fields = _constructorFields(node: node, className: mixin.className);
+      final fieldNames = fields.map((field) => field.name).toList();
       if (listedFields.join(',') != fieldNames.join(',')) {
         faults.add('FacetKind.$name lists the fields $listedFields, but ${mixin.className} has $fieldNames.');
       }
@@ -191,7 +191,7 @@ final class FiberAppReader {
   ///
   /// The classes of [described], such as the facets and the styles, are followed but not listed, and neither are the
   /// variants of a sealed class.
-  ReadTypes readTypes(Iterable<TypeSpec> seeds, {List<String> described = const <String>[]}) {
+  ReadTypes readTypes({required Iterable<TypeSpec> seeds, List<String> described = const <String>[]}) {
     final queue = <String>[for (final seed in seeds) ...seed.names];
     final seen = <String>{};
     final values = <ValueSpec>[];
@@ -224,26 +224,44 @@ final class FiberAppReader {
               origin: EnumOrigin.fiber,
               doc: docOf(node.documentationComment),
               file: declaration.file,
-              values: <EnumValueSpec>[
-                for (final constant in node.body.constants)
-                  EnumValueSpec(name: constant.name.lexeme, doc: docOf(constant.documentationComment)),
-              ],
+              values: node.body.constants
+                  .map(
+                    (constant) => EnumValueSpec(name: constant.name.lexeme, doc: docOf(constant.documentationComment)),
+                  )
+                  .toList(),
             ),
           );
         case final ClassDeclaration node:
-          final value = _value(node, declaration.file);
+          final value = _value(node: node, file: declaration.file);
           values.add(value);
-          reach(value.fields);
-          for (final variant in value.variants) {
-            reach(variant.fields);
+          switch (value) {
+            case DataValueSpec(:final fields):
+              reach(fields);
+            case SealedValueSpec(:final variants):
+              for (final variant in variants) {
+                reach(variant.fields);
+              }
+            case ExtendedValueSpec() || ExternalValueSpec():
+              break;
           }
+        case final MixinDeclaration node:
+          values.add(
+            ExtendedValueSpec(
+              name: name,
+              typeParameters: (node.typeParameters?.typeParameters ?? const <TypeParameter>[])
+                  .map((parameter) => parameter.name.lexeme)
+                  .toList(),
+              doc: docOf(node.documentationComment),
+              file: declaration.file,
+            ),
+          );
         default:
-          faults.add('$name is not a class nor an enum.');
+          faults.add('$name is not a class, a mixin nor an enum.');
       }
     }
     final typeParameters = <String>{for (final value in values) ...value.typeParameters};
     final variants = <String>{
-      for (final value in values)
+      for (final value in values.whereType<SealedValueSpec>())
         for (final variant in value.variants) variant.name,
     };
     return ReadTypes(
@@ -297,17 +315,15 @@ final class FiberAppReader {
     return getters;
   }
 
-  ValueSpec _value(ClassDeclaration node, String file) {
+  ValueSpec _value({required ClassDeclaration node, required String file}) {
     final name = node.namePart.typeName.lexeme;
-    final typeParameters = <String>[
-      for (final parameter in node.namePart.typeParameters?.typeParameters ?? const <TypeParameter>[])
-        parameter.name.lexeme,
-    ];
+    final typeParameters = (node.namePart.typeParameters?.typeParameters ?? const <TypeParameter>[])
+        .map((parameter) => parameter.name.lexeme)
+        .toList();
     final doc = docOf(node.documentationComment);
     if (node.sealedKeyword != null) {
-      return ValueSpec(
+      return SealedValueSpec(
         name: name,
-        kind: ValueKind.sealed,
         typeParameters: typeParameters,
         doc: doc,
         file: file,
@@ -315,15 +331,14 @@ final class FiberAppReader {
       );
     }
     if (node.abstractKeyword != null) {
-      return ValueSpec(name: name, kind: ValueKind.extended, typeParameters: typeParameters, doc: doc, file: file);
+      return ExtendedValueSpec(name: name, typeParameters: typeParameters, doc: doc, file: file);
     }
-    return ValueSpec(
+    return DataValueSpec(
       name: name,
-      kind: ValueKind.data,
       typeParameters: typeParameters,
       doc: doc,
       file: file,
-      fields: _constructorFields(node, className: name),
+      fields: _constructorFields(node: node, className: name),
     );
   }
 
@@ -350,10 +365,10 @@ final class FiberAppReader {
             constructor: factory?.name?.lexeme,
             doc: docOf(node.documentationComment),
             fields: factory == null
-                ? _constructorFields(node, className: name)
+                ? _constructorFields(node: node, className: name)
                 : _withDefaults(
-                    _parameters(factory.parameters, node, className: name),
-                    _constructorFields(node, className: name),
+                    fields: _parameters(list: factory.parameters, owner: node, className: name),
+                    target: _constructorFields(node: node, className: name),
                   ),
           ),
         );
@@ -372,19 +387,20 @@ final class FiberAppReader {
   }
 
   /// [fields] of a redirecting factory, which cannot hold defaults, with those of the constructor it redirects to.
-  static List<FieldSpec> _withDefaults(List<FieldSpec> fields, List<FieldSpec> target) => <FieldSpec>[
-    for (final field in fields)
-      FieldSpec(
-        name: field.name,
-        type: field.type,
-        doc: field.doc,
-        isRequired: field.isRequired,
-        isPositional: field.isPositional,
-        defaultValue: field.defaultValue ?? _fieldNamed(target, field.name)?.defaultValue,
-      ),
-  ];
+  static List<FieldSpec> _withDefaults({required List<FieldSpec> fields, required List<FieldSpec> target}) => fields
+      .map(
+        (field) => FieldSpec(
+          name: field.name,
+          type: field.type,
+          doc: field.doc,
+          isRequired: field.isRequired,
+          isPositional: field.isPositional,
+          defaultValue: field.defaultValue ?? _fieldNamed(fields: target, name: field.name)?.defaultValue,
+        ),
+      )
+      .toList();
 
-  static FieldSpec? _fieldNamed(List<FieldSpec> fields, String name) {
+  static FieldSpec? _fieldNamed({required List<FieldSpec> fields, required String name}) {
     for (final field in fields) {
       if (field.name == name) return field;
     }
@@ -401,7 +417,7 @@ final class FiberAppReader {
     final doc = docOf(node.documentationComment);
     if (described.variants == null) {
       final fields = _constructorFields(
-        node,
+        node: node,
         className: described.rawWidget,
       ).where((field) => field.name != 'style').toList();
       return WidgetSpec(
@@ -421,16 +437,28 @@ final class FiberAppReader {
         ],
       );
     }
-    final constructor = _constructorFields(node, className: described.rawWidget);
-    final accepted = <String>[for (final field in constructor) field.name];
+    final constructor = _constructorFields(node: node, className: described.rawWidget);
+    final accepted = constructor.map((field) => field.name).toList();
     final taken = <String>[
       for (final slot in described.slots) slot.name,
       for (final field in <FieldSpec>[...described.content, ...described.parameters]) field.name,
-      ?described.variants?.parameter,
+      ...switch (described.variants) {
+        TokenVariantsSpec(:final parameter) || IconVariantsSpec(:final parameter) => <String>[parameter],
+        CatalogueVariantsSpec() || null => const <String>[],
+      },
     ];
     for (final name in taken) {
       if (!accepted.contains(name)) {
         faults.add('The generated widget ${described.name} takes $name, which ${described.rawWidget} does not.');
+      }
+    }
+    for (final field in <FieldSpec>[...described.content, ...described.parameters]) {
+      final raw = constructor.where((taken) => taken.name == field.name).firstOrNull;
+      if (raw != null && raw.isPositional != field.isPositional) {
+        faults.add(
+          'The generated widget ${described.name} takes ${field.name} ${_wayOf(field)}, '
+          'which ${described.rawWidget} takes ${_wayOf(raw)}.',
+        );
       }
     }
     return WidgetSpec(
@@ -454,6 +482,8 @@ final class FiberAppReader {
         if (element is StringLiteral) ?element.stringValue,
   ];
 
+  static String _wayOf(FieldSpec field) => field.isPositional ? 'by position' : 'by name';
+
   static bool _isWidget(TypeSpec type) =>
       type is NamedTypeSpec &&
       (type.name == 'Widget' || (type.name == 'List' && type.arguments.length == 1 && _isWidget(type.arguments.first)));
@@ -465,14 +495,14 @@ final class FiberAppReader {
     isMultiple: (field.type as NamedTypeSpec).name == 'List',
   );
 
-  List<FieldSpec> _constructorFields(ClassDeclaration node, {required String className}) {
+  List<FieldSpec> _constructorFields({required ClassDeclaration node, required String className}) {
     ConstructorDeclaration? unnamed;
     for (final member in node.body.members) {
       if (member is ConstructorDeclaration && member.name == null) {
         if (unnamed == null || member.factoryKeyword == null) unnamed = member;
       }
     }
-    if (unnamed != null) return _parameters(unnamed.parameters, node, className: className);
+    if (unnamed != null) return _parameters(list: unnamed.parameters, owner: node, className: className);
     return <FieldSpec>[
       for (final member in node.body.members)
         if (member is FieldDeclaration && !member.isStatic)
@@ -480,13 +510,17 @@ final class FiberAppReader {
             if (!variable.name.lexeme.startsWith('_'))
               FieldSpec(
                 name: variable.name.lexeme,
-                type: TypeSpec.parse(member.fields.type?.toSource() ?? 'dynamic'),
+                type: TypeSpec.parse(source: member.fields.type?.toSource() ?? 'dynamic'),
                 doc: docOf(member.documentationComment),
               ),
     ];
   }
 
-  List<FieldSpec> _parameters(FormalParameterList list, ClassDeclaration owner, {required String className}) {
+  List<FieldSpec> _parameters({
+    required FormalParameterList list,
+    required ClassDeclaration owner,
+    required String className,
+  }) {
     final types = <String, String>{};
     final docs = <String, String>{};
     for (ClassDeclaration? holder = owner; holder != null; holder = _superclassOf(holder)) {
@@ -507,7 +541,7 @@ final class FiberAppReader {
         faults.add('The parameter $name of $className has no type.');
         continue;
       }
-      final type = TypeSpec.parse(typeSource);
+      final type = TypeSpec.parse(source: typeSource);
       final value = parameter.defaultClause?.value;
       result.add(
         FieldSpec(
@@ -516,7 +550,7 @@ final class FiberAppReader {
           doc: docs[name] ?? '',
           isRequired: parameter.isRequired,
           isPositional: parameter.isPositional,
-          defaultValue: value == null ? null : _defaultOf(value.toSource(), type),
+          defaultValue: value == null ? null : _defaultOf(source: value.toSource(), type: type),
         ),
       );
     }
@@ -533,7 +567,7 @@ final class FiberAppReader {
     };
   }
 
-  SpecDefault _defaultOf(String source, TypeSpec type) {
+  SpecDefault _defaultOf({required String source, required TypeSpec type}) {
     final typeName = type is NamedTypeSpec ? type.name : '';
     if (typeName == 'bool' && (source == 'true' || source == 'false')) return BoolDefault(source == 'true');
     final number = num.tryParse(source);
@@ -561,7 +595,8 @@ final class FiberAppReader {
           for (final member in node.body.members) {
             if (member is MethodDeclaration && member.isGetter && member.body is EmptyFunctionBody) {
               final className = member.returnType?.toSource().replaceAll('?', '');
-              if (className != null) mixins[argument.identifier.name] = _FacetMixin(node.name.lexeme, className);
+              if (className != null)
+                mixins[argument.identifier.name] = _FacetMixin(name: node.name.lexeme, className: className);
             }
           }
         }
@@ -574,7 +609,7 @@ final class FiberAppReader {
     if (expression is! ListLiteral) return PlatformFamily.values;
     return <PlatformFamily>[
       for (final element in expression.elements)
-        if (element is PrefixedIdentifier) ?PlatformFamily.byName(element.identifier.name),
+        if (element is PrefixedIdentifier) ?PlatformFamily.values.asNameMap()[element.identifier.name],
     ];
   }
 
@@ -587,7 +622,7 @@ final class FiberAppReader {
   static String docOf(Comment? comment) {
     if (comment == null) return '';
     return _firstParagraph(
-      <String>[for (final token in comment.tokens) token.lexeme.replaceFirst(RegExp(r'^///\s?'), '')].join('\n'),
+      comment.tokens.map((token) => token.lexeme.replaceFirst(RegExp(r'^///\s?'), '')).toList().join('\n'),
     );
   }
 
@@ -609,5 +644,5 @@ final class _FacetMixin {
   final String name;
   final String className;
 
-  const _FacetMixin(this.name, this.className);
+  const _FacetMixin({required this.name, required this.className});
 }

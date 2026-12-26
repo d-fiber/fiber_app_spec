@@ -37,7 +37,7 @@ String? _tokens(String path) => switch (path) {
   _ => null,
 };
 
-StandardValue _read(Object? json) => StandardValue.read(json, path: r'$');
+StandardValue _read(Object? json) => StandardValue.read(json: json, path: r'$');
 
 const String _shadows =
     '<BoxShadow>[BoxShadow(color: const ShadowColors().primary, offset: const Offset(0, 2), blurRadius: 6), '
@@ -216,12 +216,31 @@ void main() {
       ];
 
       // Act
-      final written = <Object>[for (final json in jsons) _read(json).toJson()];
-      final readTwice = <bool>[for (final json in jsons) _read(json) == _read(json)];
+      final written = jsons.map((json) => _read(json).toJson()).toList();
+      final readTwice = jsons.map((json) => _read(json) == _read(json)).toList();
 
       // Assert
       expect(written, jsons);
       expect(readTwice, everyElement(isTrue));
+    });
+
+    test('tells apart cubic curves by each control point, and names them in toString', () {
+      // Arrange
+      const curve = CubicStandard(x1: 0.2, y1: 0, x2: 0, y2: 1);
+      const others = <CubicStandard>[
+        CubicStandard(x1: 0.3, y1: 0, x2: 0, y2: 1),
+        CubicStandard(x1: 0.2, y1: 0.1, x2: 0, y2: 1),
+        CubicStandard(x1: 0.2, y1: 0, x2: 0.1, y2: 1),
+        CubicStandard(x1: 0.2, y1: 0, x2: 0, y2: 0.9),
+      ];
+
+      // Act
+      final isEqualToEach = others.map((other) => other == curve).toList();
+      final text = curve.toString();
+
+      // Assert
+      expect(isEqualToEach, everyElement(isFalse));
+      expect(text, 'CubicStandard(x1: 0.2, y1: 0, x2: 0, y2: 1)');
     });
 
     test('reads insets given side by side with zero for a missing side', () {
@@ -302,7 +321,7 @@ void main() {
       ];
 
       // Act
-      final codes = <SpecErrorCode?>[for (final json in jsons) _errorOf(json)];
+      final codes = jsons.map(_errorOf).toList();
 
       // Assert
       expect(codes, <SpecErrorCode?>[
@@ -334,10 +353,13 @@ void main() {
       const value = ObjectStandard(
         type: 'SpacingFacet',
         fields: <String, StandardValue>{
-          'gap': TokenStandard('spacing.small'),
+          'gap': TokenStandard(path: 'spacing.small'),
           'padding': InsetsStandard.all(16),
           'shadow': ShadowsStandard(<ShadowStandard>[
-            ShadowStandard(color: TokenStandard('colors.shadow.primary', alpha: NumberStandard(0.5)), y: 2),
+            ShadowStandard(
+              color: TokenStandard(path: 'colors.shadow.primary', alpha: NumberStandard(0.5)),
+              y: 2,
+            ),
           ]),
         },
       );
@@ -363,12 +385,12 @@ void main() {
         const EnumStandard(type: 'FontFamily', value: 'inter'),
         const ColorStandard(light: 0xFFFA062B, dark: 0x1A000000),
         const BrandStandard(0.16),
-        const TokenStandard('interaction.pressed', alpha: NumberStandard(0)),
+        const TokenStandard(path: 'interaction.pressed', alpha: NumberStandard(0)),
         const DurationStandard(300),
         const CubicStandard(x1: 0.2, y1: 0, x2: 0, y2: 1),
         const FontStandard(size: 48, weight: 800, lineHeight: 56, letterSpacing: -0.48),
         const ShadowsStandard(<ShadowStandard>[
-          ShadowStandard(color: TokenStandard('colors.shadow.primary'), y: 2, blur: 6),
+          ShadowStandard(color: TokenStandard(path: 'colors.shadow.primary'), y: 2, blur: 6),
           ShadowStandard(color: ColorStandard(light: 0xFF000000, dark: 0xFF000000), x: 1, spread: 2),
         ]),
         const InsetsStandard.all(16),
@@ -387,7 +409,10 @@ void main() {
         const InsetsStandard.directional(start: 8, top: 8, end: 8, bottom: 8),
         const GradientStandard(
           kind: 'radial',
-          colors: <StandardValue>[TokenStandard('colors.shadow.primary'), BrandStandard(0.5)],
+          colors: <StandardValue>[
+            TokenStandard(path: 'colors.shadow.primary'),
+            BrandStandard(0.5),
+          ],
           stops: <num>[0, 1],
           fields: <String, StandardValue>{'radius': NumberStandard(0.5)},
         ),
@@ -397,14 +422,17 @@ void main() {
         ),
         const AssetStandard('images.logo'),
         const IconStandard('add'),
-        const StringStandard('task.save'),
-        const StringStandard('task.count', arguments: <String, StandardValue>{'count': BindStandard('state.count')}),
+        const StringStandard(key: 'task.save'),
+        const StringStandard(
+          key: 'task.count',
+          arguments: <String, StandardValue>{'count': BindStandard('state.count')},
+        ),
         const BindStandard('state.title'),
-        const ActionStandard('save'),
-        const ActionStandard('open', isContextPassed: true),
-        const ActionStandard('toggle', isValuePassed: true),
+        const ActionStandard(method: 'save'),
+        const ActionStandard(method: 'open', isContextPassed: true),
+        const ActionStandard(method: 'toggle', isValuePassed: true),
         const InstanceStandard(
-          'TaskRow',
+          component: 'TaskRow',
           parameters: <String, StandardValue>{'title': BindStandard('task.title')},
           facets: <String, StandardValue>{'spacing': CodeStandard('SpacingFacet.none')},
         ),
@@ -412,11 +440,11 @@ void main() {
           'compact': NumberStandard(16),
           'expanded': NumberStandard(24),
         }),
-        const ResponsiveStandard(<String, StandardValue>{'compact': TokenStandard('interaction.pressed')}),
+        const ResponsiveStandard(<String, StandardValue>{'compact': TokenStandard(path: 'interaction.pressed')}),
       ];
 
       // Act
-      final sources = <String>[for (final value in values) value.dartSource(tokens: _tokens)];
+      final sources = values.map((value) => value.dartSource(tokens: _tokens)).toList();
 
       // Assert
       expect(sources, <String>[
@@ -490,7 +518,7 @@ void main() {
                 type: 'States',
                 fields: <String, StandardValue>{
                   'normal': NumberStandard(1),
-                  'disabled': TokenStandard('opacities.disabled'),
+                  'disabled': TokenStandard(path: 'opacities.disabled'),
                 },
               ),
             },
@@ -523,10 +551,13 @@ void main() {
           ObjectStandard(
             type: 'States',
             fields: <String, StandardValue>{
-              'normal': TokenStandard('interaction.pressed', alpha: TokenStandard('opacities.disabled')),
+              'normal': TokenStandard(
+                path: 'interaction.pressed',
+                alpha: TokenStandard(path: 'opacities.disabled'),
+              ),
             },
           ),
-          ShadowsStandard(<ShadowStandard>[ShadowStandard(color: TokenStandard('colors.shadow.primary'))]),
+          ShadowsStandard(<ShadowStandard>[ShadowStandard(color: TokenStandard(path: 'colors.shadow.primary'))]),
         ],
       );
 
@@ -545,11 +576,11 @@ void main() {
       // Arrange
       const value = ResponsiveStandard(<String, StandardValue>{
         'compact': InstanceStandard(
-          'TaskRow',
+          component: 'TaskRow',
           parameters: <String, StandardValue>{
             'title': StringStandard(
-              'task.title',
-              arguments: <String, StandardValue>{'n': TokenStandard('spacing.small')},
+              key: 'task.title',
+              arguments: <String, StandardValue>{'n': TokenStandard(path: 'spacing.small')},
             ),
           },
           facets: <String, StandardValue>{
@@ -558,7 +589,10 @@ void main() {
               fields: <String, StandardValue>{
                 'gradient': GradientStandard(
                   kind: 'linear',
-                  colors: <StandardValue>[TokenStandard('colors.action.primary'), BrandStandard(1)],
+                  colors: <StandardValue>[
+                    TokenStandard(path: 'colors.action.primary'),
+                    BrandStandard(1),
+                  ],
                 ),
               },
             ),
@@ -593,7 +627,7 @@ void main() {
       final values = <StandardValue>[
         const ColorRefStandard.token('colors.shadow.primary'),
         const ColorRefStandard.color(ColorStandard(light: 0xFFFFFFFF, dark: 0xFF000000)),
-        const ImageStandard('images.icon', dark: 'images.iconDark'),
+        const ImageStandard(asset: 'images.icon', dark: 'images.iconDark'),
         const VectorStandard('images.logo'),
         const LocalizedStandard.key('app.name'),
         const LocalizedStandard.texts(<String, String>{'en': "It's", 'fr': r'a \ b'}),
@@ -604,7 +638,7 @@ void main() {
       ];
 
       // Act
-      final sources = <String>[for (final value in values) value.dartSource(tokens: _tokens)];
+      final sources = values.map((value) => value.dartSource(tokens: _tokens)).toList();
 
       // Assert
       expect(sources, <String>[
@@ -622,15 +656,23 @@ void main() {
       expect((values.first as ColorRefStandard).tokenPath, 'colors.shadow.primary');
       expect((values[1] as ColorRefStandard).tokenPath, isNull);
       expect(values.first.tokens, <String>['colors.shadow.primary']);
-      expect(
-        <bool>[for (final value in values) value.isConstant],
-        <bool>[false, false, false, false, false, true, true, true, true, true],
-      );
+      expect(values.map((value) => value.isConstant).toList(), <bool>[
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+      ]);
     });
 
     test('refuses a token no part holds', () {
       // Arrange
-      const token = TokenStandard('colors.unknown');
+      const token = TokenStandard(path: 'colors.unknown');
 
       // Act
       String write() => token.dartSource(tokens: _tokens);
@@ -650,20 +692,20 @@ void main() {
         const InsetsStandard.all(1),
         const ColorStandard(light: 0, dark: 0),
         const BrandStandard(0.1),
-        const TokenStandard('interaction.pressed'),
+        const TokenStandard(path: 'interaction.pressed'),
         const FontStandard(size: 1, weight: 400, lineHeight: 1, letterSpacing: 0),
         const ShadowsStandard(<ShadowStandard>[]),
         const CodeStandard('x'),
         const IconStandard('add'),
         const AssetStandard('images.logo'),
-        const StringStandard('a'),
+        const StringStandard(key: 'a'),
         const BindStandard('a'),
-        const ActionStandard('a'),
-        const InstanceStandard('A'),
+        const ActionStandard(method: 'a'),
+        const InstanceStandard(component: 'A'),
       ];
 
       // Act
-      final constants = <bool>[for (final value in values) value.isConstant];
+      final constants = values.map((value) => value.isConstant).toList();
 
       // Assert
       expect(constants, <bool>[
@@ -704,7 +746,7 @@ void main() {
       // Assert
       expect(value, isA<PlatformMapStandard>());
       final map = value as PlatformMapStandard;
-      expect(map.valueOn(HostPlatform.android), const TokenStandard('interaction.pressed'));
+      expect(map.valueOn(HostPlatform.android), const TokenStandard(path: 'interaction.pressed'));
       expect(map.valueOn(HostPlatform.ios), const NumberStandard(0.96));
       expect(map.valueOn(HostPlatform.macos), isNull);
       expect(map.toJson(), json);
@@ -744,7 +786,7 @@ void main() {
     const object = ObjectStandard(
       type: 'Fill',
       constructor: 'color',
-      positional: <StandardValue>[TokenStandard('colors.shadow.primary')],
+      positional: <StandardValue>[TokenStandard(path: 'colors.shadow.primary')],
       fields: <String, StandardValue>{
         'effects': ListStandard(type: 'double', items: <StandardValue>[NumberStandard(1), BoolStandard(true)]),
       },
@@ -773,9 +815,7 @@ void main() {
       final wrapped = object.wrappedFor(PlatformFamily.mobile);
 
       // Act
-      final resolved = <StandardValue>[
-        for (final platform in HostPlatform.keysOf(PlatformFamily.mobile)) wrapped.resolvedFor(platform),
-      ];
+      final resolved = HostPlatform.keysOf(PlatformFamily.mobile).map(wrapped.resolvedFor).toList();
 
       // Assert
       expect(resolved, <StandardValue>[object, object]);

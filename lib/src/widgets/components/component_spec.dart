@@ -44,7 +44,7 @@ import 'package:meta/meta.dart';
 ///
 /// ```dart
 /// final row = Spec.current.componentNamed('TaskRow')!;
-/// row.tree.nodes.map((node) => node.widget ?? node.component); // Pressable, Text, ...
+/// row.tree.nodes.map((node) => node.buildable); // Pressable, Text, ...
 /// ```
 final class ComponentSpec with Parity {
   /// The name of the component, such as `TaskRow`.
@@ -87,12 +87,12 @@ final class ComponentSpec with Parity {
   @internal
   factory ComponentSpec.read(JsonReader json) => ComponentSpec(
     name: json.string('name'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     tree: NodeSpec.read(json.object('tree')),
     doc: json.optionalString('doc') ?? '',
-    content: json.objects('content', FieldSpec.read),
-    parameters: json.objects('parameters', FieldSpec.read),
-    slots: json.objects('slots', SlotSpec.read),
+    content: json.objects(key: 'content', read: FieldSpec.read),
+    parameters: json.objects(key: 'parameters', read: FieldSpec.read),
+    slots: json.objects(key: 'slots', read: SlotSpec.read),
     variants: switch (json.optionalObject('variants')) {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
       null => null,
@@ -102,23 +102,23 @@ final class ComponentSpec with Parity {
   /// The component as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
-    if (content.isNotEmpty) 'content': <Map<String, Object?>>[for (final field in content) field.toJson()],
-    if (parameters.isNotEmpty) 'parameters': <Map<String, Object?>>[for (final field in parameters) field.toJson()],
-    if (slots.isNotEmpty) 'slots': <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
+    if (content.isNotEmpty) 'content': content.map((field) => field.toJson()).toList(),
+    if (parameters.isNotEmpty) 'parameters': parameters.map((field) => field.toJson()).toList(),
+    if (slots.isNotEmpty) 'slots': slots.map((slot) => slot.toJson()).toList(),
     if (variants case final value?) 'variants': value.toJson(),
     'tree': tree.toJson(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('families', families)
-    ..value('content', content)
-    ..value('parameters', parameters)
-    ..value('slots', slots)
-    ..value('variants', variants)
-    ..value('tree', tree);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'families', value: families)
+    ..value(name: 'content', value: content)
+    ..value(name: 'parameters', value: parameters)
+    ..value(name: 'slots', value: slots)
+    ..value(name: 'variants', value: variants)
+    ..value(name: 'tree', value: tree);
 }

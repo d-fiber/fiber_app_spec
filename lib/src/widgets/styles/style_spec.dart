@@ -71,7 +71,7 @@ final class StyleSpec with Parity {
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
     facets: json.strings('facets'),
-    parts: json.objects('parts', PartSpec.read),
+    parts: json.objects(key: 'parts', read: PartSpec.read),
   );
 
   /// Whether the style is made of parts.
@@ -83,14 +83,14 @@ final class StyleSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
     'facets': facets,
-    if (parts.isNotEmpty) 'parts': <Map<String, Object?>>[for (final part in parts) part.toJson()],
+    if (parts.isNotEmpty) 'parts': parts.map((part) => part.toJson()).toList(),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('doc', doc)
-    ..value('file', file)
-    ..value('facets', facets)
-    ..value('parts', parts);
+    ..value(name: 'name', value: name)
+    ..value(name: 'doc', value: doc)
+    ..value(name: 'file', value: file)
+    ..value(name: 'facets', value: facets)
+    ..value(name: 'parts', value: parts);
 }

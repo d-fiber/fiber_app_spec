@@ -31,21 +31,22 @@ part of '../standard_value.dart';
 
 /// `true` or `false`.
 final class BoolStandard extends StandardValue {
-  /// The flag.
-  final bool value;
+  /// Whether the flag is `true`, such as `BoolStandard(true).isTrue`.
+  final bool isTrue;
 
-  /// The flag [value].
-  const BoolStandard(this.value);
+  /// The flag `true` when [isTrue], else `false`.
+  const BoolStandard(this.isTrue);
 
   @override
   bool get isConstant => true;
 
   @override
-  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) => '$value';
+  String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
+      '$isTrue';
 
   @override
-  Object toJson() => value;
+  Object toJson() => isTrue;
 
   @override
-  void props(ParityProps props) => props.value('value', value);
+  void props(ParityProps props) => props.value(name: 'isTrue', value: isTrue);
 }

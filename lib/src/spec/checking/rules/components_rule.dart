@@ -42,7 +42,7 @@ final class ComponentsRule extends SpecRule {
     for (final component in context.index.components) {
       final path = 'components[${component.name}]';
       buildables
-        ..variants(component.variants, path: path)
+        ..variants(variants: component.variants, path: path)
         ..parameters(
           path: path,
           families: component.families,
@@ -50,7 +50,7 @@ final class ComponentsRule extends SpecRule {
           content: component.content,
           parameters: component.parameters,
         );
-      nodes.check(component.tree, path: '$path.tree');
+      nodes.check(node: component.tree, path: '$path.tree');
     }
   }
 }

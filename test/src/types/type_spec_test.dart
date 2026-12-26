@@ -37,10 +37,10 @@ void main() {
       const source = 'double?';
 
       // Act
-      final type = TypeSpec.parse(source);
+      final type = TypeSpec.parse(source: source);
 
       // Assert
-      expect(type, const NamedTypeSpec('double', isNullable: true));
+      expect(type, const NamedTypeSpec(name: 'double', isNullable: true));
       expect(type.source, source);
       expect(type.toString(), source);
     });
@@ -50,7 +50,7 @@ void main() {
       const source = 'Responsive<States<LabelVisibility>>?';
 
       // Act
-      final type = TypeSpec.parse(source);
+      final type = TypeSpec.parse(source: source);
 
       // Assert
       expect(type.names, <String>['Responsive', 'States', 'LabelVisibility']);
@@ -63,7 +63,7 @@ void main() {
       const source = 'Map< String ,  List<int?> >';
 
       // Act
-      final type = TypeSpec.parse(source);
+      final type = TypeSpec.parse(source: source);
 
       // Assert
       expect(type.source, 'Map<String, List<int?>>');
@@ -75,13 +75,16 @@ void main() {
       const source = 'FutureOr<void> Function(bool value, int count)?';
 
       // Act
-      final type = TypeSpec.parse(source);
+      final type = TypeSpec.parse(source: source);
 
       // Assert
       expect(
         type,
         const FunctionTypeSpec(
-          returnType: NamedTypeSpec('FutureOr', arguments: <TypeSpec>[NamedTypeSpec('void')]),
+          returnType: NamedTypeSpec(
+            name: 'FutureOr',
+            arguments: <TypeSpec>[NamedTypeSpec(name: 'void')],
+          ),
           parameters: 'bool value, int count',
           isNullable: true,
         ),
@@ -96,7 +99,7 @@ void main() {
       const source = 'void Function(void Function() inner)';
 
       // Act
-      final type = TypeSpec.parse(source) as FunctionTypeSpec;
+      final type = TypeSpec.parse(source: source) as FunctionTypeSpec;
 
       // Assert
       expect(type.parameters, 'void Function() inner');
@@ -111,7 +114,7 @@ void main() {
         // Act
         SpecFormatException? error;
         try {
-          TypeSpec.parse(source, path: path);
+          TypeSpec.parse(source: source, path: path);
         } on SpecFormatException catch (caught) {
           error = caught;
         }
@@ -135,13 +138,13 @@ void main() {
     for (final MapEntry(key: source, value: isPerState) in cases.entries) {
       test('is $isPerState for $source', () {
         // Arrange
-        final type = TypeSpec.parse(source);
+        final type = TypeSpec.parse(source: source);
 
         // Act
-        final result = type.isPerState;
+        final isResultPerState = type.isPerState;
 
         // Assert
-        expect(result, isPerState);
+        expect(isResultPerState, isPerState);
       });
     }
   });

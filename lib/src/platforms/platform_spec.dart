@@ -54,7 +54,7 @@ final class PlatformSpec with Parity {
   /// Reads a platform from the JSON of a description, or null for a platform this version does not know.
   @internal
   static PlatformSpec? read(JsonReader json) {
-    final platform = JsonReader.enumNamed(json.string('name'), HostPlatform.values);
+    final platform = JsonReader.enumNamed(name: json.string('name'), values: HostPlatform.values);
     if (platform == null) return null;
     return PlatformSpec(
       platform: platform,
@@ -73,7 +73,7 @@ final class PlatformSpec with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('platform', platform)
-    ..value('minVersion', minVersion)
-    ..value('doc', doc);
+    ..value(name: 'platform', value: platform)
+    ..value(name: 'minVersion', value: minVersion)
+    ..value(name: 'doc', value: doc);
 }

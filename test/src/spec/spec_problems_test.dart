@@ -34,7 +34,7 @@ const StatesSpec _states = StatesSpec(inLayer: <String>['pressed'], layers: <Str
 
 const List<PlatformFamily> _all = PlatformFamily.values;
 
-const ValueSpec _color = ValueSpec(name: 'Color', kind: ValueKind.external);
+const ValueSpec _color = ExternalValueSpec(name: 'Color');
 
 const EnumSpec _strokeStyle = EnumSpec(
   name: 'StrokeStyle',
@@ -42,19 +42,26 @@ const EnumSpec _strokeStyle = EnumSpec(
   values: <EnumValueSpec>[EnumValueSpec(name: 'solid')],
 );
 
-FacetSpec _facet(List<FieldSpec> fields, {String name = 'border', List<PlatformFamily> families = _all}) =>
+FacetSpec _facet({required List<FieldSpec> fields, String name = 'border', List<PlatformFamily> families = _all}) =>
     FacetSpec(name: name, className: 'BorderFacet', mixin: 'HasBorder', families: families, fields: fields);
 
-FieldSpec _field(
-  String type, {
+FieldSpec _field({
+  required String type,
   String name = 'value',
   SpecDefault? defaultValue,
   num? min,
   num? max,
   FieldUnit? unit,
-}) => FieldSpec(name: name, type: TypeSpec.parse(type), defaultValue: defaultValue, min: min, max: max, unit: unit);
+}) => FieldSpec(
+  name: name,
+  type: TypeSpec.parse(source: type),
+  defaultValue: defaultValue,
+  min: min,
+  max: max,
+  unit: unit,
+);
 
-List<SpecProblemCode> _codesOf(Spec spec) => <SpecProblemCode>[for (final problem in spec.problems) problem.code];
+List<SpecProblemCode> _codesOf(Spec spec) => spec.problems.map((problem) => problem.code).toList();
 
 void main() {
   group('Spec.problems', () {
@@ -64,14 +71,18 @@ void main() {
         fiberApp: '2.0.0',
         states: _states,
         facets: <FacetSpec>[
-          _facet(<FieldSpec>[_field('bool?'), _field('bool?')]),
-          _facet(const <FieldSpec>[]),
+          _facet(
+            fields: <FieldSpec>[
+              _field(type: 'bool?'),
+              _field(type: 'bool?'),
+            ],
+          ),
+          _facet(fields: const <FieldSpec>[]),
         ],
         values: const <ValueSpec>[
           _color,
-          ValueSpec(
+          SealedValueSpec(
             name: 'Fill',
-            kind: ValueKind.sealed,
             variants: <VariantSpec>[
               VariantSpec(name: 'NoFill', fields: <FieldSpec>[]),
               VariantSpec(name: 'NoFill', fields: <FieldSpec>[]),
@@ -121,19 +132,25 @@ void main() {
         fiberApp: '2.0.0',
         states: _states,
         facets: <FacetSpec>[
-          _facet(<FieldSpec>[_field('States<Side>?')]),
+          _facet(fields: <FieldSpec>[_field(type: 'States<Side>?')]),
         ],
         values: <ValueSpec>[
-          ValueSpec(
+          DataValueSpec(
             name: 'Box',
-            kind: ValueKind.data,
             typeParameters: const <String>['T'],
             fields: <FieldSpec>[
-              _field('T'),
-              _field('U', name: 'other'),
+              _field(type: 'T'),
+              _field(type: 'U', name: 'other'),
             ],
+          ),
+          SealedValueSpec(
+            name: 'Wrap',
+            typeParameters: const <String>['T'],
             variants: <VariantSpec>[
-              VariantSpec(name: 'Inner', fields: <FieldSpec>[_field('Paint')]),
+              VariantSpec(
+                name: 'Inner',
+                fields: <FieldSpec>[_field(type: 'Paint')],
+              ),
             ],
           ),
         ],
@@ -152,12 +169,12 @@ void main() {
             baseClass: 'BaseSizes',
             file: 'lib/src/common/theme/sizes.dart',
             families: _all,
-            entryType: TypeSpec.parse('Length'),
+            entryType: TypeSpec.parse(source: 'Length'),
             groups: <ThemeGroupSpec>[
               ThemeGroupSpec(
                 name: 'icon',
                 className: 'IconSizes',
-                entryType: TypeSpec.parse('Size'),
+                entryType: TypeSpec.parse(source: 'Size'),
                 fields: const <FieldSpec>[],
               ),
             ],
@@ -190,16 +207,18 @@ void main() {
         enums: const <EnumSpec>[_strokeStyle],
         values: const <ValueSpec>[_color],
         facets: <FacetSpec>[
-          _facet(<FieldSpec>[
-            _field('int', name: 'a', defaultValue: const BoolDefault(true)),
-            _field('bool', name: 'b', defaultValue: const NumberDefault(1)),
-            _field('StrokeStyle', name: 'c', defaultValue: const EnumDefault('wavy')),
-            _field('Color', name: 'd', defaultValue: const EnumDefault('red')),
-            _field('bool', name: 'e', defaultValue: const BoolDefault(true)),
-            _field('double', name: 'f', defaultValue: const NumberDefault(1)),
-            _field('StrokeStyle', name: 'g', defaultValue: const EnumDefault('solid')),
-            _field('Color', name: 'h', defaultValue: const CodeDefault('Color(0xFF000000)')),
-          ]),
+          _facet(
+            fields: <FieldSpec>[
+              _field(type: 'int', name: 'a', defaultValue: const BoolDefault(true)),
+              _field(type: 'bool', name: 'b', defaultValue: const NumberDefault(1)),
+              _field(type: 'StrokeStyle', name: 'c', defaultValue: const EnumDefault('wavy')),
+              _field(type: 'Color', name: 'd', defaultValue: const EnumDefault('red')),
+              _field(type: 'bool', name: 'e', defaultValue: const BoolDefault(true)),
+              _field(type: 'double', name: 'f', defaultValue: const NumberDefault(1)),
+              _field(type: 'StrokeStyle', name: 'g', defaultValue: const EnumDefault('solid')),
+              _field(type: 'Color', name: 'h', defaultValue: const CodeDefault('Color(0xFF000000)')),
+            ],
+          ),
         ],
       );
 
@@ -223,16 +242,18 @@ void main() {
         states: _states,
         enums: const <EnumSpec>[_strokeStyle],
         values: const <ValueSpec>[
-          ValueSpec(name: 'States', kind: ValueKind.data, typeParameters: <String>['T']),
+          DataValueSpec(name: 'States', typeParameters: <String>['T']),
         ],
         facets: <FacetSpec>[
-          _facet(<FieldSpec>[
-            _field('double?', name: 'a', min: 2, max: 1),
-            _field('StrokeStyle?', name: 'b', unit: FieldUnit.count),
-            _field('void Function()?', name: 'c', min: 0),
-            _field('States<double>?', name: 'd', min: 0, max: 1),
-            _field('List<int>?', name: 'e', unit: FieldUnit.count),
-          ]),
+          _facet(
+            fields: <FieldSpec>[
+              _field(type: 'double?', name: 'a', min: 2, max: 1),
+              _field(type: 'StrokeStyle?', name: 'b', unit: FieldUnit.count),
+              _field(type: 'void Function()?', name: 'c', min: 0),
+              _field(type: 'States<double>?', name: 'd', min: 0, max: 1),
+              _field(type: 'List<int>?', name: 'e', unit: FieldUnit.count),
+            ],
+          ),
         ],
       );
 
@@ -255,10 +276,10 @@ void main() {
         states: _states,
         facets: <FacetSpec>[
           _facet(
-            const <FieldSpec>[
+            fields: const <FieldSpec>[
               FieldSpec(
                 name: 'shortcut',
-                type: NamedTypeSpec('bool', isNullable: true),
+                type: NamedTypeSpec(name: 'bool', isNullable: true),
                 families: <PlatformFamily>[PlatformFamily.mobile],
               ),
             ],
@@ -280,7 +301,7 @@ void main() {
         fiberApp: '2.0.0',
         states: _states,
         styles: const <StyleSpec>[StyleSpec(name: 'S', facets: <String>[])],
-        values: const <ValueSpec>[ValueSpec(name: 'Widget', kind: ValueKind.external)],
+        values: const <ValueSpec>[ExternalValueSpec(name: 'Widget')],
         widgets: <WidgetSpec>[
           WidgetSpec(
             name: 'W',
@@ -288,7 +309,7 @@ void main() {
             style: 'S',
             families: _all,
             slots: const <SlotSpec>[SlotSpec(name: 'child')],
-            parameters: <FieldSpec>[_field('bool', name: 'child')],
+            parameters: <FieldSpec>[_field(type: 'bool', name: 'child')],
           ),
         ],
       );
@@ -306,7 +327,9 @@ void main() {
         fiberApp: '2.0.0',
         states: _states,
         facets: <FacetSpec>[
-          _facet(<FieldSpec>[_field('bool?', name: 'isShown')]),
+          _facet(
+            fields: <FieldSpec>[_field(type: 'bool?', name: 'isShown')],
+          ),
         ],
         styles: const <StyleSpec>[
           StyleSpec(name: 'S', facets: <String>['border']),
@@ -321,7 +344,7 @@ void main() {
             groups: <ThemeGroupSpec>[ThemeGroupSpec(name: 'gaps', className: 'Gaps', fields: <FieldSpec>[])],
           ),
         ],
-        values: const <ValueSpec>[ValueSpec(name: 'double', kind: ValueKind.external)],
+        values: const <ValueSpec>[ExternalValueSpec(name: 'double')],
         widgets: <WidgetSpec>[
           WidgetSpec(
             name: 'W',
@@ -332,10 +355,14 @@ void main() {
               SlotSpec(name: 'child', accepts: <String>['C', 'Missing']),
             ],
             content: <FieldSpec>[
-              FieldSpec(name: 'gap', type: TypeSpec.parse('double'), tokens: const <String>['spacing.gaps', 'sizes']),
+              FieldSpec(
+                name: 'gap',
+                type: TypeSpec.parse(source: 'double'),
+                tokens: const <String>['spacing.gaps', 'sizes'],
+              ),
             ],
             states: const <String>['pressed', 'error', 'hovered'],
-            variants: const WidgetVariantsSpec(
+            variants: const CatalogueVariantsSpec(
               axes: <VariantAxisSpec>[
                 VariantAxisSpec(name: 'size', values: <String>['small'], defaultValue: 'large'),
               ],
@@ -346,18 +373,20 @@ void main() {
           ComponentSpec(
             name: 'C',
             families: _all,
-            variants: WidgetVariantsSpec(source: VariantSource.icons),
-            tree: NodeSpec(
+            variants: IconVariantsSpec(parameter: 'icon'),
+            tree: WidgetNodeSpec(
               id: 'root',
               widget: 'W',
               facets: <String, StandardValue>{'border': BoolStandard(true), 'shadow': BoolStandard(true)},
-              content: <String, StandardValue>{'gap': TokenStandard('spacing.gaps.none')},
-              parameters: <String, StandardValue>{'onTap': ActionStandard('tap')},
+              content: <String, StandardValue>{'gap': TokenStandard(path: 'spacing.gaps.none')},
+              parameters: <String, StandardValue>{'onTap': ActionStandard(method: 'tap')},
               slots: <String, List<NodeSpec>>{
                 'child': <NodeSpec>[
-                  NodeSpec(component: 'C', parameters: <String, StandardValue>{'x': InstanceStandard('Other')}),
-                  NodeSpec(widget: 'Nothing'),
-                  NodeSpec(),
+                  ComponentNodeSpec(
+                    component: 'C',
+                    parameters: <String, StandardValue>{'x': InstanceStandard(component: 'Other')},
+                  ),
+                  WidgetNodeSpec(widget: 'Nothing'),
                 ],
                 'footer': <NodeSpec>[],
               },
@@ -367,7 +396,7 @@ void main() {
       );
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+      final problems = spec.problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
       // Assert
       expect(problems, <String>[
@@ -375,7 +404,6 @@ void main() {
         'unknownWidget widgets[W].slots[child]',
         'unknownToken widgets[W].content.fields[gap].tokens',
         'unknownState widgets[W].states',
-        'unknownMember components[C].variants',
         'unknownMember components[C].tree[root]',
         'unknownMember components[C].tree[root]',
         'unknownFacet components[C].tree[root]',
@@ -383,11 +411,10 @@ void main() {
         'unknownMember components[C].tree[root].slots[child][0]',
         'unknownWidget components[C].tree[root].slots[child][0]',
         'unknownWidget components[C].tree[root].slots[child][1]',
-        'unknownWidget components[C].tree[root].slots[child][2]',
       ]);
     });
 
-    test('finds variants taken from the theme without a part or a group, or without a parameter', () {
+    test('finds variants taken from a part or a group the theme does not have', () {
       // Arrange
       const spec = Spec(
         fiberApp: '2.0.0',
@@ -397,26 +424,22 @@ void main() {
             name: 'Tokens',
             rawWidget: 'Tokens',
             families: _all,
-            variants: WidgetVariantsSpec(source: VariantSource.tokens),
+            variants: TokenVariantsSpec(tokens: 'missing', parameter: 'style'),
           ),
           WidgetSpec(
             name: 'Icons',
             rawWidget: 'Icons',
             families: _all,
-            variants: WidgetVariantsSpec(source: VariantSource.icons),
+            variants: IconVariantsSpec(parameter: 'icon'),
           ),
         ],
       );
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+      final problems = spec.problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
       // Assert
-      expect(problems, <String>[
-        'unknownToken widgets[Tokens].variants',
-        'unknownMember widgets[Tokens].variants',
-        'unknownMember widgets[Icons].variants',
-      ]);
+      expect(problems, <String>['unknownToken widgets[Tokens].variants']);
     });
 
     test('finds a fallback left unsaid, an unknown target and an unknown value of an enum set', () {
@@ -442,10 +465,12 @@ void main() {
             AppSectionSpec(
               name: 'orientation',
               families: const <PlatformFamily>[PlatformFamily.mobile],
-              fields: <FieldSpec>[
-                FieldSpec(
-                  name: 'phone',
-                  type: TypeSpec.parse('List<Orientation>'),
+              settings: <SettingSpec>[
+                SettingSpec(
+                  field: FieldSpec(
+                    name: 'phone',
+                    type: TypeSpec.parse(source: 'List<Orientation>'),
+                  ),
                   availability: const <HostPlatform, Availability>{
                     HostPlatform.android: Availability.fallback,
                     HostPlatform.ios: Availability.full,
@@ -469,7 +494,7 @@ void main() {
       );
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+      final problems = spec.problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
       // Assert
       expect(problems, <String>[
