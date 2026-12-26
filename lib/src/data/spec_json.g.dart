@@ -10158,7 +10158,7 @@ const String specJson = r'''
       "name": "RichTextItem",
       "kind": "data",
       "doc": "One piece of a [RawRichText]: a text, and, when it needs them, its own style, color, icon or action.",
-      "file": "src/widgets/raw/text/raw_rich_text.dart",
+      "file": "src/widgets/raw/text/rich_text_item.dart",
       "fields": [
         {
           "name": "text",
@@ -14155,7 +14155,7 @@ const String specJson = r'''
       "name": "IconMotion",
       "origin": "fiber",
       "doc": "The ways an icon can move, one per constructor of [IconAnimation].",
-      "file": "src/widgets/raw/icon/icon_animation.dart",
+      "file": "src/widgets/raw/icon/icon_motion.dart",
       "values": [
         {
           "name": "pop",
@@ -14179,7 +14179,7 @@ const String specJson = r'''
       "name": "ReadMoreAlignment",
       "origin": "fiber",
       "doc": "Where the button of a [ReadMore.fade] sits under the text, at the start or at the end of the line as the language reads.",
-      "file": "src/widgets/raw/text/read_more.dart",
+      "file": "src/widgets/raw/text/read_more_alignment.dart",
       "values": [
         {
           "name": "start",
@@ -14199,7 +14199,7 @@ const String specJson = r'''
       "name": "RichTextIconPosition",
       "origin": "fiber",
       "doc": "Which side of its text the icon of a [RichTextItem] sits on.",
-      "file": "src/widgets/raw/text/raw_rich_text.dart",
+      "file": "src/widgets/raw/text/rich_text_icon_position.dart",
       "values": [
         {
           "name": "left",

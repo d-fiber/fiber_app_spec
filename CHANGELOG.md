@@ -6,6 +6,11 @@ keeps the settings of the app apart from the fields, and follows the fiber_lint 
 ### Breaking changes
 
 * `Spec.current.fiberApp` is `11.0.0`, so `isCompatibleWith` no longer accepts fiber_app 10.
+* The `file` of four values and enums names its own file in fiber_app 11, and the raw widgets keep their folders:
+  * `RichTextItem`: `src/widgets/raw/text/rich_text_item.dart`;
+  * `RichTextIconPosition`: `src/widgets/raw/text/rich_text_icon_position.dart`;
+  * `ReadMoreAlignment`: `src/widgets/raw/text/read_more_alignment.dart`;
+  * `IconMotion`: `src/widgets/raw/icon/icon_motion.dart`.
 * Requires `fiber_parity` 3.0.0 or later. Every spec mixes in its `Parity`, so `props` takes named arguments, and
   `toString` escapes the texts it quotes: a doc with a quote, a backslash or a line break prints `\'`, `\\` or `\n`
   instead of the raw character.
