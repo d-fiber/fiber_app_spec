@@ -38,7 +38,7 @@ final class ThemeValuesRule extends CatalogueRule {
 
   @override
   void check(CatalogueContext context) {
-    for (final MapEntry(key: name, value: values) in context.catalogue.theme.entries) {
+    for (final MapEntry(key: name, value: values) in context.theme.entries) {
       _part(values, context: context, path: 'theme[$name]', name: name);
     }
   }

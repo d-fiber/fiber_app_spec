@@ -27,13 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/catalogue/family_catalogue.dart';
+import 'package:fiber_app_spec/src/catalogue/widgets/family_widget.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/spec/checking/context/problem_sink.dart';
 import 'package:fiber_app_spec/src/spec/checking/spec_checker.dart';
 import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/spec/spec.dart';
+import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:meta/meta.dart';
 
 /// What one check of a catalogue works with: the description it is checked against, the catalogue and the problems
@@ -43,8 +44,14 @@ final class CatalogueContext {
   /// The description the catalogue is checked against.
   final Spec spec;
 
-  /// The catalogue of one family.
-  final FamilyCatalogue catalogue;
+  /// The family of the catalogue.
+  final PlatformFamily family;
+
+  /// The values of the catalogue for the tokens of each part of the theme, by part, then by token.
+  final Map<String, Map<String, StandardValue>> theme;
+
+  /// The widgets of the catalogue, by name.
+  final Map<String, FamilyWidget> widgets;
 
   /// The checker of [spec], which checks each standard value of the catalogue as a value of the description.
   final SpecChecker specChecker;
@@ -52,11 +59,9 @@ final class CatalogueContext {
   /// The problems found so far, each once.
   final ProblemSink sink = ProblemSink(isEachOnce: true);
 
-  /// A check of [catalogue] against [spec].
-  CatalogueContext({required this.spec, required this.catalogue}) : specChecker = spec.checker;
-
-  /// The family of the catalogue.
-  PlatformFamily get family => catalogue.family;
+  /// A check of the [theme] and the [widgets] of the catalogue of [family] against [spec].
+  CatalogueContext({required this.spec, required this.family, required this.theme, required this.widgets})
+    : specChecker = spec.checker;
 
   /// The platforms each value of the catalogue is written for, none on the web.
   List<HostPlatform> get platforms => HostPlatform.keysOf(family);

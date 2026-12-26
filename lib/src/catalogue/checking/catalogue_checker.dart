@@ -29,9 +29,11 @@
 
 import 'package:fiber_app_spec/src/catalogue/checking/context/catalogue_context.dart';
 import 'package:fiber_app_spec/src/catalogue/checking/rules/catalogue_rule.dart';
-import 'package:fiber_app_spec/src/catalogue/family_catalogue.dart';
+import 'package:fiber_app_spec/src/catalogue/widgets/family_widget.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/spec/problems/spec_problem.dart';
 import 'package:fiber_app_spec/src/spec/spec.dart';
+import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:meta/meta.dart';
 
 /// Finds what does not fit a description in the catalogue of one family, one rule after the other.
@@ -42,14 +44,16 @@ final class CatalogueChecker {
   static const List<CatalogueRule> rules = <CatalogueRule>[ThemeValuesRule(), WidgetValuesRule()];
 
   final Spec _spec;
-  final FamilyCatalogue _catalogue;
+  final PlatformFamily _family;
+  final Map<String, Map<String, StandardValue>> _theme;
+  final Map<String, FamilyWidget> _widgets;
 
-  /// A checker of the theme and the widgets of [_catalogue] against [_spec].
-  const CatalogueChecker({required this._spec, required this._catalogue});
+  /// A checker of [_theme] and [_widgets], the catalogue of [_family], against [_spec].
+  const CatalogueChecker({required this._spec, required this._family, required this._theme, required this._widgets});
 
   /// Every problem of the catalogue, its theme first, then its widgets in their order.
   List<SpecProblem> check() {
-    final context = CatalogueContext(spec: _spec, catalogue: _catalogue);
+    final context = CatalogueContext(spec: _spec, family: _family, theme: _theme, widgets: _widgets);
     for (final rule in rules) {
       rule.check(context);
     }

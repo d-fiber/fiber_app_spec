@@ -38,7 +38,7 @@ final class WidgetValuesRule extends CatalogueRule {
 
   @override
   void check(CatalogueContext context) {
-    for (final MapEntry(key: name, value: widget) in context.catalogue.widgets.entries) {
+    for (final MapEntry(key: name, value: widget) in context.widgets.entries) {
       _widget(widget, context: context, path: 'widgets[$name]', name: name);
     }
   }
