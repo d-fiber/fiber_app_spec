@@ -10146,9 +10146,54 @@ const String specJson = r'''
               }
             },
             {
-              "name": "button",
-              "type": "ReadMoreButton?",
-              "doc": "The widget shown instead of the words of [more], `null` for the words."
+              "name": "trigger",
+              "type": "ReadMoreTrigger",
+              "doc": "What opens the text: the words of [more], an icon or a widget of the app.",
+              "default": {
+                "code": "const ReadMoreTrigger.text()"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ReadMoreTrigger",
+      "kind": "sealed",
+      "doc": "What a [ReadMore.fade] shows under the text to open it: the words of `more`, an icon, or a widget of the app.",
+      "file": "src/widgets/raw/text/read_more_trigger.dart",
+      "variants": [
+        {
+          "name": "TextReadMoreTrigger",
+          "constructor": "text",
+          "doc": "A [ReadMoreTrigger.text]: the words of `more`.",
+          "fields": []
+        },
+        {
+          "name": "IconReadMoreTrigger",
+          "constructor": "icon",
+          "doc": "A [ReadMoreTrigger.icon]: an icon in place of the words of `more`.",
+          "fields": [
+            {
+              "name": "glyph",
+              "type": "IconGlyph",
+              "doc": "The glyph drawn.",
+              "isRequired": true,
+              "isPositional": true
+            }
+          ]
+        },
+        {
+          "name": "CustomReadMoreTrigger",
+          "constructor": "custom",
+          "doc": "A [ReadMoreTrigger.custom]: a widget of the app.",
+          "fields": [
+            {
+              "name": "builder",
+              "type": "ReadMoreTriggerBuilder",
+              "doc": "Builds the widget, told whether the text is open and how to open or close it.",
+              "isRequired": true,
+              "isPositional": true
             }
           ]
         }
@@ -11110,7 +11155,7 @@ const String specJson = r'''
       "editor": "radius"
     },
     {
-      "name": "ReadMoreButton",
+      "name": "ReadMoreTriggerBuilder",
       "kind": "external"
     },
     {

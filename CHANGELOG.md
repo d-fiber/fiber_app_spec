@@ -11,6 +11,10 @@ keeps the settings of the app apart from the fields, and follows the fiber_lint 
   * `RichTextIconPosition`: `src/widgets/raw/text/rich_text_icon_position.dart`;
   * `ReadMoreAlignment`: `src/widgets/raw/text/read_more_alignment.dart`;
   * `IconMotion`: `src/widgets/raw/icon/icon_motion.dart`.
+* `FadeReadMore.button` (`ReadMoreButton?`) is `trigger`, a `ReadMoreTrigger` that defaults to
+  `const ReadMoreTrigger.text()`: the new sealed value `ReadMoreTrigger` has the variants `TextReadMoreTrigger`,
+  `IconReadMoreTrigger` (its `glyph`) and `CustomReadMoreTrigger` (its `builder`, a `ReadMoreTriggerBuilder`, which
+  replaces the external `ReadMoreButton`).
 * Requires `fiber_parity` 3.0.0 or later. Every spec mixes in its `Parity`, so `props` takes named arguments, and
   `toString` escapes the texts it quotes: a doc with a quote, a backslash or a line break prints `\'`, `\\` or `\n`
   instead of the raw character.
