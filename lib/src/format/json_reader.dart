@@ -49,7 +49,7 @@ final class JsonReader {
     return JsonReader._(map: json, path: path);
   }
 
-  JsonReader._({required Map<String, Object?> map, required this.path}) : _map = map;
+  JsonReader._({required this._map, required this.path});
 
   /// The path of [key] in this object.
   String pathOf(String key) => '$path.$key';

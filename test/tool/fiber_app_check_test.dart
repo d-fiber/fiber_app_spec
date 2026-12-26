@@ -179,8 +179,8 @@ void main() {
                 fields: facet.fields
                     .map(
                       (field) => SpecBuilder.curatedField(
-                        field,
-                        FieldSpec(
+                        field: field,
+                        known: FieldSpec(
                           name: field.name,
                           type: field.type,
                           min: 0,

@@ -155,7 +155,7 @@ final class SpecBuilder {
       families: facet.families,
       doc: facet.doc,
       file: facet.file,
-      fields: _curatedFields(facet.fields, known?.fields),
+      fields: _curatedFields(fields: facet.fields, known: known?.fields),
     );
   }
 
@@ -174,8 +174,8 @@ final class SpecBuilder {
     final known = curated.widgetNamed(widget.name);
     final contentNames = (known?.content ?? const <FieldSpec>[]).map((field) => field.name).toList();
     final fields = _curatedFields(
-      <FieldSpec>[...widget.content, ...widget.parameters],
-      <FieldSpec>[...?known?.content, ...?known?.parameters],
+      fields: <FieldSpec>[...widget.content, ...widget.parameters],
+      known: <FieldSpec>[...?known?.content, ...?known?.parameters],
     );
     return WidgetSpec(
       name: widget.name,
@@ -237,15 +237,16 @@ final class SpecBuilder {
             (item) => EnumValueSpec(
               name: item.name,
               doc: item.doc,
-              availability: _enumValueNamed(known, item.name)?.availability ?? const <HostPlatform, Availability>{},
-              fallback: _enumValueNamed(known, item.name)?.fallback ?? const <HostPlatform, String>{},
+              availability:
+                  _enumValueNamed(value: known, name: item.name)?.availability ?? const <HostPlatform, Availability>{},
+              fallback: _enumValueNamed(value: known, name: item.name)?.fallback ?? const <HostPlatform, String>{},
             ),
           )
           .toList(),
     );
   }
 
-  static EnumValueSpec? _enumValueNamed(EnumSpec? value, String name) {
+  static EnumValueSpec? _enumValueNamed({required EnumSpec? value, required String name}) {
     for (final item in value?.values ?? const <EnumValueSpec>[]) {
       if (item.name == name) return item;
     }
@@ -260,7 +261,7 @@ final class SpecBuilder {
         typeParameters: value.typeParameters,
         doc: value.doc,
         file: value.file,
-        fields: _curatedFields(fields, known is DataValueSpec ? known.fields : null),
+        fields: _curatedFields(fields: fields, known: known is DataValueSpec ? known.fields : null),
       ),
       SealedValueSpec(:final variants) => SealedValueSpec(
         name: value.name,
@@ -273,7 +274,7 @@ final class SpecBuilder {
             name: variant.name,
             constructor: variant.constructor,
             doc: variant.doc,
-            fields: _curatedFields(variant.fields, knownVariant?.fields),
+            fields: _curatedFields(fields: variant.fields, known: knownVariant?.fields),
             rendering: knownVariant?.rendering,
           );
         }).toList(),
@@ -283,10 +284,16 @@ final class SpecBuilder {
     };
   }
 
-  static List<FieldSpec> _curatedFields(List<FieldSpec> fields, List<FieldSpec>? known) =>
-      fields.map((field) => curatedField(field, _fieldNamed(known, field.name))).toList();
+  static List<FieldSpec> _curatedFields({required List<FieldSpec> fields, required List<FieldSpec>? known}) => fields
+      .map(
+        (field) => curatedField(
+          field: field,
+          known: _fieldNamed(fields: known, name: field.name),
+        ),
+      )
+      .toList();
 
-  static FieldSpec? _fieldNamed(List<FieldSpec>? fields, String name) {
+  static FieldSpec? _fieldNamed({required List<FieldSpec>? fields, required String name}) {
     for (final field in fields ?? const <FieldSpec>[]) {
       if (field.name == name) return field;
     }
@@ -295,7 +302,7 @@ final class SpecBuilder {
 
   /// [field] as fiber_app gives it, with what [known] says on its own: the bounds, the unit, the families, the
   /// tokens and the rendering.
-  static FieldSpec curatedField(FieldSpec field, FieldSpec? known) => FieldSpec(
+  static FieldSpec curatedField({required FieldSpec field, required FieldSpec? known}) => FieldSpec(
     name: field.name,
     type: field.type,
     doc: field.doc,

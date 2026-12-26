@@ -35,7 +35,7 @@ final class _TypeParser {
   final String _path;
   int _index = 0;
 
-  _TypeParser({required String source, required String path}) : _source = source, _path = path;
+  _TypeParser({required this._source, required this._path});
 
   TypeSpec _parse() {
     final type = _type();
