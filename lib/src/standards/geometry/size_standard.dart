@@ -53,7 +53,7 @@ final class SizeStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
-      '${StandardValue._const(this, isInConstant: isInConstant)}Size(${StandardValue._number(width)}, '
+      '${StandardValue._const(value: this, isInConstant: isInConstant)}Size(${StandardValue._number(width)}, '
       '${StandardValue._number(height)})';
 
   @override

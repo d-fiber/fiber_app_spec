@@ -83,14 +83,14 @@ sealed class ValueSpec with Parity {
         typeParameters: typeParameters,
         doc: doc,
         file: file,
-        fields: json.objects('fields', FieldSpec.read),
+        fields: json.objects(key: 'fields', read: FieldSpec.read),
       ),
       'sealed' => SealedValueSpec(
         name: name,
         typeParameters: typeParameters,
         doc: doc,
         file: file,
-        variants: json.objects('variants', VariantSpec.read),
+        variants: json.objects(key: 'variants', read: VariantSpec.read),
       ),
       'extended' => ExtendedValueSpec(name: name, typeParameters: typeParameters, doc: doc, file: file),
       _ => ExternalValueSpec(
@@ -98,7 +98,7 @@ sealed class ValueSpec with Parity {
         typeParameters: typeParameters,
         doc: doc,
         file: file,
-        editor: json.optionalEnum('editor', ValueEditor.values),
+        editor: json.optionalEnum(key: 'editor', values: ValueEditor.values),
       ),
     };
   }

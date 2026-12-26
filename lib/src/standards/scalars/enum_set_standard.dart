@@ -51,7 +51,7 @@ final class EnumSetStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
-      '${StandardValue._const(this, isInConstant: isInConstant)}<$type>[${values.map((value) => '$type.$value').join(', ')}]';
+      '${StandardValue._const(value: this, isInConstant: isInConstant)}<$type>[${values.map((value) => '$type.$value').join(', ')}]';
 
   @override
   Object toJson() => <String, Object?>{

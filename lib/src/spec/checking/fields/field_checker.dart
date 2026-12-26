@@ -50,30 +50,30 @@ final class FieldChecker {
   /// Checks [fields], written at [path] by an owner written for [owner] that declares [typeParameters].
   ///
   /// Their names are checked unique unless [isUniqueChecked] is false, for a place that checks them with other names.
-  void check(
-    List<FieldSpec> fields, {
+  void check({
+    required List<FieldSpec> fields,
     required String path,
     required List<PlatformFamily> owner,
     List<String> typeParameters = const <String>[],
     bool isUniqueChecked = true,
   }) {
-    if (isUniqueChecked) _context.unique(fields.map((field) => field.name), path: '$path.fields');
+    if (isUniqueChecked) _context.unique(names: fields.map((field) => field.name), path: '$path.fields');
     for (final field in fields) {
       final fieldPath = '$path.fields[${field.name}]';
-      type(field.type, path: '$fieldPath.type', typeParameters: typeParameters);
-      _default(field, path: fieldPath);
-      _bounds(field, path: fieldPath);
-      _tokens(field, path: fieldPath);
-      _families(field, path: fieldPath, owner: owner);
+      type(type: field.type, path: '$fieldPath.type', typeParameters: typeParameters);
+      _default(field: field, path: fieldPath);
+      _bounds(field: field, path: fieldPath);
+      _tokens(field: field, path: fieldPath);
+      _families(field: field, path: fieldPath, owner: owner);
     }
   }
 
   /// Checks that every name [type], written at [path], is made of is a known type or one of [typeParameters].
-  void type(TypeSpec type, {required String path, List<String> typeParameters = const <String>[]}) {
+  void type({required TypeSpec type, required String path, List<String> typeParameters = const <String>[]}) {
     for (final name in type.names) {
       if (!_context.index.knownTypes.contains(name) && !typeParameters.contains(name)) {
         _context.add(
-          SpecProblemCode.unknownType,
+          code: SpecProblemCode.unknownType,
           path: path,
           message: '"${type.source}" names an unknown type, "$name".',
         );
@@ -90,7 +90,7 @@ final class FieldChecker {
     for (final MapEntry(key: platform, value: kind) in availability.entries) {
       if (kind != Availability.full && !fallback.containsKey(platform)) {
         _context.add(
-          SpecProblemCode.missingFallback,
+          code: SpecProblemCode.missingFallback,
           path: '$path.fallback',
           message: 'does not say what happens on ${platform.name}, where it is ${kind.name}.',
         );
@@ -98,43 +98,44 @@ final class FieldChecker {
     }
   }
 
-  void _default(FieldSpec field, {required String path}) {
+  void _default({required FieldSpec field, required String path}) {
     final type = field.type;
     final name = type is NamedTypeSpec ? type.name : '';
     final reason = switch (field.defaultValue) {
       BoolDefault() when name != 'bool' => 'true or false',
       NumberDefault() when !_numberTypes.contains(name) => 'a number',
-      EnumDefault(:final value) => _enumDefaultProblem(value, typeName: name),
+      EnumDefault(:final value) => _enumDefaultProblem(value: value, typeName: name),
       _ => null,
     };
     if (reason != null) {
       _context.add(
-        SpecProblemCode.defaultMismatch,
+        code: SpecProblemCode.defaultMismatch,
         path: '$path.default',
         message: 'is $reason, which does not fit "${type.source}".',
       );
     }
   }
 
-  String? _enumDefaultProblem(String value, {required String typeName}) => switch (_context.index.enumNamed(typeName)) {
-    null => 'the name "$value"',
-    final type when type.valueNames.contains(value) => null,
-    _ => '"$value", not a value of $typeName,',
-  };
+  String? _enumDefaultProblem({required String value, required String typeName}) =>
+      switch (_context.index.enumNamed(typeName)) {
+        null => 'the name "$value"',
+        final type when type.valueNames.contains(value) => null,
+        _ => '"$value", not a value of $typeName,',
+      };
 
-  void _bounds(FieldSpec field, {required String path}) {
+  void _bounds({required FieldSpec field, required String path}) {
     final isBounded = field.min != null || field.max != null || field.unit != null;
     if (!isBounded) return;
     if (!_isNumber(field.type)) {
       _context.add(
-        SpecProblemCode.invalidBounds,
+        code: SpecProblemCode.invalidBounds,
         path: path,
         message: 'has bounds or a unit, but "${field.type.source}" holds no number.',
       );
     }
     if (field case FieldSpec(:final num min, :final num max) when min > max) {
       _context.add(
-        SpecProblemCode.invalidBounds,
+        code: SpecProblemCode.invalidBounds,
         path: path,
         message: 'has a minimum of $min above its maximum of $max.',
       );
@@ -147,11 +148,11 @@ final class FieldChecker {
     return _wrapperTypes.contains(type.name) && type.arguments.length == 1 && _isNumber(type.arguments.single);
   }
 
-  void _tokens(FieldSpec field, {required String path}) {
+  void _tokens({required FieldSpec field, required String path}) {
     for (final token in field.tokens) {
       if (!_context.index.isTokenGroup(token)) {
         _context.add(
-          SpecProblemCode.unknownToken,
+          code: SpecProblemCode.unknownToken,
           path: '$path.tokens',
           message: 'names an unknown part or group, "$token".',
         );
@@ -159,11 +160,11 @@ final class FieldChecker {
     }
   }
 
-  void _families(FieldSpec field, {required String path, required List<PlatformFamily> owner}) {
+  void _families({required FieldSpec field, required String path, required List<PlatformFamily> owner}) {
     for (final family in field.families ?? const <PlatformFamily>[]) {
       if (!owner.contains(family)) {
         _context.add(
-          SpecProblemCode.familyOutsideOwner,
+          code: SpecProblemCode.familyOutsideOwner,
           path: '$path.families',
           message: 'names ${family.name}, which its owner is not written for.',
         );

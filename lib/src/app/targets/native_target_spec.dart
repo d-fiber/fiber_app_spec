@@ -80,14 +80,14 @@ final class NativeTargetSpec with Parity {
   /// Reads a target from the JSON of a description, or null for a platform this version does not know.
   @internal
   static NativeTargetSpec? read(JsonReader json) {
-    final platform = JsonReader.enumNamed(json.string('platform'), HostPlatform.values);
+    final platform = JsonReader.enumNamed(name: json.string('platform'), values: HostPlatform.values);
     if (platform == null) return null;
     return NativeTargetSpec(
       id: json.string('id'),
       platform: platform,
       file: json.string('file'),
       path: json.optionalString('path') ?? '',
-      kind: json.optionalEnum('kind', NativeTargetKind.values) ?? NativeTargetKind.other,
+      kind: json.optionalEnum(key: 'kind', values: NativeTargetKind.values) ?? NativeTargetKind.other,
       doc: json.optionalString('doc') ?? '',
     );
   }

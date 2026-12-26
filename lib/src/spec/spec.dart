@@ -137,14 +137,14 @@ final class Spec with Parity {
     return Spec(
       fiberApp: reader.string('fiberApp'),
       states: StatesSpec.read(reader.object('states')),
-      facets: reader.objects('facets', FacetSpec.read),
-      styles: reader.objects('styles', StyleSpec.read),
-      widgets: reader.objects('widgets', WidgetSpec.read),
-      components: reader.objects('components', ComponentSpec.read),
-      themeParts: reader.objects('themeParts', ThemePartSpec.read),
-      values: reader.objects('values', ValueSpec.read),
-      enums: reader.objects('enums', EnumSpec.read),
-      platforms: <PlatformSpec>[...reader.objects('platforms', PlatformSpec.read).nonNulls],
+      facets: reader.objects(key: 'facets', read: FacetSpec.read),
+      styles: reader.objects(key: 'styles', read: StyleSpec.read),
+      widgets: reader.objects(key: 'widgets', read: WidgetSpec.read),
+      components: reader.objects(key: 'components', read: ComponentSpec.read),
+      themeParts: reader.objects(key: 'themeParts', read: ThemePartSpec.read),
+      values: reader.objects(key: 'values', read: ValueSpec.read),
+      enums: reader.objects(key: 'enums', read: EnumSpec.read),
+      platforms: <PlatformSpec>[...reader.objects(key: 'platforms', read: PlatformSpec.read).nonNulls],
       app: switch (reader.optionalObject('app')) {
         final JsonReader app => AppSpec.read(app),
         null => const AppSpec(),
@@ -214,7 +214,7 @@ final class Spec with Parity {
 
   /// The class the app writes that holds the token of the theme at [path], such as `ShadowColors` for
   /// `colors.shadow.primary`, or null when no part holds it; a [TokenResolver] for [StandardValue.dartSource].
-  String? tokenClassOf(String path) => tokenClassIn(themeParts, path);
+  String? tokenClassOf(String path) => tokenClassIn(parts: themeParts, path: path);
 
   /// The value named [name], such as `StrokeSide`, or null when there is none.
   ValueSpec? valueNamed(String name) => values.where((value) => value.name == name).firstOrNull;
@@ -228,7 +228,7 @@ final class Spec with Parity {
   ];
 
   /// The facets [widget] takes that are written for [family], such as no `pointer` on mobile.
-  List<FacetSpec> facetsFor(WidgetSpec widget, PlatformFamily family) => <FacetSpec>[
+  List<FacetSpec> facetsFor({required WidgetSpec widget, required PlatformFamily family}) => <FacetSpec>[
     for (final facet in facetsOf(widget))
       if (facet.isWrittenFor(family) && widget.families.contains(family)) facet,
   ];

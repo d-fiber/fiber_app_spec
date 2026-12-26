@@ -50,7 +50,7 @@ final class PointStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
-      '${StandardValue._const(this, isInConstant: isInConstant)}Offset(${StandardValue._number(x)}, '
+      '${StandardValue._const(value: this, isInConstant: isInConstant)}Offset(${StandardValue._number(x)}, '
       '${StandardValue._number(y)})';
 
   @override

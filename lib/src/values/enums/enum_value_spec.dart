@@ -62,19 +62,19 @@ final class EnumValueSpec with Parity {
     name: json.string('name'),
     doc: json.optionalString('doc') ?? '',
     availability: readPlatformMap(
-      json,
-      'availability',
-      (map, key) => map.optionalEnum(key, Availability.values) ?? Availability.none,
+      json: json,
+      key: 'availability',
+      read: (map, key) => map.optionalEnum(key: key, values: Availability.values) ?? Availability.none,
     ),
-    fallback: readPlatformMap(json, 'fallback', (map, key) => map.string(key)),
+    fallback: readPlatformMap(json: json, key: 'fallback', read: (map, key) => map.string(key)),
   );
 
   /// The value as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
     if (doc.isNotEmpty) 'doc': doc,
-    if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
-    if (fallback.isNotEmpty) 'fallback': platformMapJson(fallback, (value) => value),
+    if (availability.isNotEmpty) 'availability': platformMapJson(map: availability, write: (value) => value.name),
+    if (fallback.isNotEmpty) 'fallback': platformMapJson(map: fallback, write: (value) => value),
   };
 
   @override

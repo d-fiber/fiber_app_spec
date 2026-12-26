@@ -56,7 +56,7 @@ final class SourceIndex {
   /// The parsed files, from `lib/`.
   final Map<String, CompilationUnit> units;
 
-  SourceIndex._(this.declarations, this.units);
+  SourceIndex._({required this.declarations, required this.units});
 
   /// Reads every Dart file under `lib/src` of the fiber_app checkout at [root].
   factory SourceIndex.read(String root) {
@@ -79,7 +79,7 @@ final class SourceIndex {
             .add(SourceDeclaration(name: name, file: relative, node: member));
       }
     }
-    return SourceIndex._(declarations, units);
+    return SourceIndex._(declarations: declarations, units: units);
   }
 
   /// The only declaration named [name], or null when there is none or several.

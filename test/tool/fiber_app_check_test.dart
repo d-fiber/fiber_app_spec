@@ -63,8 +63,16 @@ const ThemePartSpec _colors = ThemePartSpec(
       baseClass: 'BaseActionColors',
       isRequired: true,
       fields: <FieldSpec>[
-        FieldSpec(name: 'primary', type: NamedTypeSpec('Color'), isRequired: true),
-        FieldSpec(name: 'tint', type: NamedTypeSpec('Color'), isRequired: true),
+        FieldSpec(
+          name: 'primary',
+          type: NamedTypeSpec(name: 'Color'),
+          isRequired: true,
+        ),
+        FieldSpec(
+          name: 'tint',
+          type: NamedTypeSpec(name: 'Color'),
+          isRequired: true,
+        ),
       ],
     ),
   ],
@@ -232,10 +240,23 @@ void main() {
             kind: WidgetKind.themed,
             families: _all,
             slots: <SlotSpec>[SlotSpec(name: 'child', isRequired: true)],
-            content: <FieldSpec>[FieldSpec(name: 'label', type: NamedTypeSpec('String'), isPositional: true)],
+            content: <FieldSpec>[
+              FieldSpec(
+                name: 'label',
+                type: NamedTypeSpec(name: 'String'),
+                isPositional: true,
+              ),
+            ],
             parameters: <FieldSpec>[
-              FieldSpec(name: 'isEnabled', type: NamedTypeSpec('bool'), defaultValue: BoolDefault(true)),
-              FieldSpec(name: 'mode', type: NamedTypeSpec('StrokeStyle')),
+              FieldSpec(
+                name: 'isEnabled',
+                type: NamedTypeSpec(name: 'bool'),
+                defaultValue: BoolDefault(true),
+              ),
+              FieldSpec(
+                name: 'mode',
+                type: NamedTypeSpec(name: 'StrokeStyle'),
+              ),
             ],
             variants: CatalogueVariantsSpec(unnamed: 'pressable'),
           ),
@@ -287,7 +308,7 @@ void main() {
         ..createSync(recursive: true)
         ..writeAsStringSync('class A {}\n');
       addTearDown(() => empty.deleteSync(recursive: true));
-      final reader = FiberAppReader(SourceIndex.read(empty.path));
+      final reader = FiberAppReader(index: SourceIndex.read(empty.path));
 
       // Act
       final facets = reader.readFacets();
@@ -309,7 +330,7 @@ void main() {
 
     test('finds the getters a class requires and those it gives', () {
       // Arrange
-      final reader = FiberAppReader(SourceIndex.read(root));
+      final reader = FiberAppReader(index: SourceIndex.read(root));
 
       // Act
       final required = reader.requiredGettersOf('BaseActionColors');
@@ -355,9 +376,16 @@ void main() {
             file: border.file,
             fields: <FieldSpec>[
               border.fields[1],
-              FieldSpec(name: 'width', type: TypeSpec.parse('int?'), defaultValue: const NumberDefault(1)),
+              FieldSpec(
+                name: 'width',
+                type: TypeSpec.parse(source: 'int?'),
+                defaultValue: const NumberDefault(1),
+              ),
               border.fields[2],
-              const FieldSpec(name: 'gone', type: NamedTypeSpec('bool')),
+              const FieldSpec(
+                name: 'gone',
+                type: NamedTypeSpec(name: 'bool'),
+              ),
             ],
           ),
           const FacetSpec(
@@ -402,13 +430,24 @@ void main() {
             baseClass: 'BaseColors',
             file: 'lib/src/common/theme/colors.dart',
             families: _all,
-            fields: <FieldSpec>[FieldSpec(name: 'brand', type: NamedTypeSpec('Color'), isRequired: true)],
+            fields: <FieldSpec>[
+              FieldSpec(
+                name: 'brand',
+                type: NamedTypeSpec(name: 'Color'),
+                isRequired: true,
+              ),
+            ],
             groups: <ThemeGroupSpec>[
               ThemeGroupSpec(
                 name: 'action',
                 className: 'ActionColors',
                 baseClass: 'BaseActionColors',
-                fields: <FieldSpec>[FieldSpec(name: 'primary', type: NamedTypeSpec('Color'))],
+                fields: <FieldSpec>[
+                  FieldSpec(
+                    name: 'primary',
+                    type: NamedTypeSpec(name: 'Color'),
+                  ),
+                ],
               ),
               ThemeGroupSpec(
                 name: 'text',
@@ -424,7 +463,10 @@ void main() {
       );
 
       // Act
-      final lines = themeProblems(spec, FiberAppReader(SourceIndex.read(root)));
+      final lines = themeProblems(
+        spec: spec,
+        reader: FiberAppReader(index: SourceIndex.read(root)),
+      );
 
       // Assert
       expect(lines, <String>[

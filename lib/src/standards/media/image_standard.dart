@@ -42,12 +42,12 @@ final class ImageStandard extends StandardValue {
   final String? tinted;
 
   /// The image [asset].
-  const ImageStandard(this.asset, {this.dark, this.tinted});
+  const ImageStandard({required this.asset, this.dark, this.tinted});
 
   factory ImageStandard._read(JsonReader json) {
     final image = json.object('image');
     return ImageStandard(
-      image.string('asset'),
+      asset: image.string('asset'),
       dark: image.optionalString('dark'),
       tinted: image.optionalString('tinted'),
     );

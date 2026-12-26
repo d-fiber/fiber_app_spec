@@ -42,12 +42,12 @@ final class ValuesRule extends SpecRule {
       final path = 'values[${value.name}]';
       switch (value) {
         case DataValueSpec(:final fields, :final typeParameters):
-          checker.check(fields, path: path, owner: PlatformFamily.values, typeParameters: typeParameters);
+          checker.check(fields: fields, path: path, owner: PlatformFamily.values, typeParameters: typeParameters);
         case SealedValueSpec(:final variants, :final typeParameters):
-          context.unique(variants.map((variant) => variant.name), path: '$path.variants');
+          context.unique(names: variants.map((variant) => variant.name), path: '$path.variants');
           for (final variant in variants) {
             checker.check(
-              variant.fields,
+              fields: variant.fields,
               path: '$path.variants[${variant.name}]',
               owner: PlatformFamily.values,
               typeParameters: typeParameters,

@@ -37,7 +37,7 @@ import 'package:meta/meta.dart';
 /// JSON tells a number and a flag apart, but writes a text and the name of an enum value the same way: a text is a
 /// default only for a field of type `String`.
 @internal
-SpecDefault? readDefault(JsonReader json, TypeSpec type) {
+SpecDefault? readDefault({required JsonReader json, required TypeSpec type}) {
   final path = json.pathOf('default');
   return switch (json.raw('default')) {
     null => null,
@@ -45,6 +45,6 @@ SpecDefault? readDefault(JsonReader json, TypeSpec type) {
     final num value => NumberDefault(value),
     final String value when type is NamedTypeSpec && type.name == 'String' => StringDefault(value),
     final String value => EnumDefault(value),
-    final Object value => CodeDefault(JsonReader.at(value, path: path).string('code')),
+    final Object value => CodeDefault(JsonReader.at(json: value, path: path).string('code')),
   };
 }

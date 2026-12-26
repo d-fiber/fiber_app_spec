@@ -40,7 +40,7 @@ final class NamedTypeSpec extends TypeSpec {
   final bool isNullable;
 
   /// The type [name] with [arguments].
-  const NamedTypeSpec(this.name, {this.arguments = const <TypeSpec>[], this.isNullable = false});
+  const NamedTypeSpec({required this.name, this.arguments = const <TypeSpec>[], this.isNullable = false});
 
   @override
   String get source =>

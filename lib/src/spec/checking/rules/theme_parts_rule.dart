@@ -40,13 +40,13 @@ final class ThemePartsRule extends SpecRule {
     final fields = FieldChecker(context);
     for (final part in context.index.themeParts) {
       final path = 'themeParts[${part.name}]';
-      if (part.entryType case final type?) fields.type(type, path: '$path.entryType');
-      fields.check(part.fields, path: path, owner: part.families);
-      context.unique(part.groups.map((group) => group.name), path: '$path.groups');
+      if (part.entryType case final type?) fields.type(type: type, path: '$path.entryType');
+      fields.check(fields: part.fields, path: path, owner: part.families);
+      context.unique(names: part.groups.map((group) => group.name), path: '$path.groups');
       for (final group in part.groups) {
         final groupPath = '$path.groups[${group.name}]';
-        if (group.entryType case final type?) fields.type(type, path: '$groupPath.entryType');
-        fields.check(group.fields, path: groupPath, owner: part.families);
+        if (group.entryType case final type?) fields.type(type: type, path: '$groupPath.entryType');
+        fields.check(fields: group.fields, path: groupPath, owner: part.families);
       }
     }
   }

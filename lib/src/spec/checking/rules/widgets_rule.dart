@@ -38,18 +38,25 @@ final class WidgetsRule extends SpecRule {
   @override
   void check(CheckContext context) {
     final index = context.index;
-    context.unique(<String>[
-      for (final widget in index.widgets) widget.name,
-      for (final value in index.components) value.name,
-    ], path: 'widgets');
+    context.unique(
+      names: <String>[
+        for (final widget in index.widgets) widget.name,
+        for (final value in index.components) value.name,
+      ],
+      path: 'widgets',
+    );
     final buildables = BuildableChecker(context);
     for (final widget in index.widgets) {
       final path = 'widgets[${widget.name}]';
       if (widget.style case final style? when !index.styles.any((known) => known.name == style)) {
-        context.add(SpecProblemCode.unknownStyle, path: '$path.style', message: 'names an unknown style, "$style".');
+        context.add(
+          code: SpecProblemCode.unknownStyle,
+          path: '$path.style',
+          message: 'names an unknown style, "$style".',
+        );
       }
       buildables
-        ..variants(widget.variants, path: path)
+        ..variants(variants: widget.variants, path: path)
         ..parameters(
           path: path,
           families: widget.families,
@@ -59,7 +66,11 @@ final class WidgetsRule extends SpecRule {
         );
       for (final state in widget.states) {
         if (!index.states.contains(state)) {
-          context.add(SpecProblemCode.unknownState, path: '$path.states', message: 'names an unknown state, "$state".');
+          context.add(
+            code: SpecProblemCode.unknownState,
+            path: '$path.states',
+            message: 'names an unknown state, "$state".',
+          );
         }
       }
     }

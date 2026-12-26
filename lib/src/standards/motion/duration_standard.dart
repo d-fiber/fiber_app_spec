@@ -44,7 +44,7 @@ final class DurationStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) =>
-      '${StandardValue._const(this, isInConstant: isInConstant)}Duration(milliseconds: $milliseconds)';
+      '${StandardValue._const(value: this, isInConstant: isInConstant)}Duration(milliseconds: $milliseconds)';
 
   @override
   Object toJson() => <String, Object?>{'milliseconds': milliseconds};

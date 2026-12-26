@@ -42,12 +42,22 @@ const ThemePartSpec _shapes = ThemePartSpec(
   baseClass: 'BaseShapes',
   file: 'lib/gen/theme/shapes.g.dart',
   families: _all,
-  fields: <FieldSpec>[FieldSpec(name: 'pressed', type: NamedTypeSpec('double'))],
+  fields: <FieldSpec>[
+    FieldSpec(
+      name: 'pressed',
+      type: NamedTypeSpec(name: 'double'),
+    ),
+  ],
   groups: <ThemeGroupSpec>[
     ThemeGroupSpec(
       name: 'action',
       className: 'ActionShapes',
-      fields: <FieldSpec>[FieldSpec(name: 'primary', type: NamedTypeSpec('double'))],
+      fields: <FieldSpec>[
+        FieldSpec(
+          name: 'primary',
+          type: NamedTypeSpec(name: 'double'),
+        ),
+      ],
     ),
   ],
 );
@@ -55,7 +65,12 @@ const ThemePartSpec _shapes = ThemePartSpec(
 const List<ValueSpec> _values = <ValueSpec>[
   DataValueSpec(
     name: 'Point',
-    fields: <FieldSpec>[FieldSpec(name: 'x', type: NamedTypeSpec('double'))],
+    fields: <FieldSpec>[
+      FieldSpec(
+        name: 'x',
+        type: NamedTypeSpec(name: 'double'),
+      ),
+    ],
   ),
   SealedValueSpec(
     name: 'Fill',
@@ -63,7 +78,12 @@ const List<ValueSpec> _values = <ValueSpec>[
       VariantSpec(
         name: 'ColorFill',
         constructor: 'color',
-        fields: <FieldSpec>[FieldSpec(name: 'color', type: NamedTypeSpec('double'))],
+        fields: <FieldSpec>[
+          FieldSpec(
+            name: 'color',
+            type: NamedTypeSpec(name: 'double'),
+          ),
+        ],
       ),
     ],
   ),
@@ -85,7 +105,12 @@ const List<FacetSpec> _facets = <FacetSpec>[
     className: 'BorderFacet',
     mixin: 'HasBorder',
     families: _all,
-    fields: <FieldSpec>[FieldSpec(name: 'width', type: NamedTypeSpec('double', isNullable: true))],
+    fields: <FieldSpec>[
+      FieldSpec(
+        name: 'width',
+        type: NamedTypeSpec(name: 'double', isNullable: true),
+      ),
+    ],
   ),
 ];
 
@@ -106,7 +131,7 @@ List<SpecProblem> _problemsOf(StandardValue standard) => const Spec(
   themeParts: <ThemePartSpec>[_shapes],
   values: _values,
   enums: _enums,
-).checker.standardProblems('value', standard, families: _all);
+).checker.standardProblems(path: 'value', standard: standard, families: _all);
 
 void main() {
   group('Spec.tokenClassOf', () {
@@ -131,7 +156,10 @@ void main() {
     test('writes a standard through the description', () {
       // Arrange
       final spec = Spec.fromJson(specFixture());
-      const highlight = TokenStandard('colors.action.primary', alpha: TokenStandard('spacing.small'));
+      const highlight = TokenStandard(
+        path: 'colors.action.primary',
+        alpha: TokenStandard(path: 'spacing.small'),
+      );
 
       // Act
       final source = highlight.dartSource(tokens: spec.tokenClassOf);
@@ -178,11 +206,14 @@ void main() {
             fields: <String, StandardValue>{
               'border': ObjectStandard(
                 type: 'BorderFacet',
-                fields: <String, StandardValue>{'width': TokenStandard('shapes.pressed')},
+                fields: <String, StandardValue>{'width': TokenStandard(path: 'shapes.pressed')},
               ),
             },
           ),
-          ObjectStandard(type: 'Point', fields: <String, StandardValue>{'x': TokenStandard('shapes.action.primary')}),
+          ObjectStandard(
+            type: 'Point',
+            fields: <String, StandardValue>{'x': TokenStandard(path: 'shapes.action.primary')},
+          ),
           ObjectStandard(
             type: 'Fill',
             constructor: 'color',
@@ -217,7 +248,7 @@ void main() {
             type: 'BorderFacet',
             fields: <String, StandardValue>{
               'width': TokenStandard(
-                'shapes.unknown',
+                path: 'shapes.unknown',
                 alpha: EnumStandard(type: 'Axis', value: 'diagonal'),
               ),
             },
@@ -291,17 +322,20 @@ void main() {
             file: 'lib/gen/theme/fonts.g.dart',
             families: _all,
             fields: <FieldSpec>[
-              FieldSpec(name: 'body1', type: NamedTypeSpec('double')),
+              FieldSpec(
+                name: 'body1',
+                type: NamedTypeSpec(name: 'double'),
+              ),
               FieldSpec(
                 name: 'body2',
-                type: NamedTypeSpec('double'),
+                type: NamedTypeSpec(name: 'double'),
                 families: <PlatformFamily>[PlatformFamily.mobile],
               ),
             ],
           ),
         ],
       );
-      const body2 = TokenStandard('fonts.body2');
+      const body2 = TokenStandard(path: 'fonts.body2');
 
       // Act
       final problems = <String>[
@@ -309,7 +343,7 @@ void main() {
           <PlatformFamily>[PlatformFamily.mobile],
           _all,
         ])
-          for (final problem in spec.checker.standardProblems('caption', body2, families: families))
+          for (final problem in spec.checker.standardProblems(path: 'caption', standard: body2, families: families))
             '${problem.path} ${problem.message}',
       ];
 

@@ -66,7 +66,7 @@ final class VariantSpec with Parity {
     name: json.string('name'),
     constructor: json.optionalString('constructor'),
     doc: json.optionalString('doc') ?? '',
-    fields: json.objects('fields', FieldSpec.read),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
     rendering: switch (json.optionalObject('rendering')) {
       final JsonReader rendering => RenderingSpec.read(rendering),
       null => null,

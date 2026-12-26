@@ -50,7 +50,7 @@ final class ListStandard extends StandardValue {
       type: list.string('type'),
       items: <StandardValue>[
         for (var index = 0; index < items.length; index++)
-          StandardValue.read(items[index], path: '${list.pathOf('items')}[$index]'),
+          StandardValue.read(json: items[index], path: '${list.pathOf('items')}[$index]'),
       ],
     );
   }
@@ -64,7 +64,7 @@ final class ListStandard extends StandardValue {
     final values = items
         .map((item) => item.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner))
         .join(', ');
-    return '${StandardValue._const(this, isInConstant: isInConstant)}<$type>[$values]';
+    return '${StandardValue._const(value: this, isInConstant: isInConstant)}<$type>[$values]';
   }
 
   @override

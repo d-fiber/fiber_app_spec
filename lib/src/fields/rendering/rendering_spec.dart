@@ -57,7 +57,7 @@ final class RenderingSpec with Parity {
   /// Reads a rendering from the JSON of a description; a status this version does not know reads as planned.
   @internal
   factory RenderingSpec.read(JsonReader json) => RenderingSpec(
-    status: json.optionalEnum('status', RenderStatus.values) ?? RenderStatus.planned,
+    status: json.optionalEnum(key: 'status', values: RenderStatus.values) ?? RenderStatus.planned,
     reason: json.optionalString('reason') ?? '',
     issue: json.optionalString('issue'),
   );

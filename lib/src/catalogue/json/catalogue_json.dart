@@ -38,7 +38,7 @@ import 'package:meta/meta.dart';
 
 /// The family named [name], read at [path].
 @internal
-PlatformFamily familyNamed(String name, {required String path}) =>
+PlatformFamily familyNamed({required String name, required String path}) =>
     PlatformFamily.values.asNameMap()[name] ??
     (throw SpecFormatException(
       code: SpecErrorCode.wrongType,
@@ -72,7 +72,7 @@ Object? decodeCatalogue(String text) {
 
 /// The platforms of the catalogue [json] of [family], which must be those [HostPlatform.keysOf] gives, in their order.
 @internal
-List<HostPlatform> readCataloguePlatforms(JsonReader json, PlatformFamily family) {
+List<HostPlatform> readCataloguePlatforms({required JsonReader json, required PlatformFamily family}) {
   final expected = HostPlatform.keysOf(family);
   if (!json.has('platforms')) throw json.missing('platforms');
   final names = json.strings('platforms');
@@ -90,7 +90,7 @@ List<HostPlatform> readCataloguePlatforms(JsonReader json, PlatformFamily family
 /// The object [json] holds at `object`, a style or a raw widget written `{"object": {"type": ...}}`, beside the keys
 /// of [skipped] and nothing else.
 @internal
-ObjectStandard readCatalogueObject(JsonReader json, {List<String> skipped = const <String>[]}) {
+ObjectStandard readCatalogueObject({required JsonReader json, List<String> skipped = const <String>[]}) {
   for (final key in json.keys) {
     if (key != 'object' && !skipped.contains(key)) {
       final keys = <String>[...skipped, 'object'].map((name) => '"$name"').join(', ');
@@ -102,5 +102,5 @@ ObjectStandard readCatalogueObject(JsonReader json, {List<String> skipped = cons
     }
   }
   if (!json.has('object')) throw json.missing('object');
-  return StandardValue.read(<String, Object?>{'object': json.raw('object')}, path: json.path) as ObjectStandard;
+  return StandardValue.read(json: <String, Object?>{'object': json.raw('object')}, path: json.path) as ObjectStandard;
 }

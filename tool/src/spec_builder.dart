@@ -93,11 +93,12 @@ final class SpecBuilder {
       for (final value in curated.enums)
         if (value.origin == EnumOrigin.external) value.name,
     ];
-    final reader = FiberAppReader(SourceIndex.read(fiberApp), externalEnums: externalEnums);
-    final facets = reader.readFacets().map((facet) => _curatedFacet(facet)).toList();
-    final styles = reader.readStyles().map((style) => _curatedStyle(style)).toList();
-    final widgets = (reader.readWidgets(curated.widgets.isEmpty ? firstWidgets : curated.widgets))
-        .map((widget) => _curatedWidget(widget))
+    final reader = FiberAppReader(index: SourceIndex.read(fiberApp), externalEnums: externalEnums);
+    final facets = reader.readFacets().map(_curatedFacet).toList();
+    final styles = reader.readStyles().map(_curatedStyle).toList();
+    final widgets = reader
+        .readWidgets(curated.widgets.isEmpty ? firstWidgets : curated.widgets)
+        .map(_curatedWidget)
         .toList();
     final seeds = <TypeSpec>[
       for (final facet in facets)
@@ -105,7 +106,7 @@ final class SpecBuilder {
       for (final widget in widgets)
         for (final field in <FieldSpec>[...widget.content, ...widget.parameters]) field.type,
       for (final widget in widgets)
-        if (widget.slots.isNotEmpty) TypeSpec.parse('Widget'),
+        if (widget.slots.isNotEmpty) TypeSpec.parse(source: 'Widget'),
       for (final part in curated.themeParts) ...<TypeSpec>[
         ?part.entryType,
         for (final field in part.fields) field.type,
@@ -113,7 +114,7 @@ final class SpecBuilder {
       ],
     ];
     final types = reader.readTypes(
-      seeds,
+      seeds: seeds,
       described: <String>[for (final facet in facets) facet.className, for (final style in styles) style.name],
     );
     faults

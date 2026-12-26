@@ -45,12 +45,12 @@ final class ActionStandard extends StandardValue {
   final bool isValuePassed;
 
   /// A call of [method].
-  const ActionStandard(this.method, {this.isContextPassed = false, this.isValuePassed = false});
+  const ActionStandard({required this.method, this.isContextPassed = false, this.isValuePassed = false});
 
   factory ActionStandard._read(JsonReader json) {
     final action = json.object('action');
     return ActionStandard(
-      action.string('method'),
+      method: action.string('method'),
       isContextPassed: action.flag('isContextPassed'),
       isValuePassed: action.flag('isValuePassed'),
     );

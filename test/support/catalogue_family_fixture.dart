@@ -37,13 +37,27 @@ Map<String, Object?> onMobile(Object? value, {Object? ios}) => <String, Object?>
 /// [value] for each platform of desktop.
 Map<String, Object?> onDesktop(Object? value) => <String, Object?>{'macos': value, 'windows': value, 'linux': value};
 
-Map<String, Object?> familyFill(Object? color) => catalogueObject('BackgroundFacet', <String, Object?>{
-  'fill': catalogueObject('States', <String, Object?>{
-    'normal': catalogueObject('Fill', <String, Object?>{}, constructor: 'color', positional: <Object?>[color]),
-  }),
-});
+Map<String, Object?> familyFill(Object? color) => catalogueObject(
+  type: 'BackgroundFacet',
+  fields: <String, Object?>{
+    'fill': catalogueObject(
+      type: 'States',
+      fields: <String, Object?>{
+        'normal': catalogueObject(
+          type: 'Fill',
+          fields: <String, Object?>{},
+          constructor: 'color',
+          positional: <Object?>[color],
+        ),
+      },
+    ),
+  },
+);
 
-Map<String, Object?> familyFacet(String name, {String? group}) => <String, Object?>{'name': name, 'group': ?group};
+Map<String, Object?> familyFacet({required String name, String? group}) => <String, Object?>{
+  'name': name,
+  'group': ?group,
+};
 
 Map<String, Object?> familySpacing(Object? Function(Object? value) wrap) => <String, Object?>{
   for (final MapEntry(:key, :value) in const <String, int>{
@@ -68,20 +82,32 @@ Map<String, Object?> mobileJson() => <String, Object?>{
   'widgets': <String, Object?>{
     'Button': <String, Object?>{
       'doc': 'The buttons of the app.',
-      'facets': <Object?>[familyFacet('spacing'), familyFacet('background', group: 'Fill'), familyFacet('motion')],
+      'facets': <Object?>[
+        familyFacet(name: 'spacing'),
+        familyFacet(name: 'background', group: 'Fill'),
+        familyFacet(name: 'motion'),
+      ],
       'variants': <String, Object?>{
         'primary': <String, Object?>{
           'doc': 'The button of the main action of a screen.',
           ...catalogueButton(<String, Object?>{
             'background': familyFill(onMobile(catalogueToken('colors.action.primary'))),
-            'spacing': catalogueObject('SpacingFacet', <String, Object?>{
-              'gap': onMobile(catalogueToken('spacing.small'), ios: catalogueToken('spacing.medium')),
-            }),
-            'motion': catalogueObject('MotionFacet', <String, Object?>{
-              'effects': catalogueObject('MotionSpec', <String, Object?>{
-                'duration': onMobile(catalogueToken('durations.fast')),
-              }, constructor: 'timing'),
-            }),
+            'spacing': catalogueObject(
+              type: 'SpacingFacet',
+              fields: <String, Object?>{
+                'gap': onMobile(catalogueToken('spacing.small'), ios: catalogueToken('spacing.medium')),
+              },
+            ),
+            'motion': catalogueObject(
+              type: 'MotionFacet',
+              fields: <String, Object?>{
+                'effects': catalogueObject(
+                  type: 'MotionSpec',
+                  fields: <String, Object?>{'duration': onMobile(catalogueToken('durations.fast'))},
+                  constructor: 'timing',
+                ),
+              },
+            ),
           }),
         },
         'secondary': <String, Object?>{
@@ -94,20 +120,25 @@ Map<String, Object?> mobileJson() => <String, Object?>{
       },
     },
     'Switch': <String, Object?>{
-      'facets': <Object?>[familyFacet('track.background', group: 'Track')],
+      'facets': <Object?>[familyFacet(name: 'track.background', group: 'Track')],
       'variants': <String, Object?>{
-        'standard': catalogueObject('SwitchStyle', <String, Object?>{
-          'track': catalogueObject('ControlPartStyle', <String, Object?>{
-            'background': familyFill(onMobile(catalogueToken('colors.action.primary'))),
-          }),
-        }),
+        'standard': catalogueObject(
+          type: 'SwitchStyle',
+          fields: <String, Object?>{
+            'track': catalogueObject(
+              type: 'ControlPartStyle',
+              fields: <String, Object?>{'background': familyFill(onMobile(catalogueToken('colors.action.primary')))},
+            ),
+          },
+        ),
       },
     },
     'Text': <String, Object?>{
-      'facets': <Object?>[familyFacet('color')],
-      'defaults': catalogueObject('RawText', <String, Object?>{
-        'color': onMobile(catalogueToken('colors.text.primary')),
-      }),
+      'facets': <Object?>[familyFacet(name: 'color')],
+      'defaults': catalogueObject(
+        type: 'RawText',
+        fields: <String, Object?>{'color': onMobile(catalogueToken('colors.text.primary'))},
+      ),
     },
   },
 };
@@ -118,7 +149,7 @@ Map<String, Object?> desktopJson() => <String, Object?>{
   'platforms': <Object?>['macos', 'windows', 'linux'],
   'widgets': <String, Object?>{
     'Button': <String, Object?>{
-      'facets': <Object?>[familyFacet('background'), familyFacet('pointer')],
+      'facets': <Object?>[familyFacet(name: 'background'), familyFacet(name: 'pointer')],
       'variants': <String, Object?>{
         'primary': catalogueButton(<String, Object?>{
           'background': familyFill(onDesktop(catalogueToken('colors.action.primary'))),
@@ -135,7 +166,7 @@ Map<String, Object?> webJson() => <String, Object?>{
   'widgets': <String, Object?>{
     'Button': <String, Object?>{
       'doc': 'The buttons of the web.',
-      'facets': <Object?>[familyFacet('background'), familyFacet('pointer')],
+      'facets': <Object?>[familyFacet(name: 'background'), familyFacet(name: 'pointer')],
       'variants': <String, Object?>{
         'primary': catalogueButton(<String, Object?>{
           'background': familyFill(catalogueToken('colors.action.primary')),

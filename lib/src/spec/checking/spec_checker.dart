@@ -96,13 +96,13 @@ final class SpecChecker {
 
   /// The problems of [standard], written at [path] for [families]: the tokens it names, the types it builds and the
   /// fields it gives them, as for a standard value of the description.
-  List<SpecProblem> standardProblems(
-    String path,
-    StandardValue standard, {
+  List<SpecProblem> standardProblems({
+    required String path,
+    required StandardValue standard,
     List<PlatformFamily> families = const <PlatformFamily>[],
   }) {
     final context = _newContext();
-    StandardChecker(context).check(standard, path: path, families: families);
+    StandardChecker(context).check(standard: standard, path: path, families: families);
     return context.sink.problems;
   }
 

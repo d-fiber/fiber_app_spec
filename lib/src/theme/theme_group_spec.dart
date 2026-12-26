@@ -87,11 +87,11 @@ final class ThemeGroupSpec with Parity {
     isRequired: json.flag('isRequired'),
     doc: json.optionalString('doc') ?? '',
     entryType: switch (json.optionalString('entryType')) {
-      final String type => TypeSpec.parse(type, path: json.pathOf('entryType')),
+      final String type => TypeSpec.parse(source: type, path: json.pathOf('entryType')),
       null => null,
     },
-    unit: json.optionalEnum('unit', FieldUnit.values),
-    fields: json.objects('fields', FieldSpec.read),
+    unit: json.optionalEnum(key: 'unit', values: FieldUnit.values),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
   );
 
   /// The getter named [name], or null when the group has none.

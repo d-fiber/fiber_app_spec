@@ -45,15 +45,15 @@ final class BuildableChecker {
   const BuildableChecker(this._context);
 
   /// Checks [variants], written at [path]: where they come from and their axes.
-  void variants(WidgetVariantsSpec? variants, {required String path}) {
+  void variants({required WidgetVariantsSpec? variants, required String path}) {
     if (variants == null) return;
-    _source(variants, path: path);
-    _context.unique(variants.axes.map((axis) => axis.name), path: '$path.variants.axes');
+    _source(variants: variants, path: path);
+    _context.unique(names: variants.axes.map((axis) => axis.name), path: '$path.variants.axes');
     for (final axis in variants.axes) {
-      _context.unique(axis.values, path: '$path.variants.axes[${axis.name}].values');
+      _context.unique(names: axis.values, path: '$path.variants.axes[${axis.name}].values');
       if (axis.defaultValue case final value? when !axis.values.contains(value)) {
         _context.add(
-          SpecProblemCode.unknownMember,
+          code: SpecProblemCode.unknownMember,
           path: '$path.variants.axes[${axis.name}]',
           message: 'takes "$value" by default, not one of its values.',
         );
@@ -69,16 +69,19 @@ final class BuildableChecker {
     required List<FieldSpec> content,
     required List<FieldSpec> parameters,
   }) {
-    _context.unique(<String>[
-      for (final slot in slots) slot.name,
-      for (final field in content) field.name,
-      for (final field in parameters) field.name,
-    ], path: '$path.parameters');
+    _context.unique(
+      names: <String>[
+        for (final slot in slots) slot.name,
+        for (final field in content) field.name,
+        for (final field in parameters) field.name,
+      ],
+      path: '$path.parameters',
+    );
     for (final slot in slots) {
       for (final name in slot.accepts) {
         if (!_context.index.isBuildable(name)) {
           _context.add(
-            SpecProblemCode.unknownWidget,
+            code: SpecProblemCode.unknownWidget,
             path: '$path.slots[${slot.name}]',
             message: 'accepts an unknown widget, "$name".',
           );
@@ -86,14 +89,14 @@ final class BuildableChecker {
       }
     }
     final fields = FieldChecker(_context);
-    fields.check(content, path: '$path.content', owner: families, isUniqueChecked: false);
-    fields.check(parameters, path: '$path.parameters', owner: families, isUniqueChecked: false);
+    fields.check(fields: content, path: '$path.content', owner: families, isUniqueChecked: false);
+    fields.check(fields: parameters, path: '$path.parameters', owner: families, isUniqueChecked: false);
   }
 
-  void _source(WidgetVariantsSpec variants, {required String path}) {
+  void _source({required WidgetVariantsSpec variants, required String path}) {
     if (variants case TokenVariantsSpec(:final tokens) when !_context.index.isTokenGroup(tokens)) {
       _context.add(
-        SpecProblemCode.unknownToken,
+        code: SpecProblemCode.unknownToken,
         path: '$path.variants',
         message: 'takes its variants from no part or group of the theme, "$tokens".',
       );

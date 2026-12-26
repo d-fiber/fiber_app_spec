@@ -39,10 +39,10 @@ final class StringStandard extends StandardValue {
   final Map<String, StandardValue> arguments;
 
   /// The text of [key].
-  const StringStandard(this.key, {this.arguments = const <String, StandardValue>{}});
+  const StringStandard({required this.key, this.arguments = const <String, StandardValue>{}});
 
   factory StringStandard._read(JsonReader json) =>
-      StringStandard(json.string('string'), arguments: StandardValue._map(json.optionalObject('arguments')));
+      StringStandard(key: json.string('string'), arguments: StandardValue._map(json.optionalObject('arguments')));
 
   @override
   bool get isConstant => false;

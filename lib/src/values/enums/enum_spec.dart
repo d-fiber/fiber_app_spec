@@ -63,11 +63,11 @@ final class EnumSpec with Parity {
   factory EnumSpec.read(JsonReader json) => EnumSpec(
     name: json.string('name'),
     origin: json.has('origin')
-        ? json.optionalEnum('origin', EnumOrigin.values) ?? EnumOrigin.external
+        ? json.optionalEnum(key: 'origin', values: EnumOrigin.values) ?? EnumOrigin.external
         : throw json.missing('origin'),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
-    values: json.objects('values', EnumValueSpec.read),
+    values: json.objects(key: 'values', read: EnumValueSpec.read),
   );
 
   /// The names of the values, in the order of the enum.

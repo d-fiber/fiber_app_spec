@@ -121,14 +121,14 @@ sealed class StandardValue with Parity {
 
   /// Reads the value [json], found at [path] of a description.
   @internal
-  factory StandardValue.read(Object? json, {required String path}) {
+  factory StandardValue.read({required Object? json, required String path}) {
     switch (json) {
       case final bool isTrue:
         return BoolStandard(isTrue);
       case final num value:
         return NumberStandard(value);
       case final Map<String, Object?> map:
-        final reader = JsonReader.at(map, path: path);
+        final reader = JsonReader.at(json: map, path: path);
         for (final MapEntry(:key, value: read) in _readers.entries) {
           if (reader.has(key)) return read(reader);
         }
@@ -204,23 +204,23 @@ sealed class StandardValue with Parity {
     }),
   };
 
-  static String _const(StandardValue value, {required bool isInConstant}) =>
+  static String _const({required StandardValue value, required bool isInConstant}) =>
       value.isConstant && !isInConstant ? 'const ' : '';
 
-  static List<StandardValue> _list(JsonReader json, String key) {
+  static List<StandardValue> _list({required JsonReader json, required String key}) {
     final items = json.raw(key);
     if (items is! List<Object?>) {
       throw SpecFormatException(code: SpecErrorCode.notAList, path: json.pathOf(key), message: 'expected a list.');
     }
     return <StandardValue>[
       for (var index = 0; index < items.length; index++)
-        StandardValue.read(items[index], path: '${json.pathOf(key)}[$index]'),
+        StandardValue.read(json: items[index], path: '${json.pathOf(key)}[$index]'),
     ];
   }
 
   static Map<String, StandardValue> _map(JsonReader? json) => <String, StandardValue>{
     if (json != null)
-      for (final key in json.keys) key: StandardValue.read(json.raw(key), path: json.pathOf(key)),
+      for (final key in json.keys) key: StandardValue.read(json: json.raw(key), path: json.pathOf(key)),
   };
 
   static Map<String, Object?> _mapJson(Map<String, StandardValue> values) => <String, Object?>{

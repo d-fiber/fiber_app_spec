@@ -78,7 +78,7 @@ final class GradientStandard extends StandardValue {
     }
     return GradientStandard(
       kind: kind,
-      colors: StandardValue._list(gradient, 'colors'),
+      colors: StandardValue._list(json: gradient, key: 'colors'),
       stops: stops.map((stop) => stop! as num).toList(),
       fields: StandardValue._map(gradient.optionalObject('fields')),
     );
@@ -97,7 +97,7 @@ final class GradientStandard extends StandardValue {
         '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     final name = '${kind[0].toUpperCase()}${kind.substring(1)}Gradient';
-    return '${StandardValue._const(this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
+    return '${StandardValue._const(value: this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
   }
 
   @override

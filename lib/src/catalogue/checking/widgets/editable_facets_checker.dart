@@ -46,12 +46,12 @@ final class EditableFacetsChecker {
   const EditableFacetsChecker(this._context);
 
   /// Checks [facets], the editable facets the catalogue lists at [path] for [widget].
-  void check(List<EditableFacet> facets, {required String path, required WidgetSpec widget}) {
+  void check({required List<EditableFacet> facets, required String path, required WidgetSpec widget}) {
     final facetsPath = '$path.facets';
     final family = _context.family;
     if (!widget.families.contains(family)) {
       _context.add(
-        SpecProblemCode.familyOutsideOwner,
+        code: SpecProblemCode.familyOutsideOwner,
         path: facetsPath,
         message: 'names ${family.name}, which ${widget.name} is not written for.',
       );
@@ -63,13 +63,13 @@ final class EditableFacetsChecker {
       final name = facets[index].name;
       final entryPath = '$facetsPath[$index]';
       if (seen.contains(name)) {
-        _context.add(SpecProblemCode.duplicateName, path: entryPath, message: 'lists $name a second time.');
+        _context.add(code: SpecProblemCode.duplicateName, path: entryPath, message: 'lists $name a second time.');
         continue;
       }
       seen.add(name);
       if (!editable.containsKey(name)) {
         _context.add(
-          SpecProblemCode.unknownFacet,
+          code: SpecProblemCode.unknownFacet,
           path: entryPath,
           message: widget.style == null
               ? 'lists $name, which is not a parameter of ${widget.rawWidget}.'
@@ -79,7 +79,7 @@ final class EditableFacetsChecker {
       }
       if (editable[name] case final facet? when !facet.isWrittenFor(family)) {
         _context.add(
-          SpecProblemCode.familyOutsideOwner,
+          code: SpecProblemCode.familyOutsideOwner,
           path: entryPath,
           message: 'lists $name, which is not written for ${family.name}.',
         );
@@ -88,8 +88,8 @@ final class EditableFacetsChecker {
   }
 
   /// Finds each facet or parameter [object], written at [path] for [widget], sets that [facets] does not list.
-  void listed(
-    ObjectStandard object, {
+  void listed({
+    required ObjectStandard object,
     required String path,
     required WidgetSpec widget,
     required List<EditableFacet> facets,
@@ -98,12 +98,12 @@ final class EditableFacetsChecker {
     final style = _context.spec.styleNamed(widget.style ?? '');
     final isStyle = style != null && object.type == style.name;
     for (final MapEntry(key: name, value: value) in object.fields.entries) {
-      final isPart = isStyle && _isPartOf(style, name) && value is ObjectStandard;
+      final isPart = isStyle && _isPartOf(style: style, name: name) && value is ObjectStandard;
       final set = isPart ? value.fields.keys.map((field) => '$name.$field').toList() : <String>[name];
       for (final facet in set) {
         if (!names.contains(facet)) {
           _context.add(
-            SpecProblemCode.unlistedFacet,
+            code: SpecProblemCode.unlistedFacet,
             path: path,
             message: 'sets $facet, which ${widget.name} does not list in its facets.',
           );
@@ -126,5 +126,6 @@ final class EditableFacetsChecker {
     };
   }
 
-  static bool _isPartOf(StyleSpec style, String name) => style.parts.any((part) => part.name == name);
+  static bool _isPartOf({required StyleSpec style, required String name}) =>
+      style.parts.any((part) => part.name == name);
 }

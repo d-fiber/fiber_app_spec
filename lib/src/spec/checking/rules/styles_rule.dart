@@ -43,17 +43,21 @@ final class StylesRule extends SpecRule {
     for (final style in index.styles) {
       final path = 'styles[${style.name}]';
       context
-        ..unique(style.facets, path: '$path.facets')
-        ..unique(style.parts.map((part) => part.name), path: '$path.parts');
+        ..unique(names: style.facets, path: '$path.facets')
+        ..unique(names: style.parts.map((part) => part.name), path: '$path.parts');
       for (final facet in style.facets) {
         if (!facetNames.contains(facet)) {
-          context.add(SpecProblemCode.unknownFacet, path: '$path.facets', message: 'names an unknown facet, "$facet".');
+          context.add(
+            code: SpecProblemCode.unknownFacet,
+            path: '$path.facets',
+            message: 'names an unknown facet, "$facet".',
+          );
         }
       }
       for (final part in style.parts) {
         if (!styleNames.contains(part.style)) {
           context.add(
-            SpecProblemCode.unknownStyle,
+            code: SpecProblemCode.unknownStyle,
             path: '$path.parts[${part.name}]',
             message: 'names an unknown style, "${part.style}".',
           );

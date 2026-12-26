@@ -41,27 +41,37 @@ List<String> specDifferences({required Spec described, required Spec exposed}) {
   if (described.fiberApp != exposed.fiberApp) {
     lines.add('fiberApp: "${described.fiberApp}" in the description, "${exposed.fiberApp}" in fiber_app');
   }
-  _compare('states', described.states.toJson(), exposed.states.toJson(), lines);
+  _compare(path: 'states', described: described.states.toJson(), exposed: exposed.states.toJson(), lines: lines);
   _compare(
-    'facets',
-    _list(described.facets.map((facet) => facet.toJson())),
-    _list(exposed.facets.map((facet) => facet.toJson())),
-    lines,
-  );
-  _compare('styles', _list(described.styles.map(_style)), _list(exposed.styles.map(_style)), lines);
-  _compare(
-    'widgets',
-    _list(described.widgets.map((widget) => widget.toJson())),
-    _list(exposed.widgets.map((widget) => widget.toJson())),
-    lines,
+    path: 'facets',
+    described: _list(described.facets.map((facet) => facet.toJson())),
+    exposed: _list(exposed.facets.map((facet) => facet.toJson())),
+    lines: lines,
   );
   _compare(
-    'values',
-    _list(described.values.map((value) => value.toJson())),
-    _list(exposed.values.map((value) => value.toJson())),
-    lines,
+    path: 'styles',
+    described: _list(described.styles.map(_style)),
+    exposed: _list(exposed.styles.map(_style)),
+    lines: lines,
   );
-  _compare('enums', _list(described.enums.map(_enum)), _list(exposed.enums.map(_enum)), lines);
+  _compare(
+    path: 'widgets',
+    described: _list(described.widgets.map((widget) => widget.toJson())),
+    exposed: _list(exposed.widgets.map((widget) => widget.toJson())),
+    lines: lines,
+  );
+  _compare(
+    path: 'values',
+    described: _list(described.values.map((value) => value.toJson())),
+    exposed: _list(exposed.values.map((value) => value.toJson())),
+    lines: lines,
+  );
+  _compare(
+    path: 'enums',
+    described: _list(described.enums.map(_enum)),
+    exposed: _list(exposed.enums.map(_enum)),
+    lines: lines,
+  );
   return lines;
 }
 
@@ -75,11 +85,11 @@ Map<String, Object?> _enum(EnumSpec value) => value.origin == EnumOrigin.externa
     ? <String, Object?>{'name': value.name, 'origin': value.origin.name}
     : value.toJson();
 
-List<Object?> _list(Iterable<Map<String, Object?>> items) => items.map((item) => _bare(item)).toList();
+List<Object?> _list(Iterable<Map<String, Object?>> items) => items.map(_bare).toList();
 
 /// [json] without what the description says on its own.
 Object? _bare(Object? json) {
-  if (json is List<Object?>) return json.map((item) => _bare(item)).toList();
+  if (json is List<Object?>) return json.map(_bare).toList();
   if (json is! Map<String, Object?>) return json;
   final isField = json.containsKey('type') && json['type'] is String;
   return <String, Object?>{
@@ -88,16 +98,21 @@ Object? _bare(Object? json) {
   };
 }
 
-void _compare(String path, Object? described, Object? exposed, List<String> lines) {
+void _compare({
+  required String path,
+  required Object? described,
+  required Object? exposed,
+  required List<String> lines,
+}) {
   if (described is Map<String, Object?> && exposed is Map<String, Object?>) {
     for (final key in <String>{...described.keys, ...exposed.keys}) {
-      _compare('$path.$key', described[key], exposed[key], lines);
+      _compare(path: '$path.$key', described: described[key], exposed: exposed[key], lines: lines);
     }
     return;
   }
   if (described is List<Object?> && exposed is List<Object?> && _isNamed(described) && _isNamed(exposed)) {
-    final describedNames = described.map((item) => _nameOf(item)).toList();
-    final exposedNames = exposed.map((item) => _nameOf(item)).toList();
+    final describedNames = described.map(_nameOf).toList();
+    final exposedNames = exposed.map(_nameOf).toList();
     for (final name in exposedNames) {
       if (!describedNames.contains(name)) lines.add('$path[$name]: in fiber_app, not in the description');
     }
@@ -118,7 +133,12 @@ void _compare(String path, Object? described, Object? exposed, List<String> line
       );
     }
     for (final name in common) {
-      _compare('$path[$name]', described[describedNames.indexOf(name)], exposed[exposedNames.indexOf(name)], lines);
+      _compare(
+        path: '$path[$name]',
+        described: described[describedNames.indexOf(name)],
+        exposed: exposed[exposedNames.indexOf(name)],
+        lines: lines,
+      );
     }
     return;
   }

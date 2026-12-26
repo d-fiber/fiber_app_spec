@@ -50,14 +50,14 @@ final class ShadowStandard with Parity {
   const ShadowStandard({required this.color, this.x = 0, this.y = 0, this.blur = 0, this.spread = 0});
 
   factory ShadowStandard._read(JsonReader json) => ShadowStandard(
-    color: StandardValue.read(json.raw('color') ?? (throw json.missing('color')), path: json.pathOf('color')),
+    color: StandardValue.read(json: json.raw('color') ?? (throw json.missing('color')), path: json.pathOf('color')),
     x: json.optionalNumber('x') ?? 0,
     y: json.optionalNumber('y') ?? 0,
     blur: json.optionalNumber('blur') ?? 0,
     spread: json.optionalNumber('spread') ?? 0,
   );
 
-  String _dartSource(TokenResolver tokens, {required bool isThemeStatic}) {
+  String _dartSource({required TokenResolver tokens, required bool isThemeStatic}) {
     const number = StandardValue._number;
     return <String>[
       'color: ${color.dartSource(tokens: tokens, isThemeStatic: isThemeStatic)}',

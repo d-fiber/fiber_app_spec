@@ -70,10 +70,10 @@ final class AppSpec with Parity {
   /// Reads the settings from the JSON of a description.
   @internal
   factory AppSpec.read(JsonReader json) => AppSpec(
-    sections: json.objects('sections', AppSectionSpec.read),
-    targets: <NativeTargetSpec>[...json.objects('targets', NativeTargetSpec.read).nonNulls],
-    values: json.objects('values', ValueSpec.read),
-    enums: json.objects('enums', EnumSpec.read),
+    sections: json.objects(key: 'sections', read: AppSectionSpec.read),
+    targets: <NativeTargetSpec>[...json.objects(key: 'targets', read: NativeTargetSpec.read).nonNulls],
+    values: json.objects(key: 'values', read: ValueSpec.read),
+    enums: json.objects(key: 'enums', read: EnumSpec.read),
   );
 
   /// Whether the description has no setting of the app yet.

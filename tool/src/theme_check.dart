@@ -33,20 +33,21 @@ import 'fiber_app_reader.dart';
 
 /// The problems of the parts of the theme of [spec] against fiber_app, one line each: each class they extend exists,
 /// and the getters it requires are those the description marks required.
-List<String> themeProblems(Spec spec, FiberAppReader reader) {
+List<String> themeProblems({required Spec spec, required FiberAppReader reader}) {
   final lines = <String>[];
   for (final part in spec.themeParts) {
     _base(
-      'themeParts[${part.name}]',
-      part.baseClass,
-      part.fields,
-      reader,
-      lines,
+      path: 'themeParts[${part.name}]',
+      baseClass: part.baseClass,
+      fields: part.fields,
+      reader: reader,
+      lines: lines,
       groups: part.groups.map((group) => group.name).toList(),
     );
     for (final group in part.groups) {
       final path = 'themeParts[${part.name}].groups[${group.name}]';
-      if (group.baseClass case final baseClass?) _base(path, baseClass, group.fields, reader, lines);
+      if (group.baseClass case final baseClass?)
+        _base(path: path, baseClass: baseClass, fields: group.fields, reader: reader, lines: lines);
       final required = reader.requiredGettersOf(part.baseClass) ?? const <String>[];
       if (group.isRequired != required.contains(group.name)) {
         lines.add(
@@ -59,12 +60,12 @@ List<String> themeProblems(Spec spec, FiberAppReader reader) {
   return lines;
 }
 
-void _base(
-  String path,
-  String baseClass,
-  List<FieldSpec> fields,
-  FiberAppReader reader,
-  List<String> lines, {
+void _base({
+  required String path,
+  required String baseClass,
+  required List<FieldSpec> fields,
+  required FiberAppReader reader,
+  required List<String> lines,
   List<String> groups = const <String>[],
 }) {
   final required = reader.requiredGettersOf(baseClass);

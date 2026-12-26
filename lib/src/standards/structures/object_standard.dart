@@ -71,11 +71,11 @@ final class ObjectStandard extends StandardValue {
       constructor: object.optionalString('constructor'),
       positional: <StandardValue>[
         for (var index = 0; index < positional.length; index++)
-          StandardValue.read(positional[index], path: '${object.pathOf('positional')}[$index]'),
+          StandardValue.read(json: positional[index], path: '${object.pathOf('positional')}[$index]'),
       ],
       fields: <String, StandardValue>{
         if (fields != null)
-          for (final key in fields.keys) key: StandardValue.read(fields.raw(key), path: fields.pathOf(key)),
+          for (final key in fields.keys) key: StandardValue.read(json: fields.raw(key), path: fields.pathOf(key)),
       },
     );
   }
@@ -95,7 +95,7 @@ final class ObjectStandard extends StandardValue {
         '$key: ${value.dartSource(tokens: tokens, isThemeStatic: isThemeStatic, isInConstant: isInner)}',
     ];
     final name = constructor == null ? type : '$type.$constructor';
-    return '${StandardValue._const(this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
+    return '${StandardValue._const(value: this, isInConstant: isInConstant)}$name(${arguments.join(', ')})';
   }
 
   @override

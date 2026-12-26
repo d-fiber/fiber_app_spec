@@ -61,7 +61,7 @@ final class LocalizedStandard extends StandardValue {
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
     if (key case final value?) return 'Strings.of(context).$value';
     final entries = <String>[for (final MapEntry(:key, :value) in texts.entries) "'$key': ${_quote(value)}"];
-    return '${StandardValue._const(this, isInConstant: isInConstant)}<String, String>{${entries.join(', ')}}';
+    return '${StandardValue._const(value: this, isInConstant: isInConstant)}<String, String>{${entries.join(', ')}}';
   }
 
   static String _quote(String text) => "'${text.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";

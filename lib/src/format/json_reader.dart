@@ -39,17 +39,17 @@ final class JsonReader {
   final Map<String, Object?> _map;
 
   /// The root object of a description.
-  factory JsonReader.root(Object? json) => JsonReader.at(json, path: r'$');
+  factory JsonReader.root(Object? json) => JsonReader.at(json: json, path: r'$');
 
   /// The object [json] found at [path].
-  factory JsonReader.at(Object? json, {required String path}) {
+  factory JsonReader.at({required Object? json, required String path}) {
     if (json is! Map<String, Object?>) {
       throw SpecFormatException(code: SpecErrorCode.notAnObject, path: path, message: 'expected an object.');
     }
-    return JsonReader._(json, path);
+    return JsonReader._(map: json, path: path);
   }
 
-  JsonReader._(this._map, this.path);
+  JsonReader._({required Map<String, Object?> map, required this.path}) : _map = map;
 
   /// The path of [key] in this object.
   String pathOf(String key) => '$path.$key';
@@ -67,16 +67,16 @@ final class JsonReader {
   String string(String key) => optionalString(key) ?? (throw missing(key));
 
   /// The text at [key], or null when it is absent.
-  String? optionalString(String key) => _typed<String>(key, 'a text');
+  String? optionalString(String key) => _typed<String>(key: key, expected: 'a text');
 
   /// The whole number at [key], which must be there.
-  int integer(String key) => _typed<int>(key, 'a whole number') ?? (throw missing(key));
+  int integer(String key) => _typed<int>(key: key, expected: 'a whole number') ?? (throw missing(key));
 
   /// The number at [key], or null when it is absent.
-  num? optionalNumber(String key) => _typed<num>(key, 'a number');
+  num? optionalNumber(String key) => _typed<num>(key: key, expected: 'a number');
 
   /// The flag at [key], false when it is absent.
-  bool flag(String key) => _typed<bool>(key, 'true or false') ?? false;
+  bool flag(String key) => _typed<bool>(key: key, expected: 'true or false') ?? false;
 
   /// The texts at [key], empty when the key is absent.
   List<String> strings(String key) {
@@ -95,39 +95,39 @@ final class JsonReader {
   }
 
   /// The objects at [key], each read by [read], empty when the key is absent.
-  List<T> objects<T>(String key, T Function(JsonReader json) read) {
+  List<T> objects<T>({required String key, required T Function(JsonReader json) read}) {
     final items = _list(key);
     return <T>[
       for (var index = 0; index < items.length; index++)
-        read(JsonReader.at(items[index], path: '${pathOf(key)}[$index]')),
+        read(JsonReader.at(json: items[index], path: '${pathOf(key)}[$index]')),
     ];
   }
 
   /// The object at [key], which must be there.
-  JsonReader object(String key) => has(key) ? JsonReader.at(_map[key], path: pathOf(key)) : throw missing(key);
+  JsonReader object(String key) => has(key) ? JsonReader.at(json: _map[key], path: pathOf(key)) : throw missing(key);
 
   /// The object at [key], or null when it is absent.
   JsonReader? optionalObject(String key) => has(key) ? object(key) : null;
 
   /// The value of the enum named at [key] among [values], or null when the key is missing or names a value this
   /// version of the package does not know, which a newer description may add.
-  T? optionalEnum<T extends Enum>(String key, List<T> values) {
+  T? optionalEnum<T extends Enum>({required String key, required List<T> values}) {
     final name = optionalString(key);
-    return name == null ? null : enumNamed(name, values);
+    return name == null ? null : enumNamed(name: name, values: values);
   }
 
   /// The values of the enum named at [key] among [values], skipping those this version of the package does not know,
   /// or null when the key is missing.
-  List<T>? optionalEnums<T extends Enum>(String key, List<T> values) {
+  List<T>? optionalEnums<T extends Enum>({required String key, required List<T> values}) {
     if (!has(key)) return null;
-    return <T>[for (final name in strings(key)) ?enumNamed(name, values)];
+    return <T>[for (final name in strings(key)) ?enumNamed(name: name, values: values)];
   }
 
   SpecFormatException missing(String key) =>
       SpecFormatException(code: SpecErrorCode.missingKey, path: pathOf(key), message: 'the key is required.');
 
   /// The value named [name] among [values], or null when there is none.
-  static T? enumNamed<T extends Enum>(String name, List<T> values) =>
+  static T? enumNamed<T extends Enum>({required String name, required List<T> values}) =>
       values.where((value) => value.name == name).firstOrNull;
 
   List<Object?> _list(String key) {
@@ -139,7 +139,7 @@ final class JsonReader {
     return value;
   }
 
-  T? _typed<T>(String key, String expected) {
+  T? _typed<T>({required String key, required String expected}) {
     final value = _map[key];
     if (value == null || value is T) return value as T?;
     throw SpecFormatException(

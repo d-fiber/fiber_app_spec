@@ -87,7 +87,7 @@ final class ImageConstraintsSpec with Parity {
       isOpaque: json.flag('isOpaque'),
       formats: json.strings('formats'),
       aspectRatio: json.optionalNumber('aspectRatio'),
-      safeAreaShape: safeArea?.optionalEnum('shape', SafeAreaShape.values),
+      safeAreaShape: safeArea?.optionalEnum(key: 'shape', values: SafeAreaShape.values),
       safeAreaFraction: safeArea?.optionalNumber('fraction'),
     );
   }

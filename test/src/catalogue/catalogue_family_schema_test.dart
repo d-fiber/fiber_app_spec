@@ -66,9 +66,10 @@ void main() {
 
     test('refuses each value not written once per platform of its family', () {
       // Arrange
-      Map<String, Object?> spacing(Map<String, Object?> json) => catalogueAt(json, <String>['theme', 'spacing']);
+      Map<String, Object?> spacing(Map<String, Object?> json) =>
+          catalogueAt(json: json, keys: <String>['theme', 'spacing']);
       Map<String, Object?> gap(Map<String, Object?> json) => _fields(
-        _fields(catalogueAt(json, <String>['widgets', 'Button', 'variants', 'primary']))['spacing']!
+        _fields(catalogueAt(json: json, keys: <String>['widgets', 'Button', 'variants', 'primary']))['spacing']!
             as Map<String, Object?>,
       );
       final changes = <void Function(Map<String, Object?> json)>[
@@ -77,7 +78,7 @@ void main() {
         (json) => spacing(json)['small'] = <String, Object?>{'all': 8, 'android': 8, 'ios': 8},
         (json) => spacing(json)['small'] = <String, Object?>{'android': 8, 'ios': 8, 'macos': 8},
         (json) => spacing(json)['small'] = onMobile(onMobile(8)),
-        (json) => gap(json)['gap'] = onMobile(catalogueObject('Gap', <String, Object?>{})),
+        (json) => gap(json)['gap'] = onMobile(catalogueObject(type: 'Gap', fields: <String, Object?>{})),
         (json) => json['platforms'] = <Object?>['ios', 'android'],
         (json) => json.remove('platforms'),
       ];
@@ -92,14 +93,14 @@ void main() {
     test('refuses a platform map on the web, and a platform of mobile on desktop', () {
       // Arrange
       final web = webJson();
-      final background = _fields(catalogueAt(web, <String>['widgets', 'Button', 'variants', 'primary']));
+      final background = _fields(catalogueAt(json: web, keys: <String>['widgets', 'Button', 'variants', 'primary']));
       background['background'] = familyFill(onMobile(catalogueToken('colors.action.primary')));
       final desktop = desktopJson();
-      final fill = _fields(catalogueAt(desktop, <String>['widgets', 'Button', 'variants', 'primary']));
+      final fill = _fields(catalogueAt(json: desktop, keys: <String>['widgets', 'Button', 'variants', 'primary']));
       fill['background'] = familyFill(onMobile(catalogueToken('colors.action.primary')));
 
       // Act
-      final results = (<Object>[web, desktop]).map((file) => schema.validate(file).isValid).toList();
+      final results = <Object>[web, desktop].map((file) => schema.validate(file).isValid).toList();
 
       // Assert
       expect(results, <bool>[false, false]);
@@ -108,16 +109,16 @@ void main() {
     test('refuses a facet without a name and the former all of a variant', () {
       // Arrange
       final facet = mobileJson();
-      catalogueAt(facet, <String>['widgets', 'Button'])['facets'] = <Object?>[
+      catalogueAt(json: facet, keys: <String>['widgets', 'Button'])['facets'] = <Object?>[
         <String, Object?>{'group': 'Fill'},
       ];
       final all = mobileJson();
-      catalogueAt(all, <String>['widgets', 'Button', 'variants'])['primary'] = <String, Object?>{
+      catalogueAt(json: all, keys: <String>['widgets', 'Button', 'variants'])['primary'] = <String, Object?>{
         'all': catalogueButton(<String, Object?>{}),
       };
 
       // Act
-      final results = (<Object>[facet, all]).map((file) => schema.validate(file).isValid).toList();
+      final results = <Object>[facet, all].map((file) => schema.validate(file).isValid).toList();
 
       // Assert
       expect(results, <bool>[false, false]);

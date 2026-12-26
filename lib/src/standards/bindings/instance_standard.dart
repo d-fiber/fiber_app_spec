@@ -42,8 +42,8 @@ final class InstanceStandard extends StandardValue {
   final Map<String, StandardValue> facets;
 
   /// An instance of [component].
-  const InstanceStandard(
-    this.component, {
+  const InstanceStandard({
+    required this.component,
     this.parameters = const <String, StandardValue>{},
     this.facets = const <String, StandardValue>{},
   });
@@ -51,7 +51,7 @@ final class InstanceStandard extends StandardValue {
   factory InstanceStandard._read(JsonReader json) {
     final instance = json.object('instance');
     return InstanceStandard(
-      instance.string('component'),
+      component: instance.string('component'),
       parameters: StandardValue._map(instance.optionalObject('parameters')),
       facets: StandardValue._map(instance.optionalObject('facets')),
     );

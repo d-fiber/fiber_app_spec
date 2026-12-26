@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "10.0.0",
+  "fiberApp": "11.0.0",
   "platforms": [
     {
       "name": "ios",

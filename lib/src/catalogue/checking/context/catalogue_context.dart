@@ -67,6 +67,6 @@ final class CatalogueContext {
   List<HostPlatform> get platforms => HostPlatform.keysOf(family);
 
   /// Collects a problem of [code] at [path], unless it is already collected.
-  void add(SpecProblemCode code, {required String path, required String message}) =>
-      sink.add(code, path: path, message: message);
+  void add({required SpecProblemCode code, required String path, required String message}) =>
+      sink.add(code: code, path: path, message: message);
 }

@@ -50,6 +50,11 @@ Map<String, Object?> _fixtureWith(void Function(Map<String, Object?> json) chang
 Map<String, Object?> _firstFacet(Map<String, Object?> json) =>
     (json['facets']! as List<Object?>).first! as Map<String, Object?>;
 
+Map<String, Object?> _firstComponent(Map<String, Object?> json) =>
+    (json['components']! as List<Object?>).first! as Map<String, Object?>;
+
+Map<String, Object?> _tree(Map<String, Object?> json) => _firstComponent(json)['tree']! as Map<String, Object?>;
+
 void main() {
   group('Spec.fromJson errors', () {
     test('names the root when it is not an object', () {
@@ -247,6 +252,53 @@ void main() {
       // Assert
       expect(error?.code, SpecErrorCode.wrongType);
       expect(error?.path, r'$');
+    });
+
+    test('refuses a node that builds a widget and a component', () {
+      // Arrange
+      final json = _fixtureWith((json) => _tree(json)['component'] = 'SaveButton');
+
+      // Act
+      final error = _errorOf(() => Spec.fromJson(json));
+
+      // Assert
+      expect(error?.code, SpecErrorCode.conflictingKeys);
+      expect(error?.path, r'$.components[0].tree.component');
+    });
+
+    test('names the widget of a node that builds nothing', () {
+      // Arrange
+      final json = _fixtureWith((json) => _tree(json).remove('widget'));
+
+      // Act
+      final error = _errorOf(() => Spec.fromJson(json));
+
+      // Assert
+      expect(error?.code, SpecErrorCode.missingKey);
+      expect(error?.path, r'$.components[0].tree.widget');
+    });
+
+    test('names the parameter of variants taken from tokens or icons', () {
+      // Arrange
+      final sources = <Map<String, Object?>>[
+        <String, Object?>{'source': 'tokens', 'tokens': 'fonts'},
+        <String, Object?>{'source': 'icons'},
+      ];
+
+      // Act
+      final errors = sources
+          .map(
+            (source) =>
+                _errorOf(() => Spec.fromJson(_fixtureWith((json) => _firstComponent(json)['variants'] = source))),
+          )
+          .toList();
+
+      // Assert
+      expect(errors.map((error) => error?.code), <SpecErrorCode>[SpecErrorCode.missingKey, SpecErrorCode.missingKey]);
+      expect(errors.map((error) => error?.path), <String>[
+        r'$.components[0].variants.parameter',
+        r'$.components[0].variants.parameter',
+      ]);
     });
   });
 }

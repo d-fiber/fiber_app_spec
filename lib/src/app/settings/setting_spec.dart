@@ -90,15 +90,15 @@ final class SettingSpec with Parity {
   factory SettingSpec.read(JsonReader json) => SettingSpec(
     field: FieldSpec.read(json),
     availability: readPlatformMap(
-      json,
-      'availability',
-      (map, key) => map.optionalEnum(key, Availability.values) ?? Availability.none,
+      json: json,
+      key: 'availability',
+      read: (map, key) => map.optionalEnum(key: key, values: Availability.values) ?? Availability.none,
     ),
-    fallback: readPlatformMap(json, 'fallback', (map, key) => map.string(key)),
-    minOs: readPlatformMap(json, 'minOs', (map, key) => map.string(key)),
-    appliedBy: json.optionalEnums('appliedBy', Applier.values) ?? const <Applier>[],
+    fallback: readPlatformMap(json: json, key: 'fallback', read: (map, key) => map.string(key)),
+    minOs: readPlatformMap(json: json, key: 'minOs', read: (map, key) => map.string(key)),
+    appliedBy: json.optionalEnums(key: 'appliedBy', values: Applier.values) ?? const <Applier>[],
     targets: json.strings('targets'),
-    scope: json.optionalEnum('scope', FieldScope.values),
+    scope: json.optionalEnum(key: 'scope', values: FieldScope.values),
     image: switch (json.optionalObject('image')) {
       final JsonReader image => ImageConstraintsSpec.read(image),
       null => null,
@@ -111,9 +111,9 @@ final class SettingSpec with Parity {
   /// The setting as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     ...field.toJson(),
-    if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
-    if (fallback.isNotEmpty) 'fallback': platformMapJson(fallback, (value) => value),
-    if (minOs.isNotEmpty) 'minOs': platformMapJson(minOs, (value) => value),
+    if (availability.isNotEmpty) 'availability': platformMapJson(map: availability, write: (value) => value.name),
+    if (fallback.isNotEmpty) 'fallback': platformMapJson(map: fallback, write: (value) => value),
+    if (minOs.isNotEmpty) 'minOs': platformMapJson(map: minOs, write: (value) => value),
     if (appliedBy.isNotEmpty) 'appliedBy': appliedBy.map((applier) => applier.name).toList(),
     if (targets.isNotEmpty) 'targets': targets,
     if (scope case final value?) 'scope': value.name,

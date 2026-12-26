@@ -104,15 +104,15 @@ final class WidgetSpec with Parity {
   @internal
   factory WidgetSpec.read(JsonReader json) => WidgetSpec(
     name: json.string('name'),
-    kind: json.optionalEnum('kind', WidgetKind.values) ?? WidgetKind.raw,
+    kind: json.optionalEnum(key: 'kind', values: WidgetKind.values) ?? WidgetKind.raw,
     rawWidget: json.string('rawWidget'),
     style: json.optionalString('style'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
-    slots: json.objects('slots', SlotSpec.read),
-    content: json.objects('content', FieldSpec.read),
-    parameters: json.objects('parameters', FieldSpec.read),
+    slots: json.objects(key: 'slots', read: SlotSpec.read),
+    content: json.objects(key: 'content', read: FieldSpec.read),
+    parameters: json.objects(key: 'parameters', read: FieldSpec.read),
     states: json.strings('states'),
     variants: switch (json.optionalObject('variants')) {
       final JsonReader variants => WidgetVariantsSpec.read(variants),

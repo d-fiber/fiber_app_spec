@@ -66,9 +66,9 @@ final class AppSectionSpec with Parity {
   @internal
   factory AppSectionSpec.read(JsonReader json) => AppSectionSpec(
     name: json.string('name'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
-    settings: json.objects('fields', SettingSpec.read),
+    settings: json.objects(key: 'fields', read: SettingSpec.read),
   );
 
   /// Whether the section only keeps its name for a later version.

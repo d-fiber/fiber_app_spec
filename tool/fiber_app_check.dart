@@ -73,7 +73,10 @@ Future<void> main(List<String> arguments) async {
   }
   final lines = <String>[
     ...specDifferences(described: described, exposed: exposed),
-    ...themeProblems(described, FiberAppReader(SourceIndex.read(options.fiberApp))),
+    ...themeProblems(
+      spec: described,
+      reader: FiberAppReader(index: SourceIndex.read(options.fiberApp)),
+    ),
     for (final problem in described.problems) '$problem',
   ];
   lines.forEach(stdout.writeln);

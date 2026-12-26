@@ -71,7 +71,7 @@ final class StyleSpec with Parity {
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
     facets: json.strings('facets'),
-    parts: json.objects('parts', PartSpec.read),
+    parts: json.objects(key: 'parts', read: PartSpec.read),
   );
 
   /// Whether the style is made of parts.

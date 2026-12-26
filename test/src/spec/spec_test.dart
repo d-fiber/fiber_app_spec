@@ -51,6 +51,38 @@ void main() {
       expect(written, json);
     });
 
+    test('writes back each kind of value, each source of variants and each kind of node', () {
+      // Arrange
+      final json = jsonDecode(jsonEncode(specFixture())) as Map<String, Object?>;
+      final widgets = json['widgets']! as List<Object?>;
+      (widgets[widgets.length - 2]! as Map<String, Object?>)['variants'] = <String, Object?>{
+        'source': 'tokens',
+        'tokens': 'colors',
+        'parameter': 'color',
+      };
+      (widgets.last! as Map<String, Object?>)['variants'] = <String, Object?>{'source': 'icons', 'parameter': 'icon'};
+      final component = (json['components']! as List<Object?>).single! as Map<String, Object?>;
+      final slots = (component['tree']! as Map<String, Object?>)['slots']! as Map<String, Object?>;
+      (slots['child']! as List<Object?>).add(<String, Object?>{'component': 'SaveButton'});
+
+      // Act
+      final read = Spec.fromJson(json);
+      final written = jsonDecode(jsonEncode(read.toJson()));
+
+      // Assert
+      expect(written, json);
+      expect(
+        read.values.map((value) => value.runtimeType),
+        containsAll(<Type>[DataValueSpec, SealedValueSpec, ExtendedValueSpec, ExternalValueSpec]),
+      );
+      expect(
+        read.widgets[read.widgets.length - 2].variants,
+        const TokenVariantsSpec(tokens: 'colors', parameter: 'color'),
+      );
+      expect(read.widgets.last.variants, const IconVariantsSpec(parameter: 'icon'));
+      expect(read.componentNamed('SaveButton')!.tree.nodes.last, const ComponentNodeSpec(component: 'SaveButton'));
+    });
+
     test('reads again what it wrote as text', () {
       // Arrange
       final text = spec.toJsonText();
@@ -153,8 +185,8 @@ void main() {
 
       // Act
       final all = spec.facetsOf(pressable).map((facet) => facet.name);
-      final onMobile = spec.facetsFor(pressable, PlatformFamily.mobile).map((facet) => facet.name);
-      final onWeb = spec.facetsFor(pressable, PlatformFamily.web).map((facet) => facet.name);
+      final onMobile = spec.facetsFor(widget: pressable, family: PlatformFamily.mobile).map((facet) => facet.name);
+      final onWeb = spec.facetsFor(widget: pressable, family: PlatformFamily.web).map((facet) => facet.name);
 
       // Assert
       expect(all, <String>['border', 'pointer']);
@@ -266,8 +298,8 @@ void main() {
       // Assert
       expect(built, <String>['Pressable', 'Surface']);
       expect(tree.axes, <String, String>{'size': 'small'});
-      expect(button.tree.content['label'], const StringStandard('task.save'));
-      expect(button.tree.parameters['onTap'], const ActionStandard('save', isContextPassed: true));
+      expect(button.tree.content['label'], const StringStandard(key: 'task.save'));
+      expect(button.tree.parameters['onTap'], const ActionStandard(method: 'save', isContextPassed: true));
       expect(button.tree.values, hasLength(4));
       expect(spec.componentNamed('Missing'), isNull);
     });

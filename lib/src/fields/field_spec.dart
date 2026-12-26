@@ -105,18 +105,18 @@ final class FieldSpec with Parity {
   /// Reads a field from the JSON of a description.
   @internal
   factory FieldSpec.read(JsonReader json) {
-    final type = TypeSpec.parse(json.string('type'), path: json.pathOf('type'));
+    final type = TypeSpec.parse(source: json.string('type'), path: json.pathOf('type'));
     return FieldSpec(
       name: json.string('name'),
       type: type,
       doc: json.optionalString('doc') ?? '',
       isRequired: json.flag('isRequired'),
       isPositional: json.flag('isPositional'),
-      defaultValue: readDefault(json, type),
+      defaultValue: readDefault(json: json, type: type),
       min: json.optionalNumber('min'),
       max: json.optionalNumber('max'),
-      unit: json.optionalEnum('unit', FieldUnit.values),
-      families: json.optionalEnums('families', PlatformFamily.values),
+      unit: json.optionalEnum(key: 'unit', values: FieldUnit.values),
+      families: json.optionalEnums(key: 'families', values: PlatformFamily.values),
       tokens: json.strings('tokens'),
       rendering: switch (json.optionalObject('rendering')) {
         final JsonReader rendering => RenderingSpec.read(rendering),

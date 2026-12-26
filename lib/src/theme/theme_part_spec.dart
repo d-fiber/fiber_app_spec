@@ -101,15 +101,15 @@ final class ThemePartSpec with Parity {
     className: json.string('className'),
     baseClass: json.string('baseClass'),
     file: json.string('file'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     entryType: switch (json.optionalString('entryType')) {
-      final String type => TypeSpec.parse(type, path: json.pathOf('entryType')),
+      final String type => TypeSpec.parse(source: type, path: json.pathOf('entryType')),
       null => null,
     },
-    unit: json.optionalEnum('unit', FieldUnit.values),
-    fields: json.objects('fields', FieldSpec.read),
-    groups: json.objects('groups', ThemeGroupSpec.read),
+    unit: json.optionalEnum(key: 'unit', values: FieldUnit.values),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
+    groups: json.objects(key: 'groups', read: ThemeGroupSpec.read),
   );
 
   /// The getter named [name], or null when the part has none.

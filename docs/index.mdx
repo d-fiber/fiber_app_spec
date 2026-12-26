@@ -22,7 +22,7 @@ import 'package:fiber_app_spec/fiber_app_spec.dart';
 void main() {
   final spec = Spec.current;
   final pressable = spec.widgetNamed('Pressable')!;
-  for (final facet in spec.facetsFor(pressable, PlatformFamily.mobile)) {
+  for (final facet in spec.facetsFor(widget: pressable, family: PlatformFamily.mobile)) {
     print('${facet.name}: ${facet.fields.map((field) => field.name).join(', ')}');
   }
 }

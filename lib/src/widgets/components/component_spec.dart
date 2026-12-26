@@ -87,12 +87,12 @@ final class ComponentSpec with Parity {
   @internal
   factory ComponentSpec.read(JsonReader json) => ComponentSpec(
     name: json.string('name'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     tree: NodeSpec.read(json.object('tree')),
     doc: json.optionalString('doc') ?? '',
-    content: json.objects('content', FieldSpec.read),
-    parameters: json.objects('parameters', FieldSpec.read),
-    slots: json.objects('slots', SlotSpec.read),
+    content: json.objects(key: 'content', read: FieldSpec.read),
+    parameters: json.objects(key: 'parameters', read: FieldSpec.read),
+    slots: json.objects(key: 'slots', read: SlotSpec.read),
     variants: switch (json.optionalObject('variants')) {
       final JsonReader variants => WidgetVariantsSpec.read(variants),
       null => null,

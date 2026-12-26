@@ -36,7 +36,7 @@ void main() {
   stdout.writeln('fiber_app ${spec.fiberApp}: ${spec.facets.length} facets, ${spec.widgets.length} widgets.');
   for (final widget in spec.widgets) {
     for (final family in widget.families) {
-      final facets = spec.facetsFor(widget, family).map((facet) => facet.name);
+      final facets = spec.facetsFor(widget: widget, family: family).map((facet) => facet.name);
       stdout.writeln('${widget.name} on ${family.name}: ${facets.join(', ')}');
     }
   }

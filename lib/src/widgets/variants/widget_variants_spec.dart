@@ -60,7 +60,7 @@ sealed class WidgetVariantsSpec with Parity {
   @internal
   factory WidgetVariantsSpec.read(JsonReader json) {
     final unnamed = json.optionalString('unnamed');
-    final axes = json.objects('axes', VariantAxisSpec.read);
+    final axes = json.objects(key: 'axes', read: VariantAxisSpec.read);
     return switch (json.optionalString('source')) {
       'tokens' => TokenVariantsSpec(
         tokens: json.string('tokens'),

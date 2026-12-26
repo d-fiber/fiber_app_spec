@@ -95,8 +95,8 @@ final class FamilyWidget with Parity {
     return FamilyWidget(
       doc: json.optionalString('doc') ?? '',
       constructorDoc: json.optionalString('constructorDoc') ?? '',
-      editableFacets: json.objects('facets', EditableFacet.read),
-      defaults: defaults == null ? null : readCatalogueObject(defaults),
+      editableFacets: json.objects(key: 'facets', read: EditableFacet.read),
+      defaults: defaults == null ? null : readCatalogueObject(json: defaults),
       variants: <String, FamilyVariant>{
         if (variants != null)
           for (final name in variants.keys) name: FamilyVariant.read(variants.object(name)),
@@ -163,7 +163,7 @@ final class FamilyWidget with Parity {
     if (variant == null) return null;
     final parent = variant.extendsVariant;
     final inherited = parent == null ? null : _valuesOf(parent);
-    return mergeObjects(inherited, variant.values);
+    return mergeObjects(base: inherited, over: variant.values);
   }
 
   /// The widget as the JSON of the catalogue of a family writes it.

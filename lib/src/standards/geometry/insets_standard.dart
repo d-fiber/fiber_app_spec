@@ -83,7 +83,7 @@ final class InsetsStandard extends StandardValue {
 
   @override
   String dartSource({required TokenResolver tokens, bool isInConstant = false, bool isThemeStatic = false}) {
-    final prefix = StandardValue._const(this, isInConstant: isInConstant);
+    final prefix = StandardValue._const(value: this, isInConstant: isInConstant);
     const number = StandardValue._number;
     if (_isEven) return '${prefix}EdgeInsets.all(${number(left)})';
     final sides = <num>[left, top, right, bottom].map(number).join(', ');

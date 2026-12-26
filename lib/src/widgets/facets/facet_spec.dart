@@ -82,10 +82,10 @@ final class FacetSpec with Parity {
     name: json.string('name'),
     className: json.string('className'),
     mixin: json.string('mixin'),
-    families: json.optionalEnums('families', PlatformFamily.values) ?? (throw json.missing('families')),
+    families: json.optionalEnums(key: 'families', values: PlatformFamily.values) ?? (throw json.missing('families')),
     doc: json.optionalString('doc') ?? '',
     file: json.optionalString('file') ?? '',
-    fields: json.objects('fields', FieldSpec.read),
+    fields: json.objects(key: 'fields', read: FieldSpec.read),
   );
 
   /// Whether the facet is written for [family].

@@ -37,7 +37,7 @@ void main() {
       const families = PlatformFamily.values;
 
       // Act
-      final keys = families.map((family) => HostPlatform.keysOf(family)).toList();
+      final keys = families.map(HostPlatform.keysOf).toList();
 
       // Assert
       expect(keys, <List<HostPlatform>>[

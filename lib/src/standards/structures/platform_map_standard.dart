@@ -55,7 +55,7 @@ final class PlatformMapStandard extends StandardValue {
   factory PlatformMapStandard._read(JsonReader json) => PlatformMapStandard(StandardValue._map(json));
 
   static bool _isPlatformMap(Map<String, Object?> map) =>
-      map.keys.any((key) => key == 'all' || JsonReader.enumNamed(key, HostPlatform.values) != null);
+      map.keys.any((key) => key == 'all' || JsonReader.enumNamed(name: key, values: HostPlatform.values) != null);
 
   /// The value of [platform], or null when the map gives none.
   StandardValue? valueOn(HostPlatform platform) => values[platform.name];

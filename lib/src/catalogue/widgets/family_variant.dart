@@ -66,7 +66,7 @@ final class FamilyVariant with Parity {
   factory FamilyVariant.read(JsonReader json) => FamilyVariant(
     doc: json.optionalString('doc') ?? '',
     extendsVariant: json.optionalString('extends'),
-    values: json.keys.every(_skipped.contains) ? null : readCatalogueObject(json, skipped: _skipped),
+    values: json.keys.every(_skipped.contains) ? null : readCatalogueObject(json: json, skipped: _skipped),
   );
 
   /// The variant as [platform] takes it: each value of [values] the one of [platform].

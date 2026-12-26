@@ -50,20 +50,24 @@ final class StandardChecker {
   const StandardChecker(this._context);
 
   /// Checks [standard], written at [path] for [families].
-  void check(StandardValue standard, {required String path, List<PlatformFamily> families = const <PlatformFamily>[]}) {
-    _themeReads(standard, path: path);
-    _tokens(standard, path: path, families: families);
-    _objects(standard, path: path);
-    _members(standard, path: path);
+  void check({
+    required StandardValue standard,
+    required String path,
+    List<PlatformFamily> families = const <PlatformFamily>[],
+  }) {
+    _themeReads(standard: standard, path: path);
+    _tokens(standard: standard, path: path, families: families);
+    _objects(standard: standard, path: path);
+    _members(standard: standard, path: path);
   }
 
-  void _themeReads(StandardValue standard, {required String path}) {
+  void _themeReads({required StandardValue standard, required String path}) {
     for (final code in codesOf(standard)) {
       for (final match in _themeRead.allMatches(code)) {
         final names = match.group(1)!.split('.');
         if (!_context.index.hasThemeToken(names)) {
           _context.add(
-            SpecProblemCode.unknownToken,
+            code: SpecProblemCode.unknownToken,
             path: path,
             message: 'reads Theme.${match.group(1)} in "$code", which the theme does not have.',
           );
@@ -72,11 +76,11 @@ final class StandardChecker {
     }
   }
 
-  void _tokens(StandardValue standard, {required String path, required List<PlatformFamily> families}) {
+  void _tokens({required StandardValue standard, required String path, required List<PlatformFamily> families}) {
     for (final token in standard.tokens) {
-      if (tokenClassIn(_context.index.themeParts, token) == null) {
+      if (tokenClassIn(parts: _context.index.themeParts, path: token) == null) {
         _context.add(
-          SpecProblemCode.unknownToken,
+          code: SpecProblemCode.unknownToken,
           path: path,
           message: 'names an unknown token of the theme, "$token".',
         );
@@ -86,7 +90,7 @@ final class StandardChecker {
       for (final family in families) {
         if (!holders.contains(family)) {
           _context.add(
-            SpecProblemCode.unknownToken,
+            code: SpecProblemCode.unknownToken,
             path: path,
             message: 'names "$token", which the ${family.name} family does not have.',
           );
@@ -95,19 +99,23 @@ final class StandardChecker {
     }
   }
 
-  void _objects(StandardValue standard, {required String path}) {
+  void _objects({required StandardValue standard, required String path}) {
     for (final object in standard.objects) {
       final names = _memberNames(object);
       if (names == null) {
         if (!_context.index.knownTypes.contains(object.type)) {
-          _context.add(SpecProblemCode.unknownType, path: path, message: 'builds an unknown type, "${object.type}".');
+          _context.add(
+            code: SpecProblemCode.unknownType,
+            path: path,
+            message: 'builds an unknown type, "${object.type}".',
+          );
         }
         continue;
       }
       for (final name in object.fields.keys) {
         if (!names.contains(name)) {
           _context.add(
-            SpecProblemCode.unknownMember,
+            code: SpecProblemCode.unknownMember,
             path: path,
             message: 'gives "$name", which ${object.type} does not have.',
           );
@@ -116,28 +124,32 @@ final class StandardChecker {
     }
   }
 
-  void _members(StandardValue standard, {required String path}) {
+  void _members({required StandardValue standard, required String path}) {
     switch (standard) {
       case EnumStandard(:final type, :final value):
-        _enumValues(<String>[value], path: path, type: type);
+        _enumValues(values: <String>[value], path: path, type: type);
       case EnumSetStandard(:final type, :final values):
-        _enumValues(values, path: path, type: type);
+        _enumValues(values: values, path: path, type: type);
       case InstanceStandard(:final component) when _context.index.componentNamed(component) == null:
-        _context.add(SpecProblemCode.unknownWidget, path: path, message: 'builds an unknown component, "$component".');
+        _context.add(
+          code: SpecProblemCode.unknownWidget,
+          path: path,
+          message: 'builds an unknown component, "$component".',
+        );
       default:
         break;
     }
     for (final child in standard.children) {
-      _members(child, path: path);
+      _members(standard: child, path: path);
     }
   }
 
-  void _enumValues(List<String> values, {required String path, required String type}) {
+  void _enumValues({required List<String> values, required String path, required String type}) {
     for (final candidate in _context.index.enums) {
       for (final value in values) {
         if (candidate.name == type && candidate.values.isNotEmpty && !candidate.valueNames.contains(value)) {
           _context.add(
-            SpecProblemCode.unknownMember,
+            code: SpecProblemCode.unknownMember,
             path: path,
             message: 'names "$value", which is not a value of $type.',
           );

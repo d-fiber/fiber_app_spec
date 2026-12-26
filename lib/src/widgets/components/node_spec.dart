@@ -86,7 +86,7 @@ sealed class NodeSpec with Parity {
     final parameters = _values(json.optionalObject('parameters'));
     final slots = <String, List<NodeSpec>>{
       if (slotsJson != null)
-        for (final key in slotsJson.keys) key: slotsJson.objects(key, NodeSpec.read),
+        for (final key in slotsJson.keys) key: slotsJson.objects(key: key, read: NodeSpec.read),
     };
     final widget = json.optionalString('widget');
     final component = json.optionalString('component');
@@ -125,7 +125,7 @@ sealed class NodeSpec with Parity {
 
   static Map<String, StandardValue> _values(JsonReader? json) => <String, StandardValue>{
     if (json != null)
-      for (final key in json.keys) key: StandardValue.read(json.raw(key), path: json.pathOf(key)),
+      for (final key in json.keys) key: StandardValue.read(json: json.raw(key), path: json.pathOf(key)),
   };
 
   /// The name of the widget or of the component the node builds, such as `Pressable`.
