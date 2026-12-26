@@ -1,3 +1,15 @@
+## 8.1.0
+
+Says how the raw widget behind each generated widget takes each of its parameters, and describes fiber_app 11.0.1.
+
+* `FieldSpec.rawParameter`, a `RawParameterSpec`, gives the `type` and `isRequired` of the raw widget's parameter
+  for each parameter of a generated widget. A generated widget may take it more loosely: `Icon` and `Separator` take
+  a `Color?` and pass the default of the design when it is null, while `RawIcon` and `RawSeparator` require a
+  `Color`. The JSON writes it as `rawParameter`, which stays optional: a description of 8.0 still reads.
+* The check of fiber_app compares the `rawParameter` of each parameter of a generated widget with the constructor of
+  its raw widget, its type with its nullability and whether it is required, and fails when it is missing or wrong.
+* `Spec.current.fiberApp` is `11.0.1`, and the description is checked against that release.
+
 ## 8.0.0
 
 Describes fiber_app 11.0.0, uses fiber_parity 3.0.0, types the closed families of the description as sealed classes,
