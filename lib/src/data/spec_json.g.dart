@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "11.0.0",
+  "fiberApp": "11.0.1",
   "platforms": [
     {
       "name": "ios",
@@ -4893,38 +4893,59 @@ const String specJson = r'''
         {
           "name": "onTap",
           "type": "VoidCallback?",
-          "doc": "Called on a tap, and when the keyboard activates the surface."
+          "doc": "Called on a tap, and when the keyboard activates the surface.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onDoubleTap",
           "type": "VoidCallback?",
-          "doc": "Called on a double tap; a tap then waits for the time of a second one."
+          "doc": "Called on a double tap; a tap then waits for the time of a second one.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onLongPress",
           "type": "VoidCallback?",
-          "doc": "Called on a long press."
+          "doc": "Called on a long press.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onTapDown",
           "type": "VoidCallback?",
-          "doc": "Called when a press that may become a tap starts."
+          "doc": "Called when a press that may become a tap starts.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onTapUp",
           "type": "VoidCallback?",
-          "doc": "Called when the pointer that pressed the widget is lifted on it."
+          "doc": "Called when the pointer that pressed the widget is lifted on it.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onTapCancel",
           "type": "VoidCallback?",
-          "doc": "Called when a press ends without a tap, such as when a scroll takes over."
+          "doc": "Called when a press ends without a tap, such as when a scroll takes over.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the widget answers; a disabled one is drawn as its style says once disabled.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         }
       ],
       "states": [
@@ -4963,33 +4984,51 @@ const String specJson = r'''
         {
           "name": "onTap",
           "type": "VoidCallback?",
-          "doc": "Called on a tap, and when the keyboard activates the child."
+          "doc": "Called on a tap, and when the keyboard activates the child.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onLongPress",
           "type": "VoidCallback?",
-          "doc": "Called on a long press, before the child bounces."
+          "doc": "Called on a long press, before the child bounces.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onTapDown",
           "type": "VoidCallback?",
-          "doc": "Called when a press that may become a tap starts."
+          "doc": "Called when a press that may become a tap starts.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onTapUp",
           "type": "VoidCallback?",
-          "doc": "Called when the pointer that pressed the widget is lifted on it."
+          "doc": "Called when the pointer that pressed the widget is lifted on it.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "onTapCancel",
           "type": "VoidCallback?",
-          "doc": "Called when a press ends without a tap, such as when a scroll takes over."
+          "doc": "Called when a press ends without a tap, such as when a scroll takes over.",
+          "rawParameter": {
+            "type": "VoidCallback?"
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the widget answers; a disabled one is drawn as its style says once disabled.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         }
       ],
       "states": [
@@ -5036,47 +5075,72 @@ const String specJson = r'''
           "name": "label",
           "type": "String",
           "doc": "The text of the button, which a screen reader reads even when the layout hides it.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "String",
+            "isRequired": true
+          }
         },
         {
           "name": "tooltip",
           "type": "String?",
-          "doc": "A text shown next to the button while the mouse rests on it, on a computer and in a browser only."
+          "doc": "A text shown next to the button while the mouse rests on it, on a computer and in a browser only.",
+          "rawParameter": {
+            "type": "String?"
+          }
         }
       ],
       "parameters": [
         {
           "name": "onTap",
           "type": "FutureOr<void> Function()?",
-          "doc": "Called on a tap, and when the keyboard activates the button; a future blocks the next taps, as the activation facet says, and shows the loader until it ends."
+          "doc": "Called on a tap, and when the keyboard activates the button; a future blocks the next taps, as the activation facet says, and shows the loader until it ends.",
+          "rawParameter": {
+            "type": "FutureOr<void> Function()?"
+          }
         },
         {
           "name": "onLongPress",
           "type": "FutureOr<void> Function()?",
-          "doc": "Called on a long press; a future shows the loader until it ends."
+          "doc": "Called on a long press; a future shows the loader until it ends.",
+          "rawParameter": {
+            "type": "FutureOr<void> Function()?"
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the button answers; a disabled one takes the `disabled` values of its facets.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "isLoading",
           "type": "bool",
           "doc": "Whether the button shows its loader, whatever its actions do, such as while a form sends.",
-          "default": false
+          "default": false,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "isSelected",
           "type": "bool",
           "doc": "Whether the button is selected, which picks the `selected` layer of its facets.",
-          "default": false
+          "default": false,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "focusNode",
           "type": "FocusNode?",
-          "doc": "The focus of the button, one of its own when null."
+          "doc": "The focus of the button, one of its own when null.",
+          "rawParameter": {
+            "type": "FocusNode?"
+          }
         }
       ],
       "states": [
@@ -5119,42 +5183,63 @@ const String specJson = r'''
         {
           "name": "tooltip",
           "type": "String?",
-          "doc": "What the button does: a screen reader reads it on every device, and it shows next to the button while the mouse rests on it, on a computer and in a browser."
+          "doc": "What the button does: a screen reader reads it on every device, and it shows next to the button while the mouse rests on it, on a computer and in a browser.",
+          "rawParameter": {
+            "type": "String?"
+          }
         }
       ],
       "parameters": [
         {
           "name": "onTap",
           "type": "FutureOr<void> Function()?",
-          "doc": "Called on a tap, and when the keyboard activates the button; a future blocks the next taps, as the activation facet says, and shows the loader until it ends."
+          "doc": "Called on a tap, and when the keyboard activates the button; a future blocks the next taps, as the activation facet says, and shows the loader until it ends.",
+          "rawParameter": {
+            "type": "FutureOr<void> Function()?"
+          }
         },
         {
           "name": "onLongPress",
           "type": "FutureOr<void> Function()?",
-          "doc": "Called on a long press; a future shows the loader until it ends."
+          "doc": "Called on a long press; a future shows the loader until it ends.",
+          "rawParameter": {
+            "type": "FutureOr<void> Function()?"
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the button answers; a disabled one takes the `disabled` values of its facets.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "isLoading",
           "type": "bool",
           "doc": "Whether the button shows its loader, whatever its actions do, such as while a form sends.",
-          "default": false
+          "default": false,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "isSelected",
           "type": "bool",
           "doc": "Whether the button is selected, which picks the `selected` layer of its facets.",
-          "default": false
+          "default": false,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "focusNode",
           "type": "FocusNode?",
-          "doc": "The focus of the button, one of its own when null."
+          "doc": "The focus of the button, one of its own when null.",
+          "rawParameter": {
+            "type": "FocusNode?"
+          }
         }
       ],
       "states": [
@@ -5185,7 +5270,10 @@ const String specJson = r'''
         {
           "name": "kind",
           "type": "LoaderKind?",
-          "doc": "How the loader is drawn, a circle that turns when null."
+          "doc": "How the loader is drawn, a circle that turns when null.",
+          "rawParameter": {
+            "type": "LoaderKind?"
+          }
         },
         {
           "name": "size",
@@ -5195,7 +5283,10 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "sizes.icon"
-          ]
+          ],
+          "rawParameter": {
+            "type": "double?"
+          }
         },
         {
           "name": "strokeWidth",
@@ -5205,22 +5296,34 @@ const String specJson = r'''
           "unit": "logicalPixels",
           "tokens": [
             "borders"
-          ]
+          ],
+          "rawParameter": {
+            "type": "double?"
+          }
         },
         {
           "name": "strokeCap",
           "type": "StrokeCap?",
-          "doc": "How the strokes end."
+          "doc": "How the strokes end.",
+          "rawParameter": {
+            "type": "StrokeCap?"
+          }
         },
         {
           "name": "fill",
           "type": "Fill?",
-          "doc": "What the loader is painted with, its color when null."
+          "doc": "What the loader is painted with, its color when null.",
+          "rawParameter": {
+            "type": "Fill?"
+          }
         },
         {
           "name": "trackFill",
           "type": "Fill?",
-          "doc": "What the track under the loader is painted with, none when null."
+          "doc": "What the track under the loader is painted with, none when null.",
+          "rawParameter": {
+            "type": "Fill?"
+          }
         },
         {
           "name": "color",
@@ -5228,7 +5331,10 @@ const String specJson = r'''
           "doc": "The color of the loader, the color of the icons around it, then of the text, when null.",
           "tokens": [
             "colors"
-          ]
+          ],
+          "rawParameter": {
+            "type": "Color?"
+          }
         },
         {
           "name": "period",
@@ -5236,18 +5342,27 @@ const String specJson = r'''
           "doc": "The time of one turn.",
           "tokens": [
             "durations"
-          ]
+          ],
+          "rawParameter": {
+            "type": "Duration?"
+          }
         },
         {
           "name": "semanticLabel",
           "type": "String?",
-          "doc": "What a screen reader says of the loader."
+          "doc": "What a screen reader says of the loader.",
+          "rawParameter": {
+            "type": "String?"
+          }
         },
         {
           "name": "isEssential",
           "type": "bool",
           "doc": "Whether the spinner keeps turning, slower, when the system asks for less motion, as a loader that tells that something is under way must; it stands still when false.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         }
       ],
       "variants": {
@@ -5270,7 +5385,10 @@ const String specJson = r'''
         {
           "name": "semanticLabel",
           "type": "String?",
-          "doc": "What a screen reader says of the switch, such as the setting it changes."
+          "doc": "What a screen reader says of the switch, such as the setting it changes.",
+          "rawParameter": {
+            "type": "String?"
+          }
         }
       ],
       "parameters": [
@@ -5278,24 +5396,38 @@ const String specJson = r'''
           "name": "isOn",
           "type": "bool",
           "doc": "Whether the switch is on, which picks the `checked` layer of its facets.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "bool",
+            "isRequired": true
+          }
         },
         {
           "name": "onChanged",
           "type": "void Function(bool isOn)?",
           "doc": "Called with the new value on a tap, a drag of the thumb, or the keyboard; the switch does not answer when null.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "void Function(bool isOn)?",
+            "isRequired": true
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the switch answers; a disabled one takes the `disabled` values of its facets.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "focusNode",
           "type": "FocusNode?",
-          "doc": "The focus of the switch, one of its own when null."
+          "doc": "The focus of the switch, one of its own when null.",
+          "rawParameter": {
+            "type": "FocusNode?"
+          }
         }
       ],
       "states": [
@@ -5326,7 +5458,10 @@ const String specJson = r'''
         {
           "name": "semanticLabel",
           "type": "String?",
-          "doc": "What a screen reader says of the checkbox, such as the setting it changes."
+          "doc": "What a screen reader says of the checkbox, such as the setting it changes.",
+          "rawParameter": {
+            "type": "String?"
+          }
         }
       ],
       "parameters": [
@@ -5334,30 +5469,47 @@ const String specJson = r'''
           "name": "isChecked",
           "type": "bool",
           "doc": "Whether the checkbox is checked, which picks the `checked` layer of its facets.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "bool",
+            "isRequired": true
+          }
         },
         {
           "name": "onChanged",
           "type": "void Function(bool isChecked)?",
           "doc": "Called with the new value on a tap or the keyboard; the checkbox does not answer when null.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "void Function(bool isChecked)?",
+            "isRequired": true
+          }
         },
         {
           "name": "isIndeterminate",
           "type": "bool",
           "doc": "Whether the checkbox shows a mixed value, such as a group where some items are checked; a tap then checks it.",
-          "default": false
+          "default": false,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the checkbox answers; a disabled one takes the `disabled` values of its facets.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "focusNode",
           "type": "FocusNode?",
-          "doc": "The focus of the checkbox, one of its own when null."
+          "doc": "The focus of the checkbox, one of its own when null.",
+          "rawParameter": {
+            "type": "FocusNode?"
+          }
         }
       ],
       "states": [
@@ -5389,7 +5541,10 @@ const String specJson = r'''
         {
           "name": "semanticLabel",
           "type": "String?",
-          "doc": "What a screen reader says of the radio button, such as the setting it changes."
+          "doc": "What a screen reader says of the radio button, such as the setting it changes.",
+          "rawParameter": {
+            "type": "String?"
+          }
         }
       ],
       "parameters": [
@@ -5397,24 +5552,38 @@ const String specJson = r'''
           "name": "isSelected",
           "type": "bool",
           "doc": "Whether this choice is the selected one, which picks the `selected` layer of its facets.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "bool",
+            "isRequired": true
+          }
         },
         {
           "name": "onSelected",
           "type": "void Function()?",
           "doc": "Called when the user picks this choice; the radio button does not answer when null.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "void Function()?",
+            "isRequired": true
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the radio button answers; a disabled one takes the `disabled` values of its facets.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "focusNode",
           "type": "FocusNode?",
-          "doc": "The focus of the radio button, one of its own when null."
+          "doc": "The focus of the radio button, one of its own when null.",
+          "rawParameter": {
+            "type": "FocusNode?"
+          }
         }
       ],
       "states": [
@@ -5446,12 +5615,19 @@ const String specJson = r'''
           "name": "segments",
           "type": "List<Segment>",
           "doc": "The segments, in their order, each with its label.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "List<Segment>",
+            "isRequired": true
+          }
         },
         {
           "name": "semanticLabel",
           "type": "String?",
-          "doc": "What a screen reader says of the segmented control, such as the setting it changes."
+          "doc": "What a screen reader says of the segmented control, such as the setting it changes.",
+          "rawParameter": {
+            "type": "String?"
+          }
         }
       ],
       "parameters": [
@@ -5460,24 +5636,38 @@ const String specJson = r'''
           "type": "int?",
           "doc": "The index of the selected segment in [segments], or null when none is selected.",
           "isRequired": true,
-          "min": 0
+          "min": 0,
+          "rawParameter": {
+            "type": "int?",
+            "isRequired": true
+          }
         },
         {
           "name": "onSelected",
           "type": "void Function(int index)?",
           "doc": "Called with the index of the segment the user picks; the control does not answer when null.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "void Function(int index)?",
+            "isRequired": true
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether the segmented control answers; a disabled one takes the `disabled` values of its facets.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "focusNode",
           "type": "FocusNode?",
-          "doc": "The focus of the segmented control, one of its own when null."
+          "doc": "The focus of the segmented control, one of its own when null.",
+          "rawParameter": {
+            "type": "FocusNode?"
+          }
         }
       ],
       "states": [
@@ -5507,33 +5697,52 @@ const String specJson = r'''
         {
           "name": "size",
           "type": "double?",
-          "doc": "The side of the square of the icon, in logical pixels."
+          "doc": "The side of the square of the icon, in logical pixels.",
+          "rawParameter": {
+            "type": "double?"
+          }
         },
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the icon."
+          "doc": "The color of the icon.",
+          "rawParameter": {
+            "type": "Color",
+            "isRequired": true
+          }
         },
         {
           "name": "semanticLabel",
           "type": "String?",
-          "doc": "What a screen reader says of the icon; nothing when null, for an icon beside a text that says it already."
+          "doc": "What a screen reader says of the icon; nothing when null, for an icon beside a text that says it already.",
+          "rawParameter": {
+            "type": "String?"
+          }
         },
         {
           "name": "isScaleUsed",
           "type": "bool",
           "doc": "Whether the glyph grows by its measured scale; when false, it is drawn as its font draws it.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "animation",
           "type": "IconAnimation?",
-          "doc": "How the icon moves when [animateOn] changes; it stays still when null."
+          "doc": "How the icon moves when [animateOn] changes; it stays still when null.",
+          "rawParameter": {
+            "type": "IconAnimation?"
+          }
         },
         {
           "name": "animateOn",
           "type": "Object?",
-          "doc": "The value that plays [animation] each time it changes, such as `isLiked` or a count."
+          "doc": "The value that plays [animation] each time it changes, such as `isLiked` or a count.",
+          "rawParameter": {
+            "type": "Object?"
+          }
         }
       ],
       "variants": {
@@ -5556,7 +5765,10 @@ const String specJson = r'''
         {
           "name": "axis",
           "type": "Axis?",
-          "doc": "The direction the space runs along: down a column when null."
+          "doc": "The direction the space runs along: down a column when null.",
+          "rawParameter": {
+            "type": "Axis?"
+          }
         }
       ],
       "variants": {
@@ -5580,27 +5792,43 @@ const String specJson = r'''
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the line."
+          "doc": "The color of the line.",
+          "rawParameter": {
+            "type": "Color",
+            "isRequired": true
+          }
         },
         {
           "name": "thickness",
           "type": "double?",
-          "doc": "The thickness of the line, in logical pixels."
+          "doc": "The thickness of the line, in logical pixels.",
+          "rawParameter": {
+            "type": "double?"
+          }
         },
         {
           "name": "indent",
           "type": "double?",
-          "doc": "The space left empty before the start of the line."
+          "doc": "The space left empty before the start of the line.",
+          "rawParameter": {
+            "type": "double?"
+          }
         },
         {
           "name": "endIndent",
           "type": "double?",
-          "doc": "The space left empty after the end of the line."
+          "doc": "The space left empty after the end of the line.",
+          "rawParameter": {
+            "type": "double?"
+          }
         },
         {
           "name": "axis",
           "type": "Axis?",
-          "doc": "The direction of the list the line splits: down a column when null."
+          "doc": "The direction of the list the line splits: down a column when null.",
+          "rawParameter": {
+            "type": "Axis?"
+          }
         }
       ],
       "variants": {
@@ -5625,49 +5853,77 @@ const String specJson = r'''
           "name": "data",
           "type": "String",
           "doc": "The text to show.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "String",
+            "isRequired": true
+          }
         }
       ],
       "parameters": [
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the text."
+          "doc": "The color of the text.",
+          "rawParameter": {
+            "type": "Color?"
+          }
         },
         {
           "name": "textAlign",
           "type": "TextAlign?",
-          "doc": "How the lines align, the start of the line when null."
+          "doc": "How the lines align, the start of the line when null.",
+          "rawParameter": {
+            "type": "TextAlign?"
+          }
         },
         {
           "name": "overflow",
           "type": "TextOverflow?",
-          "doc": "How a text too long for its lines ends."
+          "doc": "How a text too long for its lines ends.",
+          "rawParameter": {
+            "type": "TextOverflow?"
+          }
         },
         {
           "name": "maxLines",
           "type": "int?",
-          "doc": "The most lines the text takes, no limit when null."
+          "doc": "The most lines the text takes, no limit when null.",
+          "rawParameter": {
+            "type": "int?"
+          }
         },
         {
           "name": "decoration",
           "type": "TextDecoration?",
-          "doc": "A line drawn with the text, such as an underline."
+          "doc": "A line drawn with the text, such as an underline.",
+          "rawParameter": {
+            "type": "TextDecoration?"
+          }
         },
         {
           "name": "maxLength",
           "type": "int?",
-          "doc": "The most characters shown, no limit when null."
+          "doc": "The most characters shown, no limit when null.",
+          "rawParameter": {
+            "type": "int?"
+          }
         },
         {
           "name": "readMore",
           "type": "ReadMore?",
-          "doc": "How a long text opens on a tap, instead of being cut."
+          "doc": "How a long text opens on a tap, instead of being cut.",
+          "rawParameter": {
+            "type": "ReadMore?"
+          }
         },
         {
           "name": "readMoreColor",
           "type": "Color?",
-          "doc": "The color of the button of [readMore]."
+          "doc": "The color of the button of [readMore].",
+          "rawParameter": {
+            "type": "Color?"
+          }
         }
       ],
       "variants": {
@@ -5692,29 +5948,45 @@ const String specJson = r'''
           "name": "items",
           "type": "List<RichTextItem>",
           "doc": "The pieces of the line, in order; two are joined by a space.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "List<RichTextItem>",
+            "isRequired": true
+          }
         }
       ],
       "parameters": [
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of a piece with no action."
+          "doc": "The color of a piece with no action.",
+          "rawParameter": {
+            "type": "Color?"
+          }
         },
         {
           "name": "linkColor",
           "type": "Color?",
-          "doc": "The color of a piece with an action."
+          "doc": "The color of a piece with an action.",
+          "rawParameter": {
+            "type": "Color?"
+          }
         },
         {
           "name": "textAlign",
           "type": "TextAlign?",
-          "doc": "How the lines align, the start of the line when null."
+          "doc": "How the lines align, the start of the line when null.",
+          "rawParameter": {
+            "type": "TextAlign?"
+          }
         },
         {
           "name": "iconSpacing",
           "type": "double?",
-          "doc": "The space between the icon of a piece and its text, the one Fiber leaves when null."
+          "doc": "The space between the icon of a piece and its text, the one Fiber leaves when null.",
+          "rawParameter": {
+            "type": "double?"
+          }
         }
       ],
       "variants": {
@@ -5739,7 +6011,11 @@ const String specJson = r'''
           "name": "data",
           "type": "String",
           "doc": "The text to show.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "String",
+            "isRequired": true
+          }
         }
       ],
       "parameters": [
@@ -5747,34 +6023,53 @@ const String specJson = r'''
           "name": "onTap",
           "type": "VoidCallback",
           "doc": "Called on a tap.",
-          "isRequired": true
+          "isRequired": true,
+          "rawParameter": {
+            "type": "VoidCallback",
+            "isRequired": true
+          }
         },
         {
           "name": "color",
           "type": "Color?",
-          "doc": "The color of the link."
+          "doc": "The color of the link.",
+          "rawParameter": {
+            "type": "Color?"
+          }
         },
         {
           "name": "isEnabled",
           "type": "bool",
           "doc": "Whether a tap runs [onTap]; a disabled link is drawn at half opacity.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         },
         {
           "name": "textAlign",
           "type": "TextAlign?",
-          "doc": "How the lines align, the start of the line when null."
+          "doc": "How the lines align, the start of the line when null.",
+          "rawParameter": {
+            "type": "TextAlign?"
+          }
         },
         {
           "name": "decoration",
           "type": "TextDecoration?",
-          "doc": "A line drawn with the text, such as an underline."
+          "doc": "A line drawn with the text, such as an underline.",
+          "rawParameter": {
+            "type": "TextDecoration?"
+          }
         },
         {
           "name": "isHapticFeedbackOn",
           "type": "bool",
           "doc": "Whether a tap makes the device vibrate briefly.",
-          "default": true
+          "default": true,
+          "rawParameter": {
+            "type": "bool"
+          }
         }
       ],
       "variants": {

@@ -470,8 +470,10 @@ final class FiberAppReader {
       file: declaration.file,
       kind: WidgetKind.themed,
       slots: described.slots,
-      content: described.content,
-      parameters: described.parameters,
+      content: described.content.map((field) => _withRawParameter(field: field, constructor: constructor)).toList(),
+      parameters: described.parameters
+          .map((field) => _withRawParameter(field: field, constructor: constructor))
+          .toList(),
       variants: described.variants,
     );
   }
@@ -481,6 +483,27 @@ final class FiberAppReader {
       for (final element in expression.elements)
         if (element is StringLiteral) ?element.stringValue,
   ];
+
+  /// [field] of a generated widget with how its raw widget takes it, from the parameters of the [constructor] of the
+  /// raw widget, or as it is when the raw widget does not take it.
+  static FieldSpec _withRawParameter({required FieldSpec field, required List<FieldSpec> constructor}) {
+    final raw = constructor.where((taken) => taken.name == field.name).firstOrNull;
+    return FieldSpec(
+      name: field.name,
+      type: field.type,
+      doc: field.doc,
+      isRequired: field.isRequired,
+      isPositional: field.isPositional,
+      defaultValue: field.defaultValue,
+      min: field.min,
+      max: field.max,
+      unit: field.unit,
+      families: field.families,
+      tokens: field.tokens,
+      rendering: field.rendering,
+      rawParameter: raw == null ? null : RawParameterSpec(type: raw.type, isRequired: raw.isRequired),
+    );
+  }
 
   static String _wayOf(FieldSpec field) => field.isPositional ? 'by position' : 'by name';
 

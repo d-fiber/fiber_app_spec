@@ -273,6 +273,12 @@ void main() {
       final pressable = spec.widgetNamed('Pressable')!;
       expect(pressable.content.single.name, 'label');
       expect(pressable.parameters.map((field) => field.name), <String>['isEnabled', 'mode']);
+      expect(
+        pressable.content.single.rawParameter,
+        RawParameterSpec(type: TypeSpec.parse(source: 'String'), isRequired: true),
+      );
+      expect(pressable.parameters.first.rawParameter, RawParameterSpec(type: TypeSpec.parse(source: 'bool')));
+      expect(pressable.parameters.last.rawParameter, isNull);
       expect(builder.faults, contains('The generated widget Pressable takes mode, which RawPressable does not.'));
     });
 
@@ -459,6 +465,80 @@ void main() {
         'facets[border].fields[gone]: in the description, not in fiber_app',
         'facets[border].fields: in the order style, width, fill in the description, width, style, fill in fiber_app',
         'facets[border].fields[width].type: "int?" in the description, "double?" in fiber_app',
+      ]);
+    });
+
+    test('finds a raw parameter missing or wrong in a generated widget', () {
+      // Arrange
+      const curated = Spec(
+        fiberApp: '2.0.0',
+        states: StatesSpec(inLayer: <String>[], layers: <String>[]),
+        widgets: <WidgetSpec>[
+          WidgetSpec(
+            name: 'Pressable',
+            rawWidget: 'RawPressable',
+            kind: WidgetKind.themed,
+            families: _all,
+            slots: <SlotSpec>[SlotSpec(name: 'child', isRequired: true)],
+            content: <FieldSpec>[
+              FieldSpec(
+                name: 'label',
+                type: NamedTypeSpec(name: 'String'),
+                isPositional: true,
+              ),
+            ],
+            parameters: <FieldSpec>[
+              FieldSpec(
+                name: 'isEnabled',
+                type: NamedTypeSpec(name: 'bool?'),
+              ),
+            ],
+            variants: CatalogueVariantsSpec(unnamed: 'pressable'),
+          ),
+        ],
+      );
+      final exposed = SpecBuilder(fiberApp: root, curated: curated).build();
+      final pressable = exposed.widgetNamed('Pressable')!;
+      final described = Spec(
+        fiberApp: exposed.fiberApp,
+        states: exposed.states,
+        facets: exposed.facets,
+        styles: exposed.styles,
+        widgets: <WidgetSpec>[
+          ...exposed.widgets.where((widget) => widget.name != 'Pressable'),
+          WidgetSpec(
+            name: 'Pressable',
+            rawWidget: 'RawPressable',
+            kind: WidgetKind.themed,
+            families: _all,
+            doc: pressable.doc,
+            file: pressable.file,
+            slots: pressable.slots,
+            content: curated.widgets.single.content,
+            parameters: const <FieldSpec>[
+              FieldSpec(
+                name: 'isEnabled',
+                type: NamedTypeSpec(name: 'bool?'),
+                rawParameter: RawParameterSpec(type: NamedTypeSpec(name: 'bool', isNullable: true), isRequired: true),
+              ),
+            ],
+            variants: pressable.variants,
+          ),
+        ],
+        values: exposed.values,
+        enums: exposed.enums,
+      );
+
+      // Act
+      final lines = specDifferences(described: described, exposed: exposed);
+
+      // Assert
+      const label = 'widgets[Pressable].content[label]';
+      const isEnabled = 'widgets[Pressable].parameters[isEnabled]';
+      expect(lines, <String>[
+        '$label.rawParameter: nothing in the description, {type: String, isRequired: true} in fiber_app',
+        '$isEnabled.rawParameter.type: "bool?" in the description, "bool" in fiber_app',
+        '$isEnabled.rawParameter.isRequired: true in the description, nothing in fiber_app',
       ]);
     });
   });

@@ -301,7 +301,7 @@ final class SpecBuilder {
   }
 
   /// [field] as fiber_app gives it, with what [known] says on its own: the bounds, the unit, the families, the
-  /// tokens and the rendering.
+  /// tokens and the rendering. How the raw widget takes it comes from fiber_app too.
   static FieldSpec curatedField({required FieldSpec field, required FieldSpec? known}) => FieldSpec(
     name: field.name,
     type: field.type,
@@ -315,5 +315,6 @@ final class SpecBuilder {
     families: known?.families,
     tokens: known?.tokens ?? const <String>[],
     rendering: known?.rendering,
+    rawParameter: field.rawParameter,
   );
 }
