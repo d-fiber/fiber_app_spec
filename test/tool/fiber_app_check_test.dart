@@ -274,6 +274,50 @@ void main() {
       expect(builder.faults, contains('The generated widget Pressable takes mode, which RawPressable does not.'));
     });
 
+    test('checks how a generated widget takes a field against its raw widget', () {
+      // Arrange
+      const curated = Spec(
+        fiberApp: '2.0.0',
+        states: StatesSpec(inLayer: <String>[], layers: <String>[]),
+        widgets: <WidgetSpec>[
+          WidgetSpec(
+            name: 'Pressable',
+            rawWidget: 'RawPressable',
+            kind: WidgetKind.themed,
+            families: _all,
+            slots: <SlotSpec>[SlotSpec(name: 'child', isRequired: true)],
+            content: <FieldSpec>[
+              FieldSpec(
+                name: 'label',
+                type: NamedTypeSpec(name: 'String'),
+              ),
+            ],
+            parameters: <FieldSpec>[
+              FieldSpec(
+                name: 'isEnabled',
+                type: NamedTypeSpec(name: 'bool'),
+                isPositional: true,
+              ),
+            ],
+            variants: CatalogueVariantsSpec(unnamed: 'pressable'),
+          ),
+        ],
+      );
+      final builder = SpecBuilder(fiberApp: root, curated: curated);
+
+      // Act
+      builder.build();
+
+      // Assert
+      expect(
+        builder.faults,
+        containsAll(<String>[
+          'The generated widget Pressable takes label by name, which RawPressable takes by position.',
+          'The generated widget Pressable takes isEnabled by position, which RawPressable takes by name.',
+        ]),
+      );
+    });
+
     test('reads the version of fiber_app or says it has none', () {
       // Arrange
       final empty = Directory.systemTemp.createTempSync('no_version');

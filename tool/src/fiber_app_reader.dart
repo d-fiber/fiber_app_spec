@@ -441,6 +441,15 @@ final class FiberAppReader {
         faults.add('The generated widget ${described.name} takes $name, which ${described.rawWidget} does not.');
       }
     }
+    for (final field in <FieldSpec>[...described.content, ...described.parameters]) {
+      final raw = constructor.where((taken) => taken.name == field.name).firstOrNull;
+      if (raw != null && raw.isPositional != field.isPositional) {
+        faults.add(
+          'The generated widget ${described.name} takes ${field.name} ${_wayOf(field)}, '
+          'which ${described.rawWidget} takes ${_wayOf(raw)}.',
+        );
+      }
+    }
     return WidgetSpec(
       name: described.name,
       rawWidget: described.rawWidget,
@@ -461,6 +470,8 @@ final class FiberAppReader {
       for (final element in expression.elements)
         if (element is StringLiteral) ?element.stringValue,
   ];
+
+  static String _wayOf(FieldSpec field) => field.isPositional ? 'by position' : 'by name';
 
   static bool _isWidget(TypeSpec type) =>
       type is NamedTypeSpec &&

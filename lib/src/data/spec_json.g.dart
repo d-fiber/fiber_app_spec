@@ -5036,8 +5036,7 @@ const String specJson = r'''
           "name": "label",
           "type": "String",
           "doc": "The text of the button, which a screen reader reads even when the layout hides it.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         },
         {
           "name": "tooltip",
@@ -5626,8 +5625,7 @@ const String specJson = r'''
           "name": "data",
           "type": "String",
           "doc": "The text to show.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         }
       ],
       "parameters": [
@@ -5741,8 +5739,7 @@ const String specJson = r'''
           "name": "data",
           "type": "String",
           "doc": "The text to show.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         }
       ],
       "parameters": [

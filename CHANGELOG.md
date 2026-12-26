@@ -17,7 +17,8 @@ keeps the settings of the app apart from the fields, and follows the fiber_lint 
   replaces the external `ReadMoreButton`).
 * The fields fiber_app 11 takes by position or by name follow it: `BeveledShape.cut`, `ConcentricShape.minRadius`,
   `CutShape.cut`, `PathShape.path`, `RoundedShape.radius` and `HapticPattern.events` are positional, while
-  `RichTextItem.text` and `IconGlyph.data` are named.
+  `RichTextItem.text` and `IconGlyph.data` are named, as are the `label` of `Button` and the `data` of `Text` and
+  `LinkText`, which their raw widgets now take by name.
 * Requires `fiber_parity` 3.0.0 or later. Every spec mixes in its `Parity`, so `props` takes named arguments, and
   `toString` escapes the texts it quotes: a doc with a quote, a backslash or a line break prints `\'`, `\\` or `\n`
   instead of the raw character.
@@ -87,6 +88,8 @@ keeps the settings of the app apart from the fields, and follows the fiber_lint 
   `tokens`, `parameter` of variants from `icons`.
 * The package turns on the naming rules of the fiber_lint plugin, and its generated file is analyzed.
 * The description is checked against the fiber_app commit of the 11.0.0 release, until its tag exists.
+* The check of fiber_app also compares how a generated widget takes each field, by position or by name, with its raw
+  widget.
 
 ## 7.0.0
 
