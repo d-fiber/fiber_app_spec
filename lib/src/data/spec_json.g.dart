@@ -1814,7 +1814,7 @@ const String specJson = r'''
           "doc": "Whether the Escape key closes the widget, such as a menu."
         },
         {
-          "name": "areDescendantsFocusable",
+          "name": "isDescendantFocusable",
           "type": "bool?",
           "doc": "Whether the widgets inside this one can take the focus."
         },
@@ -7393,8 +7393,7 @@ const String specJson = r'''
               "name": "gradient",
               "type": "Gradient",
               "doc": "The gradient: a `LinearGradient`, a `RadialGradient` or a `SweepGradient`.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "space",
@@ -7571,8 +7570,7 @@ const String specJson = r'''
               "name": "shader",
               "type": "ShaderRef",
               "doc": "The shader and its values.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "fallback",
@@ -8090,8 +8088,7 @@ const String specJson = r'''
               "name": "shader",
               "type": "ShaderRef",
               "doc": "The shader and its values.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "fallback",
@@ -10750,7 +10747,6 @@ const String specJson = r'''
               "type": "int",
               "doc": "The number of steps, 1 or more.",
               "isRequired": true,
-              "isPositional": true,
               "min": 1,
               "unit": "count"
             },

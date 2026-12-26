@@ -137,6 +137,8 @@ void main() {
         CodeDefault('Untyped.x'),
       ]);
       expect(spec.valueNamed('ShapePath'), isA<ExtendedValueSpec>());
+      expect(spec.valueNamed('Tint'), isA<ExtendedValueSpec>());
+      expect(spec.valueNamed('Tint')!.doc, 'A tint the app gives.');
       expect((spec.valueNamed('Labels')! as DataValueSpec).fields.map((field) => field.name), <String>['first']);
       expect(spec.valueNamed('States')!.typeParameters, <String>['T']);
       expect(spec.valueNamed('Color'), isA<ExternalValueSpec>());

@@ -165,7 +165,7 @@ sealed class Fill {
 
   const factory Fill.color(Color color, {String label, ShapePath? path, Labels labels, Twice twice}) = ColorFill;
 
-  const factory Fill.none() = NoFill;
+  const factory Fill.none({Tint? tint}) = NoFill;
 }
 
 /// One color.
@@ -180,8 +180,13 @@ final class ColorFill extends Fill {
 }
 
 final class NoFill extends Fill {
-  const NoFill();
+  final Tint? tint;
+
+  const NoFill({this.tint});
 }
+
+/// A tint the app gives.
+mixin Tint {}
 
 final class GradientFill extends Fill {
   final List<double> stops;

@@ -19,6 +19,9 @@ keeps the settings of the app apart from the fields, and follows the fiber_lint 
   `CutShape.cut`, `PathShape.path`, `RoundedShape.radius` and `HapticPattern.events` are positional, while
   `RichTextItem.text` and `IconGlyph.data` are named, as are the `label` of `Button` and the `data` of `Text` and
   `LinkText`, which their raw widgets now take by name.
+* The `gradient` of `GradientFill`, the `shader` of `ShaderFill` and `ShaderFilter`, and the `count` of `StepsEasing`
+  are named, as fiber_app 11 takes them.
+* `KeyboardFacet.areDescendantsFocusable` is `isDescendantFocusable`, as in fiber_app 11.
 * Requires `fiber_parity` 3.0.0 or later. Every spec mixes in its `Parity`, so `props` takes named arguments, and
   `toString` escapes the texts it quotes: a doc with a quote, a backslash or a line break prints `\'`, `\\` or `\n`
   instead of the raw character.
@@ -81,6 +84,9 @@ keeps the settings of the app apart from the fields, and follows the fiber_lint 
 | `StringStandard(key, ...)` | `StringStandard(key: key, ...)` |
 | `TokenStandard(path, ...)` | `TokenStandard(path: path, ...)` |
 | `EditableFacet(name, ...)` | `EditableFacet(name: name, ...)` |
+| value `ReadMoreButton` in the description | `ReadMoreTriggerBuilder` |
+| field `FadeReadMore.button` in the description | `FadeReadMore.trigger` |
+| field `KeyboardFacet.areDescendantsFocusable` in the description | `KeyboardFacet.isDescendantFocusable` |
 
 ### Changes
 
@@ -90,6 +96,7 @@ keeps the settings of the app apart from the fields, and follows the fiber_lint 
 * The description is checked against the fiber_app commit of the 11.0.0 release, until its tag exists.
 * The check of fiber_app also compares how a generated widget takes each field, by position or by name, with its raw
   widget.
+* The check of fiber_app reads a mixin, such as `ThemeFontFamily`, as an extended value.
 
 ## 7.0.0
 

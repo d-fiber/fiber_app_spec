@@ -244,8 +244,19 @@ final class FiberAppReader {
             case ExtendedValueSpec() || ExternalValueSpec():
               break;
           }
+        case final MixinDeclaration node:
+          values.add(
+            ExtendedValueSpec(
+              name: name,
+              typeParameters: (node.typeParameters?.typeParameters ?? const <TypeParameter>[])
+                  .map((parameter) => parameter.name.lexeme)
+                  .toList(),
+              doc: docOf(node.documentationComment),
+              file: declaration.file,
+            ),
+          );
         default:
-          faults.add('$name is not a class nor an enum.');
+          faults.add('$name is not a class, a mixin nor an enum.');
       }
     }
     final typeParameters = <String>{for (final value in values) ...value.typeParameters};

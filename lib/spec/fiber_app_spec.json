@@ -1810,7 +1810,7 @@
           "doc": "Whether the Escape key closes the widget, such as a menu."
         },
         {
-          "name": "areDescendantsFocusable",
+          "name": "isDescendantFocusable",
           "type": "bool?",
           "doc": "Whether the widgets inside this one can take the focus."
         },
@@ -7389,8 +7389,7 @@
               "name": "gradient",
               "type": "Gradient",
               "doc": "The gradient: a `LinearGradient`, a `RadialGradient` or a `SweepGradient`.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "space",
@@ -7567,8 +7566,7 @@
               "name": "shader",
               "type": "ShaderRef",
               "doc": "The shader and its values.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "fallback",
@@ -8086,8 +8084,7 @@
               "name": "shader",
               "type": "ShaderRef",
               "doc": "The shader and its values.",
-              "isRequired": true,
-              "isPositional": true
+              "isRequired": true
             },
             {
               "name": "fallback",
@@ -10746,7 +10743,6 @@
               "type": "int",
               "doc": "The number of steps, 1 or more.",
               "isRequired": true,
-              "isPositional": true,
               "min": 1,
               "unit": "count"
             },
