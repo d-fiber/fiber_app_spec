@@ -194,33 +194,33 @@ final class Spec with Parity {
   }
 
   /// The facet named [name], such as `border`, or null when there is none.
-  FacetSpec? facetNamed(String name) => _findNamed(facets, name, (facet) => facet.name);
+  FacetSpec? facetNamed(String name) => facets.where((facet) => facet.name == name).firstOrNull;
 
   /// The style named [name], such as `SurfaceStyle`, or null when there is none.
-  StyleSpec? styleNamed(String name) => _findNamed(styles, name, (style) => style.name);
+  StyleSpec? styleNamed(String name) => styles.where((style) => style.name == name).firstOrNull;
 
   /// The widget named [name], such as `Pressable`, or null when there is none.
-  WidgetSpec? widgetNamed(String name) => _findNamed(widgets, name, (widget) => widget.name);
+  WidgetSpec? widgetNamed(String name) => widgets.where((widget) => widget.name == name).firstOrNull;
 
   /// The platform [platform] as an app targets it, or null when the description does not list it.
   PlatformSpec? platformNamed(HostPlatform platform) =>
-      _findNamed(platforms, platform.name, (spec) => spec.platform.name);
+      platforms.where((spec) => spec.platform == platform).firstOrNull;
 
   /// The component named [name], such as `TaskRow`, or null when there is none.
-  ComponentSpec? componentNamed(String name) => _findNamed(components, name, (component) => component.name);
+  ComponentSpec? componentNamed(String name) => components.where((component) => component.name == name).firstOrNull;
 
   /// The part of the theme held by the field [name] of `Theme`, such as `spacing`, or null when there is none.
-  ThemePartSpec? themePartNamed(String name) => _findNamed(themeParts, name, (part) => part.name);
+  ThemePartSpec? themePartNamed(String name) => themeParts.where((part) => part.name == name).firstOrNull;
 
   /// The class the app writes that holds the token of the theme at [path], such as `ShadowColors` for
   /// `colors.shadow.primary`, or null when no part holds it; a [TokenResolver] for [StandardValue.dartSource].
   String? tokenClassOf(String path) => tokenClassIn(themeParts, path);
 
   /// The value named [name], such as `StrokeSide`, or null when there is none.
-  ValueSpec? valueNamed(String name) => _findNamed(values, name, (value) => value.name);
+  ValueSpec? valueNamed(String name) => values.where((value) => value.name == name).firstOrNull;
 
   /// The enum named [name], such as `StrokeStyle`, or null when there is none.
-  EnumSpec? enumNamed(String name) => _findNamed(enums, name, (value) => value.name);
+  EnumSpec? enumNamed(String name) => enums.where((value) => value.name == name).firstOrNull;
 
   /// The facets [widget] takes through its style, in the order of the style; empty when its style is unknown.
   List<FacetSpec> facetsOf(WidgetSpec widget) => <FacetSpec>[
@@ -266,11 +266,4 @@ final class Spec with Parity {
     ..value('themeParts', themeParts)
     ..value('values', values)
     ..value('enums', enums);
-}
-
-T? _findNamed<T>(List<T> items, String name, String Function(T item) nameOf) {
-  for (final item in items) {
-    if (nameOf(item) == name) return item;
-  }
-  return null;
 }

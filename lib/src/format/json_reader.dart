@@ -128,12 +128,8 @@ final class JsonReader {
       SpecFormatException(code: SpecErrorCode.missingKey, path: pathOf(key), message: 'the key is required.');
 
   /// The value named [name] among [values], or null when there is none.
-  static T? enumNamed<T extends Enum>(String name, List<T> values) {
-    for (final value in values) {
-      if (value.name == name) return value;
-    }
-    return null;
-  }
+  static T? enumNamed<T extends Enum>(String name, List<T> values) =>
+      values.where((value) => value.name == name).firstOrNull;
 
   List<Object?> _list(String key) {
     if (!has(key)) return const <Object?>[];

@@ -92,7 +92,7 @@ final class FacetSpec with Parity {
   bool isWrittenFor(PlatformFamily family) => families.contains(family);
 
   /// The field named [name], or null when the facet has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The facet as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

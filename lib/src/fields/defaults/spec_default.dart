@@ -29,6 +29,12 @@
 
 import 'package:fiber_parity/fiber_parity.dart';
 
+part 'bool_default.dart';
+part 'code_default.dart';
+part 'enum_default.dart';
+part 'number_default.dart';
+part 'string_default.dart';
+
 /// The value a field takes when it is not given, as the constructor of its class writes it.
 ///
 /// A field of a facet has none: null means "not set", and Fiber or the system decide. A widget parameter or a field
@@ -53,94 +59,4 @@ sealed class SpecDefault with Parity {
 
   /// The value as the JSON of a description writes it.
   Object toJson();
-}
-
-/// A default of `true` or `false`.
-final class BoolDefault extends SpecDefault {
-  /// The value.
-  final bool value;
-
-  /// The default [value].
-  const BoolDefault(this.value);
-
-  @override
-  String dartSource({required String typeName}) => '$value';
-
-  @override
-  Object toJson() => value;
-
-  @override
-  void props(ParityProps props) => props.value('value', value);
-}
-
-/// A default number, such as `0.96`.
-final class NumberDefault extends SpecDefault {
-  /// The value.
-  final num value;
-
-  /// The default [value].
-  const NumberDefault(this.value);
-
-  @override
-  String dartSource({required String typeName}) => '$value';
-
-  @override
-  Object toJson() => value;
-
-  @override
-  void props(ParityProps props) => props.value('value', value);
-}
-
-/// A default text.
-final class StringDefault extends SpecDefault {
-  /// The value.
-  final String value;
-
-  /// The default [value].
-  const StringDefault(this.value);
-
-  @override
-  String dartSource({required String typeName}) => "'${value.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";
-
-  @override
-  Object toJson() => value;
-
-  @override
-  void props(ParityProps props) => props.value('value', value);
-}
-
-/// A default value of an enum, by its name, such as `solid` for `StrokeStyle.solid`.
-final class EnumDefault extends SpecDefault {
-  /// The name of the value.
-  final String value;
-
-  /// The default value named [value].
-  const EnumDefault(this.value);
-
-  @override
-  String dartSource({required String typeName}) => '$typeName.$value';
-
-  @override
-  Object toJson() => value;
-
-  @override
-  void props(ParityProps props) => props.value('value', value);
-}
-
-/// A default written as Dart code, such as `Duration(milliseconds: 120)`, for a type JSON has no literal for.
-final class CodeDefault extends SpecDefault {
-  /// The Dart expression.
-  final String code;
-
-  /// The default written as [code].
-  const CodeDefault(this.code);
-
-  @override
-  String dartSource({required String typeName}) => code;
-
-  @override
-  Object toJson() => <String, Object?>{'code': code};
-
-  @override
-  void props(ParityProps props) => props.value('code', code);
 }

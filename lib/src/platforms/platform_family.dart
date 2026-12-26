@@ -45,10 +45,5 @@ enum PlatformFamily {
   web;
 
   /// The family named [name], or null when no family has that name.
-  static PlatformFamily? byName(String name) {
-    for (final family in values) {
-      if (family.name == name) return family;
-    }
-    return null;
-  }
+  static PlatformFamily? byName(String name) => values.where((family) => family.name == name).firstOrNull;
 }

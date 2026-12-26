@@ -113,15 +113,10 @@ final class ThemePartSpec with Parity {
   );
 
   /// The getter named [name], or null when the part has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The group named [name], or null when the part has none.
-  ThemeGroupSpec? groupNamed(String name) {
-    for (final group in groups) {
-      if (group.name == name) return group;
-    }
-    return null;
-  }
+  ThemeGroupSpec? groupNamed(String name) => groups.where((group) => group.name == name).firstOrNull;
 
   /// The part as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

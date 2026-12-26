@@ -95,7 +95,7 @@ final class ThemeGroupSpec with Parity {
   );
 
   /// The getter named [name], or null when the group has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The group as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

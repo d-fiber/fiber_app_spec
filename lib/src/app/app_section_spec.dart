@@ -70,7 +70,7 @@ final class AppSectionSpec with Parity {
   bool get isReserved => fields.isEmpty;
 
   /// The field named [name], or null when the section has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The section as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

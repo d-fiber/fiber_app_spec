@@ -80,12 +80,7 @@ final class AppSpec with Parity {
   bool get isEmpty => sections.isEmpty && targets.isEmpty && values.isEmpty && enums.isEmpty;
 
   /// The section named [name], such as `icon`, or null when there is none.
-  AppSectionSpec? sectionNamed(String name) {
-    for (final section in sections) {
-      if (section.name == name) return section;
-    }
-    return null;
-  }
+  AppSectionSpec? sectionNamed(String name) => sections.where((section) => section.name == name).firstOrNull;
 
   /// The target whose id is [id], or null when there is none.
   NativeTargetSpec? targetNamed(String id) {

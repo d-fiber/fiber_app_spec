@@ -74,7 +74,7 @@ final class VariantSpec with Parity {
   );
 
   /// The field named [name], or null when the variant has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The variant as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

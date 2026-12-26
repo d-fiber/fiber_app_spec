@@ -98,15 +98,10 @@ final class ValueSpec with Parity {
   );
 
   /// The field named [name], or null when the value has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The variant named [name], or null when the value has none.
-  VariantSpec? variantNamed(String name) {
-    for (final variant in variants) {
-      if (variant.name == name) return variant;
-    }
-    return null;
-  }
+  VariantSpec? variantNamed(String name) => variants.where((variant) => variant.name == name).firstOrNull;
 
   /// The value as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

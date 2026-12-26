@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/fields/defaults/default_reader.dart';
 import 'package:fiber_app_spec/src/fields/defaults/spec_default.dart';
 import 'package:fiber_app_spec/src/fields/field_unit.dart';
 import 'package:fiber_app_spec/src/fields/images/image_constraints_spec.dart';
@@ -145,7 +146,7 @@ final class FieldSpec with Parity {
       doc: json.optionalString('doc') ?? '',
       isRequired: json.flag('isRequired'),
       isPositional: json.flag('isPositional'),
-      defaultValue: _readDefault(json, type),
+      defaultValue: readDefault(json, type),
       min: json.optionalNumber('min'),
       max: json.optionalNumber('max'),
       unit: json.optionalEnum('unit', FieldUnit.values),
@@ -201,18 +202,6 @@ final class FieldSpec with Parity {
     if (image case final value?) 'image': value.toJson(),
   };
 
-  static SpecDefault? _readDefault(JsonReader json, TypeSpec type) {
-    final path = json.pathOf('default');
-    return switch (json.raw('default')) {
-      null => null,
-      final bool value => BoolDefault(value),
-      final num value => NumberDefault(value),
-      final String value when type is NamedTypeSpec && type.name == 'String' => StringDefault(value),
-      final String value => EnumDefault(value),
-      final Object value => CodeDefault(JsonReader.at(value, path: path).string('code')),
-    };
-  }
-
   @override
   void props(ParityProps props) => props
     ..value('name', name)
@@ -234,13 +223,4 @@ final class FieldSpec with Parity {
     ..value('targets', targets)
     ..value('scope', scope)
     ..value('image', image);
-}
-
-/// The field named [name] among [fields], or null when there is none.
-@internal
-FieldSpec? fieldIn(List<FieldSpec> fields, String name) {
-  for (final field in fields) {
-    if (field.name == name) return field;
-  }
-  return null;
 }

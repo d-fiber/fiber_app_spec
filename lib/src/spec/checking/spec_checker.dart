@@ -325,7 +325,7 @@ final class SpecChecker {
           _add(SpecProblemCode.unknownMember, nodePath, 'fills "$key", which $name does not have.');
       }
       for (final key in <String>[...node.content.keys, ...node.parameters.keys]) {
-        if (fieldIn(fields, key) == null)
+        if (fields.where((field) => field.name == key).firstOrNull == null)
           _add(SpecProblemCode.unknownMember, nodePath, 'sets "$key", which $name does not have.');
       }
       for (final key in node.facets.keys) {
@@ -343,19 +343,9 @@ final class SpecChecker {
     }
   }
 
-  WidgetSpec? _widgetNamed(String name) {
-    for (final widget in _widgets) {
-      if (widget.name == name) return widget;
-    }
-    return null;
-  }
+  WidgetSpec? _widgetNamed(String name) => _widgets.where((widget) => widget.name == name).firstOrNull;
 
-  ComponentSpec? _componentNamed(String name) {
-    for (final component in _components) {
-      if (component.name == name) return component;
-    }
-    return null;
-  }
+  ComponentSpec? _componentNamed(String name) => _components.where((component) => component.name == name).firstOrNull;
 
   void _checkThemeParts() {
     for (final part in _themeParts) {
