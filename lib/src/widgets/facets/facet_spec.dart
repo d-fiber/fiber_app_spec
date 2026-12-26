@@ -59,7 +59,7 @@ final class FacetSpec with Parity {
   /// What the facet is about, in a sentence.
   final String doc;
 
-  /// The file of fiber_app that declares the class, from `lib/`, such as `src/widgets/box/border/border_facet.dart`.
+  /// The file of fiber_app that declares the class, from `lib/`, such as `src/widgets/facets/box/border/border_facet.dart`.
   final String file;
 
   /// The fields of the facet, in the order of its constructor.
