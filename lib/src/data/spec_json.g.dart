@@ -6672,6 +6672,7 @@ const String specJson = r'''
               "type": "BorderRadiusGeometry",
               "doc": "How far each cut reaches along the two sides of its corner.",
               "isRequired": true,
+              "isPositional": true,
               "tokens": [
                 "radii"
               ]
@@ -6762,6 +6763,7 @@ const String specJson = r'''
               "type": "double",
               "doc": "The smallest radius of a corner, kept when the parent is too tight.",
               "isRequired": true,
+              "isPositional": true,
               "min": 0,
               "unit": "logicalPixels",
               "tokens": [
@@ -6828,6 +6830,7 @@ const String specJson = r'''
               "type": "BorderRadiusGeometry",
               "doc": "The radius of the arc of each corner.",
               "isRequired": true,
+              "isPositional": true,
               "tokens": [
                 "radii"
               ]
@@ -6929,7 +6932,8 @@ const String specJson = r'''
               "name": "path",
               "type": "ShapePath",
               "doc": "The outline.",
-              "isRequired": true
+              "isRequired": true,
+              "isPositional": true
             }
           ]
         },
@@ -7004,6 +7008,7 @@ const String specJson = r'''
               "type": "BorderRadiusGeometry",
               "doc": "The radius of each corner; `BorderRadiusDirectional` follows the reading direction.",
               "isRequired": true,
+              "isPositional": true,
               "tokens": [
                 "radii"
               ]
@@ -8943,7 +8948,8 @@ const String specJson = r'''
           "name": "events",
           "type": "List<HapticEvent>",
           "doc": "The beats, in the order of their time.",
-          "isRequired": true
+          "isRequired": true,
+          "isPositional": true
         }
       ]
     },
@@ -10209,8 +10215,7 @@ const String specJson = r'''
           "name": "text",
           "type": "String",
           "doc": "The text of the piece.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         },
         {
           "name": "style",
@@ -10943,8 +10948,7 @@ const String specJson = r'''
           "name": "data",
           "type": "IconData",
           "doc": "The glyph, in its font.",
-          "isRequired": true,
-          "isPositional": true
+          "isRequired": true
         },
         {
           "name": "scale",
