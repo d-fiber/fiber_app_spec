@@ -36,7 +36,7 @@ import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_app_spec/src/theme/theme_part_spec.dart';
-import 'package:fiber_app_spec/src/widgets/variants/variant_source.dart';
+import 'package:fiber_app_spec/src/widgets/variants/widget_variants_spec.dart';
 import 'package:fiber_app_spec/src/widgets/widget_spec.dart';
 import 'package:meta/meta.dart';
 

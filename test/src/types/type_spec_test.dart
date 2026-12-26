@@ -138,10 +138,10 @@ void main() {
         final type = TypeSpec.parse(source);
 
         // Act
-        final result = type.isPerState;
+        final isResultPerState = type.isPerState;
 
         // Assert
-        expect(result, isPerState);
+        expect(isResultPerState, isPerState);
       });
     }
   });

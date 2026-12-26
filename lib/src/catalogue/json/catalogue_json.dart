@@ -39,7 +39,7 @@ import 'package:meta/meta.dart';
 /// The family named [name], read at [path].
 @internal
 PlatformFamily familyNamed(String name, {required String path}) =>
-    PlatformFamily.byName(name) ??
+    PlatformFamily.values.asNameMap()[name] ??
     (throw SpecFormatException(
       code: SpecErrorCode.wrongType,
       path: path,

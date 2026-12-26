@@ -75,11 +75,11 @@ Map<String, Object?> _enum(EnumSpec value) => value.origin == EnumOrigin.externa
     ? <String, Object?>{'name': value.name, 'origin': value.origin.name}
     : value.toJson();
 
-List<Object?> _list(Iterable<Map<String, Object?>> items) => <Object?>[for (final item in items) _bare(item)];
+List<Object?> _list(Iterable<Map<String, Object?>> items) => items.map((item) => _bare(item)).toList();
 
 /// [json] without what the description says on its own.
 Object? _bare(Object? json) {
-  if (json is List<Object?>) return <Object?>[for (final item in json) _bare(item)];
+  if (json is List<Object?>) return json.map((item) => _bare(item)).toList();
   if (json is! Map<String, Object?>) return json;
   final isField = json.containsKey('type') && json['type'] is String;
   return <String, Object?>{
@@ -96,8 +96,8 @@ void _compare(String path, Object? described, Object? exposed, List<String> line
     return;
   }
   if (described is List<Object?> && exposed is List<Object?> && _isNamed(described) && _isNamed(exposed)) {
-    final describedNames = <String>[for (final item in described) _nameOf(item)];
-    final exposedNames = <String>[for (final item in exposed) _nameOf(item)];
+    final describedNames = described.map((item) => _nameOf(item)).toList();
+    final exposedNames = exposed.map((item) => _nameOf(item)).toList();
     for (final name in exposedNames) {
       if (!describedNames.contains(name)) lines.add('$path[$name]: in fiber_app, not in the description');
     }

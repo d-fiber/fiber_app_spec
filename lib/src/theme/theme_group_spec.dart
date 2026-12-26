@@ -106,7 +106,7 @@ final class ThemeGroupSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (entryType case final value?) 'entryType': value.source,
     if (unit case final value?) 'unit': value.name,
-    'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    'fields': fields.map((field) => field.toJson()).toList(),
   };
 
   @override

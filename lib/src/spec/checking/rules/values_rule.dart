@@ -37,18 +37,24 @@ final class ValuesRule extends SpecRule {
 
   @override
   void check(CheckContext context) {
-    final fields = FieldChecker(context);
+    final checker = FieldChecker(context);
     for (final value in context.index.values) {
       final path = 'values[${value.name}]';
-      fields.check(value.fields, path: path, owner: PlatformFamily.values, typeParameters: value.typeParameters);
-      context.unique(value.variants.map((variant) => variant.name), path: '$path.variants');
-      for (final variant in value.variants) {
-        fields.check(
-          variant.fields,
-          path: '$path.variants[${variant.name}]',
-          owner: PlatformFamily.values,
-          typeParameters: value.typeParameters,
-        );
+      switch (value) {
+        case DataValueSpec(:final fields, :final typeParameters):
+          checker.check(fields, path: path, owner: PlatformFamily.values, typeParameters: typeParameters);
+        case SealedValueSpec(:final variants, :final typeParameters):
+          context.unique(variants.map((variant) => variant.name), path: '$path.variants');
+          for (final variant in variants) {
+            checker.check(
+              variant.fields,
+              path: '$path.variants[${variant.name}]',
+              owner: PlatformFamily.values,
+              typeParameters: typeParameters,
+            );
+          }
+        case ExtendedValueSpec() || ExternalValueSpec():
+          break;
       }
     }
   }

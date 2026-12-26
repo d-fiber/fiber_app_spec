@@ -83,7 +83,7 @@ void main() {
       ];
 
       // Act
-      final results = <bool>[for (final change in changes) schema.validate(_changed(change)).isValid];
+      final results = changes.map((change) => schema.validate(_changed(change)).isValid).toList();
 
       // Assert
       expect(results, everyElement(isFalse));
@@ -99,9 +99,7 @@ void main() {
       fill['background'] = familyFill(onMobile(catalogueToken('colors.action.primary')));
 
       // Act
-      final results = <bool>[
-        for (final file in <Object>[web, desktop]) schema.validate(file).isValid,
-      ];
+      final results = (<Object>[web, desktop]).map((file) => schema.validate(file).isValid).toList();
 
       // Assert
       expect(results, <bool>[false, false]);
@@ -119,9 +117,7 @@ void main() {
       };
 
       // Act
-      final results = <bool>[
-        for (final file in <Object>[facet, all]) schema.validate(file).isValid,
-      ];
+      final results = (<Object>[facet, all]).map((file) => schema.validate(file).isValid).toList();
 
       // Assert
       expect(results, <bool>[false, false]);

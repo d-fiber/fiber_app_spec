@@ -102,7 +102,7 @@ final class SpecIndex {
          for (final value in enums) value.name,
          for (final style in styles) style.name,
          for (final facet in facets) facet.className,
-         for (final value in values)
+         for (final value in values.whereType<SealedValueSpec>())
            for (final variant in value.variants) variant.name,
        ];
 

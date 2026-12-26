@@ -38,8 +38,8 @@ final class StylesRule extends SpecRule {
   @override
   void check(CheckContext context) {
     final index = context.index;
-    final facetNames = <String>[for (final facet in index.facets) facet.name];
-    final styleNames = <String>[for (final style in index.styles) style.name];
+    final facetNames = index.facets.map((facet) => facet.name).toList();
+    final styleNames = index.styles.map((style) => style.name).toList();
     for (final style in index.styles) {
       final path = 'styles[${style.name}]';
       context

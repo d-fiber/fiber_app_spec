@@ -30,27 +30,32 @@
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/values/value_editor.dart';
-import 'package:fiber_app_spec/src/values/value_kind.dart';
 import 'package:fiber_app_spec/src/values/variant_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
+part 'kinds/data_value_spec.dart';
+part 'kinds/extended_value_spec.dart';
+part 'kinds/external_value_spec.dart';
+part 'kinds/sealed_value_spec.dart';
+
 /// One type a field takes that is not an enum, such as `StrokeSide`, `Fill`, `States` or `Color`.
 ///
-/// A [ValueKind.data] value has [fields], a [ValueKind.sealed] one has [variants], and an [ValueKind.external] one
-/// is a type of Flutter or Dart a tool knows by its [name]:
+/// The family is closed, and each kind says how a tool builds a value: a [DataValueSpec] from its fields, a
+/// [SealedValueSpec] from one of its variants, an [ExtendedValueSpec] from a class of the app, and an
+/// [ExternalValueSpec] is a type of Flutter or Dart a tool knows by its [name]:
 ///
 /// ```dart
-/// final side = Spec.current.valueNamed('StrokeSide')!;
-/// side.kind; // ValueKind.data
-/// side.fieldNamed('width')!.unit; // FieldUnit.logicalPixels
+/// switch (Spec.current.valueNamed('StrokeSide')!) {
+///   DataValueSpec(:final fields) => print(fields.length),
+///   SealedValueSpec(:final variants) => print(variants.length),
+///   ExtendedValueSpec() => print('written by the app'),
+///   ExternalValueSpec(:final editor) => print(editor),
+/// }
 /// ```
-final class ValueSpec with Parity {
+sealed class ValueSpec with Parity {
   /// The name of the type, such as `StrokeSide`.
   final String name;
-
-  /// What kind of type it is.
-  final ValueKind kind;
 
   /// The names of its type parameters, such as `T` for `States<T>`, empty when it has none.
   final List<String> typeParameters;
@@ -61,68 +66,63 @@ final class ValueSpec with Parity {
   /// The file of fiber_app that declares it, from `lib/`, or empty for an external type.
   final String file;
 
-  /// The fields of a [ValueKind.data] value, in the order of its constructor.
-  final List<FieldSpec> fields;
+  /// A value named [name].
+  const ValueSpec({required this.name, this.typeParameters = const <String>[], this.doc = '', this.file = ''});
 
-  /// The variants of a [ValueKind.sealed] value.
-  final List<VariantSpec> variants;
-
-  /// The editor that changes a value of an `external` type, or null when the description opens its fields.
-  final ValueEditor? editor;
-
-  /// The value [name] of [kind].
-  const ValueSpec({
-    required this.name,
-    required this.kind,
-    this.typeParameters = const <String>[],
-    this.doc = '',
-    this.file = '',
-    this.fields = const <FieldSpec>[],
-    this.variants = const <VariantSpec>[],
-    this.editor,
-  });
-
-  /// Reads a value from the JSON of a description.
+  /// Reads a value from the JSON of a description; a kind this version does not know reads as an external type.
   @internal
-  factory ValueSpec.read(JsonReader json) => ValueSpec(
-    name: json.string('name'),
-    kind: json.has('kind')
-        ? json.optionalEnum('kind', ValueKind.values) ?? ValueKind.external
-        : throw json.missing('kind'),
-    typeParameters: json.strings('typeParameters'),
-    doc: json.optionalString('doc') ?? '',
-    file: json.optionalString('file') ?? '',
-    fields: json.objects('fields', FieldSpec.read),
-    variants: json.objects('variants', VariantSpec.read),
-    editor: json.optionalEnum('editor', ValueEditor.values),
-  );
+  factory ValueSpec.read(JsonReader json) {
+    final name = json.string('name');
+    final typeParameters = json.strings('typeParameters');
+    final doc = json.optionalString('doc') ?? '';
+    final file = json.optionalString('file') ?? '';
+    if (!json.has('kind')) throw json.missing('kind');
+    return switch (json.optionalString('kind')) {
+      'data' => DataValueSpec(
+        name: name,
+        typeParameters: typeParameters,
+        doc: doc,
+        file: file,
+        fields: json.objects('fields', FieldSpec.read),
+      ),
+      'sealed' => SealedValueSpec(
+        name: name,
+        typeParameters: typeParameters,
+        doc: doc,
+        file: file,
+        variants: json.objects('variants', VariantSpec.read),
+      ),
+      'extended' => ExtendedValueSpec(name: name, typeParameters: typeParameters, doc: doc, file: file),
+      _ => ExternalValueSpec(
+        name: name,
+        typeParameters: typeParameters,
+        doc: doc,
+        file: file,
+        editor: json.optionalEnum('editor', ValueEditor.values),
+      ),
+    };
+  }
 
-  /// The field named [name], or null when the value has none.
-  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
+  /// The kind as the JSON of a description writes it, such as `data`.
+  String get kindName;
 
-  /// The variant named [name], or null when the value has none.
-  VariantSpec? variantNamed(String name) => variants.where((variant) => variant.name == name).firstOrNull;
+  /// The keys of the kind, written after those every value has.
+  Map<String, Object?> get _kindJson;
 
   /// The value as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
-    'kind': kind.name,
+    'kind': kindName,
     if (typeParameters.isNotEmpty) 'typeParameters': typeParameters,
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
-    if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (variants.isNotEmpty) 'variants': <Map<String, Object?>>[for (final variant in variants) variant.toJson()],
-    if (editor case final value?) 'editor': value.name,
+    ..._kindJson,
   };
 
   @override
   void props(ParityProps props) => props
     ..value(name: 'name', value: name)
-    ..value(name: 'kind', value: kind)
     ..value(name: 'typeParameters', value: typeParameters)
     ..value(name: 'doc', value: doc)
-    ..value(name: 'file', value: file)
-    ..value(name: 'fields', value: fields)
-    ..value(name: 'variants', value: variants)
-    ..value(name: 'editor', value: editor);
+    ..value(name: 'file', value: file);
 }

@@ -37,7 +37,6 @@ final class ProblemSink {
   /// Whether a problem already collected is skipped, as a catalogue value written the same for each platform finds
   /// the same problem once per platform.
   final bool isEachOnce;
-
   final List<SpecProblem> _problems = <SpecProblem>[];
 
   /// A sink that keeps every problem, or each problem once when [isEachOnce].

@@ -39,9 +39,7 @@ import 'package:meta/meta.dart';
 @internal
 final class CatalogueValueChecker {
   static final RegExp _partInstance = RegExp(r'\bconst\s+([A-Z][A-Za-z0-9]*)\s*\(\s*\)');
-
   static final RegExp _literalMotion = RegExp(r'\b(Duration|Cubic|SpringDescription)\s*\(');
-
   final CatalogueContext _context;
 
   /// A checker that collects into [_context].

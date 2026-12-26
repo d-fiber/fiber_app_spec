@@ -36,7 +36,6 @@ import 'package:meta/meta.dart';
 final class JsonReader {
   /// The path of this object, such as `$.facets[2]`.
   final String path;
-
   final Map<String, Object?> _map;
 
   /// The root object of a description.

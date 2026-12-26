@@ -27,12 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/app/settings/setting_spec.dart';
 import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/spec/checking/context/check_context.dart';
 import 'package:fiber_app_spec/src/spec/checking/documents/buildable_checker.dart';
 import 'package:fiber_app_spec/src/spec/checking/documents/node_checker.dart';
 import 'package:fiber_app_spec/src/spec/checking/fields/field_checker.dart';
 import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
+import 'package:fiber_app_spec/src/values/value_spec.dart';
 import 'package:meta/meta.dart';
 
 part 'app_rule.dart';

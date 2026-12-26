@@ -237,16 +237,15 @@ final class Spec with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     'formatVersion': formatVersion,
     'fiberApp': fiberApp,
-    if (platforms.isNotEmpty) 'platforms': <Map<String, Object?>>[for (final platform in platforms) platform.toJson()],
+    if (platforms.isNotEmpty) 'platforms': platforms.map((platform) => platform.toJson()).toList(),
     'states': states.toJson(),
-    'facets': <Map<String, Object?>>[for (final facet in facets) facet.toJson()],
-    'styles': <Map<String, Object?>>[for (final style in styles) style.toJson()],
-    'widgets': <Map<String, Object?>>[for (final widget in widgets) widget.toJson()],
-    if (components.isNotEmpty)
-      'components': <Map<String, Object?>>[for (final component in components) component.toJson()],
-    'themeParts': <Map<String, Object?>>[for (final part in themeParts) part.toJson()],
-    'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
-    'enums': <Map<String, Object?>>[for (final value in enums) value.toJson()],
+    'facets': facets.map((facet) => facet.toJson()).toList(),
+    'styles': styles.map((style) => style.toJson()).toList(),
+    'widgets': widgets.map((widget) => widget.toJson()).toList(),
+    if (components.isNotEmpty) 'components': components.map((component) => component.toJson()).toList(),
+    'themeParts': themeParts.map((part) => part.toJson()).toList(),
+    'values': values.map((value) => value.toJson()).toList(),
+    'enums': enums.map((value) => value.toJson()).toList(),
     if (!app.isEmpty) 'app': app.toJson(),
   };
 

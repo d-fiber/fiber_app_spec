@@ -216,8 +216,8 @@ void main() {
       ];
 
       // Act
-      final written = <Object>[for (final json in jsons) _read(json).toJson()];
-      final readTwice = <bool>[for (final json in jsons) _read(json) == _read(json)];
+      final written = jsons.map((json) => _read(json).toJson()).toList();
+      final readTwice = jsons.map((json) => _read(json) == _read(json)).toList();
 
       // Assert
       expect(written, jsons);
@@ -302,7 +302,7 @@ void main() {
       ];
 
       // Act
-      final codes = <SpecErrorCode?>[for (final json in jsons) _errorOf(json)];
+      final codes = jsons.map((json) => _errorOf(json)).toList();
 
       // Assert
       expect(codes, <SpecErrorCode?>[
@@ -416,7 +416,7 @@ void main() {
       ];
 
       // Act
-      final sources = <String>[for (final value in values) value.dartSource(tokens: _tokens)];
+      final sources = values.map((value) => value.dartSource(tokens: _tokens)).toList();
 
       // Assert
       expect(sources, <String>[
@@ -604,7 +604,7 @@ void main() {
       ];
 
       // Act
-      final sources = <String>[for (final value in values) value.dartSource(tokens: _tokens)];
+      final sources = values.map((value) => value.dartSource(tokens: _tokens)).toList();
 
       // Assert
       expect(sources, <String>[
@@ -622,10 +622,18 @@ void main() {
       expect((values.first as ColorRefStandard).tokenPath, 'colors.shadow.primary');
       expect((values[1] as ColorRefStandard).tokenPath, isNull);
       expect(values.first.tokens, <String>['colors.shadow.primary']);
-      expect(
-        <bool>[for (final value in values) value.isConstant],
-        <bool>[false, false, false, false, false, true, true, true, true, true],
-      );
+      expect(values.map((value) => value.isConstant).toList(), <bool>[
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+      ]);
     });
 
     test('refuses a token no part holds', () {
@@ -663,7 +671,7 @@ void main() {
       ];
 
       // Act
-      final constants = <bool>[for (final value in values) value.isConstant];
+      final constants = values.map((value) => value.isConstant).toList();
 
       // Assert
       expect(constants, <bool>[
@@ -773,9 +781,9 @@ void main() {
       final wrapped = object.wrappedFor(PlatformFamily.mobile);
 
       // Act
-      final resolved = <StandardValue>[
-        for (final platform in HostPlatform.keysOf(PlatformFamily.mobile)) wrapped.resolvedFor(platform),
-      ];
+      final resolved = HostPlatform.keysOf(PlatformFamily.mobile)
+          .map((platform) => wrapped.resolvedFor(platform))
+          .toList();
 
       // Assert
       expect(resolved, <StandardValue>[object, object]);

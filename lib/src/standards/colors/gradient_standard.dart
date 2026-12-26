@@ -79,7 +79,7 @@ final class GradientStandard extends StandardValue {
     return GradientStandard(
       kind: kind,
       colors: StandardValue._list(gradient, 'colors'),
-      stops: <num>[for (final stop in stops) stop! as num],
+      stops: stops.map((stop) => stop! as num).toList(),
       fields: StandardValue._map(gradient.optionalObject('fields')),
     );
   }
@@ -104,7 +104,7 @@ final class GradientStandard extends StandardValue {
   Object toJson() => <String, Object?>{
     'gradient': <String, Object?>{
       'kind': kind,
-      'colors': <Object>[for (final color in colors) color.toJson()],
+      'colors': colors.map((color) => color.toJson()).toList(),
       if (stops.isNotEmpty) 'stops': stops,
       if (fields.isNotEmpty) 'fields': StandardValue._mapJson(fields),
     },

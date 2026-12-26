@@ -33,7 +33,6 @@ import 'package:fiber_app_spec/src/spec/checking/context/check_context.dart';
 import 'package:fiber_app_spec/src/spec/checking/fields/field_checker.dart';
 import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/widgets/slot_spec.dart';
-import 'package:fiber_app_spec/src/widgets/variants/variant_source.dart';
 import 'package:fiber_app_spec/src/widgets/variants/widget_variants_spec.dart';
 import 'package:meta/meta.dart';
 
@@ -92,33 +91,12 @@ final class BuildableChecker {
   }
 
   void _source(WidgetVariantsSpec variants, {required String path}) {
-    switch (variants.source) {
-      case VariantSource.tokens:
-        final tokens = variants.tokens;
-        if (tokens == null || !_context.index.isTokenGroup(tokens)) {
-          _context.add(
-            SpecProblemCode.unknownToken,
-            path: '$path.variants',
-            message: 'takes its variants from no part or group of the theme.',
-          );
-        }
-        if (variants.parameter == null) {
-          _context.add(
-            SpecProblemCode.unknownMember,
-            path: '$path.variants',
-            message: 'names no parameter its tokens set.',
-          );
-        }
-      case VariantSource.icons:
-        if (variants.parameter == null) {
-          _context.add(
-            SpecProblemCode.unknownMember,
-            path: '$path.variants',
-            message: 'names no parameter its icons set.',
-          );
-        }
-      case VariantSource.catalogue:
-        break;
+    if (variants case TokenVariantsSpec(:final tokens) when !_context.index.isTokenGroup(tokens)) {
+      _context.add(
+        SpecProblemCode.unknownToken,
+        path: '$path.variants',
+        message: 'takes its variants from no part or group of the theme, "$tokens".',
+      );
     }
   }
 }

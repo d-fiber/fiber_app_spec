@@ -34,7 +34,8 @@ import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/standards/standard_codes.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_app_spec/src/theme/token_class.dart';
-import 'package:fiber_app_spec/src/values/value_kind.dart';
+import 'package:fiber_app_spec/src/values/value_spec.dart';
+import 'package:fiber_app_spec/src/widgets/variants/widget_variants_spec.dart';
 import 'package:meta/meta.dart';
 
 /// Checks a standard value against the description: the theme it reads, the tokens it names, the types it builds,
@@ -43,7 +44,6 @@ import 'package:meta/meta.dart';
 final class StandardChecker {
   /// A read of the theme in Dart code, such as `Theme.sizes.icon.medium`: the part, then the names after it.
   static final RegExp _themeRead = RegExp(r'\bTheme\.([a-z][A-Za-z0-9]*(?:\.[a-z][A-Za-z0-9]*)+)');
-
   final CheckContext _context;
 
   /// A checker that collects into [_context].
@@ -155,7 +155,10 @@ final class StandardChecker {
           for (final slot in widget.slots) slot.name,
           ..._names(widget.content),
           ..._names(widget.parameters),
-          ?widget.variants?.parameter,
+          ...switch (widget.variants) {
+            TokenVariantsSpec(:final parameter) || IconVariantsSpec(:final parameter) => <String>[parameter],
+            CatalogueVariantsSpec() || null => const <String>[],
+          },
         ];
       }
     }
@@ -167,23 +170,25 @@ final class StandardChecker {
     }
     for (final value in index.values) {
       if (value.name == object.type) {
-        return switch (value.kind) {
-          ValueKind.data => _names(value.fields),
-          ValueKind.sealed => switch (value.variants
+        return switch (value) {
+          DataValueSpec(:final fields) => _names(fields),
+          SealedValueSpec(:final variants) => switch (variants
               .where((variant) => object.constructor != null && variant.constructor == object.constructor)
               .firstOrNull) {
             final variant? => _names(variant.fields),
             null => null,
           },
-          ValueKind.extended || ValueKind.external => null,
+          ExtendedValueSpec() || ExternalValueSpec() => null,
         };
       }
-      for (final variant in value.variants) {
-        if (variant.name == object.type) return _names(variant.fields);
+      if (value case SealedValueSpec(:final variants)) {
+        for (final variant in variants) {
+          if (variant.name == object.type) return _names(variant.fields);
+        }
       }
     }
     return null;
   }
 
-  static List<String> _names(List<FieldSpec> fields) => <String>[for (final field in fields) field.name];
+  static List<String> _names(List<FieldSpec> fields) => fields.map((field) => field.name).toList();
 }

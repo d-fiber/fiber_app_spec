@@ -103,7 +103,7 @@ final class ObjectStandard extends StandardValue {
     'object': <String, Object?>{
       'type': type,
       if (constructor case final constructor?) 'constructor': constructor,
-      if (positional.isNotEmpty) 'positional': <Object>[for (final value in positional) value.toJson()],
+      if (positional.isNotEmpty) 'positional': positional.map((value) => value.toJson()).toList(),
       if (fields.isNotEmpty)
         'fields': <String, Object?>{for (final MapEntry(:key, :value) in fields.entries) key: value.toJson()},
     },
@@ -119,7 +119,7 @@ final class ObjectStandard extends StandardValue {
   ObjectStandard resolvedFor(HostPlatform platform) => ObjectStandard(
     type: type,
     constructor: constructor,
-    positional: <StandardValue>[for (final value in positional) value.resolvedFor(platform)],
+    positional: positional.map((value) => value.resolvedFor(platform)).toList(),
     fields: <String, StandardValue>{
       for (final MapEntry(:key, :value) in fields.entries) key: value.resolvedFor(platform),
     },
@@ -129,7 +129,7 @@ final class ObjectStandard extends StandardValue {
   ObjectStandard wrappedFor(PlatformFamily family) => ObjectStandard(
     type: type,
     constructor: constructor,
-    positional: <StandardValue>[for (final value in positional) value.wrappedFor(family)],
+    positional: positional.map((value) => value.wrappedFor(family)).toList(),
     fields: <String, StandardValue>{for (final MapEntry(:key, :value) in fields.entries) key: value.wrappedFor(family)},
   );
 

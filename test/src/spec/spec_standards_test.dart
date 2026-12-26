@@ -53,14 +53,12 @@ const ThemePartSpec _shapes = ThemePartSpec(
 );
 
 const List<ValueSpec> _values = <ValueSpec>[
-  ValueSpec(
+  DataValueSpec(
     name: 'Point',
-    kind: ValueKind.data,
     fields: <FieldSpec>[FieldSpec(name: 'x', type: NamedTypeSpec('double'))],
   ),
-  ValueSpec(
+  SealedValueSpec(
     name: 'Fill',
-    kind: ValueKind.sealed,
     variants: <VariantSpec>[
       VariantSpec(
         name: 'ColorFill',
@@ -69,8 +67,8 @@ const List<ValueSpec> _values = <ValueSpec>[
       ),
     ],
   ),
-  ValueSpec(name: 'ShapePath', kind: ValueKind.extended),
-  ValueSpec(name: 'Color', kind: ValueKind.external),
+  ExtendedValueSpec(name: 'ShapePath'),
+  ExternalValueSpec(name: 'Color'),
 ];
 
 const List<EnumSpec> _enums = <EnumSpec>[

@@ -109,9 +109,8 @@ void main() {
       expect(pressable.kind, WidgetKind.themed);
       expect(pressable.doc, 'A surface that answers a tap.');
       expect(pressable.file, 'src/interaction/raw_pressable.dart');
-      expect(pressable.variants, const WidgetVariantsSpec(unnamed: 'pressable'));
-      final fill = spec.valueNamed('Fill')!;
-      expect(fill.kind, ValueKind.sealed);
+      expect(pressable.variants, const CatalogueVariantsSpec(unnamed: 'pressable'));
+      final fill = spec.valueNamed('Fill')! as SealedValueSpec;
       expect(fill.variants.map((variant) => '${variant.name}:${variant.constructor}'), <String>[
         'ColorFill:color',
         'NoFill:none',
@@ -129,10 +128,10 @@ void main() {
         BoolDefault(true),
         CodeDefault('Untyped.x'),
       ]);
-      expect(spec.valueNamed('ShapePath')!.kind, ValueKind.extended);
-      expect(spec.valueNamed('Labels')!.fields.map((field) => field.name), <String>['first']);
+      expect(spec.valueNamed('ShapePath'), isA<ExtendedValueSpec>());
+      expect((spec.valueNamed('Labels')! as DataValueSpec).fields.map((field) => field.name), <String>['first']);
       expect(spec.valueNamed('States')!.typeParameters, <String>['T']);
-      expect(spec.valueNamed('Color')!.kind, ValueKind.external);
+      expect(spec.valueNamed('Color'), isA<ExternalValueSpec>());
       expect(spec.valueNamed('BorderFacet'), isNull);
       expect(spec.enumNamed('StrokeStyle')!.values.first.doc, 'One line.');
       expect(builder.externalNames, containsAll(<String>['Color', 'MouseCursor', 'Untyped', 'VoidCallback', 'Widget']));
@@ -162,29 +161,31 @@ void main() {
       final described = Spec(
         fiberApp: curated.fiberApp,
         states: curated.states,
-        facets: <FacetSpec>[
-          for (final facet in curated.facets)
-            FacetSpec(
-              name: facet.name,
-              className: facet.className,
-              mixin: facet.mixin,
-              families: facet.families,
-              fields: <FieldSpec>[
-                for (final field in facet.fields)
-                  SpecBuilder.curatedField(
-                    field,
-                    FieldSpec(
-                      name: field.name,
-                      type: field.type,
-                      min: 0,
-                      max: 4,
-                      unit: FieldUnit.logicalPixels,
-                      families: const <PlatformFamily>[PlatformFamily.web],
-                    ),
-                  ),
-              ],
-            ),
-        ],
+        facets: curated.facets
+            .map(
+              (facet) => FacetSpec(
+                name: facet.name,
+                className: facet.className,
+                mixin: facet.mixin,
+                families: facet.families,
+                fields: facet.fields
+                    .map(
+                      (field) => SpecBuilder.curatedField(
+                        field,
+                        FieldSpec(
+                          name: field.name,
+                          type: field.type,
+                          min: 0,
+                          max: 4,
+                          unit: FieldUnit.logicalPixels,
+                          families: const <PlatformFamily>[PlatformFamily.web],
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+            )
+            .toList(),
         styles: const <StyleSpec>[
           StyleSpec(
             name: 'SurfaceStyle',
@@ -194,7 +195,7 @@ void main() {
         ],
         widgets: SpecBuilder.firstWidgets.take(1).toList(),
         themeParts: const <ThemePartSpec>[_colors],
-        values: const <ValueSpec>[ValueSpec(name: 'Color', kind: ValueKind.external, doc: 'A color.')],
+        values: const <ValueSpec>[ExternalValueSpec(name: 'Color', doc: 'A color.')],
         enums: const <EnumSpec>[EnumSpec(name: 'MouseCursor', origin: EnumOrigin.external, values: <EnumValueSpec>[])],
       );
 
@@ -236,7 +237,7 @@ void main() {
               FieldSpec(name: 'isEnabled', type: NamedTypeSpec('bool'), defaultValue: BoolDefault(true)),
               FieldSpec(name: 'mode', type: NamedTypeSpec('StrokeStyle')),
             ],
-            variants: WidgetVariantsSpec(unnamed: 'pressable'),
+            variants: CatalogueVariantsSpec(unnamed: 'pressable'),
           ),
         ],
       );

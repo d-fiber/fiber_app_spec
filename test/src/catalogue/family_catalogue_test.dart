@@ -54,9 +54,8 @@ SpecErrorCode? _errorOf(void Function(Map<String, Object?> json) change) {
   }
 }
 
-List<String> _codes(List<SpecProblem> problems) => <String>[
-  for (final problem in problems) '${problem.code.name} ${problem.path}',
-];
+List<String> _codes(List<SpecProblem> problems) =>
+    problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
 String _source(ObjectStandard? values) => values!.dartSource(tokens: Spec.current.tokenClassOf, isThemeStatic: true);
 
@@ -122,13 +121,14 @@ void main() {
 
     test('writes back the JSON it read, on each family', () {
       // Arrange
-      final texts = <String>[
-        for (final json in <Map<String, Object?>>[mobileJson(), desktopJson(), webJson()])
-          '${const JsonEncoder.withIndent('  ').convert(json)}\n',
-      ];
+      final texts = (<Map<String, Object?>>[
+        mobileJson(),
+        desktopJson(),
+        webJson(),
+      ]).map((json) => '${const JsonEncoder.withIndent('  ').convert(json)}\n').toList();
 
       // Act
-      final written = <String>[for (final text in texts) FamilyCatalogue.parse(text).toJsonText()];
+      final written = texts.map((text) => FamilyCatalogue.parse(text).toJsonText()).toList();
 
       // Assert
       expect(written, texts);
@@ -153,7 +153,7 @@ void main() {
       ];
 
       // Act
-      final codes = <SpecErrorCode?>[for (final change in changes) _errorOf(change)];
+      final codes = changes.map((change) => _errorOf(change)).toList();
 
       // Assert
       expect(codes, <SpecErrorCode>[
@@ -324,7 +324,7 @@ void main() {
       final web = _web();
 
       // Act
-      final platforms = <PlatformCatalogue>[for (final platform in desktop.platforms) desktop.resolvedFor(platform)];
+      final platforms = desktop.platforms.map((platform) => desktop.resolvedFor(platform)).toList();
       final chromium = web.resolvedFor(HostPlatform.chromium);
 
       // Assert
@@ -439,7 +439,7 @@ void main() {
       final files = <FamilyCatalogue>[_mobile(), _desktop(), _web()];
 
       // Act
-      final problems = <List<SpecProblem>>[for (final file in files) file.problemsAgainst(Spec.current)];
+      final problems = files.map((file) => file.problemsAgainst(Spec.current)).toList();
 
       // Assert
       expect(problems, <List<SpecProblem>>[<SpecProblem>[], <SpecProblem>[], <SpecProblem>[]]);

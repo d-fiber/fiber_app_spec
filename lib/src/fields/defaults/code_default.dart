@@ -38,7 +38,7 @@ final class CodeDefault extends SpecDefault {
   const CodeDefault(this.code);
 
   @override
-  String dartSource({required String typeName}) => code;
+  String dartSource(String typeName) => code;
 
   @override
   Object toJson() => <String, Object?>{'code': code};

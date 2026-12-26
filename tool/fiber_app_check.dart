@@ -98,10 +98,10 @@ final class _Options {
     var isWritten = false;
     for (var index = 0; index < arguments.length; index++) {
       final argument = arguments[index];
-      final hasValue = index + 1 < arguments.length;
-      if (argument == '--fiber-app' && hasValue) {
+      final isValueGiven = index + 1 < arguments.length;
+      if (argument == '--fiber-app' && isValueGiven) {
         fiberApp = arguments[++index];
-      } else if (argument == '--flutter' && hasValue) {
+      } else if (argument == '--flutter' && isValueGiven) {
         flutter = arguments[++index];
       } else if (argument == '--write') {
         isWritten = true;

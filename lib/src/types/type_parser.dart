@@ -86,9 +86,7 @@ final class _TypeParser {
     while (_index < _source.length) {
       final char = _source[_index];
       if (char == '(') depth++;
-      if (char == ')' && --depth == 0) {
-        return _source.substring(start, _index++).trim();
-      }
+      if (char == ')' && --depth == 0) return _source.substring(start, _index++).trim();
       _index++;
     }
     throw _error('expected ")"');

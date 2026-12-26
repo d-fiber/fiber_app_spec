@@ -37,13 +37,11 @@ import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:meta/meta.dart';
 
-/// Checks fields wherever they are written: their type, default, bounds, tokens, families, availability and targets.
+/// Checks fields wherever they are written: their type, default, bounds, tokens and families.
 @internal
 final class FieldChecker {
   static const List<String> _numberTypes = <String>['int', 'double', 'num'];
-
   static const List<String> _wrapperTypes = <String>['States', 'StateValues', 'Responsive', 'List'];
-
   final CheckContext _context;
 
   /// A checker that collects into [_context].
@@ -67,8 +65,6 @@ final class FieldChecker {
       _bounds(field, path: fieldPath);
       _tokens(field, path: fieldPath);
       _families(field, path: fieldPath, owner: owner);
-      availability(path: fieldPath, availability: field.availability, fallback: field.fallback);
-      _targets(field, path: fieldPath);
     }
   }
 
@@ -170,18 +166,6 @@ final class FieldChecker {
           SpecProblemCode.familyOutsideOwner,
           path: '$path.families',
           message: 'names ${family.name}, which its owner is not written for.',
-        );
-      }
-    }
-  }
-
-  void _targets(FieldSpec field, {required String path}) {
-    for (final target in field.targets) {
-      if (_context.index.app.targetNamed(target) == null) {
-        _context.add(
-          SpecProblemCode.unknownTarget,
-          path: '$path.targets',
-          message: 'names an unknown native target, "$target".',
         );
       }
     }

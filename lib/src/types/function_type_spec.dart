@@ -36,7 +36,6 @@ final class FunctionTypeSpec extends TypeSpec {
 
   /// The parameters between the parentheses, as written, such as `bool value`.
   final String parameters;
-
   @override
   final bool isNullable;
 

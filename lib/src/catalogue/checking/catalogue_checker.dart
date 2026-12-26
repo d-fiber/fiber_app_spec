@@ -42,7 +42,6 @@ final class CatalogueChecker {
   /// The rules a catalogue is checked for, in the order their problems are reported: its theme first, then its
   /// widgets.
   static const List<CatalogueRule> rules = <CatalogueRule>[ThemeValuesRule(), WidgetValuesRule()];
-
   final Spec _spec;
   final PlatformFamily _family;
   final Map<String, Map<String, StandardValue>> _theme;

@@ -151,7 +151,7 @@ void main() {
       final spec = Spec.fromJson(json);
 
       // Assert
-      expect(spec.values.first.kind, ValueKind.external);
+      expect(spec.values.first, isA<ExternalValueSpec>());
       expect(spec.enums.first.origin, EnumOrigin.external);
     });
 

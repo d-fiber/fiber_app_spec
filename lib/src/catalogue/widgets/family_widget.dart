@@ -105,7 +105,7 @@ final class FamilyWidget with Parity {
   }
 
   /// The names of [editableFacets], in their order, such as `spacing` and `track.shape`.
-  List<String> get facetNames => <String>[for (final facet in editableFacets) facet.name];
+  List<String> get facetNames => editableFacets.map((facet) => facet.name).toList();
 
   /// The values of the variant [variant]: those of the variants it extends first, then its own, field by field; null
   /// when neither it nor a variant it extends gives values, or when it extends itself.
@@ -170,7 +170,7 @@ final class FamilyWidget with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     if (doc.isNotEmpty) 'doc': doc,
     if (constructorDoc.isNotEmpty) 'constructorDoc': constructorDoc,
-    if (editableFacets.isNotEmpty) 'facets': <Map<String, Object?>>[for (final facet in editableFacets) facet.toJson()],
+    if (editableFacets.isNotEmpty) 'facets': editableFacets.map((facet) => facet.toJson()).toList(),
     if (defaults case final value?) 'defaults': value.toJson(),
     if (variants.isNotEmpty)
       'variants': <String, Object?>{for (final MapEntry(:key, :value) in variants.entries) key: value.toJson()},

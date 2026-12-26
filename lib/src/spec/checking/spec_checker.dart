@@ -60,7 +60,6 @@ final class SpecChecker {
     ComponentsRule(),
     AppRule(),
   ];
-
   final SpecIndex _index;
 
   /// A checker of the given content.

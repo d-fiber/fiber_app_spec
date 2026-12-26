@@ -29,7 +29,7 @@
 
 part of 'spec_rule.dart';
 
-/// Checks the settings of the shell of an app: its sections, its native targets and the fields of each section.
+/// Checks the settings of the shell of an app: its sections, its native targets and the settings of each section.
 @internal
 final class AppRule extends SpecRule {
   /// The rule.
@@ -43,7 +43,25 @@ final class AppRule extends SpecRule {
       ..unique(app.targets.map((target) => target.id), path: 'app.targets');
     final fields = FieldChecker(context);
     for (final section in app.sections) {
-      fields.check(section.fields, path: 'app.sections[${section.name}]', owner: section.families);
+      final path = 'app.sections[${section.name}]';
+      fields.check(section.settings.map((setting) => setting.field).toList(), path: path, owner: section.families);
+      for (final setting in section.settings) {
+        final settingPath = '$path.fields[${setting.name}]';
+        fields.availability(path: settingPath, availability: setting.availability, fallback: setting.fallback);
+        _targets(context, setting: setting, path: settingPath);
+      }
+    }
+  }
+
+  void _targets(CheckContext context, {required SettingSpec setting, required String path}) {
+    for (final target in setting.targets) {
+      if (context.index.app.targetNamed(target) == null) {
+        context.add(
+          SpecProblemCode.unknownTarget,
+          path: '$path.targets',
+          message: 'names an unknown native target, "$target".',
+        );
+      }
     }
   }
 }

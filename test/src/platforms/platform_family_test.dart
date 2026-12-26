@@ -31,37 +31,13 @@ import 'package:fiber_app_spec/fiber_app_spec.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('PlatformFamily.byName', () {
-    test('finds each family by its name', () {
-      // Arrange
-      final names = PlatformFamily.values.map((family) => family.name);
-
-      // Act
-      final families = names.map(PlatformFamily.byName).toList();
-
-      // Assert
-      expect(families, PlatformFamily.values);
-    });
-
-    test('gives null for an unknown name', () {
-      // Arrange
-      const name = 'watch';
-
-      // Act
-      final family = PlatformFamily.byName(name);
-
-      // Assert
-      expect(family, isNull);
-    });
-  });
-
   group('HostPlatform.keysOf', () {
     test('gives the platforms a catalogue writes each value for, none on the web', () {
       // Arrange
       const families = PlatformFamily.values;
 
       // Act
-      final keys = <List<HostPlatform>>[for (final family in families) HostPlatform.keysOf(family)];
+      final keys = families.map((family) => HostPlatform.keysOf(family)).toList();
 
       // Assert
       expect(keys, <List<HostPlatform>>[

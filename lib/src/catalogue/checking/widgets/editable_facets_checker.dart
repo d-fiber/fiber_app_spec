@@ -94,12 +94,12 @@ final class EditableFacetsChecker {
     required WidgetSpec widget,
     required List<EditableFacet> facets,
   }) {
-    final names = <String>[for (final facet in facets) facet.name];
+    final names = facets.map((facet) => facet.name).toList();
     final style = _context.spec.styleNamed(widget.style ?? '');
     final isStyle = style != null && object.type == style.name;
     for (final MapEntry(key: name, value: value) in object.fields.entries) {
       final isPart = isStyle && _isPartOf(style, name) && value is ObjectStandard;
-      final set = isPart ? <String>[for (final field in value.fields.keys) '$name.$field'] : <String>[name];
+      final set = isPart ? value.fields.keys.map((field) => '$name.$field').toList() : <String>[name];
       for (final facet in set) {
         if (!names.contains(facet)) {
           _context.add(

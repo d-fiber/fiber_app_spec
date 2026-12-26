@@ -71,5 +71,9 @@ final class CubicStandard extends StandardValue {
   Object toJson() => <String, Object?>{'cubic': _points};
 
   @override
-  void props(ParityProps props) => props.value(name: 'points', value: _points);
+  void props(ParityProps props) => props
+    ..value(name: 'x1', value: x1)
+    ..value(name: 'y1', value: y1)
+    ..value(name: 'x2', value: x2)
+    ..value(name: 'y2', value: y2);
 }

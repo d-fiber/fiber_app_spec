@@ -44,7 +44,7 @@ import 'package:meta/meta.dart';
 ///
 /// ```dart
 /// final row = Spec.current.componentNamed('TaskRow')!;
-/// row.tree.nodes.map((node) => node.widget ?? node.component); // Pressable, Text, ...
+/// row.tree.nodes.map((node) => node.buildable); // Pressable, Text, ...
 /// ```
 final class ComponentSpec with Parity {
   /// The name of the component, such as `TaskRow`.
@@ -102,11 +102,11 @@ final class ComponentSpec with Parity {
   /// The component as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
-    if (content.isNotEmpty) 'content': <Map<String, Object?>>[for (final field in content) field.toJson()],
-    if (parameters.isNotEmpty) 'parameters': <Map<String, Object?>>[for (final field in parameters) field.toJson()],
-    if (slots.isNotEmpty) 'slots': <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
+    if (content.isNotEmpty) 'content': content.map((field) => field.toJson()).toList(),
+    if (parameters.isNotEmpty) 'parameters': parameters.map((field) => field.toJson()).toList(),
+    if (slots.isNotEmpty) 'slots': slots.map((slot) => slot.toJson()).toList(),
     if (variants case final value?) 'variants': value.toJson(),
     'tree': tree.toJson(),
   };

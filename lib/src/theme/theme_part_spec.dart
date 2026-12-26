@@ -124,12 +124,12 @@ final class ThemePartSpec with Parity {
     'className': className,
     'baseClass': baseClass,
     'file': file,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
     if (entryType case final value?) 'entryType': value.source,
     if (unit case final value?) 'unit': value.name,
-    if (fields.isNotEmpty) 'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
-    if (groups.isNotEmpty) 'groups': <Map<String, Object?>>[for (final group in groups) group.toJson()],
+    if (fields.isNotEmpty) 'fields': fields.map((field) => field.toJson()).toList(),
+    if (groups.isNotEmpty) 'groups': groups.map((group) => group.toJson()).toList(),
   };
 
   @override

@@ -48,12 +48,10 @@ final class ShadowsStandard extends StandardValue {
       '<BoxShadow>[${shadows.map((shadow) => 'BoxShadow(${shadow._dartSource(tokens, isThemeStatic: isThemeStatic)})').join(', ')}]';
 
   @override
-  Object toJson() => <String, Object?>{
-    'shadows': <Map<String, Object?>>[for (final shadow in shadows) shadow._toJson()],
-  };
+  Object toJson() => <String, Object?>{'shadows': shadows.map((shadow) => shadow._toJson()).toList()};
 
   @override
-  List<StandardValue> get children => <StandardValue>[for (final shadow in shadows) shadow.color];
+  List<StandardValue> get children => shadows.map((shadow) => shadow.color).toList();
 
   @override
   void props(ParityProps props) => props.value(name: 'shadows', value: shadows);

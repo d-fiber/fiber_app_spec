@@ -81,7 +81,7 @@ final class VariantSpec with Parity {
     'name': name,
     if (constructor case final value?) 'constructor': value,
     if (doc.isNotEmpty) 'doc': doc,
-    'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    'fields': fields.map((field) => field.toJson()).toList(),
     if (rendering case final value?) 'rendering': value.toJson(),
   };
 

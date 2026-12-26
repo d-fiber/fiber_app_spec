@@ -42,7 +42,7 @@ List<String> themeProblems(Spec spec, FiberAppReader reader) {
       part.fields,
       reader,
       lines,
-      groups: <String>[for (final group in part.groups) group.name],
+      groups: part.groups.map((group) => group.name).toList(),
     );
     for (final group in part.groups) {
       final path = 'themeParts[${part.name}].groups[${group.name}]';

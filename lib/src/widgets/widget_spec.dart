@@ -137,13 +137,12 @@ final class WidgetSpec with Parity {
     'kind': kind.name,
     'rawWidget': rawWidget,
     if (style case final value?) 'style': value,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
-    if (slots.isNotEmpty) 'slots': <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
-    if (content.isNotEmpty) 'content': <Map<String, Object?>>[for (final field in content) field.toJson()],
-    if (parameters.isNotEmpty)
-      'parameters': <Map<String, Object?>>[for (final parameter in parameters) parameter.toJson()],
+    if (slots.isNotEmpty) 'slots': slots.map((slot) => slot.toJson()).toList(),
+    if (content.isNotEmpty) 'content': content.map((field) => field.toJson()).toList(),
+    if (parameters.isNotEmpty) 'parameters': parameters.map((parameter) => parameter.toJson()).toList(),
     if (states.isNotEmpty) 'states': states,
     if (variants case final value?) 'variants': value.toJson(),
   };

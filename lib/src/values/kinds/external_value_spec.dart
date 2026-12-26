@@ -26,15 +26,31 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-/// Where the constructors of a generated widget come from, carried by a `WidgetVariantsSpec`.
-enum VariantSource {
-  /// The variants the widget catalogue of the Fiber CLI gives the widget, such as `primary` for `Button`, each with
-  /// the values of its style on each family and platform.
-  catalogue,
 
-  /// The tokens of a part or a group of the theme, one constructor each, such as `Text.body1` for `fonts.body1`.
-  tokens,
+part of '../value_spec.dart';
 
-  /// The icons of the family, one constructor each, such as `Icon.checkmark` for `FamilyIcons.checkmark`.
-  icons,
+/// A type of Flutter or Dart that fiber_app takes as it is, such as `Color` or `EdgeInsetsGeometry`.
+///
+/// ```dart
+/// final color = Spec.current.valueNamed('Color')! as ExternalValueSpec;
+/// color.editor; // ValueEditor.color
+/// ```
+final class ExternalValueSpec extends ValueSpec {
+  /// The editor that changes a value of the type, or null when a tool leaves it to code.
+  final ValueEditor? editor;
+
+  /// The type [name], changed with [editor].
+  const ExternalValueSpec({required super.name, super.typeParameters, super.doc, super.file, this.editor});
+
+  @override
+  String get kindName => 'external';
+
+  @override
+  Map<String, Object?> get _kindJson => <String, Object?>{if (editor case final value?) 'editor': value.name};
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props.value(name: 'editor', value: editor);
+  }
 }

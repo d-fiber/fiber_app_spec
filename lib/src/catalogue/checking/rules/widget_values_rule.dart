@@ -70,16 +70,17 @@ final class WidgetValuesRule extends CatalogueRule {
     required String name,
     required WidgetSpec spec,
   }) {
-    final source = spec.variants?.source ?? VariantSource.catalogue;
-    if (widget.variants.isNotEmpty && source != VariantSource.catalogue) {
+    final variants = spec.variants;
+    final isFromCatalogue = variants == null || variants is CatalogueVariantsSpec;
+    if (widget.variants.isNotEmpty && !isFromCatalogue) {
       context.add(
         SpecProblemCode.unknownVariant,
         path: '$path.variants',
-        message: 'gives variants to a widget that takes them from ${source.name}.',
+        message: 'gives variants to a widget that takes them from ${variants.sourceName}.',
       );
       return;
     }
-    if (spec.variants?.unnamed case final unnamed? when source == VariantSource.catalogue) {
+    if (variants?.unnamed case final unnamed? when isFromCatalogue) {
       if (!widget.variants.containsKey(unnamed)) {
         context.add(
           SpecProblemCode.unknownVariant,

@@ -92,10 +92,10 @@ final class AppSpec with Parity {
 
   /// The settings as the JSON of a description writes them.
   Map<String, Object?> toJson() => <String, Object?>{
-    'sections': <Map<String, Object?>>[for (final section in sections) section.toJson()],
-    'targets': <Map<String, Object?>>[for (final target in targets) target.toJson()],
-    if (values.isNotEmpty) 'values': <Map<String, Object?>>[for (final value in values) value.toJson()],
-    if (enums.isNotEmpty) 'enums': <Map<String, Object?>>[for (final value in enums) value.toJson()],
+    'sections': sections.map((section) => section.toJson()).toList(),
+    'targets': targets.map((target) => target.toJson()).toList(),
+    if (values.isNotEmpty) 'values': values.map((value) => value.toJson()).toList(),
+    if (enums.isNotEmpty) 'enums': enums.map((value) => value.toJson()).toList(),
   };
 
   @override

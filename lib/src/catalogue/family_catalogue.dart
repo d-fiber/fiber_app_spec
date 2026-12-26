@@ -202,7 +202,7 @@ final class FamilyCatalogue with Parity {
   Map<String, Object?> toJson() => <String, Object?>{
     'version': version,
     'family': family.name,
-    'platforms': <String>[for (final platform in platforms) platform.name],
+    'platforms': platforms.map((platform) => platform.name).toList(),
     if (theme.isNotEmpty)
       'theme': <String, Object?>{
         for (final MapEntry(key: name, value: values) in theme.entries)

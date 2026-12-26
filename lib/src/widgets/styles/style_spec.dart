@@ -83,7 +83,7 @@ final class StyleSpec with Parity {
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
     'facets': facets,
-    if (parts.isNotEmpty) 'parts': <Map<String, Object?>>[for (final part in parts) part.toJson()],
+    if (parts.isNotEmpty) 'parts': parts.map((part) => part.toJson()).toList(),
   };
 
   @override

@@ -69,10 +69,7 @@ final class ListStandard extends StandardValue {
 
   @override
   Object toJson() => <String, Object?>{
-    'list': <String, Object?>{
-      'type': type,
-      'items': <Object>[for (final item in items) item.toJson()],
-    },
+    'list': <String, Object?>{'type': type, 'items': items.map((item) => item.toJson()).toList()},
   };
 
   @override
@@ -80,11 +77,11 @@ final class ListStandard extends StandardValue {
 
   @override
   ListStandard resolvedFor(HostPlatform platform) =>
-      ListStandard(type: type, items: <StandardValue>[for (final item in items) item.resolvedFor(platform)]);
+      ListStandard(type: type, items: items.map((item) => item.resolvedFor(platform)).toList());
 
   @override
   ListStandard wrappedFor(PlatformFamily family) =>
-      ListStandard(type: type, items: <StandardValue>[for (final item in items) item.wrappedFor(family)]);
+      ListStandard(type: type, items: items.map((item) => item.wrappedFor(family)).toList());
 
   @override
   void props(ParityProps props) => props

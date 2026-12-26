@@ -98,7 +98,7 @@ void main() {
         spec.styleNamed('SurfaceStyle')?.facets,
         spec.widgetNamed('Pressable')?.rawWidget,
         spec.themePartNamed('spacing')?.className,
-        spec.valueNamed('Fill')?.kind,
+        spec.valueNamed('Fill')?.runtimeType,
         spec.enumNamed('StrokeStyle')?.valueNames,
       ];
       final missing = <Object?>[
@@ -116,7 +116,7 @@ void main() {
         <String>['border', 'pointer'],
         'RawPressable',
         'Spacing',
-        ValueKind.sealed,
+        SealedValueSpec,
         <String>['solid', 'dashed'],
       ]);
       expect(missing, everyElement(isNull));
@@ -124,7 +124,7 @@ void main() {
 
     test('find fields, variants and groups by their name', () {
       // Arrange
-      final fill = spec.valueNamed('Fill')!;
+      final fill = spec.valueNamed('Fill')! as SealedValueSpec;
       final colors = spec.themePartNamed('colors')!;
 
       // Act
@@ -136,8 +136,9 @@ void main() {
       expect(color?.fieldNamed('color')?.isPositional, isTrue);
       expect(color?.fieldNamed('alpha'), isNull);
       expect(fill.variantNamed('GradientFill'), isNull);
-      expect(spec.valueNamed('StrokeSide')?.fieldNamed('width')?.unit, FieldUnit.logicalPixels);
-      expect(spec.valueNamed('StrokeSide')?.fieldNamed('alpha'), isNull);
+      final side = spec.valueNamed('StrokeSide')! as DataValueSpec;
+      expect(side.fieldNamed('width')?.unit, FieldUnit.logicalPixels);
+      expect(side.fieldNamed('alpha'), isNull);
       expect(action?.baseClass, 'BaseActionColors');
       expect(action?.fieldNamed('primary')?.isRequired, isTrue);
       expect(action?.fieldNamed('link'), isNull);
@@ -216,7 +217,7 @@ void main() {
       ];
 
       // Act
-      final sources = <String>[for (final value in defaults) value.dartSource(typeName: 'StrokeStyle')];
+      final sources = defaults.map((value) => value.dartSource('StrokeStyle')).toList();
 
       // Assert
       expect(sources, <String>['false', '1.5', r"'it\'s a \\ path'", 'StrokeStyle.dashed', 'Duration.zero']);
@@ -259,11 +260,12 @@ void main() {
       final button = spec.componentNamed('SaveButton')!;
 
       // Act
-      final built = <String?>[for (final node in button.tree.nodes) node.widget ?? node.component];
+      final built = button.tree.nodes.map((node) => node.buildable).toList();
+      final tree = button.tree as WidgetNodeSpec;
 
       // Assert
       expect(built, <String>['Pressable', 'Surface']);
-      expect(button.tree.axes, <String, String>{'size': 'small'});
+      expect(tree.axes, <String, String>{'size': 'small'});
       expect(button.tree.content['label'], const StringStandard('task.save'));
       expect(button.tree.parameters['onTap'], const ActionStandard('save', isContextPassed: true));
       expect(button.tree.values, hasLength(4));
@@ -273,7 +275,7 @@ void main() {
     test('read how fiber_app draws, the editors and the tokens', () {
       // Arrange
       final opacity = spec.facetNamed('pointer')!.fieldNamed('opacity')!;
-      final noFill = spec.valueNamed('Fill')!.variantNamed('NoFill')!;
+      final noFill = (spec.valueNamed('Fill')! as SealedValueSpec).variantNamed('NoFill')!;
 
       // Act
       final rendering = opacity.rendering!;
@@ -283,7 +285,7 @@ void main() {
       expect(rendering.isDrawn, isFalse);
       expect(rendering.issue, 'https://github.com/d-fiber/fiber_app/issues/50');
       expect(noFill.rendering, const RenderingSpec(status: RenderStatus.planned));
-      expect(spec.valueNamed('Color')?.editor, ValueEditor.color);
+      expect((spec.valueNamed('Color')! as ExternalValueSpec).editor, ValueEditor.color);
       expect(spec.widgetNamed('Pressable')?.parameterNamed('duration')?.tokens, <String>['spacing', 'colors.action']);
     });
 
@@ -292,8 +294,8 @@ void main() {
       final launch = spec.app.sectionNamed('launch')!;
 
       // Act
-      final icon = launch.fieldNamed('icon')!;
-      final background = launch.fieldNamed('background')!;
+      final icon = launch.settingNamed('icon')!;
+      final background = launch.settingNamed('background')!;
 
       // Assert
       expect(spec.platformNamed(HostPlatform.android)?.minVersion, '24');
@@ -373,10 +375,10 @@ void main() {
         final described = spec;
 
         // Act
-        final result = described.isCompatibleWith(version);
+        final isResultCompatible = described.isCompatibleWith(version);
 
         // Assert
-        expect(result, isCompatible);
+        expect(isResultCompatible, isCompatible);
       });
     }
 

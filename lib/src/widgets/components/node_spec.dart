@@ -27,13 +27,18 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app_spec/src/format/errors/spec_error_code.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_format_exception.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// One node of the tree of a component: a widget of the description or another component, with its facets, its
-/// parameters and the nodes of its slots.
+part 'nodes/component_node_spec.dart';
+part 'nodes/widget_node_spec.dart';
+
+/// One node of the tree of a component: a [WidgetNodeSpec] builds a widget of the description, a [ComponentNodeSpec]
+/// another component, each with its facets, its parameters and the nodes of its slots.
 ///
 /// Any value of a node may be bound to the provider of a view with a `BindStandard`. A frame lays out its
 /// `children` slot, and a node placed in it takes its place from its own facets:
@@ -46,21 +51,9 @@ import 'package:meta/meta.dart';
 ///   "slots": { "child": [ { "widget": "Text", "content": { "text": { "string": "task.save" } } } ] }
 /// }
 /// ```
-final class NodeSpec with Parity {
+sealed class NodeSpec with Parity {
   /// The name that tells the node apart among the nodes of its component, such as `label`, or empty.
   final String id;
-
-  /// The widget of the description the node builds, or null when it builds a [component].
-  final String? widget;
-
-  /// The component of the description the node builds, or null when it builds a [widget].
-  final String? component;
-
-  /// The variant of the widget, the getter of its part of the theme, or null for the unnamed one.
-  final String? variant;
-
-  /// The value picked along each axis of the variants, by axis.
-  final Map<String, String> axes;
 
   /// The value of each facet set on the node, by facet, over those of its style.
   final Map<String, StandardValue> facets;
@@ -74,40 +67,59 @@ final class NodeSpec with Parity {
   /// The nodes of each slot, by slot, in their order.
   final Map<String, List<NodeSpec>> slots;
 
-  /// A node that builds [widget] or [component].
+  /// A node with the values every node takes.
   const NodeSpec({
     this.id = '',
-    this.widget,
-    this.component,
-    this.variant,
-    this.axes = const <String, String>{},
     this.facets = const <String, StandardValue>{},
     this.content = const <String, StandardValue>{},
     this.parameters = const <String, StandardValue>{},
     this.slots = const <String, List<NodeSpec>>{},
   });
 
-  /// Reads a node from the JSON of a description.
+  /// Reads a node from the JSON of a description: it names a `widget` or a `component`, and only one.
   @internal
   factory NodeSpec.read(JsonReader json) {
-    final slots = json.optionalObject('slots');
+    final slotsJson = json.optionalObject('slots');
+    final id = json.optionalString('id') ?? '';
+    final facets = _values(json.optionalObject('facets'));
+    final content = _values(json.optionalObject('content'));
+    final parameters = _values(json.optionalObject('parameters'));
+    final slots = <String, List<NodeSpec>>{
+      if (slotsJson != null)
+        for (final key in slotsJson.keys) key: slotsJson.objects(key, NodeSpec.read),
+    };
+    final widget = json.optionalString('widget');
+    final component = json.optionalString('component');
+    if (widget != null && component != null) {
+      throw SpecFormatException(
+        code: SpecErrorCode.conflictingKeys,
+        path: json.pathOf('component'),
+        message: 'a node builds a widget or a component, and only one.',
+      );
+    }
+    if (component != null) {
+      return ComponentNodeSpec(
+        component: component,
+        id: id,
+        facets: facets,
+        content: content,
+        parameters: parameters,
+        slots: slots,
+      );
+    }
     final axes = json.optionalObject('axes');
-    return NodeSpec(
-      id: json.optionalString('id') ?? '',
-      widget: json.optionalString('widget'),
-      component: json.optionalString('component'),
+    return WidgetNodeSpec(
+      widget: widget ?? (throw json.missing('widget')),
       variant: json.optionalString('variant'),
       axes: <String, String>{
         if (axes != null)
           for (final key in axes.keys) key: axes.string(key),
       },
-      facets: _values(json.optionalObject('facets')),
-      content: _values(json.optionalObject('content')),
-      parameters: _values(json.optionalObject('parameters')),
-      slots: <String, List<NodeSpec>>{
-        if (slots != null)
-          for (final key in slots.keys) key: slots.objects(key, NodeSpec.read),
-      },
+      id: id,
+      facets: facets,
+      content: content,
+      parameters: parameters,
+      slots: slots,
     );
   }
 
@@ -115,6 +127,9 @@ final class NodeSpec with Parity {
     if (json != null)
       for (final key in json.keys) key: StandardValue.read(json.raw(key), path: json.pathOf(key)),
   };
+
+  /// The name of the widget or of the component the node builds, such as `Pressable`.
+  String get buildable;
 
   /// The node and every node below it, in the order of the tree.
   List<NodeSpec> get nodes => <NodeSpec>[
@@ -126,19 +141,19 @@ final class NodeSpec with Parity {
   /// The values set on the node, those of its facets, its content and its parameters.
   List<StandardValue> get values => <StandardValue>[...facets.values, ...content.values, ...parameters.values];
 
+  /// The keys that say what the node builds, written first.
+  Map<String, Object?> get _builtJson;
+
   /// The node as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     if (id.isNotEmpty) 'id': id,
-    if (widget case final value?) 'widget': value,
-    if (component case final value?) 'component': value,
-    if (variant case final value?) 'variant': value,
-    if (axes.isNotEmpty) 'axes': axes,
+    ..._builtJson,
     if (facets.isNotEmpty) 'facets': _json(facets),
     if (content.isNotEmpty) 'content': _json(content),
     if (parameters.isNotEmpty) 'parameters': _json(parameters),
     if (slots.isNotEmpty)
       'slots': <String, Object?>{
-        for (final MapEntry(:key, :value) in slots.entries) key: <Object?>[for (final node in value) node.toJson()],
+        for (final MapEntry(:key, :value) in slots.entries) key: value.map((node) => node.toJson()).toList(),
       },
   };
 
@@ -149,10 +164,6 @@ final class NodeSpec with Parity {
   @override
   void props(ParityProps props) => props
     ..value(name: 'id', value: id)
-    ..value(name: 'widget', value: widget)
-    ..value(name: 'component', value: component)
-    ..value(name: 'variant', value: variant)
-    ..value(name: 'axes', value: axes)
     ..value(name: 'facets', value: facets)
     ..value(name: 'content', value: content)
     ..value(name: 'parameters', value: parameters)

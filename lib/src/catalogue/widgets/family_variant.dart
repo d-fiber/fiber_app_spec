@@ -56,7 +56,6 @@ final class FamilyVariant with Parity {
 
   /// The style of the variant, or of the raw widget for a widget without a style, or null when it gives no value.
   final ObjectStandard? values;
-
   static const List<String> _skipped = <String>['doc', 'extends'];
 
   /// A variant with [values].

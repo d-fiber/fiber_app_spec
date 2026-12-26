@@ -99,10 +99,10 @@ final class FacetSpec with Parity {
     'name': name,
     'className': className,
     'mixin': mixin,
-    'families': <String>[for (final family in families) family.name],
+    'families': families.map((family) => family.name).toList(),
     if (doc.isNotEmpty) 'doc': doc,
     if (file.isNotEmpty) 'file': file,
-    'fields': <Map<String, Object?>>[for (final field in fields) field.toJson()],
+    'fields': fields.map((field) => field.toJson()).toList(),
   };
 
   @override

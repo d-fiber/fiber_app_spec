@@ -52,4 +52,7 @@ enum SpecErrorCode {
 
   /// The description is written in a version of the format this package does not read.
   unsupportedFormat,
+
+  /// Two keys of which the format takes only one are both written, such as `widget` and `component` on a node.
+  conflictingKeys,
 }

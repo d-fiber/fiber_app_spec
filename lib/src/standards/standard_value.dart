@@ -84,32 +84,6 @@ part 'tokens/token_standard.dart';
 /// ios.theme['spacing']!['small']!.dartSource(tokens: Spec.current.tokenClassOf); // '8'
 /// ```
 sealed class StandardValue with Parity {
-  /// A value of a subclass.
-  const StandardValue();
-
-  /// Reads the value [json], found at [path] of a description.
-  @internal
-  factory StandardValue.read(Object? json, {required String path}) {
-    switch (json) {
-      case final bool value:
-        return BoolStandard(value);
-      case final num value:
-        return NumberStandard(value);
-      case final Map<String, Object?> map:
-        final reader = JsonReader.at(map, path: path);
-        for (final MapEntry(:key, value: read) in _readers.entries) {
-          if (reader.has(key)) return read(reader);
-        }
-        if (PlatformMapStandard._isPlatformMap(map)) return PlatformMapStandard._read(reader);
-        if (map.isNotEmpty) return UnknownStandard(map);
-    }
-    throw SpecFormatException(
-      code: SpecErrorCode.wrongType,
-      path: path,
-      message: 'expected a number, true or false, or an object with one of ${_readers.keys.join(', ')}.',
-    );
-  }
-
   static final Map<String, StandardValue Function(JsonReader json)> _readers =
       <String, StandardValue Function(JsonReader json)>{
         'enum': EnumStandard._read,
@@ -141,6 +115,32 @@ sealed class StandardValue with Parity {
         'list': ListStandard._read,
         'code': CodeStandard._read,
       };
+
+  /// A value of a subclass.
+  const StandardValue();
+
+  /// Reads the value [json], found at [path] of a description.
+  @internal
+  factory StandardValue.read(Object? json, {required String path}) {
+    switch (json) {
+      case final bool isTrue:
+        return BoolStandard(isTrue);
+      case final num value:
+        return NumberStandard(value);
+      case final Map<String, Object?> map:
+        final reader = JsonReader.at(map, path: path);
+        for (final MapEntry(:key, value: read) in _readers.entries) {
+          if (reader.has(key)) return read(reader);
+        }
+        if (PlatformMapStandard._isPlatformMap(map)) return PlatformMapStandard._read(reader);
+        if (map.isNotEmpty) return UnknownStandard(map);
+    }
+    throw SpecFormatException(
+      code: SpecErrorCode.wrongType,
+      path: path,
+      message: 'expected a number, true or false, or an object with one of ${_readers.keys.join(', ')}.',
+    );
+  }
 
   /// Whether the value is a constant of Dart, so that `const` can be written before it.
   bool get isConstant;

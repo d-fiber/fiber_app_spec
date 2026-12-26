@@ -64,10 +64,14 @@ final class FlutterEnums {
               name: name,
               origin: EnumOrigin.external,
               doc: FiberAppReader.docOf(member.documentationComment),
-              values: <EnumValueSpec>[
-                for (final constant in member.body.constants)
-                  EnumValueSpec(name: constant.name.lexeme, doc: FiberAppReader.docOf(constant.documentationComment)),
-              ],
+              values: member.body.constants
+                  .map(
+                    (constant) => EnumValueSpec(
+                      name: constant.name.lexeme,
+                      doc: FiberAppReader.docOf(constant.documentationComment),
+                    ),
+                  )
+                  .toList(),
             ),
           );
         }

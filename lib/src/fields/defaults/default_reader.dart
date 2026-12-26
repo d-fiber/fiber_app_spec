@@ -41,7 +41,7 @@ SpecDefault? readDefault(JsonReader json, TypeSpec type) {
   final path = json.pathOf('default');
   return switch (json.raw('default')) {
     null => null,
-    final bool value => BoolDefault(value),
+    final bool isTrue => BoolDefault(isTrue),
     final num value => NumberDefault(value),
     final String value when type is NamedTypeSpec && type.name == 'String' => StringDefault(value),
     final String value => EnumDefault(value),

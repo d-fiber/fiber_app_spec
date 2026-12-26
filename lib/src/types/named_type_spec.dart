@@ -36,7 +36,6 @@ final class NamedTypeSpec extends TypeSpec {
 
   /// The type arguments between angle brackets, empty when there are none.
   final List<TypeSpec> arguments;
-
   @override
   final bool isNullable;
 

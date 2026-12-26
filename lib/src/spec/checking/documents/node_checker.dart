@@ -58,10 +58,8 @@ final class NodeChecker {
   }
 
   void _built(NodeSpec node, {required String path}) {
-    final name = node.widget ?? node.component;
-    if ((node.widget == null) == (node.component == null)) {
-      _context.add(SpecProblemCode.unknownWidget, path: path, message: 'builds a widget or a component, and only one.');
-    } else if (!_context.index.isBuildable(name!)) {
+    final name = node.buildable;
+    if (!_context.index.isBuildable(name)) {
       _context.add(SpecProblemCode.unknownWidget, path: path, message: 'builds an unknown widget, "$name".');
     } else {
       _members(node, path: path, name: name);

@@ -32,16 +32,16 @@ import 'dart:io';
 /// Writes, in a new folder, a small checkout of fiber_app with one of each thing the check reads, and gives its root.
 String writeFakeFiberApp() {
   final root = Directory.systemTemp.createTempSync('fake_fiber_app').path;
-  void write(String path, String content) {
-    File('$root/$path')
-      ..createSync(recursive: true)
-      ..writeAsStringSync(content);
-  }
+  void write({required String path, required String content}) => File('$root/$path')
+    ..createSync(recursive: true)
+    ..writeAsStringSync(content);
 
-  write('pubspec.yaml', 'name: fiber_app\nversion: 2.0.0\n');
-  write('lib/fiber_app.dart', "export 'src/style/facet_kind.dart';\n");
-  write('lib/src/style/facet_kind.g.dart', 'enum Generated { one }\n');
-  write('lib/src/style/facet_kind.dart', '''
+  write(path: 'pubspec.yaml', content: 'name: fiber_app\nversion: 2.0.0\n');
+  write(path: 'lib/fiber_app.dart', content: "export 'src/style/facet_kind.dart';\n");
+  write(path: 'lib/src/style/facet_kind.g.dart', content: 'enum Generated { one }\n');
+  write(
+    path: 'lib/src/style/facet_kind.dart',
+    content: '''
 /// The kinds of facets.
 enum FacetKind {
   /// The border.
@@ -58,8 +58,11 @@ enum FacetKind {
 
   const FacetKind(this.name, {this.families = PlatformFamily.values, this.fields = const <String>[]});
 }
-''');
-  write('lib/src/style/style_state.dart', '''
+''',
+  );
+  write(
+    path: 'lib/src/style/style_state.dart',
+    content: '''
 enum StyleState {
   disabled,
   pressed,
@@ -68,8 +71,11 @@ enum StyleState {
 
   static const List<StyleState> layerOrder = <StyleState>[error, StyleState.selected];
 }
-''');
-  write('lib/src/border/has_border.dart', '''
+''',
+  );
+  write(
+    path: 'lib/src/border/has_border.dart',
+    content: '''
 @FacetMixin(FacetKind.border)
 base mixin HasBorder on Style {
   BorderFacet? get border;
@@ -87,8 +93,11 @@ base mixin HasWrong on Style {
 
 @Marker('x')
 base mixin Plain on Style {}
-''');
-  write('lib/src/border/border_facet.dart', '''
+''',
+  );
+  write(
+    path: 'lib/src/border/border_facet.dart',
+    content: '''
 /// The border of a widget.
 ///
 /// More about it.
@@ -117,8 +126,11 @@ final class WrongFacet {
 
   const WrongFacet({this.isOn});
 }
-''');
-  write('lib/src/surface/surface_style.dart', '''
+''',
+  );
+  write(
+    path: 'lib/src/surface/surface_style.dart',
+    content: '''
 /// The style of a surface.
 final class SurfaceStyle extends Style with HasBorder, HasPointer, Plain {
   const SurfaceStyle();
@@ -127,8 +139,11 @@ final class SurfaceStyle extends Style with HasBorder, HasPointer, Plain {
 abstract base class BaseStyle extends Style {}
 
 final class NotAStyle extends Object {}
-''');
-  write('lib/src/values/values.dart', '''
+''',
+  );
+  write(
+    path: 'lib/src/values/values.dart',
+    content: '''
 /// How a line is drawn.
 enum StrokeStyle {
   /// One line.
@@ -184,11 +199,14 @@ final class Labels {
   final dynamic _hidden = 0;
   static const int count = 1;
 }
-''');
-  write('lib/src/values/twice_a.dart', 'enum Twice { a }\n');
-  write('lib/src/values/twice_b.dart', 'enum Twice { b }\n');
-  write('lib/src/values/untyped.dart', 'typedef Untyped = int;\n');
-  write('lib/src/surface/raw_surface.dart', '''
+''',
+  );
+  write(path: 'lib/src/values/twice_a.dart', content: 'enum Twice { a }\n');
+  write(path: 'lib/src/values/twice_b.dart', content: 'enum Twice { b }\n');
+  write(path: 'lib/src/values/untyped.dart', content: 'typedef Untyped = int;\n');
+  write(
+    path: 'lib/src/surface/raw_surface.dart',
+    content: '''
 /// The one engine that draws a surface.
 final class RawSurface extends StatelessWidget {
   /// The content.
@@ -201,8 +219,11 @@ final class RawSurface extends StatelessWidget {
 
   const RawSurface({super.key, required this.child, this.onTap, this.style, untyped});
 }
-''');
-  write('lib/src/interaction/raw_pressable.dart', '''
+''',
+  );
+  write(
+    path: 'lib/src/interaction/raw_pressable.dart',
+    content: '''
 /// A surface that answers a tap.
 final class RawPressable extends StatelessWidget {
   final String label;
@@ -213,8 +234,11 @@ final class RawPressable extends StatelessWidget {
 
   const RawPressable(this.label, {required this.child, this.isEnabled = true});
 }
-''');
-  write('lib/src/theme/base_colors.dart', '''
+''',
+  );
+  write(
+    path: 'lib/src/theme/base_colors.dart',
+    content: '''
 abstract base class BaseColors {
   const BaseColors();
 
@@ -244,6 +268,7 @@ abstract base class BaseSurfaces {
     return const SurfaceStyle();
   }
 }
-''');
+''',
+  );
   return root;
 }

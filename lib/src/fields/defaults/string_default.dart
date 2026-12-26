@@ -38,7 +38,7 @@ final class StringDefault extends SpecDefault {
   const StringDefault(this.value);
 
   @override
-  String dartSource({required String typeName}) => "'${value.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";
+  String dartSource(String typeName) => "'${value.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";
 
   @override
   Object toJson() => value;

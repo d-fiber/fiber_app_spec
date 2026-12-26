@@ -34,7 +34,7 @@ const StatesSpec _states = StatesSpec(inLayer: <String>['pressed'], layers: <Str
 
 const List<PlatformFamily> _all = PlatformFamily.values;
 
-const ValueSpec _color = ValueSpec(name: 'Color', kind: ValueKind.external);
+const ValueSpec _color = ExternalValueSpec(name: 'Color');
 
 const EnumSpec _strokeStyle = EnumSpec(
   name: 'StrokeStyle',
@@ -54,7 +54,7 @@ FieldSpec _field(
   FieldUnit? unit,
 }) => FieldSpec(name: name, type: TypeSpec.parse(type), defaultValue: defaultValue, min: min, max: max, unit: unit);
 
-List<SpecProblemCode> _codesOf(Spec spec) => <SpecProblemCode>[for (final problem in spec.problems) problem.code];
+List<SpecProblemCode> _codesOf(Spec spec) => spec.problems.map((problem) => problem.code).toList();
 
 void main() {
   group('Spec.problems', () {
@@ -69,9 +69,8 @@ void main() {
         ],
         values: const <ValueSpec>[
           _color,
-          ValueSpec(
+          SealedValueSpec(
             name: 'Fill',
-            kind: ValueKind.sealed,
             variants: <VariantSpec>[
               VariantSpec(name: 'NoFill', fields: <FieldSpec>[]),
               VariantSpec(name: 'NoFill', fields: <FieldSpec>[]),
@@ -124,14 +123,17 @@ void main() {
           _facet(<FieldSpec>[_field('States<Side>?')]),
         ],
         values: <ValueSpec>[
-          ValueSpec(
+          DataValueSpec(
             name: 'Box',
-            kind: ValueKind.data,
             typeParameters: const <String>['T'],
             fields: <FieldSpec>[
               _field('T'),
               _field('U', name: 'other'),
             ],
+          ),
+          SealedValueSpec(
+            name: 'Wrap',
+            typeParameters: const <String>['T'],
             variants: <VariantSpec>[
               VariantSpec(name: 'Inner', fields: <FieldSpec>[_field('Paint')]),
             ],
@@ -223,7 +225,7 @@ void main() {
         states: _states,
         enums: const <EnumSpec>[_strokeStyle],
         values: const <ValueSpec>[
-          ValueSpec(name: 'States', kind: ValueKind.data, typeParameters: <String>['T']),
+          DataValueSpec(name: 'States', typeParameters: <String>['T']),
         ],
         facets: <FacetSpec>[
           _facet(<FieldSpec>[
@@ -280,7 +282,7 @@ void main() {
         fiberApp: '2.0.0',
         states: _states,
         styles: const <StyleSpec>[StyleSpec(name: 'S', facets: <String>[])],
-        values: const <ValueSpec>[ValueSpec(name: 'Widget', kind: ValueKind.external)],
+        values: const <ValueSpec>[ExternalValueSpec(name: 'Widget')],
         widgets: <WidgetSpec>[
           WidgetSpec(
             name: 'W',
@@ -321,7 +323,7 @@ void main() {
             groups: <ThemeGroupSpec>[ThemeGroupSpec(name: 'gaps', className: 'Gaps', fields: <FieldSpec>[])],
           ),
         ],
-        values: const <ValueSpec>[ValueSpec(name: 'double', kind: ValueKind.external)],
+        values: const <ValueSpec>[ExternalValueSpec(name: 'double')],
         widgets: <WidgetSpec>[
           WidgetSpec(
             name: 'W',
@@ -335,7 +337,7 @@ void main() {
               FieldSpec(name: 'gap', type: TypeSpec.parse('double'), tokens: const <String>['spacing.gaps', 'sizes']),
             ],
             states: const <String>['pressed', 'error', 'hovered'],
-            variants: const WidgetVariantsSpec(
+            variants: const CatalogueVariantsSpec(
               axes: <VariantAxisSpec>[
                 VariantAxisSpec(name: 'size', values: <String>['small'], defaultValue: 'large'),
               ],
@@ -346,8 +348,8 @@ void main() {
           ComponentSpec(
             name: 'C',
             families: _all,
-            variants: WidgetVariantsSpec(source: VariantSource.icons),
-            tree: NodeSpec(
+            variants: IconVariantsSpec(parameter: 'icon'),
+            tree: WidgetNodeSpec(
               id: 'root',
               widget: 'W',
               facets: <String, StandardValue>{'border': BoolStandard(true), 'shadow': BoolStandard(true)},
@@ -355,9 +357,11 @@ void main() {
               parameters: <String, StandardValue>{'onTap': ActionStandard('tap')},
               slots: <String, List<NodeSpec>>{
                 'child': <NodeSpec>[
-                  NodeSpec(component: 'C', parameters: <String, StandardValue>{'x': InstanceStandard('Other')}),
-                  NodeSpec(widget: 'Nothing'),
-                  NodeSpec(),
+                  ComponentNodeSpec(
+                    component: 'C',
+                    parameters: <String, StandardValue>{'x': InstanceStandard('Other')},
+                  ),
+                  WidgetNodeSpec(widget: 'Nothing'),
                 ],
                 'footer': <NodeSpec>[],
               },
@@ -367,7 +371,7 @@ void main() {
       );
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+      final problems = spec.problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
       // Assert
       expect(problems, <String>[
@@ -383,11 +387,10 @@ void main() {
         'unknownMember components[C].tree[root].slots[child][0]',
         'unknownWidget components[C].tree[root].slots[child][0]',
         'unknownWidget components[C].tree[root].slots[child][1]',
-        'unknownWidget components[C].tree[root].slots[child][2]',
       ]);
     });
 
-    test('finds variants taken from the theme without a part or a group, or without a parameter', () {
+    test('finds variants taken from a part or a group the theme does not have', () {
       // Arrange
       const spec = Spec(
         fiberApp: '2.0.0',
@@ -397,26 +400,22 @@ void main() {
             name: 'Tokens',
             rawWidget: 'Tokens',
             families: _all,
-            variants: WidgetVariantsSpec(source: VariantSource.tokens),
+            variants: TokenVariantsSpec(tokens: 'missing', parameter: 'style'),
           ),
           WidgetSpec(
             name: 'Icons',
             rawWidget: 'Icons',
             families: _all,
-            variants: WidgetVariantsSpec(source: VariantSource.icons),
+            variants: IconVariantsSpec(parameter: 'icon'),
           ),
         ],
       );
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+      final problems = spec.problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
       // Assert
-      expect(problems, <String>[
-        'unknownToken widgets[Tokens].variants',
-        'unknownMember widgets[Tokens].variants',
-        'unknownMember widgets[Icons].variants',
-      ]);
+      expect(problems, <String>['unknownToken widgets[Tokens].variants']);
     });
 
     test('finds a fallback left unsaid, an unknown target and an unknown value of an enum set', () {
@@ -442,10 +441,9 @@ void main() {
             AppSectionSpec(
               name: 'orientation',
               families: const <PlatformFamily>[PlatformFamily.mobile],
-              fields: <FieldSpec>[
-                FieldSpec(
-                  name: 'phone',
-                  type: TypeSpec.parse('List<Orientation>'),
+              settings: <SettingSpec>[
+                SettingSpec(
+                  field: FieldSpec(name: 'phone', type: TypeSpec.parse('List<Orientation>')),
                   availability: const <HostPlatform, Availability>{
                     HostPlatform.android: Availability.fallback,
                     HostPlatform.ios: Availability.full,
@@ -469,7 +467,7 @@ void main() {
       );
 
       // Act
-      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+      final problems = spec.problems.map((problem) => '${problem.code.name} ${problem.path}').toList();
 
       // Assert
       expect(problems, <String>[
