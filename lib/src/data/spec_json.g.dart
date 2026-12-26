@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "9.0.0",
+  "fiberApp": "10.0.0",
   "platforms": [
     {
       "name": "ios",
@@ -10211,7 +10211,7 @@ const String specJson = r'''
       "name": "ThemeFontFamily",
       "kind": "extended",
       "doc": "What the theme takes as a font family: a `FontFamily`, the font of the system or one of Google Fonts, or a font the app ships in `assets/fonts/`, as the getter `fiber assets` writes for it.",
-      "file": "src/theme/tokens/type/fonts/theme_font_family.dart"
+      "file": "src/theme/foundation/fonts/theme_font_family.dart"
     },
     {
       "name": "ThemeChangeAnimation",
