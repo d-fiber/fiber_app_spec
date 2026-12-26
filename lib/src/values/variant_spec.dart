@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
-import 'package:fiber_app_spec/src/fields/rendering_spec.dart';
+import 'package:fiber_app_spec/src/fields/rendering/rendering_spec.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
@@ -74,7 +74,7 @@ final class VariantSpec with Parity {
   );
 
   /// The field named [name], or null when the variant has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The variant as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

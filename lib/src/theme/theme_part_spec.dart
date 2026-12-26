@@ -30,7 +30,7 @@
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/fields/field_unit.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/theme/theme_group_spec.dart';
 import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
@@ -113,15 +113,10 @@ final class ThemePartSpec with Parity {
   );
 
   /// The getter named [name], or null when the part has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The group named [name], or null when the part has none.
-  ThemeGroupSpec? groupNamed(String name) {
-    for (final group in groups) {
-      if (group.name == name) return group;
-    }
-    return null;
-  }
+  ThemeGroupSpec? groupNamed(String name) => groups.where((group) => group.name == name).firstOrNull;
 
   /// The part as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

@@ -29,7 +29,7 @@
 
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
@@ -70,7 +70,7 @@ final class AppSectionSpec with Parity {
   bool get isReserved => fields.isEmpty;
 
   /// The field named [name], or null when the section has none.
-  FieldSpec? fieldNamed(String name) => fieldIn(fields, name);
+  FieldSpec? fieldNamed(String name) => fields.where((field) => field.name == name).firstOrNull;
 
   /// The section as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

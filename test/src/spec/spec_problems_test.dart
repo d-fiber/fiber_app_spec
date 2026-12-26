@@ -387,6 +387,38 @@ void main() {
       ]);
     });
 
+    test('finds variants taken from the theme without a part or a group, or without a parameter', () {
+      // Arrange
+      const spec = Spec(
+        fiberApp: '2.0.0',
+        states: _states,
+        widgets: <WidgetSpec>[
+          WidgetSpec(
+            name: 'Tokens',
+            rawWidget: 'Tokens',
+            families: _all,
+            variants: WidgetVariantsSpec(source: VariantSource.tokens),
+          ),
+          WidgetSpec(
+            name: 'Icons',
+            rawWidget: 'Icons',
+            families: _all,
+            variants: WidgetVariantsSpec(source: VariantSource.icons),
+          ),
+        ],
+      );
+
+      // Act
+      final problems = <String>[for (final problem in spec.problems) '${problem.code.name} ${problem.path}'];
+
+      // Assert
+      expect(problems, <String>[
+        'unknownToken widgets[Tokens].variants',
+        'unknownMember widgets[Tokens].variants',
+        'unknownMember widgets[Icons].variants',
+      ]);
+    });
+
     test('finds a fallback left unsaid, an unknown target and an unknown value of an enum set', () {
       // Arrange
       final spec = Spec(

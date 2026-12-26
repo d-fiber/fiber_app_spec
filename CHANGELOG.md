@@ -1,3 +1,17 @@
+## 6.0.1
+
+The sources are reorganised by family, with no change to the API, to the description or to anything the package reads
+and writes.
+
+### Changes
+
+* `lib/src` is grouped by concept: the fields with their defaults, rendering, images and settings; the values with
+  their enums; the widgets with their styles, facets, variants and components; the app with its native targets; the
+  problems and the checking of a description; the widgets and the checking of a catalogue.
+* The sealed families `StandardValue`, `SpecDefault` and `TypeSpec` keep one class per file, grouped by kind of value.
+* `Spec.problems` and `FamilyCatalogue.problemsAgainst` run one rule per concern over a shared index, and report the
+  same problems in the same order.
+
 ## 6.0.0
 
 Uses fiber_parity 2.0.0, whose equality is stricter in three edge cases.

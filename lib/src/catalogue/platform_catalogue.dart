@@ -26,7 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app_spec/src/catalogue/family_widget.dart';
+import 'package:fiber_app_spec/src/catalogue/widgets/family_widget.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';

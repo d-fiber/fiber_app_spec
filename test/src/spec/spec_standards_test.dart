@@ -248,6 +248,20 @@ void main() {
       ]);
     });
 
+    test('finds each value of an enum set its enum does not have', () {
+      // Arrange
+      const standard = EnumSetStandard(type: 'Axis', values: <String>['vertical', 'sideways', 'diagonal']);
+
+      // Act
+      final problems = _problemsOf(standard);
+
+      // Assert
+      expect(problems.map((problem) => problem.message), <String>[
+        'names "sideways", which is not a value of Axis.',
+        'names "diagonal", which is not a value of Axis.',
+      ]);
+    });
+
     test('accepts the parts of a composed style next to its facets', () {
       // Arrange
       const standard = ObjectStandard(

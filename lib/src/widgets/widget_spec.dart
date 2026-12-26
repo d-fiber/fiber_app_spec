@@ -29,10 +29,10 @@
 
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/widgets/slot_spec.dart';
+import 'package:fiber_app_spec/src/widgets/variants/widget_variants_spec.dart';
 import 'package:fiber_app_spec/src/widgets/widget_kind.dart';
-import 'package:fiber_app_spec/src/widgets/widget_variants_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
@@ -124,15 +124,12 @@ final class WidgetSpec with Parity {
   bool get isGenerated => kind == WidgetKind.themed;
 
   /// The slot named [name], or null when the widget has none.
-  SlotSpec? slotNamed(String name) {
-    for (final slot in slots) {
-      if (slot.name == name) return slot;
-    }
-    return null;
-  }
+  SlotSpec? slotNamed(String name) => slots.where((slot) => slot.name == name).firstOrNull;
 
   /// The parameter of [content] or [parameters] named [name], or null when the widget has none.
-  FieldSpec? parameterNamed(String name) => fieldIn(content, name) ?? fieldIn(parameters, name);
+  FieldSpec? parameterNamed(String name) =>
+      content.where((field) => field.name == name).firstOrNull ??
+      parameters.where((field) => field.name == name).firstOrNull;
 
   /// The widget as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{

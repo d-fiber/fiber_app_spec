@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 
 /// A system a Fiber app runs on, named to say where a setting works and what each platform of a family is given.
 ///

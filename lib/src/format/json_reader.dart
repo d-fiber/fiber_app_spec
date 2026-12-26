@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/format/spec_error_code.dart';
-import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_error_code.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_format_exception.dart';
 import 'package:meta/meta.dart';
 
 /// A JSON object read key by key, which names the path of each fault.
@@ -128,12 +128,8 @@ final class JsonReader {
       SpecFormatException(code: SpecErrorCode.missingKey, path: pathOf(key), message: 'the key is required.');
 
   /// The value named [name] among [values], or null when there is none.
-  static T? enumNamed<T extends Enum>(String name, List<T> values) {
-    for (final value in values) {
-      if (value.name == name) return value;
-    }
-    return null;
-  }
+  static T? enumNamed<T extends Enum>(String name, List<T> values) =>
+      values.where((value) => value.name == name).firstOrNull;
 
   List<Object?> _list(String key) {
     if (!has(key)) return const <Object?>[];
