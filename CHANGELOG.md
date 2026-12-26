@@ -1,3 +1,20 @@
+## 7.0.0
+
+fiber_app groups `lib/src` by family: the description names the new file of each class.
+
+### Breaking changes
+
+* The `file` of 227 facets, styles, widgets, values and enums names its new place in fiber_app, such as
+  `src/widgets/facets/box/border/border_facet.dart` for `BorderFacet` and `src/values/design/stroke/stroke_side.dart`
+  for `StrokeSide`. A tool that imports a class through its `file` needs the fiber_app that has this layout. The names,
+  the fields and every other key are unchanged, and each raw widget keeps the last folder of its file.
+* `Spec.current.fiberApp` is `10.0.0`, the version of the fiber_app commit the description is checked against, so
+  `isCompatibleWith` no longer accepts fiber_app 9.
+
+### Changes
+
+* The description is checked against the fiber_app commit that has the new layout, until the release that ships it.
+
 ## 6.0.1
 
 The sources are reorganised by family, with no change to the API, to the description or to anything the package reads

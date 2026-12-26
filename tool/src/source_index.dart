@@ -38,7 +38,7 @@ final class SourceDeclaration {
   /// The name of the declaration.
   final String name;
 
-  /// The file that holds it, from `lib/`, such as `src/values/stroke/stroke_side.dart`.
+  /// The file that holds it, from `lib/`, such as `src/values/design/stroke/stroke_side.dart`.
   final String file;
 
   /// The node of the declaration.

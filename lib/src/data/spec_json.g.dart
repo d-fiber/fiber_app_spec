@@ -4,7 +4,7 @@
 const String specJson = r'''
 {
   "formatVersion": 1,
-  "fiberApp": "9.0.0",
+  "fiberApp": "10.0.0",
   "platforms": [
     {
       "name": "ios",
@@ -108,7 +108,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The size of a widget: exact, bounded, hugging its content, filling its row, or kept to the smallest target a finger or a mouse hits.",
-      "file": "src/widgets/box/sizing/sizing_facet.dart",
+      "file": "src/widgets/facets/box/sizing/sizing_facet.dart",
       "fields": [
         {
           "name": "width",
@@ -292,7 +292,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The space inside and around a widget, and how its content is spread.",
-      "file": "src/widgets/box/spacing/spacing_facet.dart",
+      "file": "src/widgets/facets/box/spacing/spacing_facet.dart",
       "fields": [
         {
           "name": "padding",
@@ -473,7 +473,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How the pieces of a widget with slots are laid out: its label, and the leading and trailing slots around it.",
-      "file": "src/widgets/box/layout/layout_facet.dart",
+      "file": "src/widgets/facets/box/layout/layout_facet.dart",
       "fields": [
         {
           "name": "leadingGap",
@@ -602,7 +602,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The outline of a widget, which may change with the state and morphs from one to the next.",
-      "file": "src/widgets/box/shape/shape_facet.dart",
+      "file": "src/widgets/facets/box/shape/shape_facet.dart",
       "fields": [
         {
           "name": "shape",
@@ -621,7 +621,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "What a widget is painted with under its content, per state: a color, a gradient, an image or several of them.",
-      "file": "src/widgets/box/background/background_facet.dart",
+      "file": "src/widgets/facets/box/background/background_facet.dart",
       "fields": [
         {
           "name": "fill",
@@ -665,7 +665,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The border of a widget, per state: each side its own, solid, dashed or dotted, a color or a gradient.",
-      "file": "src/widgets/box/border/border_facet.dart",
+      "file": "src/widgets/facets/box/border/border_facet.dart",
       "fields": [
         {
           "name": "sides",
@@ -710,7 +710,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The ring drawn around a widget that shows its focus, as the keyboard moves through the screen.",
-      "file": "src/widgets/box/focus_ring/focus_ring_facet.dart",
+      "file": "src/widgets/facets/box/focus_ring/focus_ring_facet.dart",
       "fields": [
         {
           "name": "color",
@@ -807,7 +807,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The shadows of a widget, per state: outside of it, inside of it, or from an elevation.",
-      "file": "src/widgets/box/shadow/shadow_facet.dart",
+      "file": "src/widgets/facets/box/shadow/shadow_facet.dart",
       "fields": [
         {
           "name": "layers",
@@ -831,7 +831,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The effects drawn over a widget, per state: its opacity, a change of size or turn, filters, a mask, the frosted glass behind it, how it cuts its content and a shimmer.",
-      "file": "src/widgets/effect/effects/effects_facet.dart",
+      "file": "src/widgets/facets/effect/effects/effects_facet.dart",
       "fields": [
         {
           "name": "opacity",
@@ -916,7 +916,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget lays its children out in a grid, and how a child of a grid spans it.",
-      "file": "src/widgets/family/grid/grid_facet.dart",
+      "file": "src/widgets/facets/family/layout/grid/grid_facet.dart",
       "fields": [
         {
           "name": "columns",
@@ -1061,7 +1061,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a table lays out its rows and its columns: their sizes, the stripes, the lines between the cells.",
-      "file": "src/widgets/family/table/table_facet.dart",
+      "file": "src/widgets/facets/family/layout/table/table_facet.dart",
       "fields": [
         {
           "name": "columnWidths",
@@ -1165,7 +1165,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The placeholder a widget turns into while its content loads: its text turns into bars, its pictures into blocks.",
-      "file": "src/widgets/content/placeholder/placeholder_facet.dart",
+      "file": "src/widgets/facets/content/placeholder/placeholder_facet.dart",
       "fields": [
         {
           "name": "isRedacted",
@@ -1239,7 +1239,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The colors of the content of a widget, its text and its icons, per state, and the look of its icons.",
-      "file": "src/widgets/content/foreground/foreground_facet.dart",
+      "file": "src/widgets/facets/content/foreground/foreground_facet.dart",
       "fields": [
         {
           "name": "color",
@@ -1392,7 +1392,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The text of a widget: its style per state, how it lines up, wraps, cuts and fits, and how far it grows with the size of the text the user picked.",
-      "file": "src/widgets/content/typography/typography_facet.dart",
+      "file": "src/widgets/facets/content/typography/typography_facet.dart",
       "fields": [
         {
           "name": "style",
@@ -1583,7 +1583,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The feedback a widget draws while it is touched, as a list of effects that combine; an empty list draws none.",
-      "file": "src/widgets/effect/feedback/feedback_facet.dart",
+      "file": "src/widgets/facets/effect/feedback/feedback_facet.dart",
       "fields": [
         {
           "name": "effects",
@@ -1600,7 +1600,7 @@ const String specJson = r'''
         "mobile"
       ],
       "doc": "How a widget makes a phone vibrate.",
-      "file": "src/widgets/interaction/haptics/haptics_facet.dart",
+      "file": "src/widgets/facets/interaction/haptics/haptics_facet.dart",
       "fields": [
         {
           "name": "rules",
@@ -1652,7 +1652,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget moves: from one state to the next, as it comes and goes, as its content changes.",
-      "file": "src/widgets/effect/motion/motion_facet.dart",
+      "file": "src/widgets/facets/effect/motion/motion_facet.dart",
       "fields": [
         {
           "name": "spatial",
@@ -1743,7 +1743,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget answers the mouse, on a computer and in a browser: its cursor and its tooltip.",
-      "file": "src/widgets/interaction/pointer/pointer_facet.dart",
+      "file": "src/widgets/facets/interaction/pointer/pointer_facet.dart",
       "fields": [
         {
           "name": "cursor",
@@ -1776,7 +1776,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget answers the keyboard, on a computer and in a browser: its shortcuts and its focus.",
-      "file": "src/widgets/interaction/keyboard/keyboard_facet.dart",
+      "file": "src/widgets/facets/interaction/keyboard/keyboard_facet.dart",
       "fields": [
         {
           "name": "shortcuts",
@@ -1869,7 +1869,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget turns touches into actions: what it answers, when, how often, and what it does while its action runs.",
-      "file": "src/widgets/interaction/activation/activation_facet.dart",
+      "file": "src/widgets/facets/interaction/activation/activation_facet.dart",
       "fields": [
         {
           "name": "hitTestBehavior",
@@ -1998,7 +1998,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "What a screen reader says about a widget and how it moves through it.",
-      "file": "src/widgets/interaction/accessibility/accessibility_facet.dart",
+      "file": "src/widgets/facets/interaction/accessibility/accessibility_facet.dart",
       "fields": [
         {
           "name": "label",
@@ -2139,7 +2139,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The sounds a widget plays, such as a click on a toggle.",
-      "file": "src/widgets/interaction/sound/sound_facet.dart",
+      "file": "src/widgets/facets/interaction/sound/sound_facet.dart",
       "fields": [
         {
           "name": "rules",
@@ -2171,7 +2171,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How the icons of a widget move and which form they take.",
-      "file": "src/widgets/content/symbol/symbol_facet.dart",
+      "file": "src/widgets/facets/content/symbol/symbol_facet.dart",
       "fields": [
         {
           "name": "effect",
@@ -2224,7 +2224,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A motion that draws the eye to a widget, such as the ping of a new badge.",
-      "file": "src/widgets/effect/attention/attention_facet.dart",
+      "file": "src/widgets/facets/effect/attention/attention_facet.dart",
       "fields": [
         {
           "name": "kind",
@@ -2291,7 +2291,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "What a widget plays once on an event, such as a field that shakes on an error or a check mark when an action ends well.",
-      "file": "src/widgets/effect/state_event/state_event_facet.dart",
+      "file": "src/widgets/facets/effect/state_event/state_event_facet.dart",
       "fields": [
         {
           "name": "rules",
@@ -2314,7 +2314,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget flies from one place to another when the screen changes, such as a card that opens into its page.",
-      "file": "src/widgets/effect/shared_transition/shared_transition_facet.dart",
+      "file": "src/widgets/facets/effect/shared_transition/shared_transition_facet.dart",
       "fields": [
         {
           "name": "id",
@@ -2382,7 +2382,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a scrolling area moves, settles and shows its scrollbar.",
-      "file": "src/widgets/family/scroll/scroll_facet.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/scroll_facet.dart",
       "fields": [
         {
           "name": "physics",
@@ -2591,7 +2591,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget changes as the content scrolls: a parallax, a fade across the viewport, a bar that pins, shrinks or hides.",
-      "file": "src/widgets/effect/scroll_effect/scroll_effect_facet.dart",
+      "file": "src/widgets/facets/effect/scroll_effect/scroll_effect_facet.dart",
       "fields": [
         {
           "name": "parallax",
@@ -2660,7 +2660,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The pull to refresh of a list.",
-      "file": "src/widgets/family/refresh/refresh_facet.dart",
+      "file": "src/widgets/facets/family/scrolling/refresh/refresh_facet.dart",
       "fields": [
         {
           "name": "kind",
@@ -2765,7 +2765,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How an overlay shows: a dialog, a menu, a toast or a sheet, its veil, its place, its motion and how it closes.",
-      "file": "src/widgets/family/overlay/overlay_facet.dart",
+      "file": "src/widgets/facets/family/chrome/overlay/overlay_facet.dart",
       "fields": [
         {
           "name": "barrier",
@@ -3079,7 +3079,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "Where a widget is placed next to the one it follows: a badge, a menu, a popover.",
-      "file": "src/widgets/family/anchor/anchor_facet.dart",
+      "file": "src/widgets/facets/family/layout/anchor/anchor_facet.dart",
       "fields": [
         {
           "name": "anchor",
@@ -3102,7 +3102,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The track, the thumb and the marks of a switch, a checkbox, a slider, a progress bar or a loader.",
-      "file": "src/widgets/family/indicator/indicator_facet.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/indicator_facet.dart",
       "fields": [
         {
           "name": "trackSize",
@@ -3305,7 +3305,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The dots that show the current page of a carousel.",
-      "file": "src/widgets/family/page_indicator/page_indicator_facet.dart",
+      "file": "src/widgets/facets/family/scrolling/page_indicator/page_indicator_facet.dart",
       "fields": [
         {
           "name": "dotSize",
@@ -3389,7 +3389,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The cursor, the selection, the label and the keyboard of a field.",
-      "file": "src/widgets/family/input/input_facet.dart",
+      "file": "src/widgets/facets/family/inputs/input/input_facet.dart",
       "fields": [
         {
           "name": "cursorColor",
@@ -3701,7 +3701,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How an image covers its room, what shows while it loads or when it fails, and how it comes in.",
-      "file": "src/widgets/content/image/image_facet.dart",
+      "file": "src/widgets/facets/content/image/image_facet.dart",
       "fields": [
         {
           "name": "fit",
@@ -3834,7 +3834,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "The line between two widgets, such as between the rows of a list.",
-      "file": "src/widgets/content/separator/separator_facet.dart",
+      "file": "src/widgets/facets/content/separator/separator_facet.dart",
       "fields": [
         {
           "name": "color",
@@ -3936,7 +3936,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget is dragged: the directions, the points it settles on, the look while it is lifted, the handle of a sheet.",
-      "file": "src/widgets/interaction/drag/drag_facet.dart",
+      "file": "src/widgets/facets/interaction/drag/drag_facet.dart",
       "fields": [
         {
           "name": "directions",
@@ -4096,7 +4096,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a row shows the actions under it as it is swiped.",
-      "file": "src/widgets/interaction/swipe_actions/swipe_actions_facet.dart",
+      "file": "src/widgets/facets/interaction/swipe_actions/swipe_actions_facet.dart",
       "fields": [
         {
           "name": "revealMode",
@@ -4178,7 +4178,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a widget lifts into a preview with its menu, on a long press.",
-      "file": "src/widgets/family/preview/preview_facet.dart",
+      "file": "src/widgets/facets/family/chrome/preview/preview_facet.dart",
       "fields": [
         {
           "name": "liftScale",
@@ -4239,7 +4239,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "How a section folds and unfolds: its chevron, what opens it, and whether its content stays while it is folded.",
-      "file": "src/widgets/family/collapse/collapse_facet.dart",
+      "file": "src/widgets/facets/family/scrolling/collapse/collapse_facet.dart",
       "fields": [
         {
           "name": "chevronRotation",
@@ -4288,7 +4288,7 @@ const String specJson = r'''
         "desktop"
       ],
       "doc": "The window of a desktop app: its material, its title bar and its corners.",
-      "file": "src/widgets/family/window/window_facet.dart",
+      "file": "src/widgets/facets/family/chrome/window/window_facet.dart",
       "fields": [
         {
           "name": "material",
@@ -4350,7 +4350,7 @@ const String specJson = r'''
         "mobile"
       ],
       "doc": "The bars of the system over and under a screen, on a phone: the colors of their icons and their background.",
-      "file": "src/widgets/family/system_bars/system_bars_facet.dart",
+      "file": "src/widgets/facets/family/chrome/system_bars/system_bars_facet.dart",
       "fields": [
         {
           "name": "statusBarIconBrightness",
@@ -4433,7 +4433,7 @@ const String specJson = r'''
     {
       "name": "ButtonStyle",
       "doc": "The style of a button with a label: every facet a surface draws, and the indicator of the loader it shows while its action runs.",
-      "file": "src/widgets/button/button_style.dart",
+      "file": "src/widgets/raw/button/button_style.dart",
       "facets": [
         "sizing",
         "spacing",
@@ -4459,7 +4459,7 @@ const String specJson = r'''
     {
       "name": "IconButtonStyle",
       "doc": "The style of a button that shows an icon alone: the facets of a button, without the layout and the typography of a label.",
-      "file": "src/widgets/button/icon_button_style.dart",
+      "file": "src/widgets/raw/button/icon_button_style.dart",
       "facets": [
         "sizing",
         "spacing",
@@ -4483,7 +4483,7 @@ const String specJson = r'''
     {
       "name": "ControlPartStyle",
       "doc": "The style of a part of a control, such as the track, the thumb or the mark of a switch: its size, its outline, its fill, its border and its shadow.",
-      "file": "src/widgets/control/control_part_style.dart",
+      "file": "src/widgets/raw/control/styles/control_part_style.dart",
       "facets": [
         "sizing",
         "shape",
@@ -4495,7 +4495,7 @@ const String specJson = r'''
     {
       "name": "SegmentStyle",
       "doc": "The style of the segments of a segmented control: the space around their label and icon, their text and their colors.",
-      "file": "src/widgets/control/segment_style.dart",
+      "file": "src/widgets/raw/control/styles/segment_style.dart",
       "facets": [
         "spacing",
         "typography",
@@ -4506,7 +4506,7 @@ const String specJson = r'''
     {
       "name": "DividerPartStyle",
       "doc": "The style of the lines between the segments of a segmented control.",
-      "file": "src/widgets/control/divider_part_style.dart",
+      "file": "src/widgets/raw/control/styles/divider_part_style.dart",
       "facets": [
         "separator"
       ]
@@ -4514,7 +4514,7 @@ const String specJson = r'''
     {
       "name": "SwitchStyle",
       "doc": "The style of a switch: its track, its thumb and the marks of on and off, how it moves, vibrates and answers.",
-      "file": "src/widgets/control/switch_style.dart",
+      "file": "src/widgets/raw/control/styles/switch_style.dart",
       "facets": [
         "indicator",
         "focusRing",
@@ -4549,7 +4549,7 @@ const String specJson = r'''
     {
       "name": "CheckboxStyle",
       "doc": "The style of a checkbox: its box, its mark, how it moves, vibrates and answers.",
-      "file": "src/widgets/control/checkbox_style.dart",
+      "file": "src/widgets/raw/control/styles/checkbox_style.dart",
       "facets": [
         "indicator",
         "focusRing",
@@ -4579,7 +4579,7 @@ const String specJson = r'''
     {
       "name": "RadioStyle",
       "doc": "The style of a radio button: its ring, its dot, how it moves, vibrates and answers.",
-      "file": "src/widgets/control/radio_style.dart",
+      "file": "src/widgets/raw/control/styles/radio_style.dart",
       "facets": [
         "indicator",
         "focusRing",
@@ -4609,7 +4609,7 @@ const String specJson = r'''
     {
       "name": "SegmentedControlStyle",
       "doc": "The style of a segmented control: its frame, the thumb that slides under the selected segment, the segments and the lines between them.",
-      "file": "src/widgets/control/segmented_control_style.dart",
+      "file": "src/widgets/raw/control/styles/segmented_control_style.dart",
       "facets": [
         "sizing",
         "spacing",
@@ -4881,7 +4881,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A surface that answers a tap, a double tap and a long press, such as a row of a list or a card, with a color laid over it while it is pressed, hovered by the mouse or focused by the keyboard.",
-      "file": "src/widgets/interaction/raw_pressable.dart",
+      "file": "src/widgets/raw/interaction/raw_pressable.dart",
       "slots": [
         {
           "name": "child",
@@ -4951,7 +4951,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A child that shrinks while it is pressed and springs back when it is released, which gives a card or a button the feel of a physical key without moving the layout around it.",
-      "file": "src/widgets/interaction/raw_bounceable.dart",
+      "file": "src/widgets/raw/interaction/raw_bounceable.dart",
       "slots": [
         {
           "name": "child",
@@ -5016,7 +5016,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A button with a label, drawn from every facet of its style, that runs its action and shows a loader while the action runs.",
-      "file": "src/widgets/button/raw_button.dart",
+      "file": "src/widgets/raw/button/raw_button.dart",
       "slots": [
         {
           "name": "leading",
@@ -5104,7 +5104,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A button that shows an icon alone, drawn from every facet of its style, that runs its action and shows a loader in place of its icon while the action runs.",
-      "file": "src/widgets/button/raw_icon_button.dart",
+      "file": "src/widgets/raw/button/raw_icon_button.dart",
       "slots": [
         {
           "name": "icon",
@@ -5181,7 +5181,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A loader that turns while something is under way, such as the action of a button, drawn by Fiber in any kind of LoaderKind.",
-      "file": "src/widgets/loader/raw_spinner.dart",
+      "file": "src/widgets/raw/loader/raw_spinner.dart",
       "parameters": [
         {
           "name": "kind",
@@ -5266,7 +5266,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A switch that turns a setting on or off, drawn from its style, that slides its thumb, vibrates and answers the keyboard.",
-      "file": "src/widgets/control/raw_switch.dart",
+      "file": "src/widgets/raw/control/raw_switch.dart",
       "content": [
         {
           "name": "semanticLabel",
@@ -5322,7 +5322,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A checkbox that checks or unchecks an item, drawn from its style, with the dash of a mixed value.",
-      "file": "src/widgets/control/raw_checkbox.dart",
+      "file": "src/widgets/raw/control/raw_checkbox.dart",
       "content": [
         {
           "name": "semanticLabel",
@@ -5385,7 +5385,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A radio button, one choice among several, drawn from its style; the screen that holds the choices knows which is selected.",
-      "file": "src/widgets/control/raw_radio_button.dart",
+      "file": "src/widgets/raw/control/raw_radio_button.dart",
       "content": [
         {
           "name": "semanticLabel",
@@ -5441,7 +5441,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A row of segments, one of them selected, drawn from its style, whose thumb slides to the segment picked.",
-      "file": "src/widgets/control/raw_segmented_control.dart",
+      "file": "src/widgets/raw/control/raw_segmented_control.dart",
       "content": [
         {
           "name": "segments",
@@ -5503,7 +5503,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "An icon drawn with the glyph of the system the app runs on, at a size and in a color the app gives.",
-      "file": "src/widgets/icon/raw_icon.dart",
+      "file": "src/widgets/raw/icon/raw_icon.dart",
       "parameters": [
         {
           "name": "size",
@@ -5552,7 +5552,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "An empty space of [extent] logical pixels between two widgets of a column, or of a row with [axis] set to [Axis.horizontal].",
-      "file": "src/widgets/layout/raw_gap.dart",
+      "file": "src/widgets/raw/layout/raw_gap.dart",
       "parameters": [
         {
           "name": "axis",
@@ -5576,7 +5576,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A thin line of [color] with [space] on each side, to split a form, a list or a page into parts.",
-      "file": "src/widgets/layout/raw_separator.dart",
+      "file": "src/widgets/raw/layout/raw_separator.dart",
       "parameters": [
         {
           "name": "color",
@@ -5620,7 +5620,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A text in a style the app gives, which can be cut to a number of characters or open on a tap when it is long.",
-      "file": "src/widgets/text/raw_text.dart",
+      "file": "src/widgets/raw/text/raw_text.dart",
       "content": [
         {
           "name": "data",
@@ -5688,7 +5688,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A line of text made of [items], each with its own style, color, icon or action, in a style the app gives.",
-      "file": "src/widgets/text/raw_rich_text.dart",
+      "file": "src/widgets/raw/text/raw_rich_text.dart",
       "content": [
         {
           "name": "items",
@@ -5735,7 +5735,7 @@ const String specJson = r'''
         "web"
       ],
       "doc": "A text that works as a link, in a style and a color the app gives: a tap runs [onTap], after a brief vibration, and, on desktop and the web, the pointer becomes a hand over it.",
-      "file": "src/widgets/text/raw_link_text.dart",
+      "file": "src/widgets/raw/text/raw_link_text.dart",
       "content": [
         {
           "name": "data",
@@ -6634,7 +6634,7 @@ const String specJson = r'''
       "name": "Shape",
       "kind": "sealed",
       "doc": "The outline of a widget, which its background, its border, its shadows, its ripple and its focus ring all follow, and which cuts its content.",
-      "file": "src/values/shape/shape.dart",
+      "file": "src/values/design/shape/shape.dart",
       "variants": [
         {
           "name": "ArrowShape",
@@ -7104,7 +7104,7 @@ const String specJson = r'''
         "T"
       ],
       "doc": "A value that changes with the room a widget has, such as a row of buttons that becomes a column on a phone.",
-      "file": "src/widgets/style/context/responsive.dart",
+      "file": "src/widgets/style/context/conditions/responsive.dart",
       "fields": [
         {
           "name": "compact",
@@ -7152,7 +7152,7 @@ const String specJson = r'''
         "T"
       ],
       "doc": "A value for each state a widget can be in, such as the background of a button at rest, pressed, disabled or selected.",
-      "file": "src/widgets/style/context/states.dart",
+      "file": "src/widgets/style/context/conditions/states.dart",
       "fields": [
         {
           "name": "normal",
@@ -7356,7 +7356,7 @@ const String specJson = r'''
       "name": "Fill",
       "kind": "sealed",
       "doc": "What an area or a line is painted with: nothing, a color, a gradient, an image, a mesh, a grain, a pattern, a shader, a blend, or several of them stacked.",
-      "file": "src/values/color/fill.dart",
+      "file": "src/values/design/color/fill.dart",
       "variants": [
         {
           "name": "NoFill",
@@ -7621,7 +7621,7 @@ const String specJson = r'''
       "name": "StrokeSides",
       "kind": "data",
       "doc": "The four sides of a border, each its own, written for the reading direction.",
-      "file": "src/values/stroke/stroke_sides.dart",
+      "file": "src/values/design/stroke/stroke_sides.dart",
       "fields": [
         {
           "name": "top",
@@ -7649,7 +7649,7 @@ const String specJson = r'''
       "name": "BorderImage",
       "kind": "data",
       "doc": "An image or a gradient cut into nine pieces and laid along the edges of a widget, as `border-image` of CSS.",
-      "file": "src/widgets/box/border/border_image.dart",
+      "file": "src/widgets/facets/box/border/border_image.dart",
       "fields": [
         {
           "name": "source",
@@ -7683,7 +7683,7 @@ const String specJson = r'''
       "name": "MotionSpec",
       "kind": "sealed",
       "doc": "How a change moves: a duration and a curve, a spring, keyframes, a motion repeated, or a spring of the theme.",
-      "file": "src/values/motion/motion_spec.dart",
+      "file": "src/values/design/motion/motion_spec.dart",
       "variants": [
         {
           "name": "TimingMotion",
@@ -7830,7 +7830,7 @@ const String specJson = r'''
       "name": "ShadowLayers",
       "kind": "data",
       "doc": "The shadows of a widget: a list of layers, or an elevation that Fiber turns into layers.",
-      "file": "src/values/shadow/shadow_layers.dart",
+      "file": "src/values/design/shadow/shadow_layers.dart",
       "fields": [
         {
           "name": "layers",
@@ -7859,7 +7859,7 @@ const String specJson = r'''
       "name": "Transformation",
       "kind": "data",
       "doc": "A change of size, turn, slant or place of a widget, flat or in depth, drawn without moving the layout around it.",
-      "file": "src/widgets/effect/effects/transformation.dart",
+      "file": "src/widgets/facets/effect/effects/transformation.dart",
       "fields": [
         {
           "name": "scale",
@@ -7952,7 +7952,7 @@ const String specJson = r'''
       "name": "ContentFilter",
       "kind": "sealed",
       "doc": "A filter laid over what a widget draws or over what lies behind it: a blur, a dilation, an erosion, a matrix, a change of colors, a shader, a shadow of the content, or two of them in a row.",
-      "file": "src/widgets/effect/effects/content_filter.dart",
+      "file": "src/widgets/facets/effect/effects/content_filter.dart",
       "variants": [
         {
           "name": "BlurFilter",
@@ -8144,7 +8144,7 @@ const String specJson = r'''
       "name": "ColorAdjust",
       "kind": "data",
       "doc": "A change of the colors of what a widget draws: brightness, contrast, saturation, hue, grey, sepia, inversion and opacity, as the `filter` of CSS.",
-      "file": "src/widgets/effect/effects/color_adjust.dart",
+      "file": "src/widgets/facets/effect/effects/color_adjust.dart",
       "fields": [
         {
           "name": "brightness",
@@ -8214,7 +8214,7 @@ const String specJson = r'''
       "name": "Backdrop",
       "kind": "data",
       "doc": "The frosted glass behind a widget: what lies under it, blurred, tinted and saturated, up to the Liquid Glass of Apple systems.",
-      "file": "src/widgets/effect/effects/backdrop.dart",
+      "file": "src/widgets/facets/effect/effects/backdrop.dart",
       "fields": [
         {
           "name": "blurSigma",
@@ -8366,7 +8366,7 @@ const String specJson = r'''
       "name": "Shimmer",
       "kind": "data",
       "doc": "The light that sweeps over a placeholder, or the pulse that fades it, while its content loads.",
-      "file": "src/values/color/shimmer.dart",
+      "file": "src/values/design/color/shimmer.dart",
       "fields": [
         {
           "name": "baseColor",
@@ -8415,7 +8415,7 @@ const String specJson = r'''
       "name": "Mask",
       "kind": "data",
       "doc": "A mask that shows part of a widget and hides the rest: its fill decides how much shows at each point.",
-      "file": "src/widgets/effect/effects/mask.dart",
+      "file": "src/widgets/facets/effect/effects/mask.dart",
       "fields": [
         {
           "name": "fill",
@@ -8439,7 +8439,7 @@ const String specJson = r'''
       "name": "GridTrack",
       "kind": "data",
       "doc": "The size of one column or one row of a grid.",
-      "file": "src/widgets/family/grid/grid_track.dart",
+      "file": "src/widgets/facets/family/layout/grid/grid_track.dart",
       "fields": [
         {
           "name": "kind",
@@ -8472,7 +8472,7 @@ const String specJson = r'''
       "name": "ColumnWidth",
       "kind": "data",
       "doc": "The width of one column of a table.",
-      "file": "src/widgets/family/table/column_width.dart",
+      "file": "src/widgets/facets/family/layout/table/column_width.dart",
       "fields": [
         {
           "name": "kind",
@@ -8492,7 +8492,7 @@ const String specJson = r'''
       "name": "StrokeSide",
       "kind": "data",
       "doc": "One side of a border, or the whole outline of a shape: its paint, its width, its style and where it sits.",
-      "file": "src/values/stroke/stroke_side.dart",
+      "file": "src/values/design/stroke/stroke_side.dart",
       "fields": [
         {
           "name": "fill",
@@ -8566,7 +8566,7 @@ const String specJson = r'''
       "name": "TextAutoSize",
       "kind": "data",
       "doc": "How a text shrinks to fit its room rather than cut, such as a label in a narrow button.",
-      "file": "src/widgets/content/typography/text_auto_size.dart",
+      "file": "src/widgets/facets/content/typography/text_auto_size.dart",
       "fields": [
         {
           "name": "minFontSize",
@@ -8591,7 +8591,7 @@ const String specJson = r'''
       "name": "TextStroke",
       "kind": "data",
       "doc": "The outline drawn around the letters of a text.",
-      "file": "src/widgets/content/typography/text_stroke.dart",
+      "file": "src/widgets/facets/content/typography/text_stroke.dart",
       "fields": [
         {
           "name": "color",
@@ -8619,7 +8619,7 @@ const String specJson = r'''
       "name": "ScriptTextStyle",
       "kind": "data",
       "doc": "The text style of one writing system, such as a taller line for Thai or a font for Japanese.",
-      "file": "src/widgets/content/typography/script_text_style.dart",
+      "file": "src/widgets/facets/content/typography/script_text_style.dart",
       "fields": [
         {
           "name": "script",
@@ -8642,7 +8642,7 @@ const String specJson = r'''
       "name": "FeedbackEffect",
       "kind": "sealed",
       "doc": "A feedback a widget draws while it is touched: a layer of color, a ripple, a bounce and others, combined.",
-      "file": "src/widgets/effect/feedback/feedback_effect.dart",
+      "file": "src/widgets/facets/effect/feedback/feedback_effect.dart",
       "variants": [
         {
           "name": "HighlightFeedback",
@@ -8873,7 +8873,7 @@ const String specJson = r'''
       "name": "HapticRule",
       "kind": "data",
       "doc": "How a widget vibrates at one moment, such as a light tap when it is pressed.",
-      "file": "src/widgets/interaction/haptics/haptic_rule.dart",
+      "file": "src/widgets/facets/interaction/haptics/haptic_rule.dart",
       "fields": [
         {
           "name": "trigger",
@@ -8901,7 +8901,7 @@ const String specJson = r'''
       "name": "SoundRef",
       "kind": "sealed",
       "doc": "A sound a widget plays: one of the system, or a file of the app.",
-      "file": "src/values/sound/sound_ref.dart",
+      "file": "src/values/feedback/sound/sound_ref.dart",
       "variants": [
         {
           "name": "SystemSoundRef",
@@ -8937,7 +8937,7 @@ const String specJson = r'''
       "name": "HapticPattern",
       "kind": "data",
       "doc": "A haptic signature of the app: beats played one after the other.",
-      "file": "src/widgets/interaction/haptics/haptic_pattern.dart",
+      "file": "src/widgets/facets/interaction/haptics/haptic_pattern.dart",
       "fields": [
         {
           "name": "events",
@@ -8951,7 +8951,7 @@ const String specJson = r'''
       "name": "PropertyMotion",
       "kind": "data",
       "doc": "How one look of a widget moves, apart from the channel of `MotionFacet` it belongs to, such as a background that changes fast while the border takes its time.",
-      "file": "src/widgets/effect/motion/property_motion.dart",
+      "file": "src/widgets/facets/effect/motion/property_motion.dart",
       "fields": [
         {
           "name": "property",
@@ -8976,7 +8976,7 @@ const String specJson = r'''
       "name": "TransitionValues",
       "kind": "data",
       "doc": "How a widget looks when it starts to appear or ends disappearing: faded, smaller, moved, blurred or turned.",
-      "file": "src/values/motion/transition_values.dart",
+      "file": "src/values/design/motion/transition_values.dart",
       "fields": [
         {
           "name": "opacity",
@@ -9020,7 +9020,7 @@ const String specJson = r'''
       "name": "TooltipStyle",
       "kind": "data",
       "doc": "The look and the timing of the tooltip of a widget, shown on a computer and in a browser.",
-      "file": "src/widgets/interaction/pointer/tooltip_style.dart",
+      "file": "src/widgets/facets/interaction/pointer/tooltip_style.dart",
       "fields": [
         {
           "name": "waitDuration",
@@ -9254,7 +9254,7 @@ const String specJson = r'''
       "name": "RepeatWhileHeld",
       "kind": "data",
       "doc": "How a widget runs its action again and again while it is held, such as the plus of a stepper.",
-      "file": "src/widgets/interaction/activation/repeat_while_held.dart",
+      "file": "src/widgets/facets/interaction/activation/repeat_while_held.dart",
       "fields": [
         {
           "name": "delay",
@@ -9278,7 +9278,7 @@ const String specJson = r'''
       "name": "SoundRule",
       "kind": "data",
       "doc": "The sound a widget plays at one moment.",
-      "file": "src/widgets/interaction/sound/sound_rule.dart",
+      "file": "src/widgets/facets/interaction/sound/sound_rule.dart",
       "fields": [
         {
           "name": "trigger",
@@ -9303,7 +9303,7 @@ const String specJson = r'''
       "name": "StateEventRule",
       "kind": "data",
       "doc": "What a widget plays once on an event: an effect, a vibration, a sound, or several.",
-      "file": "src/widgets/effect/state_event/state_event_rule.dart",
+      "file": "src/widgets/facets/effect/state_event/state_event_rule.dart",
       "fields": [
         {
           "name": "event",
@@ -9342,7 +9342,7 @@ const String specJson = r'''
       "name": "ScrollbarStyle",
       "kind": "data",
       "doc": "The look of the scrollbar of a scrolling area.",
-      "file": "src/widgets/family/scroll/scrollbar_style.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/scrollbar_style.dart",
       "fields": [
         {
           "name": "thickness",
@@ -9481,7 +9481,7 @@ const String specJson = r'''
       "name": "EdgeFade",
       "kind": "data",
       "doc": "The fade of the edges of a scrolling area, so that the content melts under its bars.",
-      "file": "src/widgets/family/scroll/edge_fade.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/edge_fade.dart",
       "fields": [
         {
           "name": "size",
@@ -9514,7 +9514,7 @@ const String specJson = r'''
       "name": "ScrollPhases",
       "kind": "data",
       "doc": "How a widget looks as it crosses the viewport: at the top, in the middle and at the bottom.",
-      "file": "src/widgets/effect/scroll_effect/scroll_phases.dart",
+      "file": "src/widgets/facets/effect/scroll_effect/scroll_phases.dart",
       "fields": [
         {
           "name": "top",
@@ -9537,7 +9537,7 @@ const String specJson = r'''
       "name": "Barrier",
       "kind": "data",
       "doc": "The veil laid over the page behind an overlay.",
-      "file": "src/values/presentation/barrier.dart",
+      "file": "src/values/design/presentation/barrier.dart",
       "fields": [
         {
           "name": "fill",
@@ -9562,7 +9562,7 @@ const String specJson = r'''
       "name": "Anchor",
       "kind": "data",
       "doc": "How a widget is placed next to the one it follows, such as a menu under its button or a badge on a corner.",
-      "file": "src/values/geometry/anchor.dart",
+      "file": "src/values/design/geometry/anchor.dart",
       "fields": [
         {
           "name": "targetAnchor",
@@ -9624,13 +9624,13 @@ const String specJson = r'''
       "name": "ShapePath",
       "kind": "extended",
       "doc": "An outline the app draws itself, for a shape no other `Shape` gives, such as a ticket with a notch on each side.",
-      "file": "src/values/shape/shape_path.dart"
+      "file": "src/values/design/shape/shape_path.dart"
     },
     {
       "name": "StopIndicator",
       "kind": "data",
       "doc": "The dot at the end of a progress bar, as in Material 3.",
-      "file": "src/widgets/family/indicator/stop_indicator.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/stop_indicator.dart",
       "fields": [
         {
           "name": "color",
@@ -9657,7 +9657,7 @@ const String specJson = r'''
       "name": "Wave",
       "kind": "data",
       "doc": "The wave of a wavy line: how high it rises and how long each wave is.",
-      "file": "src/values/stroke/wave.dart",
+      "file": "src/values/design/stroke/wave.dart",
       "fields": [
         {
           "name": "amplitude",
@@ -9681,7 +9681,7 @@ const String specJson = r'''
       "name": "TickMarks",
       "kind": "data",
       "doc": "The marks of the steps of a slider.",
-      "file": "src/widgets/family/indicator/tick_marks.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/tick_marks.dart",
       "fields": [
         {
           "name": "size",
@@ -9722,7 +9722,7 @@ const String specJson = r'''
       "name": "ValueIndicator",
       "kind": "data",
       "doc": "The bubble that shows the value of a slider above its thumb.",
-      "file": "src/widgets/family/indicator/value_indicator.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/value_indicator.dart",
       "fields": [
         {
           "name": "shape",
@@ -9753,7 +9753,7 @@ const String specJson = r'''
       "name": "ThresholdFill",
       "kind": "data",
       "doc": "The fill of an indicator from a value on, such as a gauge red under 20 %.",
-      "file": "src/widgets/family/indicator/threshold_fill.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/threshold_fill.dart",
       "fields": [
         {
           "name": "threshold",
@@ -9776,7 +9776,7 @@ const String specJson = r'''
       "name": "MagnifierStyle",
       "kind": "data",
       "doc": "The look of the magnifier that shows over the text of a field while the cursor is dragged.",
-      "file": "src/widgets/family/input/magnifier_style.dart",
+      "file": "src/widgets/facets/family/inputs/input/magnifier_style.dart",
       "fields": [
         {
           "name": "size",
@@ -9816,7 +9816,7 @@ const String specJson = r'''
       "name": "ImagePlaceholder",
       "kind": "sealed",
       "doc": "What shows in place of an image while it loads, or when it fails.",
-      "file": "src/widgets/content/image/image_placeholder.dart",
+      "file": "src/widgets/facets/content/image/image_placeholder.dart",
       "variants": [
         {
           "name": "BlurredPlaceholder",
@@ -9911,7 +9911,7 @@ const String specJson = r'''
       "name": "DragThreshold",
       "kind": "data",
       "doc": "How far a widget is dragged in one direction before it is dismissed.",
-      "file": "src/widgets/interaction/drag/drag_threshold.dart",
+      "file": "src/widgets/facets/interaction/drag/drag_threshold.dart",
       "fields": [
         {
           "name": "direction",
@@ -9934,7 +9934,7 @@ const String specJson = r'''
       "name": "DragLift",
       "kind": "data",
       "doc": "How a widget looks while it is lifted to be dragged.",
-      "file": "src/widgets/interaction/drag/drag_lift.dart",
+      "file": "src/widgets/facets/interaction/drag/drag_lift.dart",
       "fields": [
         {
           "name": "scale",
@@ -9965,7 +9965,7 @@ const String specJson = r'''
       "name": "AutoScroll",
       "kind": "data",
       "doc": "How a list scrolls by itself while something is dragged near its edge.",
-      "file": "src/widgets/interaction/drag/auto_scroll.dart",
+      "file": "src/widgets/facets/interaction/drag/auto_scroll.dart",
       "fields": [
         {
           "name": "edgeSize",
@@ -9990,7 +9990,7 @@ const String specJson = r'''
       "name": "DragHandle",
       "kind": "data",
       "doc": "The handle at the top of a sheet that shows it can be dragged.",
-      "file": "src/widgets/interaction/drag/drag_handle.dart",
+      "file": "src/widgets/facets/interaction/drag/drag_handle.dart",
       "fields": [
         {
           "name": "size",
@@ -10027,7 +10027,7 @@ const String specJson = r'''
       "name": "Segment",
       "kind": "data",
       "doc": "A segment of a segmented control: its label, and an icon and a tooltip when given.",
-      "file": "src/widgets/control/segment.dart",
+      "file": "src/widgets/raw/control/segment.dart",
       "fields": [
         {
           "name": "label",
@@ -10051,7 +10051,7 @@ const String specJson = r'''
       "name": "IconAnimation",
       "kind": "data",
       "doc": "How an icon moves when the value it follows changes.",
-      "file": "src/widgets/icon/icon_animation.dart",
+      "file": "src/widgets/raw/icon/icon_animation.dart",
       "fields": [
         {
           "name": "motion",
@@ -10079,7 +10079,7 @@ const String specJson = r'''
       "name": "ReadMore",
       "kind": "sealed",
       "doc": "How a long `RawText` opens on a tap instead of being cut.",
-      "file": "src/widgets/text/read_more.dart",
+      "file": "src/widgets/raw/text/read_more.dart",
       "variants": [
         {
           "name": "InlineReadMore",
@@ -10158,7 +10158,7 @@ const String specJson = r'''
       "name": "RichTextItem",
       "kind": "data",
       "doc": "One piece of a [RawRichText]: a text, and, when it needs them, its own style, color, icon or action.",
-      "file": "src/widgets/text/raw_rich_text.dart",
+      "file": "src/widgets/raw/text/raw_rich_text.dart",
       "fields": [
         {
           "name": "text",
@@ -10211,13 +10211,13 @@ const String specJson = r'''
       "name": "ThemeFontFamily",
       "kind": "extended",
       "doc": "What the theme takes as a font family: a `FontFamily`, the font of the system or one of Google Fonts, or a font the app ships in `assets/fonts/`, as the getter `fiber assets` writes for it.",
-      "file": "src/app/theme/fonts/theme_font_family.dart"
+      "file": "src/theme/foundation/fonts/theme_font_family.dart"
     },
     {
       "name": "ThemeChangeAnimation",
       "kind": "data",
       "doc": "How the app moves from the light mode to the dark mode, or back, when the system switches.",
-      "file": "src/app/theme/change/theme_change_animation.dart",
+      "file": "src/theme/change/theme_change_animation.dart",
       "fields": [
         {
           "name": "builder",
@@ -10246,7 +10246,7 @@ const String specJson = r'''
       "name": "Arrow",
       "kind": "data",
       "doc": "The arrow of a tooltip, a popover or a menu, pointing at the widget it belongs to.",
-      "file": "src/values/shape/arrow.dart",
+      "file": "src/values/design/shape/arrow.dart",
       "fields": [
         {
           "name": "width",
@@ -10293,7 +10293,7 @@ const String specJson = r'''
       "name": "Corner",
       "kind": "data",
       "doc": "One corner of a `CornersShape`: its kind, its size and its smoothing.",
-      "file": "src/values/shape/corner.dart",
+      "file": "src/values/design/shape/corner.dart",
       "fields": [
         {
           "name": "kind",
@@ -10328,7 +10328,7 @@ const String specJson = r'''
         "T"
       ],
       "doc": "A value that applies in a context only, such as the rounded top corners of the first row of a list.",
-      "file": "src/widgets/style/context/context_variant.dart",
+      "file": "src/widgets/style/context/conditions/context_variant.dart",
       "fields": [
         {
           "name": "when",
@@ -10503,7 +10503,7 @@ const String specJson = r'''
       "name": "ImagePaint",
       "kind": "data",
       "doc": "An image and how it covers an area: its fit, its place, its repeat and its tint.",
-      "file": "src/values/color/image_paint.dart",
+      "file": "src/values/design/color/image_paint.dart",
       "fields": [
         {
           "name": "image",
@@ -10580,7 +10580,7 @@ const String specJson = r'''
       "name": "MeshGradient",
       "kind": "data",
       "doc": "Colored points on a grid, blended into each other: the soft color fields of a mesh gradient.",
-      "file": "src/values/color/mesh_gradient.dart",
+      "file": "src/values/design/color/mesh_gradient.dart",
       "fields": [
         {
           "name": "columns",
@@ -10616,7 +10616,7 @@ const String specJson = r'''
       "name": "ShaderRef",
       "kind": "data",
       "doc": "A fragment shader of the app and the values it is given, held so that a style can be compared.",
-      "file": "src/values/color/shader_ref.dart",
+      "file": "src/values/design/color/shader_ref.dart",
       "fields": [
         {
           "name": "asset",
@@ -10640,7 +10640,7 @@ const String specJson = r'''
       "name": "Easing",
       "kind": "sealed",
       "doc": "How a change moves over its time: straight, eased, in steps, or along a line drawn point by point.",
-      "file": "src/values/motion/easing.dart",
+      "file": "src/values/design/motion/easing.dart",
       "variants": [
         {
           "name": "CubicEasing",
@@ -10725,7 +10725,7 @@ const String specJson = r'''
       "name": "Keyframe",
       "kind": "data",
       "doc": "One step of a motion through keyframes: the value it reaches, its share of the time and how it gets there.",
-      "file": "src/values/motion/keyframe.dart",
+      "file": "src/values/design/motion/keyframe.dart",
       "fields": [
         {
           "name": "value",
@@ -10750,7 +10750,7 @@ const String specJson = r'''
       "name": "ShadowLayer",
       "kind": "data",
       "doc": "One shadow: its color, its offset, its blur and its spread, cast outside of the shape or inside of it.",
-      "file": "src/values/shadow/shadow_layer.dart",
+      "file": "src/values/design/shadow/shadow_layer.dart",
       "fields": [
         {
           "name": "color",
@@ -10821,7 +10821,7 @@ const String specJson = r'''
       "name": "AdaptiveOffset",
       "kind": "data",
       "doc": "A move, in logical pixels or as a share of the size, that may follow the reading direction.",
-      "file": "src/values/geometry/adaptive_offset.dart",
+      "file": "src/values/design/geometry/adaptive_offset.dart",
       "fields": [
         {
           "name": "dx",
@@ -10853,7 +10853,7 @@ const String specJson = r'''
       "name": "HapticEvent",
       "kind": "data",
       "doc": "One beat of a haptic pattern: when it plays, how and how strongly.",
-      "file": "src/widgets/interaction/haptics/haptic_event.dart",
+      "file": "src/widgets/facets/interaction/haptics/haptic_event.dart",
       "fields": [
         {
           "name": "time",
@@ -10892,7 +10892,7 @@ const String specJson = r'''
       "name": "IconGlyph",
       "kind": "data",
       "doc": "A glyph of an icon font and the scale that makes it read at the size of the other icons.",
-      "file": "src/widgets/icon/icon_glyph.dart",
+      "file": "src/values/design/icon/icon_glyph.dart",
       "fields": [
         {
           "name": "data",
@@ -10913,7 +10913,7 @@ const String specJson = r'''
       "name": "ContextCondition",
       "kind": "data",
       "doc": "When a value given for a context applies: every field set must match, and a field left null matches any context.",
-      "file": "src/widgets/style/context/context_condition.dart",
+      "file": "src/widgets/style/context/conditions/context_condition.dart",
       "fields": [
         {
           "name": "positions",
@@ -10996,7 +10996,7 @@ const String specJson = r'''
       "name": "LongShadow",
       "kind": "data",
       "doc": "A long flat shadow that runs from a shape at one angle, as in flat design.",
-      "file": "src/values/shadow/long_shadow.dart",
+      "file": "src/values/design/shadow/long_shadow.dart",
       "fields": [
         {
           "name": "angleTurns",
@@ -11183,7 +11183,7 @@ const String specJson = r'''
       "name": "SizeMode",
       "origin": "fiber",
       "doc": "How a widget sizes itself along one axis: as it is told, around its content, or across all the room.",
-      "file": "src/widgets/box/sizing/size_mode.dart",
+      "file": "src/widgets/facets/box/sizing/size_mode.dart",
       "values": [
         {
           "name": "fixed",
@@ -11203,7 +11203,7 @@ const String specJson = r'''
       "name": "IntrinsicSize",
       "origin": "fiber",
       "doc": "How wide a widget is from its content, such as a menu as wide as its longest item.",
-      "file": "src/widgets/box/sizing/intrinsic_size.dart",
+      "file": "src/widgets/facets/box/sizing/intrinsic_size.dart",
       "values": [
         {
           "name": "minContent",
@@ -11223,7 +11223,7 @@ const String specJson = r'''
       "name": "Edge",
       "origin": "fiber",
       "doc": "An edge of a box, written for the reading direction: [start] is the left in English and the right in Arabic.",
-      "file": "src/values/geometry/edge.dart",
+      "file": "src/values/design/geometry/edge.dart",
       "values": [
         {
           "name": "top",
@@ -11247,7 +11247,7 @@ const String specJson = r'''
       "name": "InsetKind",
       "origin": "fiber",
       "doc": "A part of the screen the system covers, which a widget keeps its content away from.",
-      "file": "src/widgets/box/spacing/inset_kind.dart",
+      "file": "src/widgets/facets/box/spacing/inset_kind.dart",
       "values": [
         {
           "name": "systemBars",
@@ -11279,7 +11279,7 @@ const String specJson = r'''
       "name": "SafeAreaMode",
       "origin": "fiber",
       "doc": "How a widget keeps clear of the notch, the status bar and the other insets of the screen.",
-      "file": "src/widgets/box/spacing/safe_area_mode.dart",
+      "file": "src/widgets/facets/box/spacing/safe_area_mode.dart",
       "values": [
         {
           "name": "padding",
@@ -11299,7 +11299,7 @@ const String specJson = r'''
       "name": "ReadingDirection",
       "origin": "fiber",
       "doc": "The reading direction of the content of a widget.",
-      "file": "src/widgets/box/layout/reading_direction.dart",
+      "file": "src/widgets/facets/box/layout/reading_direction.dart",
       "values": [
         {
           "name": "inherit",
@@ -11319,7 +11319,7 @@ const String specJson = r'''
       "name": "SlotPlacement",
       "origin": "fiber",
       "doc": "Where the leading slot of a widget sits next to its label, such as an icon above the label of a tab.",
-      "file": "src/widgets/box/layout/slot_placement.dart",
+      "file": "src/widgets/facets/box/layout/slot_placement.dart",
       "values": [
         {
           "name": "start",
@@ -11343,7 +11343,7 @@ const String specJson = r'''
       "name": "LabelVisibility",
       "origin": "fiber",
       "doc": "Whether the label of a widget shows, such as the label of a tab shown only when it is selected.",
-      "file": "src/widgets/box/layout/label_visibility.dart",
+      "file": "src/widgets/facets/box/layout/label_visibility.dart",
       "values": [
         {
           "name": "shown",
@@ -11363,7 +11363,7 @@ const String specJson = r'''
       "name": "LayoutPriority",
       "origin": "fiber",
       "doc": "What gives way first when a widget lacks room: its label or its slots.",
-      "file": "src/widgets/box/layout/layout_priority.dart",
+      "file": "src/widgets/facets/box/layout/layout_priority.dart",
       "values": [
         {
           "name": "label",
@@ -11379,7 +11379,7 @@ const String specJson = r'''
       "name": "LoaderPlacement",
       "origin": "fiber",
       "doc": "Where a widget shows its loader while its action runs.",
-      "file": "src/widgets/box/layout/loader_placement.dart",
+      "file": "src/widgets/facets/box/layout/loader_placement.dart",
       "values": [
         {
           "name": "replaceContent",
@@ -11403,7 +11403,7 @@ const String specJson = r'''
       "name": "SlotVisibility",
       "origin": "fiber",
       "doc": "When a slot of a widget shows, such as the button that clears a field only while there is text.",
-      "file": "src/widgets/box/layout/slot_visibility.dart",
+      "file": "src/widgets/facets/box/layout/slot_visibility.dart",
       "values": [
         {
           "name": "always",
@@ -11427,7 +11427,7 @@ const String specJson = r'''
       "name": "PaintArea",
       "origin": "fiber",
       "doc": "How far a background reaches: under the border, up to it, or within the padding.",
-      "file": "src/widgets/box/background/paint_area.dart",
+      "file": "src/widgets/facets/box/background/paint_area.dart",
       "values": [
         {
           "name": "borderBox",
@@ -11447,7 +11447,7 @@ const String specJson = r'''
       "name": "StrokeStyle",
       "origin": "fiber",
       "doc": "How a line is drawn: a border side, a focus ring or a separator.",
-      "file": "src/values/stroke/stroke_style.dart",
+      "file": "src/values/design/stroke/stroke_style.dart",
       "values": [
         {
           "name": "solid",
@@ -11495,7 +11495,7 @@ const String specJson = r'''
       "name": "FocusRingTrigger",
       "origin": "fiber",
       "doc": "Which focus draws the ring: the focus of the widget, or the focus of a widget inside it.",
-      "file": "src/widgets/box/focus_ring/focus_ring_trigger.dart",
+      "file": "src/widgets/facets/box/focus_ring/focus_ring_trigger.dart",
       "values": [
         {
           "name": "self",
@@ -11511,7 +11511,7 @@ const String specJson = r'''
       "name": "IconRenderingMode",
       "origin": "fiber",
       "doc": "How an icon is colored.",
-      "file": "src/widgets/content/foreground/icon_rendering_mode.dart",
+      "file": "src/widgets/facets/content/foreground/icon_rendering_mode.dart",
       "values": [
         {
           "name": "monochrome",
@@ -11535,7 +11535,7 @@ const String specJson = r'''
       "name": "TextCase",
       "origin": "fiber",
       "doc": "The case a text is shown in, whatever case it is written in.",
-      "file": "src/widgets/content/typography/text_case.dart",
+      "file": "src/widgets/facets/content/typography/text_case.dart",
       "values": [
         {
           "name": "none",
@@ -11559,7 +11559,7 @@ const String specJson = r'''
       "name": "TextWrap",
       "origin": "fiber",
       "doc": "How the lines of a text break.",
-      "file": "src/widgets/content/typography/text_wrap.dart",
+      "file": "src/widgets/facets/content/typography/text_wrap.dart",
       "values": [
         {
           "name": "normal",
@@ -11575,7 +11575,7 @@ const String specJson = r'''
       "name": "Hyphenation",
       "origin": "fiber",
       "doc": "Whether long words break across lines with a hyphen.",
-      "file": "src/widgets/content/typography/hyphenation.dart",
+      "file": "src/widgets/facets/content/typography/hyphenation.dart",
       "values": [
         {
           "name": "none",
@@ -11591,7 +11591,7 @@ const String specJson = r'''
       "name": "WordBreak",
       "origin": "fiber",
       "doc": "Where a word too long for its line may break, such as an address or an identifier.",
-      "file": "src/widgets/content/typography/word_break.dart",
+      "file": "src/widgets/facets/content/typography/word_break.dart",
       "values": [
         {
           "name": "normal",
@@ -11611,7 +11611,7 @@ const String specJson = r'''
       "name": "TextTrim",
       "origin": "fiber",
       "doc": "Which empty space above and below a text is cut, so that a label sits in the optical middle of a button.",
-      "file": "src/widgets/content/typography/text_trim.dart",
+      "file": "src/widgets/facets/content/typography/text_trim.dart",
       "values": [
         {
           "name": "none",
@@ -11635,7 +11635,7 @@ const String specJson = r'''
       "name": "WhiteSpace",
       "origin": "fiber",
       "doc": "What happens to the spaces and the line breaks written in a text.",
-      "file": "src/widgets/content/typography/white_space.dart",
+      "file": "src/widgets/facets/content/typography/white_space.dart",
       "values": [
         {
           "name": "collapse",
@@ -11651,7 +11651,7 @@ const String specJson = r'''
       "name": "ContentSwap",
       "origin": "fiber",
       "doc": "How the content of a widget gives way to another one, such as the label of a button to its loader.",
-      "file": "src/widgets/effect/motion/content_swap.dart",
+      "file": "src/widgets/facets/effect/motion/content_swap.dart",
       "values": [
         {
           "name": "fade",
@@ -11711,7 +11711,7 @@ const String specJson = r'''
       "name": "ReducedMotion",
       "origin": "fiber",
       "doc": "What replaces a motion when the system asks for less of it; the actions always run.",
-      "file": "src/widgets/effect/motion/reduced_motion.dart",
+      "file": "src/widgets/facets/effect/motion/reduced_motion.dart",
       "values": [
         {
           "name": "jump",
@@ -11727,7 +11727,7 @@ const String specJson = r'''
       "name": "ActivationKey",
       "origin": "fiber",
       "doc": "A key that activates the widget that has the focus.",
-      "file": "src/widgets/interaction/keyboard/activation_key.dart",
+      "file": "src/widgets/facets/interaction/keyboard/activation_key.dart",
       "values": [
         {
           "name": "enter",
@@ -11755,7 +11755,7 @@ const String specJson = r'''
       "name": "TraversalPolicy",
       "origin": "fiber",
       "doc": "The order the keyboard moves the focus in through a group of widgets.",
-      "file": "src/widgets/interaction/keyboard/traversal_policy.dart",
+      "file": "src/widgets/facets/interaction/keyboard/traversal_policy.dart",
       "values": [
         {
           "name": "ordered",
@@ -11775,7 +11775,7 @@ const String specJson = r'''
       "name": "AsyncPolicy",
       "origin": "fiber",
       "doc": "What a widget does with a tap while the action of the last one still runs.",
-      "file": "src/widgets/interaction/activation/async_policy.dart",
+      "file": "src/widgets/facets/interaction/activation/async_policy.dart",
       "values": [
         {
           "name": "blockWhileRunning",
@@ -11795,7 +11795,7 @@ const String specJson = r'''
       "name": "PointerPassThrough",
       "origin": "fiber",
       "doc": "What a widget does with a touch it does not use.",
-      "file": "src/widgets/interaction/activation/pointer_pass_through.dart",
+      "file": "src/widgets/facets/interaction/activation/pointer_pass_through.dart",
       "values": [
         {
           "name": "none",
@@ -11815,7 +11815,7 @@ const String specJson = r'''
       "name": "TriggerPhase",
       "origin": "fiber",
       "doc": "When a press runs the action: as the finger goes down, or as it lifts.",
-      "file": "src/widgets/interaction/activation/trigger_phase.dart",
+      "file": "src/widgets/facets/interaction/activation/trigger_phase.dart",
       "values": [
         {
           "name": "up",
@@ -11831,7 +11831,7 @@ const String specJson = r'''
       "name": "PointerKind",
       "origin": "fiber",
       "doc": "What the user points with: a finger, a mouse, a pen or a trackpad.",
-      "file": "src/widgets/style/context/pointer_kind.dart",
+      "file": "src/widgets/style/context/conditions/pointer_kind.dart",
       "values": [
         {
           "name": "touch",
@@ -11855,7 +11855,7 @@ const String specJson = r'''
       "name": "AllowedInteraction",
       "origin": "fiber",
       "doc": "How a slider may be moved.",
-      "file": "src/widgets/interaction/activation/allowed_interaction.dart",
+      "file": "src/widgets/facets/interaction/activation/allowed_interaction.dart",
       "values": [
         {
           "name": "tap",
@@ -11879,7 +11879,7 @@ const String specJson = r'''
       "name": "SemanticRole",
       "origin": "fiber",
       "doc": "What a widget is to a screen reader: a button, a link, a header, a tab, a landmark and every other role the systems read aloud.",
-      "file": "src/widgets/interaction/accessibility/semantic_role.dart",
+      "file": "src/widgets/facets/interaction/accessibility/semantic_role.dart",
       "values": [
         {
           "name": "none",
@@ -12159,7 +12159,7 @@ const String specJson = r'''
       "name": "LiveRegionPoliteness",
       "origin": "fiber",
       "doc": "How soon a screen reader reads a change of the widget.",
-      "file": "src/widgets/interaction/accessibility/live_region_politeness.dart",
+      "file": "src/widgets/facets/interaction/accessibility/live_region_politeness.dart",
       "values": [
         {
           "name": "polite",
@@ -12175,7 +12175,7 @@ const String specJson = r'''
       "name": "SymbolEffect",
       "origin": "fiber",
       "doc": "An animation an icon plays, such as a bell that wiggles.",
-      "file": "src/widgets/content/symbol/symbol_effect.dart",
+      "file": "src/widgets/facets/content/symbol/symbol_effect.dart",
       "values": [
         {
           "name": "bounce",
@@ -12231,7 +12231,7 @@ const String specJson = r'''
       "name": "SymbolTrigger",
       "origin": "fiber",
       "doc": "When an icon plays its animation.",
-      "file": "src/widgets/content/symbol/symbol_trigger.dart",
+      "file": "src/widgets/facets/content/symbol/symbol_trigger.dart",
       "values": [
         {
           "name": "onAppear",
@@ -12259,7 +12259,7 @@ const String specJson = r'''
       "name": "SymbolVariant",
       "origin": "fiber",
       "doc": "A form of an icon, such as filled or crossed out.",
-      "file": "src/widgets/content/symbol/symbol_variant.dart",
+      "file": "src/widgets/facets/content/symbol/symbol_variant.dart",
       "values": [
         {
           "name": "none",
@@ -12283,7 +12283,7 @@ const String specJson = r'''
       "name": "AttentionKind",
       "origin": "fiber",
       "doc": "A motion that draws the eye to a widget, such as the ping of a new badge.",
-      "file": "src/widgets/effect/attention/attention_kind.dart",
+      "file": "src/widgets/facets/effect/attention/attention_kind.dart",
       "values": [
         {
           "name": "pulse",
@@ -12323,7 +12323,7 @@ const String specJson = r'''
       "name": "ScrollPhysicsKind",
       "origin": "fiber",
       "doc": "How a scrolling area moves under the finger and stops at its ends.",
-      "file": "src/widgets/family/scroll/scroll_physics_kind.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/scroll_physics_kind.dart",
       "values": [
         {
           "name": "platform",
@@ -12351,7 +12351,7 @@ const String specJson = r'''
       "name": "Overscroll",
       "origin": "fiber",
       "doc": "What a scrolling area shows when it is pulled past its end.",
-      "file": "src/widgets/family/scroll/overscroll.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/overscroll.dart",
       "values": [
         {
           "name": "platform",
@@ -12379,7 +12379,7 @@ const String specJson = r'''
       "name": "KeyboardDismiss",
       "origin": "fiber",
       "doc": "When scrolling hides the keyboard of the screen.",
-      "file": "src/widgets/family/scroll/keyboard_dismiss.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/keyboard_dismiss.dart",
       "values": [
         {
           "name": "manual",
@@ -12395,7 +12395,7 @@ const String specJson = r'''
       "name": "ScrollSnap",
       "origin": "fiber",
       "doc": "Where a scrolling area settles once the finger lifts.",
-      "file": "src/widgets/family/scroll/scroll_snap.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/scroll_snap.dart",
       "values": [
         {
           "name": "none",
@@ -12415,7 +12415,7 @@ const String specJson = r'''
       "name": "SnapAlign",
       "origin": "fiber",
       "doc": "Which edge of an item a scrolling area settles on.",
-      "file": "src/widgets/family/scroll/snap_align.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/snap_align.dart",
       "values": [
         {
           "name": "start",
@@ -12435,7 +12435,7 @@ const String specJson = r'''
       "name": "DecelerationRate",
       "origin": "fiber",
       "doc": "How fast a fling slows down.",
-      "file": "src/widgets/family/scroll/deceleration_rate.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/deceleration_rate.dart",
       "values": [
         {
           "name": "normal",
@@ -12451,7 +12451,7 @@ const String specJson = r'''
       "name": "Pinning",
       "origin": "fiber",
       "doc": "How a bar or a header stays in sight while the content scrolls.",
-      "file": "src/widgets/effect/scroll_effect/pinning.dart",
+      "file": "src/widgets/facets/effect/scroll_effect/pinning.dart",
       "values": [
         {
           "name": "none",
@@ -12475,7 +12475,7 @@ const String specJson = r'''
       "name": "RefreshKind",
       "origin": "fiber",
       "doc": "The look of the pull to refresh of a list.",
-      "file": "src/widgets/family/refresh/refresh_kind.dart",
+      "file": "src/widgets/facets/family/scrolling/refresh/refresh_kind.dart",
       "values": [
         {
           "name": "material",
@@ -12495,7 +12495,7 @@ const String specJson = r'''
       "name": "RefreshTriggerMode",
       "origin": "fiber",
       "doc": "Where a pull to refresh may start.",
-      "file": "src/widgets/family/refresh/refresh_trigger_mode.dart",
+      "file": "src/widgets/facets/family/scrolling/refresh/refresh_trigger_mode.dart",
       "values": [
         {
           "name": "onEdge",
@@ -12511,7 +12511,7 @@ const String specJson = r'''
       "name": "OverlayTransition",
       "origin": "fiber",
       "doc": "How a dialog, a menu, a toast or a sheet comes in and goes away.",
-      "file": "src/widgets/family/overlay/overlay_transition.dart",
+      "file": "src/widgets/facets/family/chrome/overlay/overlay_transition.dart",
       "values": [
         {
           "name": "fade",
@@ -12563,7 +12563,7 @@ const String specJson = r'''
       "name": "BackgroundEffect",
       "origin": "fiber",
       "doc": "What happens to the page behind an overlay.",
-      "file": "src/widgets/family/overlay/background_effect.dart",
+      "file": "src/widgets/facets/family/chrome/overlay/background_effect.dart",
       "values": [
         {
           "name": "none",
@@ -12587,7 +12587,7 @@ const String specJson = r'''
       "name": "OverlayPresentation",
       "origin": "fiber",
       "doc": "How an overlay shows: as a popover, a sheet, a dialog or the whole screen.",
-      "file": "src/widgets/family/overlay/overlay_presentation.dart",
+      "file": "src/widgets/facets/family/chrome/overlay/overlay_presentation.dart",
       "values": [
         {
           "name": "popover",
@@ -12611,7 +12611,7 @@ const String specJson = r'''
       "name": "ToastStack",
       "origin": "fiber",
       "doc": "How several toasts shown at once are laid out.",
-      "file": "src/widgets/family/overlay/toast_stack.dart",
+      "file": "src/widgets/facets/family/chrome/overlay/toast_stack.dart",
       "values": [
         {
           "name": "stacked",
@@ -12627,7 +12627,7 @@ const String specJson = r'''
       "name": "DragDirection",
       "origin": "fiber",
       "doc": "A way a widget may be dragged or swiped, written for the reading direction.",
-      "file": "src/values/geometry/drag_direction.dart",
+      "file": "src/values/design/geometry/drag_direction.dart",
       "values": [
         {
           "name": "start",
@@ -12651,7 +12651,7 @@ const String specJson = r'''
       "name": "Mark",
       "origin": "fiber",
       "doc": "The mark drawn inside a checkbox or a radio.",
-      "file": "src/widgets/family/indicator/mark.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/mark.dart",
       "values": [
         {
           "name": "check",
@@ -12683,7 +12683,7 @@ const String specJson = r'''
       "name": "LoaderKind",
       "origin": "fiber",
       "doc": "How a loader shows that something is under way.",
-      "file": "src/widgets/family/indicator/loader_kind.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/loader_kind.dart",
       "values": [
         {
           "name": "circular",
@@ -12723,7 +12723,7 @@ const String specJson = r'''
       "name": "ThumbExtent",
       "origin": "fiber",
       "doc": "How wide the thumb of an indicator is, such as the line under the selected tab.",
-      "file": "src/widgets/family/indicator/thumb_extent.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/thumb_extent.dart",
       "values": [
         {
           "name": "content",
@@ -12743,7 +12743,7 @@ const String specJson = r'''
       "name": "PageIndicatorEffect",
       "origin": "fiber",
       "doc": "How the dot of the current page moves from one dot to the next.",
-      "file": "src/widgets/family/page_indicator/page_indicator_effect.dart",
+      "file": "src/widgets/facets/family/scrolling/page_indicator/page_indicator_effect.dart",
       "values": [
         {
           "name": "worm",
@@ -12767,7 +12767,7 @@ const String specJson = r'''
       "name": "KeyboardAppearance",
       "origin": "fiber",
       "doc": "The colors of the keyboard of the screen while a field is typed in.",
-      "file": "src/widgets/family/input/keyboard_appearance.dart",
+      "file": "src/widgets/facets/family/inputs/input/keyboard_appearance.dart",
       "values": [
         {
           "name": "platform",
@@ -12787,7 +12787,7 @@ const String specJson = r'''
       "name": "LabelBehavior",
       "origin": "fiber",
       "doc": "Where the label of a field sits.",
-      "file": "src/widgets/family/input/label_behavior.dart",
+      "file": "src/widgets/facets/family/inputs/input/label_behavior.dart",
       "values": [
         {
           "name": "auto",
@@ -12807,7 +12807,7 @@ const String specJson = r'''
       "name": "CursorShape",
       "origin": "fiber",
       "doc": "The shape of the cursor of a field.",
-      "file": "src/widgets/family/input/cursor_shape.dart",
+      "file": "src/widgets/facets/family/inputs/input/cursor_shape.dart",
       "values": [
         {
           "name": "bar",
@@ -12827,7 +12827,7 @@ const String specJson = r'''
       "name": "SelectionToolbar",
       "origin": "fiber",
       "doc": "The toolbar that shows over a selected text, to copy and paste.",
-      "file": "src/widgets/family/input/selection_toolbar.dart",
+      "file": "src/widgets/facets/family/inputs/input/selection_toolbar.dart",
       "values": [
         {
           "name": "platform",
@@ -12847,7 +12847,7 @@ const String specJson = r'''
       "name": "SeparatorIndent",
       "origin": "fiber",
       "doc": "Where a separator between rows starts.",
-      "file": "src/widgets/content/separator/separator_indent.dart",
+      "file": "src/widgets/facets/content/separator/separator_indent.dart",
       "values": [
         {
           "name": "fixed",
@@ -12863,7 +12863,7 @@ const String specJson = r'''
       "name": "SwipeReveal",
       "origin": "fiber",
       "doc": "How the actions under a row show as the row is swiped.",
-      "file": "src/widgets/interaction/swipe_actions/swipe_reveal.dart",
+      "file": "src/widgets/facets/interaction/swipe_actions/swipe_reveal.dart",
       "values": [
         {
           "name": "behind",
@@ -12887,7 +12887,7 @@ const String specJson = r'''
       "name": "ChevronPosition",
       "origin": "fiber",
       "doc": "Where the chevron of a section that folds sits.",
-      "file": "src/widgets/family/collapse/chevron_position.dart",
+      "file": "src/widgets/facets/family/scrolling/collapse/chevron_position.dart",
       "values": [
         {
           "name": "leading",
@@ -12907,7 +12907,7 @@ const String specJson = r'''
       "name": "HeaderTapArea",
       "origin": "fiber",
       "doc": "What part of the header of a section that folds opens it.",
-      "file": "src/widgets/family/collapse/header_tap_area.dart",
+      "file": "src/widgets/facets/family/scrolling/collapse/header_tap_area.dart",
       "values": [
         {
           "name": "wholeHeader",
@@ -12923,7 +12923,7 @@ const String specJson = r'''
       "name": "WindowMaterial",
       "origin": "fiber",
       "doc": "What the background of the window of a desktop app is made of.",
-      "file": "src/widgets/family/window/window_material.dart",
+      "file": "src/widgets/facets/family/chrome/window/window_material.dart",
       "values": [
         {
           "name": "none",
@@ -12983,7 +12983,7 @@ const String specJson = r'''
       "name": "TitleBarStyle",
       "origin": "fiber",
       "doc": "How the title bar of the window of a desktop app looks.",
-      "file": "src/widgets/family/window/title_bar_style.dart",
+      "file": "src/widgets/facets/family/chrome/window/title_bar_style.dart",
       "values": [
         {
           "name": "normal",
@@ -13015,7 +13015,7 @@ const String specJson = r'''
       "name": "WindowCorner",
       "origin": "fiber",
       "doc": "The corners of the window of a desktop app.",
-      "file": "src/widgets/family/window/window_corner.dart",
+      "file": "src/widgets/facets/family/chrome/window/window_corner.dart",
       "values": [
         {
           "name": "platform",
@@ -13063,7 +13063,7 @@ const String specJson = r'''
       "name": "ShapeOperation",
       "origin": "fiber",
       "doc": "How two shapes combine into one.",
-      "file": "src/values/shape/shape_operation.dart",
+      "file": "src/values/design/shape/shape_operation.dart",
       "values": [
         {
           "name": "union",
@@ -13087,7 +13087,7 @@ const String specJson = r'''
       "name": "MaterialShapePreset",
       "origin": "fiber",
       "doc": "A shape of the Material 3 Expressive set, for avatars, loaders and decorative buttons.",
-      "file": "src/values/shape/material_shape_preset.dart",
+      "file": "src/values/design/shape/material_shape_preset.dart",
       "values": [
         {
           "name": "circle",
@@ -13235,7 +13235,7 @@ const String specJson = r'''
       "name": "SizeBasis",
       "origin": "fiber",
       "doc": "What a `Responsive` measures to pick its value: the whole window, or the room the widget is given.",
-      "file": "src/widgets/style/context/size_basis.dart",
+      "file": "src/widgets/style/context/sizing/size_basis.dart",
       "values": [
         {
           "name": "window",
@@ -13251,7 +13251,7 @@ const String specJson = r'''
       "name": "GradientSpace",
       "origin": "fiber",
       "doc": "The color space a gradient blends its colors in.",
-      "file": "src/values/color/gradient_space.dart",
+      "file": "src/values/design/color/gradient_space.dart",
       "values": [
         {
           "name": "srgb",
@@ -13279,7 +13279,7 @@ const String specJson = r'''
       "name": "PatternKind",
       "origin": "fiber",
       "doc": "The motif of a pattern fill, drawn again and again over the area.",
-      "file": "src/values/color/pattern_kind.dart",
+      "file": "src/values/design/color/pattern_kind.dart",
       "values": [
         {
           "name": "stripes",
@@ -13311,7 +13311,7 @@ const String specJson = r'''
       "name": "BorderImageRepeat",
       "origin": "fiber",
       "doc": "How the edges of a border image fill the sides of a widget.",
-      "file": "src/widgets/box/border/border_image_repeat.dart",
+      "file": "src/widgets/facets/box/border/border_image_repeat.dart",
       "values": [
         {
           "name": "stretch",
@@ -13335,7 +13335,7 @@ const String specJson = r'''
       "name": "SpringToken",
       "origin": "fiber",
       "doc": "A spring of the theme, named by its use, as the motion schemes of Material 3 name them.",
-      "file": "src/values/motion/spring_token.dart",
+      "file": "src/values/design/motion/spring_token.dart",
       "values": [
         {
           "name": "fastSpatial",
@@ -13367,7 +13367,7 @@ const String specJson = r'''
       "name": "ShimmerMode",
       "origin": "fiber",
       "doc": "How a placeholder shows that its content loads.",
-      "file": "src/values/color/shimmer_mode.dart",
+      "file": "src/values/design/color/shimmer_mode.dart",
       "values": [
         {
           "name": "wave",
@@ -13383,7 +13383,7 @@ const String specJson = r'''
       "name": "MaskMode",
       "origin": "fiber",
       "doc": "What of a mask decides how much of a widget shows.",
-      "file": "src/widgets/effect/effects/mask_mode.dart",
+      "file": "src/widgets/facets/effect/effects/mask_mode.dart",
       "values": [
         {
           "name": "alpha",
@@ -13399,7 +13399,7 @@ const String specJson = r'''
       "name": "MaskComposite",
       "origin": "fiber",
       "doc": "How a mask joins the masks below it.",
-      "file": "src/widgets/effect/effects/mask_composite.dart",
+      "file": "src/widgets/facets/effect/effects/mask_composite.dart",
       "values": [
         {
           "name": "add",
@@ -13423,7 +13423,7 @@ const String specJson = r'''
       "name": "GridTrackKind",
       "origin": "fiber",
       "doc": "How a column or a row of a grid takes its size.",
-      "file": "src/widgets/family/grid/grid_track_kind.dart",
+      "file": "src/widgets/facets/family/layout/grid/grid_track_kind.dart",
       "values": [
         {
           "name": "fixed",
@@ -13447,7 +13447,7 @@ const String specJson = r'''
       "name": "TableColumnKind",
       "origin": "fiber",
       "doc": "How a column of a table takes its width.",
-      "file": "src/widgets/family/table/table_column_kind.dart",
+      "file": "src/widgets/facets/family/layout/table/table_column_kind.dart",
       "values": [
         {
           "name": "fixed",
@@ -13471,7 +13471,7 @@ const String specJson = r'''
       "name": "StrokeAlign",
       "origin": "fiber",
       "doc": "Where a line sits on the edge of a shape.",
-      "file": "src/values/stroke/stroke_align.dart",
+      "file": "src/values/design/stroke/stroke_align.dart",
       "values": [
         {
           "name": "inside",
@@ -13491,7 +13491,7 @@ const String specJson = r'''
       "name": "HapticTrigger",
       "origin": "fiber",
       "doc": "The moment a device vibrates for a widget.",
-      "file": "src/widgets/interaction/haptics/haptic_trigger.dart",
+      "file": "src/widgets/facets/interaction/haptics/haptic_trigger.dart",
       "values": [
         {
           "name": "tap",
@@ -13567,7 +13567,7 @@ const String specJson = r'''
       "name": "HapticKind",
       "origin": "fiber",
       "doc": "How a device vibrates for a widget, from the lightest tick to the pattern of an error. The list holds every kind Apple and Android systems know. On iOS and Android, a kind plays as the system plays it, and as the closest one the system has when it lacks it, such as an Android kind on an iPhone or a kind of Android 14 on an older Android. Elsewhere it plays the nearest vibration Flutter has.",
-      "file": "src/values/haptic/haptic_kind.dart",
+      "file": "src/values/feedback/haptic/haptic_kind.dart",
       "values": [
         {
           "name": "light",
@@ -13695,7 +13695,7 @@ const String specJson = r'''
       "name": "SystemSoundKind",
       "origin": "fiber",
       "doc": "A sound the system plays for a widget, such as the click of a tap.",
-      "file": "src/values/sound/system_sound_kind.dart",
+      "file": "src/values/feedback/sound/system_sound_kind.dart",
       "values": [
         {
           "name": "click",
@@ -13715,7 +13715,7 @@ const String specJson = r'''
       "name": "AnimatedProperty",
       "origin": "fiber",
       "doc": "A look of a widget that can move on its own time, set by a `PropertyMotion`.",
-      "file": "src/widgets/effect/motion/animated_property.dart",
+      "file": "src/widgets/facets/effect/motion/animated_property.dart",
       "values": [
         {
           "name": "fill",
@@ -13907,7 +13907,7 @@ const String specJson = r'''
       "name": "TooltipTrigger",
       "origin": "fiber",
       "doc": "What shows the tooltip of a widget.",
-      "file": "src/widgets/interaction/pointer/tooltip_trigger.dart",
+      "file": "src/widgets/facets/interaction/pointer/tooltip_trigger.dart",
       "values": [
         {
           "name": "hover",
@@ -13927,7 +13927,7 @@ const String specJson = r'''
       "name": "SoundTrigger",
       "origin": "fiber",
       "doc": "The moment a widget plays a sound.",
-      "file": "src/widgets/interaction/sound/sound_trigger.dart",
+      "file": "src/widgets/facets/interaction/sound/sound_trigger.dart",
       "values": [
         {
           "name": "tap",
@@ -14015,7 +14015,7 @@ const String specJson = r'''
       "name": "StateEventEffect",
       "origin": "fiber",
       "doc": "An effect a widget plays once on an event, such as a field that shakes on an error.",
-      "file": "src/widgets/effect/state_event/state_event_effect.dart",
+      "file": "src/widgets/facets/effect/state_event/state_event_effect.dart",
       "values": [
         {
           "name": "shake",
@@ -14039,7 +14039,7 @@ const String specJson = r'''
       "name": "ScrollbarVisibility",
       "origin": "fiber",
       "doc": "When the scrollbar of a scrolling area shows.",
-      "file": "src/widgets/family/scroll/scrollbar_visibility.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/scrollbar_visibility.dart",
       "values": [
         {
           "name": "auto",
@@ -14063,7 +14063,7 @@ const String specJson = r'''
       "name": "EdgeFadeStyle",
       "origin": "fiber",
       "doc": "How the edges of a scrolling area fade.",
-      "file": "src/widgets/family/scroll/edge_fade_style.dart",
+      "file": "src/widgets/facets/family/scrolling/scroll/edge_fade_style.dart",
       "values": [
         {
           "name": "soft",
@@ -14079,7 +14079,7 @@ const String specJson = r'''
       "name": "Placement",
       "origin": "fiber",
       "doc": "Where a floating element sits around the widget it belongs to, written for the reading direction.",
-      "file": "src/values/geometry/placement.dart",
+      "file": "src/values/design/geometry/placement.dart",
       "values": [
         {
           "name": "top",
@@ -14135,7 +14135,7 @@ const String specJson = r'''
       "name": "ValueIndicatorVisibility",
       "origin": "fiber",
       "doc": "When the bubble with the value of a slider shows.",
-      "file": "src/widgets/family/indicator/value_indicator_visibility.dart",
+      "file": "src/widgets/facets/family/inputs/indicator/value_indicator_visibility.dart",
       "values": [
         {
           "name": "never",
@@ -14155,7 +14155,7 @@ const String specJson = r'''
       "name": "IconMotion",
       "origin": "fiber",
       "doc": "The ways an icon can move, one per constructor of [IconAnimation].",
-      "file": "src/widgets/icon/icon_animation.dart",
+      "file": "src/widgets/raw/icon/icon_animation.dart",
       "values": [
         {
           "name": "pop",
@@ -14179,7 +14179,7 @@ const String specJson = r'''
       "name": "ReadMoreAlignment",
       "origin": "fiber",
       "doc": "Where the button of a [ReadMore.fade] sits under the text, at the start or at the end of the line as the language reads.",
-      "file": "src/widgets/text/read_more.dart",
+      "file": "src/widgets/raw/text/read_more.dart",
       "values": [
         {
           "name": "start",
@@ -14199,7 +14199,7 @@ const String specJson = r'''
       "name": "RichTextIconPosition",
       "origin": "fiber",
       "doc": "Which side of its text the icon of a [RichTextItem] sits on.",
-      "file": "src/widgets/text/raw_rich_text.dart",
+      "file": "src/widgets/raw/text/raw_rich_text.dart",
       "values": [
         {
           "name": "left",
@@ -14215,7 +14215,7 @@ const String specJson = r'''
       "name": "CornerKind",
       "origin": "fiber",
       "doc": "The kind of one corner of a `CornersShape`.",
-      "file": "src/values/shape/corner_kind.dart",
+      "file": "src/values/design/shape/corner_kind.dart",
       "values": [
         {
           "name": "square",
@@ -14251,7 +14251,7 @@ const String specJson = r'''
       "name": "StepJump",
       "origin": "fiber",
       "doc": "Where the jumps of a stepped curve fall.",
-      "file": "src/values/motion/step_jump.dart",
+      "file": "src/values/design/motion/step_jump.dart",
       "values": [
         {
           "name": "start",
@@ -14275,7 +14275,7 @@ const String specJson = r'''
       "name": "PositionMatch",
       "origin": "fiber",
       "doc": "A place among siblings a style can ask for, such as the first segment, whose outer corners only are rounded.",
-      "file": "src/widgets/style/context/position_match.dart",
+      "file": "src/widgets/style/context/position/position_match.dart",
       "values": [
         {
           "name": "first",
@@ -14307,7 +14307,7 @@ const String specJson = r'''
       "name": "SizeClass",
       "origin": "fiber",
       "doc": "How wide a window or a container is, in the five classes of Material 3, from a phone held upright to a wide desktop.",
-      "file": "src/widgets/style/context/size_class.dart",
+      "file": "src/widgets/style/context/sizing/size_class.dart",
       "values": [
         {
           "name": "compact",
@@ -14335,7 +14335,7 @@ const String specJson = r'''
       "name": "ControlSize",
       "origin": "fiber",
       "doc": "The size of the controls of a part of a screen, from the smallest to the largest, as SwiftUI and macOS size their controls.",
-      "file": "src/widgets/style/context/control_size.dart",
+      "file": "src/widgets/style/context/sizing/control_size.dart",
       "values": [
         {
           "name": "mini",
@@ -14363,7 +14363,7 @@ const String specJson = r'''
       "name": "Density",
       "origin": "fiber",
       "doc": "How close together the controls of a part of a screen sit, as the densities of Material and the sizes of Fluent space them.",
-      "file": "src/widgets/style/context/density.dart",
+      "file": "src/widgets/style/context/sizing/density.dart",
       "values": [
         {
           "name": "compact",
