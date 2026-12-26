@@ -144,7 +144,7 @@ final class FamilyCatalogue with Parity {
   ///   print(problem); // theme[spacing][small]: gives no value for ios.
   /// }
   /// ```
-  List<SpecProblem> problemsAgainst(Spec spec) => CatalogueChecker(spec, this).check();
+  List<SpecProblem> problemsAgainst(Spec spec) => CatalogueChecker(spec: spec, catalogue: this).check();
 
   /// The catalogue as [platform], a platform of [family], takes it: each value written per platform replaced by the
   /// one of [platform]. On the web, whose values are written once, each platform takes them as they are.
