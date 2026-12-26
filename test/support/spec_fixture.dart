@@ -109,7 +109,13 @@ Map<String, Object?> specFixture() => <String, Object?>{
         <String, Object?>{'name': 'children', 'isMultiple': true},
       ],
       'content': <Object?>[
-        <String, Object?>{'name': 'label', 'type': 'String', 'isPositional': true, 'default': 'Go'},
+        <String, Object?>{
+          'name': 'label',
+          'type': 'String',
+          'isPositional': true,
+          'default': 'Go',
+          'rawParameter': <String, Object?>{'type': 'String', 'isRequired': true},
+        },
       ],
       'parameters': <Object?>[
         <String, Object?>{'name': 'onTap', 'type': 'VoidCallback?'},
