@@ -28,69 +28,59 @@
 // in legal action.
 
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/widgets/part_spec.dart';
+import 'package:fiber_app_spec/src/platforms/availability.dart';
+import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';
 
-/// One style: the facets a widget takes, and the parts it is made of when it is composed.
-///
-/// ```dart
-/// final surface = Spec.current.styleNamed('SurfaceStyle')!;
-/// surface.facets.contains('border'); // true
-/// surface.isComposed; // false
-/// ```
-final class StyleSpec with Parity {
-  /// The class of the style, such as `SurfaceStyle`.
+/// One value of an enum, such as `dashed` of `StrokeStyle`.
+final class EnumValueSpec with Parity {
+  /// The name of the value.
   final String name;
 
-  /// What the style is for, in a sentence.
+  /// What the value means, in a sentence.
   final String doc;
 
-  /// The file of fiber_app that declares it, from `lib/`.
-  final String file;
+  /// How the value works on each platform, for those where it does not fully, such as `mica` on Windows only.
+  final Map<HostPlatform, Availability> availability;
 
-  /// The names of the facets the style takes, in the order of its mixins.
-  final List<String> facets;
+  /// What happens instead on each platform whose availability is a fallback or none.
+  final Map<HostPlatform, String> fallback;
 
-  /// The parts of a composed style, empty for a style of one piece.
-  final List<PartSpec> parts;
-
-  /// The style [name] with [facets].
-  const StyleSpec({
+  /// The value [name].
+  const EnumValueSpec({
     required this.name,
-    required this.facets,
-    this.parts = const <PartSpec>[],
     this.doc = '',
-    this.file = '',
+    this.availability = const <HostPlatform, Availability>{},
+    this.fallback = const <HostPlatform, String>{},
   });
 
-  /// Reads a style from the JSON of a description.
+  /// Reads a value from the JSON of a description.
   @internal
-  factory StyleSpec.read(JsonReader json) => StyleSpec(
+  factory EnumValueSpec.read(JsonReader json) => EnumValueSpec(
     name: json.string('name'),
     doc: json.optionalString('doc') ?? '',
-    file: json.optionalString('file') ?? '',
-    facets: json.strings('facets'),
-    parts: json.objects('parts', PartSpec.read),
+    availability: readPlatformMap(
+      json,
+      'availability',
+      (map, key) => map.optionalEnum(key, Availability.values) ?? Availability.none,
+    ),
+    fallback: readPlatformMap(json, 'fallback', (map, key) => map.string(key)),
   );
 
-  /// Whether the style is made of parts.
-  bool get isComposed => parts.isNotEmpty;
-
-  /// The style as the JSON of a description writes it.
+  /// The value as the JSON of a description writes it.
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
     if (doc.isNotEmpty) 'doc': doc,
-    if (file.isNotEmpty) 'file': file,
-    'facets': facets,
-    if (parts.isNotEmpty) 'parts': <Map<String, Object?>>[for (final part in parts) part.toJson()],
+    if (availability.isNotEmpty) 'availability': platformMapJson(availability, (value) => value.name),
+    if (fallback.isNotEmpty) 'fallback': platformMapJson(fallback, (value) => value),
   };
 
   @override
   void props(ParityProps props) => props
     ..value('name', name)
     ..value('doc', doc)
-    ..value('file', file)
-    ..value('facets', facets)
-    ..value('parts', parts);
+    ..value('availability', availability)
+    ..value('fallback', fallback);
 }

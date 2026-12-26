@@ -30,7 +30,7 @@
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
 import 'package:fiber_app_spec/src/fields/field_unit.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/theme/theme_group_spec.dart';
 import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';

@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/format/spec_error_code.dart';
-import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_error_code.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_format_exception.dart';
 import 'package:meta/meta.dart';
 
 /// A JSON object read key by key, which names the path of each fault.

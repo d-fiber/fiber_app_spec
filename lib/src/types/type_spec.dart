@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/format/spec_error_code.dart';
-import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_error_code.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_format_exception.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The type of a field, read from the way Dart writes it, such as `States<Fill>?`.

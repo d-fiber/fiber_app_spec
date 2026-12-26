@@ -28,16 +28,16 @@
 // in legal action.
 import 'dart:convert';
 
-import 'package:fiber_app_spec/src/catalogue/catalogue_checker.dart';
-import 'package:fiber_app_spec/src/catalogue/catalogue_json.dart';
-import 'package:fiber_app_spec/src/catalogue/family_widget.dart';
+import 'package:fiber_app_spec/src/catalogue/checking/catalogue_checker.dart';
+import 'package:fiber_app_spec/src/catalogue/json/catalogue_json.dart';
 import 'package:fiber_app_spec/src/catalogue/platform_catalogue.dart';
+import 'package:fiber_app_spec/src/catalogue/widgets/family_widget.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_format_exception.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
+import 'package:fiber_app_spec/src/spec/problems/spec_problem.dart';
 import 'package:fiber_app_spec/src/spec/spec.dart';
-import 'package:fiber_app_spec/src/spec/spec_problem.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 

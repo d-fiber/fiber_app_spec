@@ -28,11 +28,11 @@
 // in legal action.
 import 'dart:convert';
 
+import 'package:fiber_app_spec/src/format/errors/spec_error_code.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_format_exception.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/format/spec_error_code.dart';
-import 'package:fiber_app_spec/src/format/spec_format_exception.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:meta/meta.dart';
 

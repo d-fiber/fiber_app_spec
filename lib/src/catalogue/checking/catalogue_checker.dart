@@ -26,21 +26,21 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app_spec/src/catalogue/editable_facet.dart';
 import 'package:fiber_app_spec/src/catalogue/family_catalogue.dart';
-import 'package:fiber_app_spec/src/catalogue/family_widget.dart';
-import 'package:fiber_app_spec/src/facets/facet_spec.dart';
+import 'package:fiber_app_spec/src/catalogue/widgets/editable_facet.dart';
+import 'package:fiber_app_spec/src/catalogue/widgets/family_widget.dart';
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
+import 'package:fiber_app_spec/src/spec/checking/spec_checker.dart';
+import 'package:fiber_app_spec/src/spec/problems/spec_problem.dart';
+import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/spec/spec.dart';
-import 'package:fiber_app_spec/src/spec/spec_checker.dart';
-import 'package:fiber_app_spec/src/spec/spec_problem.dart';
-import 'package:fiber_app_spec/src/spec/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_app_spec/src/theme/theme_part_spec.dart';
-import 'package:fiber_app_spec/src/widgets/style_spec.dart';
-import 'package:fiber_app_spec/src/widgets/variant_source.dart';
+import 'package:fiber_app_spec/src/widgets/facets/facet_spec.dart';
+import 'package:fiber_app_spec/src/widgets/styles/style_spec.dart';
+import 'package:fiber_app_spec/src/widgets/variants/variant_source.dart';
 import 'package:fiber_app_spec/src/widgets/widget_spec.dart';
 import 'package:meta/meta.dart';
 

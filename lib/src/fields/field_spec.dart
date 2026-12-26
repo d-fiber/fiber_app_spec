@@ -27,16 +27,16 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/fields/applier.dart';
-import 'package:fiber_app_spec/src/fields/availability.dart';
-import 'package:fiber_app_spec/src/fields/field_scope.dart';
+import 'package:fiber_app_spec/src/fields/defaults/spec_default.dart';
 import 'package:fiber_app_spec/src/fields/field_unit.dart';
-import 'package:fiber_app_spec/src/fields/image_constraints_spec.dart';
-import 'package:fiber_app_spec/src/fields/rendering_spec.dart';
-import 'package:fiber_app_spec/src/fields/spec_default.dart';
+import 'package:fiber_app_spec/src/fields/images/image_constraints_spec.dart';
+import 'package:fiber_app_spec/src/fields/rendering/rendering_spec.dart';
+import 'package:fiber_app_spec/src/fields/settings/applier.dart';
+import 'package:fiber_app_spec/src/fields/settings/field_scope.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/availability.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
 import 'package:fiber_app_spec/src/platforms/platform_maps.dart';
 import 'package:fiber_app_spec/src/types/type_spec.dart';
 import 'package:fiber_parity/fiber_parity.dart';

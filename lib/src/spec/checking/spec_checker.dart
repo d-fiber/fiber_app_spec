@@ -28,29 +28,29 @@
 // in legal action.
 
 import 'package:fiber_app_spec/src/app/app_spec.dart';
-import 'package:fiber_app_spec/src/documents/component_spec.dart';
-import 'package:fiber_app_spec/src/documents/node_spec.dart';
-import 'package:fiber_app_spec/src/facets/facet_spec.dart';
-import 'package:fiber_app_spec/src/fields/availability.dart';
+import 'package:fiber_app_spec/src/fields/defaults/spec_default.dart';
 import 'package:fiber_app_spec/src/fields/field_spec.dart';
-import 'package:fiber_app_spec/src/fields/spec_default.dart';
-import 'package:fiber_app_spec/src/platform_family.dart';
+import 'package:fiber_app_spec/src/platforms/availability.dart';
 import 'package:fiber_app_spec/src/platforms/host_platform.dart';
-import 'package:fiber_app_spec/src/spec/spec_problem.dart';
-import 'package:fiber_app_spec/src/spec/spec_problem_code.dart';
+import 'package:fiber_app_spec/src/platforms/platform_family.dart';
+import 'package:fiber_app_spec/src/spec/problems/spec_problem.dart';
+import 'package:fiber_app_spec/src/spec/problems/spec_problem_code.dart';
 import 'package:fiber_app_spec/src/standards/standard_value.dart';
 import 'package:fiber_app_spec/src/theme/theme_part_spec.dart';
 import 'package:fiber_app_spec/src/theme/token_class.dart';
 import 'package:fiber_app_spec/src/types/type_spec.dart';
-import 'package:fiber_app_spec/src/values/enum_spec.dart';
+import 'package:fiber_app_spec/src/values/enums/enum_spec.dart';
 import 'package:fiber_app_spec/src/values/value_kind.dart';
 import 'package:fiber_app_spec/src/values/value_spec.dart';
 import 'package:fiber_app_spec/src/values/variant_spec.dart';
+import 'package:fiber_app_spec/src/widgets/components/component_spec.dart';
+import 'package:fiber_app_spec/src/widgets/components/node_spec.dart';
+import 'package:fiber_app_spec/src/widgets/facets/facet_spec.dart';
 import 'package:fiber_app_spec/src/widgets/slot_spec.dart';
-import 'package:fiber_app_spec/src/widgets/style_spec.dart';
-import 'package:fiber_app_spec/src/widgets/variant_source.dart';
+import 'package:fiber_app_spec/src/widgets/styles/style_spec.dart';
+import 'package:fiber_app_spec/src/widgets/variants/variant_source.dart';
+import 'package:fiber_app_spec/src/widgets/variants/widget_variants_spec.dart';
 import 'package:fiber_app_spec/src/widgets/widget_spec.dart';
-import 'package:fiber_app_spec/src/widgets/widget_variants_spec.dart';
 import 'package:meta/meta.dart';
 
 /// Finds what does not hold together in the content of a description.

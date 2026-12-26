@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/fields/safe_area_shape.dart';
+import 'package:fiber_app_spec/src/fields/images/safe_area_shape.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:meta/meta.dart';

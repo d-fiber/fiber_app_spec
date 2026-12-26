@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_spec/src/format/spec_error_code.dart';
+import 'package:fiber_app_spec/src/format/errors/spec_error_code.dart';
 
 /// An error thrown when a description does not follow the format, with the place of the fault.
 ///
