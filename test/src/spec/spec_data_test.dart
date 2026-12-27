@@ -69,6 +69,26 @@ void main() {
       expect(written, text);
     });
 
+    test('writes back byte for byte a description without raw parameters, as 8.0 wrote it', () {
+      // Arrange
+      final json = jsonDecode(text) as Map<String, Object?>;
+      for (final widget in (json['widgets']! as List<Object?>).cast<Map<String, Object?>>()) {
+        for (final key in <String>['content', 'parameters']) {
+          for (final field in (widget[key] as List<Object?>? ?? const <Object?>[]).cast<Map<String, Object?>>()) {
+            field.remove('rawParameter');
+          }
+        }
+      }
+      final older = '${const JsonEncoder.withIndent('  ').convert(json)}\n';
+
+      // Act
+      final written = Spec.fromJson(jsonDecode(older) as Map<String, Object?>).toJsonText();
+
+      // Assert
+      expect(older, isNot(contains('rawParameter')));
+      expect(written, older);
+    });
+
     test('follows the schema', () {
       // Arrange
       final json = jsonDecode(text);

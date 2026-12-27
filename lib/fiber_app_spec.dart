@@ -47,6 +47,7 @@ export 'package:fiber_app_spec/src/catalogue/widgets/family_widget.dart';
 export 'package:fiber_app_spec/src/fields/defaults/spec_default.dart';
 export 'package:fiber_app_spec/src/fields/field_spec.dart' show FieldSpec;
 export 'package:fiber_app_spec/src/fields/field_unit.dart';
+export 'package:fiber_app_spec/src/fields/raw_parameter_spec.dart';
 export 'package:fiber_app_spec/src/fields/rendering/render_status.dart';
 export 'package:fiber_app_spec/src/fields/rendering/rendering_spec.dart';
 export 'package:fiber_app_spec/src/format/errors/spec_error_code.dart';

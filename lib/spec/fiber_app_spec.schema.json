@@ -134,6 +134,15 @@
         "issue": { "type": "string", "pattern": "^https://" }
       }
     },
+    "rawParameter": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "#/$defs/type" },
+        "isRequired": { "type": "boolean" }
+      }
+    },
     "argb": { "type": "string", "pattern": "^0x[0-9A-F]{8}$" },
     "colors": {
       "type": "object",
@@ -439,7 +448,8 @@
         "unit": { "$ref": "#/$defs/unit" },
         "families": { "$ref": "#/$defs/families" },
         "tokens": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)?$" } },
-        "rendering": { "$ref": "#/$defs/rendering" }
+        "rendering": { "$ref": "#/$defs/rendering" },
+        "rawParameter": { "$ref": "#/$defs/rawParameter" }
       }
     },
     "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },

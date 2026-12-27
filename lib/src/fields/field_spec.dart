@@ -30,6 +30,7 @@
 import 'package:fiber_app_spec/src/fields/defaults/default_reader.dart';
 import 'package:fiber_app_spec/src/fields/defaults/spec_default.dart';
 import 'package:fiber_app_spec/src/fields/field_unit.dart';
+import 'package:fiber_app_spec/src/fields/raw_parameter_spec.dart';
 import 'package:fiber_app_spec/src/fields/rendering/rendering_spec.dart';
 import 'package:fiber_app_spec/src/format/json_reader.dart';
 import 'package:fiber_app_spec/src/platforms/platform_family.dart';
@@ -86,6 +87,9 @@ final class FieldSpec with Parity {
   /// How fiber_app draws the field, or null when it draws it.
   final RenderingSpec? rendering;
 
+  /// How the raw widget takes the field, for a parameter of a generated widget, or null for any other field.
+  final RawParameterSpec? rawParameter;
+
   /// A field named [name] of [type].
   const FieldSpec({
     required this.name,
@@ -100,6 +104,7 @@ final class FieldSpec with Parity {
     this.families,
     this.tokens = const <String>[],
     this.rendering,
+    this.rawParameter,
   });
 
   /// Reads a field from the JSON of a description.
@@ -120,6 +125,10 @@ final class FieldSpec with Parity {
       tokens: json.strings('tokens'),
       rendering: switch (json.optionalObject('rendering')) {
         final JsonReader rendering => RenderingSpec.read(rendering),
+        null => null,
+      },
+      rawParameter: switch (json.optionalObject('rawParameter')) {
+        final JsonReader rawParameter => RawParameterSpec.read(rawParameter),
         null => null,
       },
     );
@@ -145,6 +154,7 @@ final class FieldSpec with Parity {
     if (families case final value?) 'families': value.map((family) => family.name).toList(),
     if (tokens.isNotEmpty) 'tokens': tokens,
     if (rendering case final value?) 'rendering': value.toJson(),
+    if (rawParameter case final value?) 'rawParameter': value.toJson(),
   };
 
   @override
@@ -160,5 +170,6 @@ final class FieldSpec with Parity {
     ..value(name: 'unit', value: unit)
     ..value(name: 'families', value: families)
     ..value(name: 'tokens', value: tokens)
-    ..value(name: 'rendering', value: rendering);
+    ..value(name: 'rendering', value: rendering)
+    ..value(name: 'rawParameter', value: rawParameter);
 }

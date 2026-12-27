@@ -238,6 +238,39 @@ void main() {
       });
     });
 
+    test('read how the raw widget takes a parameter, when the description says it', () {
+      // Arrange
+      final pressable = spec.widgetNamed('Pressable')!;
+
+      // Act
+      final label = pressable.parameterNamed('label')!.rawParameter;
+      final onTap = pressable.parameterNamed('onTap')!.rawParameter;
+
+      // Assert
+      expect(label, RawParameterSpec(type: TypeSpec.parse(source: 'String'), isRequired: true));
+      expect(label?.toJson(), <String, Object?>{'type': 'String', 'isRequired': true});
+      expect(onTap, isNull);
+    });
+
+    test('read a raw parameter that is not required', () {
+      // Arrange
+      final json = jsonDecode(jsonEncode(specFixture())) as Map<String, Object?>;
+      final widget = (json['widgets']! as List<Object?>).cast<Map<String, Object?>>().firstWhere(
+        (widget) => widget['name'] == 'Pressable',
+      );
+      (widget['parameters']! as List<Object?>).cast<Map<String, Object?>>().first['rawParameter'] = <String, Object?>{
+        'type': 'VoidCallback?',
+      };
+
+      // Act
+      final onTap = Spec.fromJson(json).widgetNamed('Pressable')!.parameterNamed('onTap')!.rawParameter!;
+
+      // Assert
+      expect(onTap.type.isNullable, isTrue);
+      expect(onTap.isRequired, isFalse);
+      expect(onTap.toJson(), <String, Object?>{'type': 'VoidCallback?'});
+    });
+
     test('write each default as Dart writes it', () {
       // Arrange
       const defaults = <SpecDefault>[
