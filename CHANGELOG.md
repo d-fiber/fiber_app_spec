@@ -1,3 +1,19 @@
+## 9.0.0
+
+Describes fiber_app 12.0.0.
+
+### Breaking changes
+
+* `Spec.current.fiberApp` is `12.0.0`, so `isCompatibleWith` no longer accepts fiber_app 11. fiber_app 12 changes no widget, facet, style or value the description holds: its part enums, such as `SwitchPart`, move to files of their own, and the description names no file for them.
+
+| Before | Now |
+| --- | --- |
+| `Spec.current.fiberApp == '11.0.1'`, `isCompatibleWith('11.0.2')` is `true` | `Spec.current.fiberApp == '12.0.0'`, `isCompatibleWith('11.0.2')` is `false`, `isCompatibleWith('12.0.0')` is `true` |
+
+### Development
+
+* The check of fiber_app reads fiber_app 12.0.0 at its merge commit, `6165e68`.
+
 ## 8.1.0
 
 Says how the raw widget behind each generated widget takes each of its parameters, and describes fiber_app 11.0.1.
