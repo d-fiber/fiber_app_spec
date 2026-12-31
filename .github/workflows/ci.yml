@@ -6,15 +6,46 @@ on:
     types: [opened, edited, reopened, synchronize]
   push:
     branches: [main]
+  schedule:
+    - cron: "37 3 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: The CI mode of this run
+        type: choice
+        options: [full, light]
+        default: full
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  mode:
+    name: CI mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      light: ${{ steps.mode.outputs.light }}
+    steps:
+      - id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          VARIABLE: ${{ vars.CI_MODE }}
+          INPUT: ${{ inputs.mode }}
+          SAME_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          light=false
+          if [[ "$EVENT" == "pull_request" && "$SAME_REPOSITORY" == "true" && "$VARIABLE" == "light" ]]; then light=true; fi
+          if [[ "$EVENT" == "workflow_dispatch" && "$INPUT" == "light" ]]; then light=true; fi
+          echo "light=$light" >> "$GITHUB_OUTPUT"
+          if [[ "$light" == "true" ]]; then
+            echo "### Light CI: the format, the analysis, the title and the commits; the rest runs on main and every night" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   analyze:
     name: Format and analyze
     runs-on: ubuntu-latest
@@ -39,6 +70,8 @@ jobs:
 
   test:
     name: Test (Dart ${{ matrix.sdk }})
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: ${{ matrix.sdk == 'beta' }}
@@ -64,6 +97,8 @@ jobs:
 
   downgrade:
     name: Test with the lowest dependencies
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -76,6 +111,8 @@ jobs:
 
   coverage:
     name: Coverage
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -95,6 +132,8 @@ jobs:
 
   score:
     name: pub.dev score
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -109,6 +148,8 @@ jobs:
 
   docs:
     name: API documentation
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -121,6 +162,8 @@ jobs:
 
   publish-dry-run:
     name: Publish dry run
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -172,6 +215,8 @@ jobs:
 
   audit:
     name: Dependency audit
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -192,6 +237,8 @@ jobs:
 
   fiber-app:
     name: Match fiber_app
+    needs: mode
+    if: needs.mode.outputs.light != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -207,7 +254,7 @@ jobs:
       - name: Clone the described fiber_app
         run: |
           version="$(jq -r .fiberApp lib/spec/fiber_app_spec.json)"
-          target="$RUNNER_TEMP/fiber_app"
+          target="$RUNNER_TEMP/fiber"
           if [[ -f .github/fiber_app_commit ]]; then
             commit="$(tr -d '[:space:]' < .github/fiber_app_commit)"
             if [[ ! "$commit" =~ ^[0-9a-f]{40}$ ]]; then
@@ -215,17 +262,19 @@ jobs:
               exit 1
             fi
             git init -q "$target"
-            git -C "$target" fetch -q --depth 1 https://github.com/d-fiber/fiber_app.git "$commit"
+            git -C "$target" sparse-checkout set targets/app
+            git -C "$target" fetch -q --depth 1 --filter=blob:none https://github.com/d-fiber/fiber.git "$commit"
             git -C "$target" checkout -q FETCH_HEAD
           else
-            git clone --depth 1 --branch "fiber_app-v$version" https://github.com/d-fiber/fiber_app.git "$target"
+            git clone -q --depth 1 --filter=blob:none --sparse --branch "fiber_app-v$version" https://github.com/d-fiber/fiber.git "$target"
+            git -C "$target" sparse-checkout set targets/app
           fi
-      - run: dart run tool/fiber_app_check.dart --fiber-app "$RUNNER_TEMP/fiber_app"
+      - run: dart run tool/fiber_app_check.dart --fiber-app "$RUNNER_TEMP/fiber/targets/app"
 
   ci-passed:
     name: CI passed
     if: always()
-    needs: [analyze, test, downgrade, coverage, fiber-app, score, docs, publish-dry-run, release-check, pull-request-title, commits, audit]
+    needs: [mode, analyze, test, downgrade, coverage, fiber-app, score, docs, publish-dry-run, release-check, pull-request-title, commits, audit]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -242,9 +291,9 @@ jobs:
 
   release:
     name: Tag and publish
-    needs: [ci-passed, release-check]
+    needs: [mode, ci-passed, release-check]
     if: >-
-      always() && github.event_name == 'push' && needs.ci-passed.result == 'success'
+      always() && github.event_name == 'push' && needs.ci-passed.result == 'success' && needs.mode.outputs.light == 'false'
       && needs.release-check.result == 'success' && needs.release-check.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -277,3 +326,37 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.release-check.outputs.version }}
         run: gh workflow run publish.yml --ref "fiber_app_spec-v$VERSION"
+
+  main-broken:
+    name: Track the CI of main
+    needs: [mode, ci-passed]
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.ci-passed.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          [[ "$RESULT" == "cancelled" ]] && exit 0
+          label=ci-main-broken
+          issue="$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')"
+          if [[ "$RESULT" == "success" ]]; then
+            if [[ -n "$issue" ]]; then
+              gh issue close "$issue" --comment "The full CI of main passes again: $RUN"
+            fi
+            exit 0
+          fi
+          message="The full CI of main failed on $SHA ($EVENT): $RUN"
+          if [[ -n "$issue" ]]; then
+            gh issue comment "$issue" --body "$message"
+          else
+            gh label create "$label" --color B60205 --description "The full CI of main fails" 2> /dev/null || true
+            gh issue create --title "The CI of main fails" --label "$label" --body "$message"
+          fi
